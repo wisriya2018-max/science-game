@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>เกมยอดนักวิทย์น้อย ป.1 (ชุดท้าทายความคิด) — Play & Learn</title>
+  <title>ตะลุยวิทย์ เตรียมสอบเข้า ป.1 — ฝึกคิด ฟังเสียง สนุกจำ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1018,8 +1018,8 @@
       <button class="brand" id="logoBtn" type="button" aria-label="ไปหน้าแรก">
         <div class="brand-icon" aria-hidden="true">🔬</div>
         <div>
-          <div class="brand-title">ยอดนักวิทย์น้อย ป.1</div>
-          <div class="brand-sub">ฝึกคิดวิเคราะห์และท้าทายปัญญา</div>
+          <div class="brand-title">ตะลุยวิทย์ เตรียมสอบเข้า ป.1</div>
+          <div class="brand-sub">ฝึกฟังโจทย์ คิดไว แนวข้อสอบสาธิต</div>
         </div>
       </button>
 
@@ -1040,14 +1040,14 @@
       <section class="hero-card">
         <div class="mascot-bubble" aria-hidden="true">🦉</div>
         <div class="hero-text">
-          <h1>พร้อมเรียนรู้วิทยาศาสตร์หรือยังเอ่ย?</h1>
-          <p>สวัสดีจ้า! พี่ฮูกเตรียมคำถามแนว **วิเคราะห์ สังเกต และทดลอง** เพื่อท้าทายความเป็นยอดนักวิทย์ในตัวหนูๆ ป.1 แล้ว สนุกและตื่นเต้นแน่นอน เลือกด่านกันเลย!</p>
+          <h1>พร้อมติววิทย์ เตรียมสอบเข้า ป.1 หรือยังเอ่ย?</h1>
+          <p>สวัสดีจ้า! พี่ฮูกเตรียมโจทย์ <strong>แนวข้อสอบเข้า ป.1</strong> ทั้งฟังเสียงและเลือกภาพ ให้หนูฝึกคิด สังเกต และจำความรู้รอบตัวได้แม่นๆ ทั้ง 4 ด่านเลย!</p>
         </div>
       </section>
 
       <div class="section-label">
-        <span>🗺️ เลือกด่านที่หนูอยากท้าทายปัญญา</span>
-        <span class="challenge-badge">โหมดวิเคราะห์คิดสนุก</span>
+        <span>📝 เลือกหมวดติวสอบเข้า ป.1 (4 หมวด 20 ข้อ)</span>
+        <span class="challenge-badge">แนวข้อสอบเข้า ป.1</span>
       </div>
 
       <div class="world-grid" id="worldGrid">
@@ -1137,297 +1137,317 @@
       'use strict';
 
       // =========================================================
-      // 1. DATA: 4 Challenging and Analytical Stages for Grade 1
+      // 1. DATA: 4 Classic Science Categories for ป.1 Entrance Exam Prep
       // =========================================================
       const WORLDS = [
         {
           id: 'habitat_detective',
-          title: 'ยอดนักสืบพืชและสัตว์',
-          topic: 'การปรับตัวและโครงสร้างสิ่งมีชีวิต',
-          description: 'วิเคราะห์ความเชื่อมโยงระหว่างลักษณะของสัตว์และพืชกับสิ่งแวดล้อมที่มันอาศัยอยู่',
+          title: 'สัตว์และพืชรอบตัว',
+          topic: 'วงจรชีวิต การกินอาหาร และส่วนประกอบพืช',
+          description: 'ฝึกสังเกตลูกสัตว์โตขึ้นเป็นอะไร สัตว์ออกลูกเป็นไข่ อาหารของสัตว์ และหน้าที่ของราก',
           themeClass: 'theme-nature',
           arenaClass: 'arena-nature',
-          bannerEmojis: ['🌵', '🐄', '🦉'],
+          bannerEmojis: ['🐸', '🦋', '🌱'],
           badgeIcon: '🌿',
-          badgeName: 'เหรียญยอดนักสืบชีววิทยา',
+          badgeName: 'เหรียญเก่งวิทย์ พืชและสัตว์',
           items: [
             {
-              name: 'ต้นกระบองเพชร',
-              emoji: '🌵',
-              question: 'ต้นไม้ชนิดนี้ขึ้นในทะเลทรายที่แห้งแล้งและไม่มีน้ำมาหลายเดือน มันน่าจะมีลักษณะอย่างไร?',
-              answer: 'cactus_stem',
-              hint: 'พืชในทะเลทรายต้องเปลี่ยนใบเพื่อไม่ให้น้ำระเหยออกไป และต้องเก็บน้ำเก่งๆ นะจ๊ะ!',
-              fact: 'ต้นกระบองเพชรเปลี่ยนใบเป็นหนามแหลมเพื่อช่วยลดการคายน้ำ และมีลำต้นอวบน้ำเพื่อเก็บน้ำไว้ใช้!',
+              name: 'ลูกอ๊อดน้อย',
+              emoji: '🐟',
+              question: 'ลูกอ๊อดที่ว่ายน้ำอยู่ในบ่อ โตขึ้นจะกลายเป็นสัตว์อะไร?',
+              answer: 'frog',
+              hint: 'สัตว์ตัวนี้ร้อง "อ๊บๆ" และกระโดดเก่งมากเลยนะจ๊ะ!',
+              fact: 'ลูกอ๊อดเป็นตัวอ่อนของกบ พอโตขึ้นหางจะหดหายไปและงอกขาออกมาเป็นกบ!',
               choices: [
-                { id: 'cactus_stem', label: 'มีลำต้นอวบน้ำและมีหนามแทนใบ', emoji: '🌵', colorClass: 'btn-choice-green' },
-                { id: 'cactus_leaf', label: 'มีใบกว้างใหญ่แผ่นบางลอยน้ำ', emoji: '🍃', colorClass: 'btn-choice-amber' }
+                { id: 'frog', label: 'กบ', emoji: '🐸', colorClass: 'btn-choice-green' },
+                { id: 'butterfly', label: 'ผีเสื้อ', emoji: '🦋', colorClass: 'btn-choice-purple' },
+                { id: 'duck', label: 'เป็ด', emoji: '🦆', colorClass: 'btn-choice-amber' }
               ]
             },
             {
-              name: 'วัวกินหญ้า',
-              emoji: '🐄',
-              question: 'สัตว์ชนิดนี้กินหญ้าเป็นอาหารในทุ่งกว้าง ฟันของมันน่าจะมีลักษณะแบบใดเพื่อบดหญ้า?',
-              answer: 'flat_teeth',
-              hint: 'สัตว์กินพืชไม่ต้องไปล่าเนื้อใคร จึงไม่มีความจำเป็นต้องมีเขี้ยวเจาะแหลมคมนะจ๊ะ',
-              fact: 'สัตว์กินพืช เช่น วัว ควาย มีฟันหน้าและฟันกรามที่แบนกว้างสำหรับบดและเคี้ยวหญ้าให้ละเอียด!',
+              name: 'สัตว์ออกลูกเป็นไข่',
+              emoji: '🥚',
+              question: 'สัตว์ตัวไหนต่อไปนี้ที่ออกลูกเป็น "ไข่"?',
+              answer: 'chicken',
+              hint: 'สัตว์ที่มีปีกและมีขนปุกปุย ชอบขันตอนเช้าๆ นะจ๊ะ!',
+              fact: 'แม่ไก่ นก เต่า และปลา ออกลูกเป็นไข่ ส่วนแมวและช้างออกลูกเป็นตัว!',
               choices: [
-                { id: 'flat_teeth', label: 'ฟันหน้าและฟันกรามแบนเรียบ', emoji: '🦷', colorClass: 'btn-choice-blue' },
-                { id: 'sharp_teeth', label: 'เขี้ยวและฟันแหลมคมสำหรับฉีกเนื้อ', emoji: '🦁', colorClass: 'btn-choice-indigo' }
+                { id: 'cat', label: 'แมว', emoji: '🐱', colorClass: 'btn-choice-amber' },
+                { id: 'chicken', label: 'แม่ไก่', emoji: '🐔', colorClass: 'btn-choice-green' },
+                { id: 'elephant', label: 'ช้าง', emoji: '🐘', colorClass: 'btn-choice-blue' }
               ]
             },
             {
-              name: 'สัตว์ในถ้ำมืด',
-              emoji: '🐠',
-              question: 'สัตว์ที่อาศัยอยู่ในน้ำลึกในถ้ำที่มืดสนิทตลอดเวลา มันควรใช้อวัยวะใดช่วยในการนำทางแทนดวงตา?',
-              answer: 'sensory_whiskers',
-              hint: 'ในที่ที่มืดสนิท ดวงตาจะไม่สามารถมองเห็นได้เลย อวัยวะที่สัมผัสความสั่นสะเทือนจะช่วยได้ดีกว่า!',
-              fact: 'สัตว์ในที่มืดสนิทมักพัฒนาอวัยวะรับสัมผัส เช่น หนวด หรือประสาทรับความรู้สึกรอบตัว เพื่อนำทางแทนการมองเห็น!',
+              name: 'ต้นไม้น้อย',
+              emoji: '🌱',
+              question: 'ส่วนไหนของต้นไม้ที่อยู่ใต้ดิน คอยช่วยดูดน้ำและอาหาร?',
+              answer: 'root',
+              hint: 'ส่วนนี้ซ่อนอยู่ใต้ดินและช่วยยึดต้นไม้ไม่ให้ล้มด้วยนะ!',
+              fact: 'รากอยู่ใต้ดิน ทำหน้าที่ดูดน้ำและแร่ธาตุไปเลี้ยงส่วนต่างๆ ของต้นไม้!',
               choices: [
-                { id: 'big_eyes', label: 'ดวงตากลมหงายโตสีสันสดใส', emoji: '👁️', colorClass: 'btn-choice-purple' },
-                { id: 'sensory_whiskers', label: 'หนวดสัมผัสไวต่อแรงสั่นสะเทือน', emoji: '🐡', colorClass: 'btn-choice-green' }
+                { id: 'root', label: 'ราก', emoji: '🌱', colorClass: 'btn-choice-green' },
+                { id: 'flower', label: 'ดอกไม้', emoji: '🌸', colorClass: 'btn-choice-purple' },
+                { id: 'fruit', label: 'ผลไม้', emoji: '🍎', colorClass: 'btn-choice-amber' }
               ]
             },
             {
-              name: 'นกอินทรี',
-              emoji: '🦅',
-              question: 'นกอินทรีชอบโฉบจับเหยื่อและปลาในแม่น้ำเป็นอาหาร เท้าและเล็บของมันควรเป็นแบบใด?',
-              answer: 'curved_claws',
-              hint: 'นกต้องใช้เท้าล็อกตัวเหยื่อแน่นๆ ไม่ให้หลุดลอยไประหว่างบินนะจ๊ะ!',
-              fact: 'นกล่าเหยื่อมีกรงเล็บที่โค้งแหลมคมและแข็งแรงมาก เพื่อจับเหยื่อได้อย่างมั่นคงไม่ให้หลุดลอยไป!',
+              name: 'อาหารของสัตว์',
+              emoji: '🥕',
+              question: 'สัตว์ชนิดไหนกินพืชผักเป็นอาหาร?',
+              answer: 'rabbit',
+              hint: 'สัตว์หูยาวๆ ตัวนุ่มๆ ที่ชอบกินแครอทและผักบุ้งจ้า!',
+              fact: 'กระต่ายเป็นสัตว์กินพืช ส่วนสิงโตและจระเข้เป็นสัตว์กินเนื้อ!',
               choices: [
-                { id: 'curved_claws', label: 'กรงเล็บโค้งยาวแหลมคมจับแน่น', emoji: '🦅', colorClass: 'btn-choice-indigo' },
-                { id: 'paddle_feet', label: 'มีพังผืดระหว่างนิ้วเท้าแบนเหมือนใบพาย', emoji: '🦆', colorClass: 'btn-choice-blue' }
+                { id: 'lion', label: 'สิงโต', emoji: '🦁', colorClass: 'btn-choice-amber' },
+                { id: 'rabbit', label: 'กระต่าย', emoji: '🐰', colorClass: 'btn-choice-green' },
+                { id: 'croc', label: 'จระเข้', emoji: '🐊', colorClass: 'btn-choice-blue' }
               ]
             },
             {
-              name: 'สุนัขแสนรู้',
-              emoji: '🐶',
-              question: 'เมื่อสุนัขวิ่งเล่นแดดจัดจนรู้สึกร้อนมากๆ มันจะทำอย่างไรเพื่อระบายความร้อนออกจากร่างกาย?',
-              answer: 'pant_tongue',
-              hint: 'สุนัขไม่มีต่อมเหงื่อตามผิวหนังเหมือนมนุษย์เรา มันจึงต้องใช้วิธีระเหยน้ำออกจากทางปากแทนนะจ๊ะ',
-              fact: 'สุนัขระบายความร้อนโดยการอ้าปากหอบยาวและแลบลิ้น เพื่อให้ความร้อนระเหยออกไปกับไอน้ำบนลิ้น!',
+              name: 'หนอนน้อยกินใบไม้',
+              emoji: '🐛',
+              question: 'หนอนผีเสื้อกินใบไม้อิ่มแล้ว พอโตขึ้นจะแปลงร่างเป็นอะไร?',
+              answer: 'butterfly_grow',
+              hint: 'โตขึ้นจะมีปีกสวยๆ หลากสี บินตอมดอกไม้ได้เลยนะ!',
+              fact: 'หนอนผีเสื้อจะเข้าดักแด้แล้วเติบโตกลายเป็นผีเสื้อแสนสวย!',
               choices: [
-                { id: 'pant_tongue', label: 'อ้าปากหอบและแลบลิ้นยาว', emoji: '👅', colorClass: 'btn-choice-amber' },
-                { id: 'curl_sleep', label: 'ม้วนหางและขดตัวหลับเงียบๆ', emoji: '💤', colorClass: 'btn-choice-purple' }
+                { id: 'butterfly_grow', label: 'ผีเสื้อ', emoji: '🦋', colorClass: 'btn-choice-purple' },
+                { id: 'fish_grow', label: 'ปลา', emoji: '🐠', colorClass: 'btn-choice-blue' },
+                { id: 'bird_grow', label: 'นก', emoji: '🐦', colorClass: 'btn-choice-amber' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'body_senses',
+          title: 'ร่างกายและประสาทสัมผัสทั้ง 5',
+          topic: 'อวัยวะและการดูแลสุขภาพ',
+          description: 'ทายหน้าที่ของตา หู จมูก ลิ้น ผิวกาย การล้างมือ และอาหารที่มีประโยชน์',
+          themeClass: 'theme-sky',
+          arenaClass: 'arena-nature',
+          bannerEmojis: ['👃', '👅', '🧼'],
+          badgeIcon: '❤️',
+          badgeName: 'เหรียญหนูน้อยสุขภาพดี',
+          items: [
+            {
+              name: 'ดอกไม้หอมๆ',
+              emoji: '🌸',
+              question: 'เราใช้อวัยวะใดในการดมกลิ่นดอกไม้หอมๆ?',
+              answer: 'nose',
+              hint: 'อวัยวะนี้อยู่ตรงกลางใบหน้า ใช้หายใจด้วยนะจ๊ะ!',
+              fact: 'จมูกทำหน้าที่หายใจและรับกลิ่นต่างๆ ทั้งกลิ่นหอมและกลิ่นเหม็น!',
+              choices: [
+                { id: 'nose', label: 'จมูก', emoji: '👃', colorClass: 'btn-choice-green' },
+                { id: 'ear', label: 'หู', emoji: '👂', colorClass: 'btn-choice-amber' },
+                { id: 'eye', label: 'ตา', emoji: '👀', colorClass: 'btn-choice-blue' }
+              ]
+            },
+            {
+              name: 'ไอศกรีมหวานเย็น',
+              emoji: '🍦',
+              question: 'เวลาชิมรสหวานของไอศกรีม เราใช้อวัยวะใดรับรส?',
+              answer: 'tongue',
+              hint: 'อวัยวะนี้อยู่ข้างในปากของเราจ้า!',
+              fact: 'ลิ้นมีปุ่มรับรส ช่วยให้เรารู้รสหวาน เปรี้ยว เค็ม และขม!',
+              choices: [
+                { id: 'hand', label: 'มือ', emoji: '✋', colorClass: 'btn-choice-blue' },
+                { id: 'tongue', label: 'ลิ้น', emoji: '👅', colorClass: 'btn-choice-purple' },
+                { id: 'nose2', label: 'จมูก', emoji: '👃', colorClass: 'btn-choice-amber' }
+              ]
+            },
+            {
+              name: 'ป้องกันเชื้อโรค',
+              emoji: '🧼',
+              question: 'ก่อนกินข้าวและหลังเข้าห้องน้ำ ควรทำอะไรเพื่อไม่ให้เชื้อโรคเข้าปาก?',
+              answer: 'wash_hands',
+              hint: 'ต้องใช้น้ำสะอาดกับสบู่ถูให้สะอาดเลยนะจ๊ะ!',
+              fact: 'การล้างมือด้วยน้ำและสบู่ช่วยล้างเชื้อโรคออก ทำให้เราไม่ปวดท้อง!',
+              choices: [
+                { id: 'wash_hands', label: 'ล้างมือด้วยสบู่', emoji: '🧼', colorClass: 'btn-choice-blue' },
+                { id: 'run_play', label: 'วิ่งเล่นทันที', emoji: '🏃', colorClass: 'btn-choice-amber' },
+                { id: 'sleep_now', label: 'นอนหลับเลย', emoji: '💤', colorClass: 'btn-choice-purple' }
+              ]
+            },
+            {
+              name: 'กระดูกและฟันแข็งแรง',
+              emoji: '🥛',
+              question: 'ของกินชนิดไหนช่วยให้กระดูกและฟันของเราแข็งแรง?',
+              answer: 'milk',
+              hint: 'เครื่องดื่มสีขาวที่มีแคลเซียมสูง ดื่มทุกวันโตไวจ้า!',
+              fact: 'นมสดมีแคลเซียมสูง ช่วยให้กระดูกและฟันแข็งแรง ส่วนลูกอมและน้ำอัดลมทำให้ฟันผุ!',
+              choices: [
+                { id: 'candy', label: 'ลูกอม', emoji: '🍬', colorClass: 'btn-choice-purple' },
+                { id: 'soda', label: 'น้ำอัดลม', emoji: '🥤', colorClass: 'btn-choice-amber' },
+                { id: 'milk', label: 'นมสด', emoji: '🥛', colorClass: 'btn-choice-green' }
+              ]
+            },
+            {
+              name: 'ฟังเสียงคุณครู',
+              emoji: '🔊',
+              question: 'เวลาคุณครูอ่านโจทย์ข้อสอบให้ฟัง เราใช้อวัยวะใดในการฟังเสียง?',
+              answer: 'ear_listen',
+              hint: 'อวัยวะนี้มีอยู่ 2 ข้างซ้ายและขวาของศีรษะจ้า!',
+              fact: 'หูทำหน้าที่รับฟังเสียงต่างๆ รอบตัว เราจึงควรดูแลหูไม่แคะหูแรงๆ!',
+              choices: [
+                { id: 'ear_listen', label: 'หู', emoji: '👂', colorClass: 'btn-choice-blue' },
+                { id: 'mouth', label: 'ปาก', emoji: '👄', colorClass: 'btn-choice-amber' },
+                { id: 'foot', label: 'เท้า', emoji: '🦶', colorClass: 'btn-choice-purple' }
               ]
             }
           ]
         },
         {
           id: 'materials_engineer',
-          title: 'ยอดวิศวกร: เลือกวัสดุ',
-          topic: 'สมบัติทางกายภาพของวัสดุ',
-          description: 'เลือกใช้วัสดุชนิดต่างๆ ให้เหมาะสมกับการใช้งาน โดยพิจารณาจากสมบัติความทนทาน กันน้ำ โปร่งใส หรือนำความร้อน',
+          title: 'การทดลอง ลอย-จม และแม่เหล็ก',
+          topic: 'ของใช้และการทดลองแนวสาธิต',
+          description: 'ทายผลการทดลองง่ายๆ ทั้งของลอยน้ำ-จมน้ำ แม่เหล็กดูดอะไร น้ำแข็งละลาย และของกันน้ำ',
           themeClass: 'theme-water',
           arenaClass: 'arena-water',
-          bannerEmojis: ['☔', '🪟', '🧲'],
+          bannerEmojis: ['🪵', '🧲', '🧊'],
           badgeIcon: '🧪',
-          badgeName: 'เหรียญวิศวกรวัสดุศาสตร์ดุษฎี',
+          badgeName: 'เหรียญนักทดลองตัวจิ๋ว',
           items: [
             {
-              name: 'ร่มกันฝน',
+              name: 'ทดลองลอยน้ำ',
+              emoji: '🪵',
+              question: 'ถ้าหย่อนของลงอ่างน้ำ ของชิ้นไหนจะ "ลอยน้ำ" ได้?',
+              answer: 'wood_float',
+              hint: 'ก้อนหินกับเหรียญหนักมากจะจมน้ำนะ เลือกของที่เบากว่าน้ำจ้า!',
+              fact: 'ไม้เบากว่าน้ำจึงลอยอยู่บนผิวน้ำได้ ส่วนก้อนหินและเหรียญหนักกว่าน้ำจึงจม!',
+              choices: [
+                { id: 'wood_float', label: 'ท่อนไม้', emoji: '🪵', colorClass: 'btn-choice-green' },
+                { id: 'heavy_rock', label: 'ก้อนหิน', emoji: '🪨', colorClass: 'btn-choice-purple' },
+                { id: 'metal_coin', label: 'เหรียญบาท', emoji: '🪙', colorClass: 'btn-choice-amber' }
+              ]
+            },
+            {
+              name: 'แท่งแม่เหล็กวิเศษ',
+              emoji: '🧲',
+              question: 'แท่งแม่เหล็กสามารถดูดสิ่งของชิ้นไหนติดขึ้นมาได้?',
+              answer: 'paperclip',
+              hint: 'แม่เหล็กชอบดูดของที่ทำจาก "เหล็ก" นะจ๊ะ!',
+              fact: 'แม่เหล็กดูดสิ่งของที่ทำจากเหล็กได้ เช่น คลิปหนีบกระดาษ แต่ดูดไม้และยางลบไม่ได้!',
+              choices: [
+                { id: 'eraser', label: 'ยางลบ', emoji: '🧽', colorClass: 'btn-choice-amber' },
+                { id: 'paperclip', label: 'คลิปหนีบกระดาษเหล็ก', emoji: '📎', colorClass: 'btn-choice-indigo' },
+                { id: 'pencil', label: 'ดินสอไม้', emoji: '✏️', colorClass: 'btn-choice-purple' }
+              ]
+            },
+            {
+              name: 'น้ำแข็งกลางแดด',
+              emoji: '🧊',
+              question: 'ถ้านำก้อนน้ำแข็งไปวางไว้กลางแดดร้อนๆ จะเกิดอะไรขึ้น?',
+              answer: 'melt_water',
+              hint: 'ความร้อนจากแดดจะทำให้น้ำแข็งเปลี่ยนเป็นของเหลวใสๆ นะ!',
+              fact: 'เมื่อน้ำแข็งได้รับความร้อนจากแดด จะหลอมละลายเปลี่ยนสถานะกลายเป็นน้ำ!',
+              choices: [
+                { id: 'melt_water', label: 'ละลายกลายเป็นน้ำ', emoji: '💧', colorClass: 'btn-choice-blue' },
+                { id: 'bigger_ice', label: 'ก้อนใหญ่ขึ้นกว่าเดิม', emoji: '🧊', colorClass: 'btn-choice-indigo' },
+                { id: 'become_rock', label: 'กลายเป็นก้อนหิน', emoji: '🪨', colorClass: 'btn-choice-amber' }
+              ]
+            },
+            {
+              name: 'วันฝนตกหนัก',
               emoji: '☔',
-              question: 'ถ้าหนูต้องการประดิษฐ์ "ร่มกันฝน" เพื่อไม่ให้ตัวเราเปียกฝน หนูควรเลือกใช้วัสดุที่มีสมบัติอย่างไร?',
+              question: 'เวลาฝนตกหนัก ของชิ้นไหนช่วยกันน้ำไม่ให้ตัวเราเปียกได้ดีที่สุด?',
               answer: 'waterproof',
-              hint: 'วัสดุนั้นจะต้องไม่ยอมให้น้ำซึมผ่านเข้ามาหาตัวเราได้เด็ดขาด!',
-              fact: 'พลาสติกและผ้าใบเคลือบสารกันน้ำมีสมบัติ "ไม่ซับน้ำ" น้ำจึงไม่ซึมผ่าน ช่วยกันฝนให้เราแห้งสบาย!',
+              hint: 'เลือกของที่น้ำซึมผ่านไม่ได้และใช้กางกันฝนได้จ้า!',
+              fact: 'ร่มทำจากพลาสติกหรือผ้ากันน้ำ น้ำฝนจึงไม่ซึมผ่าน ช่วยให้เราไม่เปียก!',
               choices: [
-                { id: 'sponge_absorb', label: 'ดูดซับน้ำได้ดีและแห้งไว', emoji: '🧽', colorClass: 'btn-choice-amber' },
-                { id: 'waterproof', label: 'กันน้ำได้และไม่ซึมซับน้ำ', emoji: '☔', colorClass: 'btn-choice-blue' }
+                { id: 'paper_sheet', label: 'แผ่นกระดาษ', emoji: '📄', colorClass: 'btn-choice-amber' },
+                { id: 'waterproof', label: 'ร่มกันฝน', emoji: '☔', colorClass: 'btn-choice-blue' },
+                { id: 'towel', label: 'ผ้าเช็ดหน้า', emoji: '🧣', colorClass: 'btn-choice-purple' }
               ]
             },
             {
-              name: 'หน้าต่างห้องนั่งเล่น',
+              name: 'มองทะลุได้',
               emoji: '🪟',
-              question: 'คุณยายต้องการทำหน้าต่างที่ช่วยกันลมฝนได้ดี แต่ก็อยากให้แสงแดดธรรมชาติส่องผ่านสว่างเข้ามาในห้องได้ด้วย ควรใช้อะไร?',
+              question: 'ของชิ้นไหนที่มีความใส จนเรามองทะลุเห็นข้างนอกได้?',
               answer: 'clear_glass',
-              hint: 'เราต้องเลือกวัสดุที่มีความโปร่งใส ให้สายตาและแสงทะลุผ่านได้จ้า!',
-              fact: 'กระจกแก้วมีสมบัติ "โปร่งใส" ยอมให้แสงแดดส่องทะลุผ่านเข้ามาได้ดี ช่วยเพิ่มแสงสว่างและกันลมฝนไปพร้อมกัน!',
+              hint: 'ใช้ทำหน้าต่างบ้านให้แสงแดดส่องเข้ามาได้จ้า!',
+              fact: 'กระจกใสยอมให้แสงผ่านได้หมด เราจึงมองทะลุเห็นวิวข้างนอกได้ชัดเจน!',
               choices: [
-                { id: 'clear_glass', label: 'กระจกแก้วแผ่นใสโปร่งแสง', emoji: '🪟', colorClass: 'btn-choice-blue' },
-                { id: 'wood_board', label: 'แผ่นไม้กระดานทึบและหนา', emoji: '🪵', colorClass: 'btn-choice-amber' }
-              ]
-            },
-            {
-              name: 'ของเล่นเด็กเล็ก',
-              emoji: '🧸',
-              question: 'ของเล่นเด็กชิ้นนี้ต้องทนทาน ตกจากที่สูงแล้วไม่แตกกระจาย และสามารถบีบดัดโค้งงอได้โดยไม่หัก ควรทำจากอะไร?',
-              answer: 'rubber_plastic',
-              hint: 'วัสดุชิ้นนี้ต้องยืดหยุ่นได้สูง ไม่เปราะแตกเหมือนแก้วหรือเซรามิกนะจ๊ะ!',
-              fact: 'ยางและพลาสติกมีความเหนียวและยืดหยุ่นได้สูง ตกแล้วไม่แตกร้าวเสียหาย จึงปลอดภัยสำหรับทำของเล่นเด็ก!',
-              choices: [
-                { id: 'clay_ceramic', label: 'ดินเผาหรือเซรามิกเคลือบเงา', emoji: '🏺', colorClass: 'btn-choice-purple' },
-                { id: 'rubber_plastic', label: 'ยางเนื้อนุ่มหรือพลาสติกเหนียว', emoji: '🧸', colorClass: 'btn-choice-green' }
-              ]
-            },
-            {
-              name: 'หม้อต้มแกงจืด',
-              emoji: '🍳',
-              question: 'ถ้าต้องการต้มแกงจืดให้เดือดสุกรวดเร็วที่สุด ลำตัวของหม้อควรประดิษฐ์ขึ้นจากวัสดุใดเพราะอะไร?',
-              answer: 'metal_conduct',
-              hint: 'เราต้องการวัสดุที่ส่งผ่านความร้อนจากเปลวไฟเตาแก๊สเข้าไปยังน้ำแกงได้ดีและไวที่สุด!',
-              fact: 'โลหะต่างๆ เช่น อลูมิเนียม สแตนเลส เป็นตัวนำความร้อนที่ดีมาก ช่วยส่งความร้อนไปสู่อาหารได้อย่างรวดเร็ว!',
-              choices: [
-                { id: 'wood_pot', label: 'ไม้ขัดเรียบช่วยกักอุณหภูมิ', emoji: '🪵', colorClass: 'btn-choice-amber' },
-                { id: 'metal_conduct', label: 'โลหะนำความร้อนได้ดีเยี่ยม', emoji: '🍳', colorClass: 'btn-choice-indigo' }
-              ]
-            },
-            {
-              name: 'เปลือกนอกสายไฟ',
-              emoji: '⚡',
-              question: 'ทำไมเราต้องใช้ "พลาสติกหรือยางหนา" ห่อหุ้มสายทองแดงด้านในของสายไฟเครื่องใช้ไฟฟ้าต่างๆ?',
-              answer: 'insulator_protect',
-              hint: 'เพื่อความปลอดภัยไม่ให้กระแสไฟฟ้ารั่วไหลออกมาสัมผัสกับผิวหนังของเราเวลาไปจับใช้งานจ้า!',
-              fact: 'พลาสติกและยางเป็น "ฉนวนไฟฟ้า" ซึ่งไม่นำไฟฟ้า ช่วยกั้นและป้องกันกระแสไฟดูดไฟรั่วมาทำอันตรายคนเรา!',
-              choices: [
-                { id: 'beauty_color', label: 'เพื่อให้สายไฟงอได้สวยงามสะดุดตา', emoji: '🌈', colorClass: 'btn-choice-purple' },
-                { id: 'insulator_protect', label: 'เป็นฉนวนช่วยป้องกันกระแสไฟดูด', emoji: '🛡️', colorClass: 'btn-choice-green' }
+                { id: 'wood_wall', label: 'แผ่นไม้ทึบ', emoji: '🪵', colorClass: 'btn-choice-amber' },
+                { id: 'brick', label: 'ก้อนอิฐ', emoji: '🧱', colorClass: 'btn-choice-purple' },
+                { id: 'clear_glass', label: 'กระจกใส', emoji: '🪟', colorClass: 'btn-choice-blue' }
               ]
             }
           ]
         },
         {
           id: 'sky_observer',
-          title: 'นักสังเกตการณ์ท้องฟ้าและเงา',
-          topic: 'ดวงดาว ทิศทาง และแสงเงา',
-          description: 'สังเกตการเคลื่อนที่ของดวงอาทิตย์ การเกิดเงา ทรงกลมดวงจันทร์ และปรากฏการณ์ในชั้นบรรยากาศ',
-          themeClass: 'theme-sky',
-          arenaClass: 'arena-sky',
-          bannerEmojis: ['☀️', '👤', '🌕'],
-          badgeIcon: '🔭',
-          badgeName: 'เหรียญผู้บัญชาการอวกาศ',
-          items: [
-            {
-              name: 'เงามือถือในตอนเช้า',
-              emoji: '🌅',
-              question: 'ในตอนเช้าตรู่ ถ้าเรายืนหันหน้าตรงไปยังดวงอาทิตย์ (ทิศตะวันออก) เงาของตัวเราจะทอดยาวไปทิศใด?',
-              answer: 'west_behind',
-              hint: 'เงาจะเกิดขึ้นในทิศทางตรงกันข้ามกับแหล่งกำเนิดแสงเสมอ ลองจินตนาการดูสิ!',
-              fact: 'เพราะแสงแดดส่องมาจากด้านหน้า (ทิศตะวันออก) ตัวเราจึงบังแสงไว้ ทำให้เงาทอดลงสู่พื้นเยื้องไปข้างหลัง (ทิศตะวันตก)!',
-              choices: [
-                { id: 'east_front', label: 'ทิศตะวันออก (ข้างหน้าเรา)', emoji: '☀️', colorClass: 'btn-choice-amber' },
-                { id: 'west_behind', label: 'ทิศตะวันตก (ข้างหลังเรา)', emoji: '👤', colorClass: 'btn-choice-indigo' }
-              ]
-            },
-            {
-              name: 'แสงแดดยามเที่ยงวัน',
-              emoji: '☀️',
-              question: 'ช่วงเวลาใดของวันที่มีแสงแดดส่องมาร้อนแรงที่สุด และเงาตัวเราสั้นที่สุดอยู่ตรงใต้ฝ่าเท้าเราพอดี?',
-              answer: 'midday',
-              hint: 'เวลาที่ดวงอาทิตย์ลอยอยู่ตรงตำแหน่งสูงที่สุดบนกลางท้องฟ้าขนานกับศีรษะของเราพอดีจ้ะ!',
-              fact: 'ตอนเที่ยงวัน ดวงอาทิตย์จะโคจรมาอยู่ตรงศีรษะเราพอดี แสงส่องตั้งฉากลงมา เงาจึงสั้นที่สุดอยู่ใต้เท้าเราพอดี!',
-              choices: [
-                { id: 'morning_early', label: 'ตอนเช้าตรู่ช่วงนกออกหากิน', emoji: '🌅', colorClass: 'btn-choice-blue' },
-                { id: 'midday', label: 'ตอนเที่ยงวันดวงอาทิตย์ตรงหัว', emoji: '☀️', colorClass: 'btn-choice-amber' }
-              ]
-            },
-            {
-              name: 'คืนวันลอยกระทง',
-              emoji: '🌕',
-              question: 'หากค่ำคืนนี้เป็นคืนวันเพ็ญ "ขึ้น 15 ค่ำ" เราจะสามารถมองเห็นดวงจันทร์มีลักษณะรูปทรงและแสงสว่างอย่างไร?',
-              answer: 'full_moon',
-              hint: 'เป็นคืนที่ดวงจันทร์สว่างไสวที่สุดและสว่างทั่วทั้งดวงเลยนะจ๊ะ!',
-              fact: 'ในคืนวันเพ็ญ ดวงจันทร์โคจรมาในมุมที่ได้รับแสงสะท้อนจากดวงอาทิตย์เต็มที่ ทำให้มองเห็นกลมโตสีทองสว่างเต็มดวง!',
-              choices: [
-                { id: 'crescent_moon', label: 'ดวงจันทร์เป็นรูปเสี้ยวโค้งบางระยิบ', emoji: '🌙', colorClass: 'btn-choice-indigo' },
-                { id: 'full_moon', label: 'ดวงจันทร์กลมโตสว่างสีทองเต็มดวง', emoji: '🌕', colorClass: 'btn-choice-amber' }
-              ]
-            },
-            {
-              name: 'เมฆฝนก้อนใหญ่',
-              emoji: '⛈️',
-              question: 'ถ้าหากบ่ายวันนี้มีลมพัดแรงจัด และมีกลุ่มเมฆก้อนสีดำทะมึนแผ่ปกคลุมมืดมิดเต็มฟ้า สิ่งนี้เป็นสัญญาณบอกอะไร?',
-              answer: 'rain_coming',
-              hint: 'ท้องฟ้าเปลี่ยนเป็นสีมืดเพราะแสงดวงอาทิตย์ส่องผ่านกลุ่มเมฆที่หนาไปด้วยไอน้ำไม่ได้จ้า!',
-              fact: 'เมฆสีเทาดำเข้มคือเมฆฝนที่กักเก็บละอองน้ำไว้จนหนาแน่นบดบังแดด เป็นสัญญาณเตือนว่าพายุฝนกำลังจะตกหนัก!',
-              choices: [
-                { id: 'rain_coming', label: 'พายุฝนฟ้าคะนองกำลังจะตกลงมา', emoji: '⛈️', colorClass: 'btn-choice-indigo' },
-                { id: 'earthquake_happen', label: 'แผ่นดินไหวขนาดใหญ่จะเกิดขึ้น', emoji: '🌋', colorClass: 'btn-choice-purple' }
-              ]
-            },
-            {
-              name: 'ดวงดาวในตอนกลางวัน',
-              emoji: '✨',
-              question: 'ดวงดาวระยิบระยับอยู่บนท้องฟ้าตลอดเวลา แต่เหตุใดในเวลากลางวันเราถึงไม่สามารถมองเห็นดวงดาวเหล่านั้นได้เลย?',
-              answer: 'sun_too_bright',
-              hint: 'ดวงอาทิตย์ของเราอยู่ใกล้โลกมากและส่งแสงเจิดจ้าล้นหลามในเวลากลางวันนะจ๊ะ!',
-              fact: 'ตอนกลางวันดวงอาทิตย์สว่างจ้ามาก แสงกระเจิงเต็มท้องฟ้ากลบแสงริบหรี่ของดวงดาวดวงอื่นที่อยู่ห่างไกลจนหมด!',
-              choices: [
-                { id: 'stars_sleeping', label: 'ดวงดาวดับแสงแอบนอนหลับพักผ่อน', emoji: '💤', colorClass: 'btn-choice-purple' },
-                { id: 'sun_too_bright', label: 'แสงแดดที่เจิดจ้ากลบแสงดาวจนหมด', emoji: '☀️', colorClass: 'btn-choice-amber' }
-              ]
-            }
-          ]
-        },
-        {
-          id: 'forces_motion',
-          title: 'ปริศนาแรงและการเคลื่อนที่',
-          topic: 'แรงผลัก แรงดึง และแรงเสียดทาน',
-          description: 'วิเคราะห์ผลของการออกแรงผลักและดึง การดึงดูดของแรงโน้มถ่วง แรงแม่เหล็ก และแรงเสียดทานรอบตัวเรา',
+          title: 'ท้องฟ้า ฤดูกาล และรักษ์โลก',
+          topic: 'ธรรมชาติและสิ่งแวดล้อมรอบตัว',
+          description: 'สังเกตกลางวัน-กลางคืน เมฆฝน ฤดูกาลของไทย การปลูกต้นไม้ และการแยกขยะรีไซเคิล',
           themeClass: 'theme-motion',
-          arenaClass: 'arena-motion',
-          bannerEmojis: ['🧲', '🚲', '🌎'],
-          badgeIcon: '🧲',
-          badgeName: 'เหรียญเกียรติคุณนักฟิสิกส์รุ่นเยาว์',
+          arenaClass: 'arena-sky',
+          bannerEmojis: ['🌙', '⛈️', '♻️'],
+          badgeIcon: '🌍',
+          badgeName: 'เหรียญผู้พิทักษ์โลกน้อย',
           items: [
             {
-              name: 'การปิดประตูห้อง',
-              emoji: '🚪',
-              question: 'หากหนูต้องการปิดประตูบ้านที่เปิดกว้างอยู่ให้ปิดสนิทราบเรียบ หนูต้องออกแรงประเภทใดกระทำต่อประตู?',
-              answer: 'push_force',
-              hint: 'ทิศทางการออกแรงของเราคือต้องดันให้หน้าบานประตูเคลื่อนที่ห่างออกไปจากตัวเรา!',
-              fact: 'แรงผลักคือการออกแรงทิศทางให้วัตถุเคลื่อนที่ห่างตัวเราออกไป ส่วนแรงดึงจะดึงวัตถุเข้าหาตัวเราจ้ะ!',
+              name: 'ท้องฟ้าตอนกลางคืน',
+              emoji: '🌙',
+              question: 'สิ่งใดที่เราจะมองเห็นสว่างชัดที่สุดบนท้องฟ้าเวลากลางคืน?',
+              answer: 'moon_stars',
+              hint: 'ตอนกลางคืนไม่มีดวงอาทิตย์แล้วนะ มีอะไรส่องแสงสวยๆ แทนเอ่ย?',
+              fact: 'เวลากลางคืนท้องฟ้ามืด เราจึงมองเห็นดวงจันทร์และดวงดาวระยิบระยับได้ชัดเจน!',
               choices: [
-                { id: 'pull_force', label: 'แรงดึงเพื่อรั้งดึงเข้ามาหาตัวเรา', emoji: '⬅️', colorClass: 'btn-choice-indigo' },
-                { id: 'push_force', label: 'แรงผลักเพื่อดันมันออกจากตัวเรา', emoji: '➡️', colorClass: 'btn-choice-amber' }
+                { id: 'moon_stars', label: 'ดวงจันทร์และดวงดาว', emoji: '🌙', colorClass: 'btn-choice-indigo' },
+                { id: 'sun_bright', label: 'ดวงอาทิตย์', emoji: '☀️', colorClass: 'btn-choice-amber' },
+                { id: 'rainbow', label: 'รุ้งกินน้ำ', emoji: '🌈', colorClass: 'btn-choice-purple' }
               ]
             },
             {
-              name: 'ลูกบอลหล่นจากฟ้า',
-              emoji: '⚽',
-              question: 'หากเราโยนลูกฟุตบอลขึ้นไปบนท้องฟ้าสูงมากสุดแรงเกิด ทำไมในตอนท้ายสุดลูกบอลต้องร่วงตกกลับสู่พื้นดินเสมอ?',
-              answer: 'gravity_force',
-              hint: 'มีแรงวิเศษชนิดหนึ่งของดาวโลกคอยดึงรั้งดูดสิ่งของทุกชิ้นไม่ให้ลอยเคว้งออกไปอวกาศนะ!',
-              fact: 'โลกมี "แรงโน้มถ่วง" (Gravity) คอยดึงดูดสรรพสิ่งและสิ่งของทุกอย่างให้ร่วงตกลงสู่จุดศูนย์กลางโลกเสมอ!',
+              name: 'เมฆสีดำก้อนใหญ่',
+              emoji: '⛈️',
+              question: 'ถ้าเห็นเมฆสีดำก้อนใหญ่เต็มท้องฟ้าและลมพัดแรง อะไรกำลังจะมา?',
+              answer: 'rain_coming',
+              hint: 'ท้องฟ้ามืดครึ้มแบบนี้ ต้องรีบเข้าบ้านและเตรียมร่มแล้วนะ!',
+              fact: 'เมฆสีดำมีหยดน้ำอัดแน่นอยู่มาก เป็นสัญญาณบอกว่าฝนกำลังจะตก!',
               choices: [
-                { id: 'gravity_force', label: 'โลกมีแรงโน้มถ่วงคอยดึงดูดลงพื้น', emoji: '🌎', colorClass: 'btn-choice-blue' },
-                { id: 'wind_force', label: 'แรงลมด้านบนช่วยกันกดทับลูกบอลลงมา', emoji: '🍃', colorClass: 'btn-choice-amber' }
+                { id: 'sunny_day', label: 'แดดจะออกจ้า', emoji: '☀️', colorClass: 'btn-choice-amber' },
+                { id: 'rain_coming', label: 'ฝนกำลังจะตก', emoji: '⛈️', colorClass: 'btn-choice-indigo' },
+                { id: 'snow_fall', label: 'หิมะตกในไทย', emoji: '❄️', colorClass: 'btn-choice-blue' }
               ]
             },
             {
-              name: 'ทางปั่นจักรยานแข่งกัน',
-              emoji: '🚲',
-              question: 'เพื่อนๆ ปั่นจักรยานบนทางแบบไหนจะไหลไปข้างหน้าได้สะดวกและเร่งความเร็วได้ง่ายเบาแรงมากที่สุด?',
-              answer: 'concrete_road',
-              hint: 'พื้นผิวที่เรียบและตึงจะช่วยลดแรงต้านทาน (แรงเสียดทาน) ที่คอยเบรกและขัดล้อรถไม่ให้เคลื่อนที่ได้ดีนะ!',
-              fact: 'พื้นถนนคอนกรีตเรียบแข็งมีแรงเสียดทานน้อย ล้อจึงสัมผัสลื่นไถลไปได้ดีกว่าผิวสนามทรายนุ่มแฉะที่คอยหน่วงล้อ!',
+              name: 'ฤดูกาลของไทย',
+              emoji: '☀️',
+              question: 'ฤดูไหนที่อากาศร้อนจัด แดดแรง และคนนิยมไปเที่ยวทะเล?',
+              answer: 'summer',
+              hint: 'เป็นฤดูช่วงปิดเทอมใหญ่เดือนเมษายนที่มีวันสงกรานต์ด้วยจ้า!',
+              fact: 'ฤดูร้อนมีแดดจ้าและอากาศร้อนที่สุด เหมาะแก่การเล่นน้ำและเที่ยวทะเล!',
               choices: [
-                { id: 'sandy_beach', label: 'สนามทรายแฉะๆ นุ่มๆ คอยยุบตามล้อ', emoji: '🏖️', colorClass: 'btn-choice-amber' },
-                { id: 'concrete_road', label: 'ถนนคอนกรีตพื้นราบเรียบสนิท', emoji: '🛣️', colorClass: 'btn-choice-green' }
+                { id: 'summer', label: 'ฤดูร้อน', emoji: '☀️', colorClass: 'btn-choice-amber' },
+                { id: 'rainy', label: 'ฤดูฝน', emoji: '🌧️', colorClass: 'btn-choice-blue' },
+                { id: 'winter', label: 'ฤดูหนาว', emoji: '❄️', colorClass: 'btn-choice-indigo' }
               ]
             },
             {
-              name: 'คลิปหนีบกระดาษเหล็ก',
-              emoji: '📎',
-              question: 'ถ้าคลิปหนีบกระดาษเหล็กชิ้นเล็กตกลงไปในซอกตู้ที่แคบและลึกมากจนเอื้อมไม่ถึง หนูควรเอาอะไรไปดูดดึงมันขึ้นมาง่ายที่สุด?',
-              answer: 'magnet_stick',
-              hint: 'วัสดุนั้นจะต้องส่งแรงวิเศษดึงดูดโลหะเหล็กเข้ามาติดเหนียวแน่นได้โดยไม่ต้องอาศัยกาว!',
-              fact: 'แม่เหล็กมีแรงดึงดูดวัตถุที่ทำจากเหล็ก จึงสามารถดูดคลิปหนีบเหล็กขึ้นมาจากซอกที่แคบๆ ได้อย่างสบายๆ!',
+              name: 'ช่วยกันรักษ์โลก',
+              emoji: '🌳',
+              question: 'วิธีไหนช่วยทำให้โลกของเราอากาศสดชื่นและร่มรื่นขึ้น?',
+              answer: 'plant_tree',
+              hint: 'ต้นไม้สีเขียวช่วยบังแดดและสร้างอากาศดีๆ ให้เราหายใจนะ!',
+              fact: 'การปลูกต้นไม้ช่วยเพิ่มออกซิเจน ให้ร่มเงา และช่วยลดภาวะโลกร้อนได้!',
               choices: [
-                { id: 'magnet_stick', label: 'แท่งแม่เหล็กพลังดูดสูง', emoji: '🧲', colorClass: 'btn-choice-indigo' },
-                { id: 'straw_plastic', label: 'หลอดน้ำพลาสติกงอได้ยาวๆ', emoji: '🥤', colorClass: 'btn-choice-purple' }
+                { id: 'throw_river', label: 'ทิ้งขยะลงแม่น้ำ', emoji: '🗑️', colorClass: 'btn-choice-purple' },
+                { id: 'plant_tree', label: 'ช่วยกันปลูกต้นไม้', emoji: '🌳', colorClass: 'btn-choice-green' },
+                { id: 'cut_tree', label: 'ตัดต้นไม้ทิ้ง', emoji: '🪓', colorClass: 'btn-choice-amber' }
               ]
             },
             {
-              name: 'ขนย้ายกล่องของเล่นหนัก',
-              emoji: '📦',
-              question: 'หากหนูต้องการลากกล่องของเล่นหนักๆ ไปตามพื้นห้องไม้ การโรย "แป้งฝุ่นลื่นๆ" บนพื้นก่อนลากจะช่วยเราได้อย่างไร?',
-              answer: 'less_friction',
-              hint: 'แป้งฝุ่นลื่นๆ เข้าไปแทรกระหว่างก้นกล่องกับพื้นไม้เพื่อลดความขรุขระต้านทานนะจ๊ะ!',
-              fact: 'แป้งฝุ่นช่วยลื่นหล่อลื่นและลดแรงเสียดทานระหว่างพื้นผิวกล่องกับพื้นไม้ ทำให้ลากย้ายกล่องได้เบาแรงมากยิ่งขึ้น!',
+              name: 'ขวดน้ำพลาสติก',
+              emoji: '♻️',
+              question: 'ขวดน้ำพลาสติกที่ใช้หมดแล้ว ควรนำไปทำอะไรจึงจะดีต่อโลกที่สุด?',
+              answer: 'recycle',
+              hint: 'เราสามารถแยกขยะเพื่อให้เขานำไปแปรรูปกลับมาใช้ใหม่ได้นะจ๊ะ!',
+              fact: 'การแยกขวดพลาสติกทิ้งถังรีไซเคิล ช่วยลดขยะและนำกลับมาทำของใช้ใหม่ได้!',
               choices: [
-                { id: 'less_friction', label: 'ช่วยลดแรงเสียดทานทำให้ลากลื่นและเบาแรง', emoji: '🧼', colorClass: 'btn-choice-green' },
-                { id: 'more_friction', label: 'เพิ่มแรงต้านทำให้กล่องอยู่นิ่งไม่สไลด์ลื่น', emoji: '🧱', colorClass: 'btn-choice-purple' }
+                { id: 'recycle', label: 'ทิ้งถังรีไซเคิล', emoji: '♻️', colorClass: 'btn-choice-green' },
+                { id: 'drop_road', label: 'ทิ้งลงพื้นข้างทาง', emoji: '🛣️', colorClass: 'btn-choice-amber' },
+                { id: 'drop_canal', label: 'โยนลงคลอง', emoji: '🌊', colorClass: 'btn-choice-blue' }
               ]
             }
           ]
@@ -1738,12 +1758,12 @@
           // Animation reactions based on stages
           itemShowcase.classList.remove('action-shake');
           if (world.id === 'materials_engineer') {
-            if (item.answer === 'waterproof') {
+            if (item.answer === 'waterproof' || item.answer === 'wood_float') {
               // Floating/protected effect
+              createBubblesEffect();
               itemShowcase.classList.add('float-up');
             } else {
-              createBubblesEffect();
-              itemShowcase.classList.add('sink-down');
+              itemShowcase.classList.add('action-jump');
             }
           } else if (world.id === 'sky_observer') {
             if (item.answer === 'west_behind') {
@@ -1761,6 +1781,11 @@
           } else if (world.id === 'forces_motion') {
             if (item.answer === 'push_force') {
               forceArrow.textContent = '➡️';
+              forceArrow.className = 'force-arrow active';
+              forceArrow.style.left = '20%';
+              forceArrow.style.top = '40%';
+            } else if (item.answer === 'pull_cart') {
+              forceArrow.textContent = '⬅️';
               forceArrow.className = 'force-arrow active';
               forceArrow.style.left = '20%';
               forceArrow.style.top = '40%';
