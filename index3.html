@@ -1,1706 +1,1798 @@
 <!doctype html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>English Fun Park ป.1 — เกมวิชาภาษาอังกฤษแสนสนุก</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>เตรียมสอบเข้า ป.1 วิชาภาษาอังกฤษ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-top: #e0f2fe;
-      --bg-bottom: #fef3c7;
+      --bg: #f4f7fb;
       --surface: #ffffff;
       --surface-soft: #f8fafc;
-      --ink: #1e293b;
-      --muted: #475569;
       --border: #e2e8f0;
-
-      --sky: #0ea5e9;
-      --sky-dark: #0284c7;
-      --coral: #f97316;
-      --coral-dark: #ea580c;
-      --berry: #8b5cf6;
-      --berry-dark: #6d28d9;
-      --leaf: #10b981;
-      --leaf-dark: #059669;
-      --sun: #f59e0b;
-      --sun-dark: #d97706;
-
-      --radius-lg: 24px;
-      --radius-md: 18px;
-      --shadow-card: 0 10px 28px rgba(15, 23, 42, 0.08);
-      --shadow-soft: 0 4px 12px rgba(15, 23, 42, 0.05);
-
-      --font-display: "Mali", "Prompt", "Leelawadee UI", "Thonburi", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-body: "Prompt", "Leelawadee UI", "Thonburi", -apple-system, BlinkMacSystemFont, sans-serif;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --brand: #2563eb;
+      --brand-hover: #1d4ed8;
+      --brand-soft: #eff6ff;
+      --brand-ink: #ffffff;
+      --accent: #f59e0b;
+      --accent-soft: #fffbeb;
+      --success: #10b981;
+      --success-soft: #ecfdf5;
+      --success-ink: #065f46;
+      --danger: #ef4444;
+      --danger-soft: #fef2f2;
+      --danger-ink: #991b1b;
+      --radius-sm: 10px;
+      --radius: 16px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --font: "Nunito", "Noto Sans Thai", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     * {
       box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    body {
       margin: 0;
-      padding: 0;
-      min-height: 100%;
-      font-family: var(--font-body);
+      font-family: var(--font);
       color: var(--ink);
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
-      background-attachment: fixed;
-      line-height: 1.5;
+      background: var(--bg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .bg-decor {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 0;
-    }
-
-    .cloud {
-      position: absolute;
-      background: rgba(255, 255, 255, 0.78);
-      border-radius: 999px;
-      filter: blur(1px);
-    }
-
-    .cloud-1 { width: 180px; height: 50px; top: 7%; left: -30px; animation: drift 32s linear infinite; }
-    .cloud-2 { width: 220px; height: 60px; top: 18%; right: -40px; animation: drift 38s linear infinite reverse; }
-
-    @keyframes drift {
-      0% { transform: translateX(0); }
-      50% { transform: translateX(42px); }
-      100% { transform: translateX(0); }
-    }
-
-    .app-shell {
-      position: relative;
-      z-index: 1;
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 16px 16px 48px;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+    button {
+      font: inherit;
     }
 
     /* Header */
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
-      border: 3px solid #ffffff;
-      border-radius: 22px;
-      padding: 10px 18px;
-      box-shadow: var(--shadow-card);
-      margin-bottom: 22px;
+    .app-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
 
-    .brand {
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-4) var(--space-4);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .brand-block {
       display: flex;
       align-items: center;
-      gap: 12px;
-      cursor: pointer;
-      border: none;
-      background: transparent;
-      padding: 0;
-      text-align: left;
-      font: inherit;
-      color: inherit;
+      gap: var(--space-3);
     }
 
     .brand-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 15px;
-      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--brand);
+      color: var(--brand-ink);
       display: grid;
       place-items: center;
-      font-size: 24px;
-      color: #ffffff;
-      font-family: var(--font-display);
-      font-weight: 700;
-      box-shadow: 0 4px 0 #1d4ed8;
+      font-size: 22px;
+      font-weight: 800;
       flex-shrink: 0;
     }
 
     .brand-title {
-      font-family: var(--font-display);
+      margin: 0;
       font-size: 1.2rem;
-      font-weight: 700;
+      font-weight: 800;
+      line-height: 1.25;
       color: var(--ink);
-      line-height: 1.2;
     }
 
     .brand-sub {
-      font-size: 0.8rem;
+      margin: 2px 0 0;
+      font-size: 0.85rem;
       color: var(--muted);
-      font-weight: 600;
     }
 
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .star-pill {
+    .audio-toggle {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #fffbeb;
-      border: 2px solid #fcd34d;
-      color: #92400e;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1.05rem;
-      padding: 6px 14px;
-      border-radius: 999px;
-    }
-
-    .icon-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 42px;
       padding: 8px 14px;
-      border-radius: 14px;
-      border: 2px solid var(--border);
-      background: var(--surface);
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
       color: var(--ink);
-      font-family: var(--font-body);
-      font-size: 0.92rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: var(--shadow-soft);
-      transition: all 0.12s ease;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
-    .icon-btn:hover {
-      background: #f0f9ff;
-      border-color: var(--sky);
+    .audio-toggle:hover {
+      background: var(--brand-soft);
+      border-color: #bfdbfe;
     }
 
-    .icon-btn:active {
-      transform: translateY(2px);
-    }
-
-    .icon-btn:focus-visible,
-    .world-card:focus-visible,
-    .btn-3d:focus-visible,
-    .speak-btn:focus-visible,
-    .btn-next:focus-visible {
-      outline: 3px solid var(--sky);
+    .audio-toggle:focus-visible {
+      outline: 2px solid var(--brand);
       outline-offset: 2px;
     }
 
-    .icon-btn[aria-pressed="false"] {
-      opacity: 0.65;
-    }
-
-    /* Screens */
-    .screen {
-      display: none;
-      flex: 1;
-      animation: fadeSlideIn 0.3s ease;
-    }
-
-    .screen.active {
-      display: flex;
-      flex-direction: column;
-    }
-
-    @keyframes fadeSlideIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Home Screen */
-    .hero-card {
-      background: var(--surface);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: var(--shadow-card);
-      border: 4px solid #ffffff;
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      margin-bottom: 24px;
-    }
-
-    .mascot-bubble {
-      width: 96px;
-      height: 96px;
-      border-radius: 26px;
-      background: linear-gradient(135deg, #bae6fd, #e0f2fe);
-      border: 3px solid #7dd3fc;
-      display: grid;
-      place-items: center;
-      font-size: 54px;
-      flex-shrink: 0;
-      animation: floatBob 2.8s ease-in-out infinite;
-    }
-
-    @keyframes floatBob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-7px); }
-    }
-
-    .hero-text h1 {
-      margin: 0 0 6px;
-      font-family: var(--font-display);
-      font-size: clamp(1.4rem, 3.3vw, 2rem);
-      color: var(--ink);
-      line-height: 1.3;
-    }
-
-    .hero-text p {
-      margin: 0;
+    .audio-toggle[aria-pressed="false"] {
       color: var(--muted);
-      font-size: 1rem;
     }
 
-    .section-label {
-      font-family: var(--font-display);
-      font-size: 1.18rem;
-      font-weight: 700;
-      color: var(--ink);
-      margin: 0 0 14px 4px;
+    /* Main container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-5) var(--space-4) var(--space-8);
+    }
+
+    /* Topic Navigation */
+    .topic-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: var(--space-3);
+      margin-bottom: var(--space-6);
+    }
+
+    .topic-btn {
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .level-badge {
-      font-size: 0.78rem;
-      background: var(--sky);
-      color: #ffffff;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-family: var(--font-body);
-      font-weight: 700;
-    }
-
-    .world-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-    }
-
-    .world-card {
-      display: flex;
-      flex-direction: column;
+      gap: var(--space-3);
       text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border);
       background: var(--surface);
-      border: 3px solid transparent;
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      cursor: pointer;
-      box-shadow: var(--shadow-card);
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
-      font-family: inherit;
-      color: inherit;
-    }
-
-    .world-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
-    }
-
-    .world-card.theme-phonics { border-color: #fed7aa; }
-    .world-card.theme-phonics:hover { border-color: var(--coral); }
-
-    .world-card.theme-vocab { border-color: #bae6fd; }
-    .world-card.theme-vocab:hover { border-color: var(--sky); }
-
-    .world-card.theme-talk { border-color: #ddd6fe; }
-    .world-card.theme-talk:hover { border-color: var(--berry); }
-
-    .world-banner {
-      height: 112px;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      font-size: 46px;
-      margin-bottom: 14px;
-    }
-
-    .theme-phonics .world-banner { background: linear-gradient(135deg, #ffedd5, #fb923c); }
-    .theme-vocab .world-banner { background: linear-gradient(135deg, #e0f2fe, #38bdf8); }
-    .theme-talk .world-banner { background: linear-gradient(135deg, #ede9fe, #a78bfa); }
-
-    .world-tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-      width: fit-content;
-    }
-
-    .theme-phonics .world-tag { background: #fff7ed; color: #c2410c; }
-    .theme-vocab .world-tag { background: #f0f9ff; color: #0369a1; }
-    .theme-talk .world-tag { background: #f5f3ff; color: #6d28d9; }
-
-    .world-card h2 {
-      margin: 0 0 6px;
-      font-family: var(--font-display);
-      font-size: 1.25rem;
       color: var(--ink);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .world-card p {
-      margin: 0 0 16px;
-      font-size: 0.93rem;
-      color: var(--muted);
-      flex: 1;
+    .topic-btn:hover {
+      border-color: #93c5fd;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow);
     }
 
-    .world-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 12px;
-      border-top: 2px dashed var(--border);
+    .topic-btn:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
     }
 
-    .world-progress {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #92400e;
+    .topic-btn.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: var(--brand-ink);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
     }
 
-    .play-chip {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 0.92rem;
-      padding: 6px 15px;
-      border-radius: 999px;
-      color: #ffffff;
+    .topic-emoji {
+      font-size: 1.5rem;
+      line-height: 1;
+      flex-shrink: 0;
     }
 
-    .theme-phonics .play-chip { background: var(--coral); box-shadow: 0 3px 0 var(--coral-dark); }
-    .theme-vocab .play-chip { background: var(--sky); box-shadow: 0 3px 0 var(--sky-dark); }
-    .theme-talk .play-chip { background: var(--berry); box-shadow: 0 3px 0 var(--berry-dark); }
-
-    /* Game Screen */
-    .game-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-
-    .progress-track {
-      flex: 1;
-      min-width: 180px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--surface);
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 2px solid var(--border);
-      box-shadow: var(--shadow-soft);
-    }
-
-    .progress-dots {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex: 1;
-    }
-
-    .dot {
-      height: 13px;
-      flex: 1;
-      border-radius: 999px;
-      background: #e2e8f0;
-      transition: background-color 0.25s ease, transform 0.25s ease;
-    }
-
-    .dot.done { background: #fbbf24; }
-    .dot.current { background: var(--sky); transform: scaleY(1.2); }
-
-    .progress-text {
-      font-family: var(--font-display);
+    .topic-label {
+      display: block;
       font-weight: 700;
       font-size: 0.95rem;
-      color: var(--ink);
-      white-space: nowrap;
+      line-height: 1.25;
     }
 
-    .stage-card {
+    .topic-desc {
+      display: block;
+      font-size: 0.78rem;
+      opacity: 0.8;
+      margin-top: 2px;
+    }
+
+    /* Workspace Panel */
+    .workspace {
       background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 22px;
-      box-shadow: var(--shadow-card);
-      border: 4px solid #ffffff;
+      box-shadow: var(--shadow);
+      padding: var(--space-5);
+    }
+
+    .workspace-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: var(--space-5);
+    }
+
+    .workspace-heading h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .workspace-heading p {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Mode Switcher */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .mode-btn:hover {
+      color: var(--ink);
+    }
+
+    .mode-btn:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--brand);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Sub-category Filter Pills */
+    .subcat-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-bottom: var(--space-5);
+    }
+
+    .subcat-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .subcat-pill:hover {
+      border-color: #93c5fd;
+      background: var(--brand-soft);
+    }
+
+    .subcat-pill:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .subcat-pill.active {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    /* Learn Mode Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .cards-grid.wide {
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    }
+
+    .learn-card {
+      position: relative;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      align-items: center;
+      text-align: center;
+      padding: var(--space-5) var(--space-4);
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
     }
 
-    .question-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 14px;
+    .learn-card:hover {
+      border-color: #60a5fa;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
     }
 
-    .question-info {
-      flex: 1;
+    .learn-card:active {
+      transform: translateY(0);
     }
 
-    .question-badge {
+    .learn-card:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .learn-card.speaking {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .card-sound-icon {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      color: var(--brand);
+    }
+
+    .card-visual {
+      width: 72px;
+      height: 72px;
+      display: grid;
+      place-items: center;
+      font-size: 2.8rem;
+      line-height: 1;
+      margin-bottom: var(--space-3);
+    }
+
+    .letter-pair {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--brand);
+      letter-spacing: 2px;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .phonics-tag {
       display: inline-block;
-      font-size: 0.82rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #b45309;
+      font-size: 0.8rem;
       font-weight: 700;
-      color: var(--sky-dark);
+      margin-bottom: 8px;
+    }
+
+    .card-en {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink);
       margin-bottom: 4px;
     }
 
-    .question-title {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: clamp(1.22rem, 3vw, 1.6rem);
-      color: var(--ink);
-      line-height: 1.38;
-    }
-
-    .speak-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 10px 16px;
-      border-radius: 16px;
-      border: none;
-      background: #fffbeb;
-      color: #b45309;
-      font-family: var(--font-display);
-      font-size: 1.02rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 0 #f59e0b;
-      flex-shrink: 0;
-      transition: transform 0.1s ease;
-    }
-
-    .speak-btn:hover { background: #fde68a; }
-    .speak-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #f59e0b; }
-
-    /* Visual Arena */
-    .arena {
-      border-radius: 20px;
-      min-height: 220px;
-      padding: 24px 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.05);
-      transition: background 0.3s ease;
-    }
-
-    .arena-phonics { background: linear-gradient(180deg, #ffedd5 0%, #fef9c3 100%); }
-    .arena-vocab { background: linear-gradient(180deg, #e0f2fe 0%, #f0fdf4 100%); }
-    .arena-talk { background: linear-gradient(180deg, #ede9fe 0%, #fce7f3 100%); }
-
-    .visual-badge {
-      width: 124px;
-      height: 124px;
-      border-radius: 34px;
-      background: #ffffff;
-      border: 4px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
-      display: grid;
-      place-items: center;
-      font-size: 70px;
-      user-select: none;
-    }
-
-    .visual-badge.anim-pop {
-      animation: popBounce 0.6s ease;
-    }
-
-    .visual-badge.anim-shake {
-      animation: gentleShake 0.45s ease;
-    }
-
-    @keyframes popBounce {
-      0% { transform: scale(1); }
-      35% { transform: scale(1.14) translateY(-10px); }
-      70% { transform: scale(0.96); }
-      100% { transform: scale(1); }
-    }
-
-    @keyframes gentleShake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-8px) rotate(-3deg); }
-      75% { transform: translateX(8px) rotate(3deg); }
-    }
-
-    .word-tiles {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .letter-tile {
-      min-width: 48px;
-      height: 56px;
-      padding: 0 10px;
-      border-radius: 14px;
-      background: #ffffff;
-      border: 3px solid #cbd5e1;
-      box-shadow: 0 4px 0 #cbd5e1;
-      display: grid;
-      place-items: center;
-      font-family: var(--font-display);
-      font-size: 1.75rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .letter-tile.is-blank {
-      border-style: dashed;
-      border-color: var(--coral);
-      background: #fff7ed;
-      color: var(--coral);
-      box-shadow: none;
-    }
-
-    .letter-tile.is-filled {
-      border-color: #22c55e;
-      background: #dcfce7;
-      color: #166534;
-      box-shadow: 0 4px 0 #16a34a;
-      animation: popBounce 0.5s ease;
-    }
-
-    .speech-bubble {
-      background: #ffffff;
-      border: 3px solid #c4b5fd;
-      border-radius: 20px;
-      padding: 14px 22px;
-      font-family: var(--font-display);
-      font-size: clamp(1.15rem, 2.8vw, 1.45rem);
-      font-weight: 700;
-      color: var(--ink);
-      text-align: center;
-      box-shadow: var(--shadow-soft);
-      max-width: 520px;
-    }
-
-    .sub-caption {
-      font-size: 0.95rem;
+    .card-th {
+      font-size: 0.9rem;
       color: var(--muted);
+      font-weight: 500;
+    }
+
+    .card-example {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 4px 10px;
+      border-radius: 8px;
       font-weight: 600;
-      background: rgba(255, 255, 255, 0.85);
-      padding: 4px 16px;
-      border-radius: 999px;
     }
 
-    /* Choices Grid */
-    .choices-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 14px;
+    /* Quiz Mode */
+    .quiz-shell {
+      max-width: 720px;
+      margin: 0 auto;
     }
 
-    .btn-3d {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 16px 14px;
-      border-radius: 18px;
-      border: 3px solid transparent;
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.2s ease;
-      color: var(--ink);
-      background: #f8fafc;
-      box-shadow: 0 5px 0 #cbd5e1;
-      border-color: #e2e8f0;
-    }
-
-    .btn-3d:hover:not(:disabled) {
-      transform: translateY(-2px);
-    }
-
-    .btn-3d:active:not(:disabled) {
-      transform: translateY(3px);
-    }
-
-    .btn-3d:disabled {
-      cursor: default;
-    }
-
-    .btn-3d .choice-big-letter {
-      font-size: 2.2rem;
-      line-height: 1.1;
-    }
-
-    .btn-choice-blue { background: #f0f9ff; border-color: #bae6fd; box-shadow: 0 5px 0 #0ea5e9; color: #075985; }
-    .btn-choice-orange { background: #fff7ed; border-color: #fed7aa; box-shadow: 0 5px 0 #f97316; color: #9a3412; }
-    .btn-choice-purple { background: #f5f3ff; border-color: #ddd6fe; box-shadow: 0 5px 0 #8b5cf6; color: #4c1d95; }
-
-    .btn-3d.is-correct {
-      background: #dcfce7 !important;
-      border-color: #22c55e !important;
-      box-shadow: 0 5px 0 #16a34a !important;
-      color: #14532d !important;
-      opacity: 1 !important;
-    }
-
-    .btn-3d.is-wrong {
-      background: #fee2e2 !important;
-      border-color: #fca5a5 !important;
-      box-shadow: 0 5px 0 #ef4444 !important;
-      color: #7f1d1d !important;
-      opacity: 0.6;
-    }
-
-    /* Feedback Boxes */
-    .feedback-box {
-      border-radius: 18px;
-      padding: 16px 18px;
-      display: none;
-      animation: fadeSlideIn 0.25s ease;
-    }
-
-    .feedback-box.show {
-      display: block;
-    }
-
-    .feedback-box.try-again {
-      background: #fff7ed;
-      border: 3px solid #fdba74;
-      color: #9a3412;
-    }
-
-    .feedback-box.learn-card {
-      background: #ecfdf5;
-      border: 3px solid #6ee7b7;
-      color: #064e3b;
-    }
-
-    .feedback-header {
+    .quiz-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: var(--space-3);
+      margin-bottom: var(--space-3);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--muted);
     }
 
-    .feedback-title {
-      font-family: var(--font-display);
-      font-size: 1.18rem;
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: var(--space-5);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--brand);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .question-box {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-6) var(--space-5);
+      text-align: center;
+      margin-bottom: var(--space-5);
+    }
+
+    .question-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 0.82rem;
       font-weight: 700;
+      margin-bottom: var(--space-3);
+    }
+
+    .question-visual {
+      font-size: 3.4rem;
+      line-height: 1.1;
+      margin: var(--space-2) 0 var(--space-3);
       display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .question-text {
+      margin: 0 0 var(--space-3);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .question-sub {
+      margin: 0 0 var(--space-4);
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .btn-listen {
+      display: inline-flex;
       align-items: center;
       gap: 8px;
-    }
-
-    .tip-container {
-      background: #ffffff;
-      border: 2px solid #a7f3d0;
-      border-radius: 14px;
-      padding: 12px 16px;
-      margin-bottom: 14px;
-    }
-
-    .tip-en {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: #0369a1;
-      margin-bottom: 2px;
-    }
-
-    .tip-th {
-      font-size: 0.98rem;
-      color: var(--ink);
-    }
-
-    .btn-next {
-      width: 100%;
-      padding: 15px 22px;
-      border-radius: 16px;
-      border: none;
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #ffffff;
-      font-family: var(--font-display);
-      font-size: 1.22rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 5px 0 #047857;
-      transition: transform 0.1s ease;
-    }
-
-    .btn-next:hover { filter: brightness(1.04); }
-    .btn-next:active { transform: translateY(3px); box-shadow: 0 2px 0 #047857; }
-
-    /* Victory Screen */
-    .victory-card {
-      background: var(--surface);
-      border-radius: var(--radius-lg);
-      padding: 34px 24px;
-      text-align: center;
-      box-shadow: var(--shadow-card);
-      border: 4px solid #fde68a;
-      max-width: 600px;
-      margin: 14px auto 0;
-      width: 100%;
-    }
-
-    .badge-medal {
-      width: 124px;
-      height: 124px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #fef08a, #f59e0b);
-      border: 6px solid #ffffff;
-      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.35);
-      display: grid;
-      place-items: center;
-      font-size: 64px;
-      margin: 0 auto 18px;
-      animation: floatBob 2.5s ease-in-out infinite;
-    }
-
-    .victory-card h2 {
-      margin: 0 0 8px;
-      font-family: var(--font-display);
-      font-size: 1.85rem;
-      color: var(--ink);
-    }
-
-    .victory-badge-name {
-      display: inline-block;
-      background: #fef3c7;
-      color: #92400e;
-      font-family: var(--font-display);
-      font-weight: 700;
-      padding: 6px 18px;
+      padding: 10px 18px;
       border-radius: 999px;
-      margin-bottom: 16px;
-      font-size: 1.05rem;
+      border: 1.5px solid #bfdbfe;
+      background: var(--surface);
+      color: var(--brand);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
     }
 
-    .victory-stars {
-      font-size: 2.2rem;
-      letter-spacing: 5px;
-      margin-bottom: 16px;
+    .btn-listen:hover {
+      background: var(--brand-soft);
+      transform: translateY(-1px);
     }
 
-    .victory-summary {
-      color: var(--muted);
-      margin: 0 0 26px;
-      font-size: 1.02rem;
+    .btn-listen:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
     }
 
-    .victory-actions {
+    /* Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-3);
+      margin-bottom: var(--space-5);
+    }
+
+    .option-btn {
       display: flex;
-      gap: 12px;
+      align-items: center;
       justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary-action,
-    .btn-secondary-action {
-      padding: 13px 22px;
-      border-radius: 16px;
-      font-family: var(--font-display);
+      gap: var(--space-3);
+      min-height: 68px;
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
       font-size: 1.08rem;
       font-weight: 700;
       cursor: pointer;
-      border: none;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
     }
 
-    .btn-primary-action {
-      background: var(--sky);
-      color: #ffffff;
-      box-shadow: 0 5px 0 var(--sky-dark);
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      transform: translateY(-1px);
     }
 
-    .btn-secondary-action {
-      background: #f1f5f9;
+    .option-btn:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: var(--success-ink);
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger-ink);
+    }
+
+    .option-visual {
+      font-size: 1.65rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Feedback Box */
+    .feedback-box {
+      border-radius: var(--radius);
+      padding: var(--space-4) var(--space-5);
+      margin-bottom: var(--space-4);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .feedback-box.correct {
+      background: var(--success-soft);
+      border: 1.5px solid #a7f3d0;
+      color: var(--success-ink);
+    }
+
+    .feedback-box.wrong {
+      background: var(--danger-soft);
+      border: 1.5px solid #fecaca;
+      color: var(--danger-ink);
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      font-size: 1rem;
+      margin: 0 0 2px;
+    }
+
+    .feedback-detail {
+      margin: 0;
+      font-size: 0.92rem;
+    }
+
+    /* Primary / Secondary Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      border: 1.5px solid transparent;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: var(--brand-ink);
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
       color: var(--ink);
-      box-shadow: 0 5px 0 #cbd5e1;
+      border-color: var(--border);
     }
 
-    .btn-primary-action:active,
-    .btn-secondary-action:active {
-      transform: translateY(3px);
+    .btn-secondary:hover {
+      background: var(--surface-soft);
+      border-color: #cbd5e1;
     }
 
-    /* Confetti */
-    .confetti-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 99;
-      overflow: hidden;
+    /* Result Summary */
+    .result-card {
+      text-align: center;
+      padding: var(--space-6) var(--space-4);
     }
 
-    .confetti-piece {
-      position: absolute;
-      top: -16px;
-      width: 12px;
-      height: 12px;
-      border-radius: 3px;
-      animation: confettiFall 2.4s ease-in forwards;
+    .result-emoji {
+      font-size: 3.6rem;
+      margin-bottom: var(--space-3);
     }
 
-    @keyframes confettiFall {
-      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(105vh) rotate(680deg); opacity: 0; }
+    .result-title {
+      margin: 0 0 var(--space-2);
+      font-size: 1.5rem;
+      font-weight: 800;
     }
 
-    @media (max-width: 640px) {
-      .hero-card {
-        flex-direction: column;
-        text-align: center;
-        padding: 20px 16px;
+    .result-score {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--brand);
+      margin: var(--space-2) 0 var(--space-3);
+    }
+
+    .result-msg {
+      margin: 0 auto var(--space-6);
+      max-width: 460px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-3);
+    }
+
+    .hint-note {
+      margin-top: var(--space-4);
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .header-inner {
+        padding: var(--space-4) var(--space-6);
       }
-      .brand-sub {
-        display: none;
+      .container {
+        padding: var(--space-6) var(--space-6) var(--space-8);
       }
-      .question-row {
-        flex-direction: column;
-      }
-      .choices-grid {
-        grid-template-columns: 1fr;
+      .workspace {
+        padding: var(--space-6);
       }
     }
   </style>
 </head>
 <body>
-  <div class="bg-decor" aria-hidden="true">
-    <div class="cloud cloud-1"></div>
-    <div class="cloud cloud-2"></div>
-  </div>
-
-  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
-
-  <div class="app-shell">
-    <!-- Top Header -->
-    <header class="top-bar">
-      <button class="brand" id="logoBtn" type="button" aria-label="กลับหน้าแรก">
-        <div class="brand-icon" aria-hidden="true">ABC</div>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="brand-icon" aria-hidden="true">Aa</div>
         <div>
-          <div class="brand-title">English Fun Park ป.1</div>
-          <div class="brand-sub">เกมฝึกภาษาอังกฤษ • ฟังเสียงอ่านชัดทุกคำ</div>
+          <h1 class="brand-title">เตรียมสอบเข้า ป.1 วิชาภาษาอังกฤษ</h1>
+          <p class="brand-sub">ฝึกคำศัพท์ใกล้ตัว การฟัง-เข้าใจคำสั่ง และเชื่อมโยงภาพกับเสียง (Phonics)</p>
         </div>
+      </div>
+      <button type="button" id="audioToggle" class="audio-toggle" aria-pressed="true">
+        <span id="audioToggleIcon" aria-hidden="true">🔊</span>
+        <span id="audioToggleText">เปิดเสียงอ่าน</span>
       </button>
+    </div>
+  </header>
 
-      <div class="top-actions">
-        <div class="star-pill" title="ดาวสะสมทั้งหมด">
-          <span aria-hidden="true">⭐</span>
-          <span id="totalStarsText">0</span>
+  <main class="container">
+    <nav class="topic-nav" id="topicNav" aria-label="หมวดหมู่การเรียนรู้"></nav>
+
+    <section class="workspace" aria-live="polite">
+      <div class="workspace-top">
+        <div class="workspace-heading">
+          <h2 id="topicTitle"></h2>
+          <p id="topicSubtitle"></p>
         </div>
-        <button class="icon-btn" id="soundBtn" type="button" aria-pressed="true" title="เปิดหรือปิดเสียง">
-          <span id="soundIcon" aria-hidden="true">🔊</span>
-          <span id="soundLabel">เสียงเปิด</span>
-        </button>
-      </div>
-    </header>
-
-    <!-- Screen 1: Home -->
-    <main id="homeScreen" class="screen active">
-      <section class="hero-card">
-        <div class="mascot-bubble" aria-hidden="true">🐻</div>
-        <div class="hero-text">
-          <h1>Hello! มาเล่นเกมภาษาอังกฤษ ป.1 กันเถอะ!</h1>
-          <p>สวัสดีจ้าน้องๆ ป.1! มาฝึก <strong>ตัวอักษร A–Z, คำศัพท์รอบตัว และบทสนทนาง่ายๆ</strong> พร้อมเสียงอ่านภาษาอังกฤษเจ้าของภาษา (English Read-Aloud) ทุกข้อเลย!</p>
-        </div>
-      </section>
-
-      <div class="section-label">
-        <span>🎈 เลือกด่านฝึกภาษาอังกฤษ (3 ด่าน 15 ข้อ)</span>
-        <span class="level-badge">วิชาภาษาอังกฤษ ป.1</span>
-      </div>
-
-      <div class="world-grid" id="worldGrid">
-        <!-- Rendered by JS -->
-      </div>
-    </main>
-
-    <!-- Screen 2: Game -->
-    <main id="gameScreen" class="screen">
-      <div class="game-header">
-        <button class="icon-btn" id="backBtn" type="button">⬅️ เลือกด่านอื่น</button>
-        <div class="progress-track" aria-label="ความคืบหน้าของด่าน">
-          <div class="progress-dots" id="progressDots"></div>
-          <div class="progress-text" id="progressText">1 / 5</div>
+        <div class="mode-switch" role="tablist" aria-label="เลือกโหมดการฝึก">
+          <button type="button" id="modeLearn" class="mode-btn active" role="tab" aria-selected="true">เรียนรู้ &amp; ฟังเสียง</button>
+          <button type="button" id="modeQuiz" class="mode-btn" role="tab" aria-selected="false">ฝึกทำข้อสอบ</button>
         </div>
       </div>
 
-      <section class="stage-card">
-        <div class="question-row">
-          <div class="question-info">
-            <span class="question-badge" id="questionBadge">ด่านที่ 1</span>
-            <h2 class="question-title" id="questionText">คำถาม</h2>
-          </div>
-          <button class="speak-btn" id="speakBtn" type="button" title="ฟังเสียงภาษาอังกฤษ">🔊 ฟังเสียง EN</button>
-        </div>
-
-        <div class="arena" id="arena">
-          <div class="visual-badge" id="visualBadge" aria-hidden="true">🍎</div>
-          <div class="word-tiles" id="wordTiles" style="display:none;"></div>
-          <div class="speech-bubble" id="speechBubble" style="display:none;"></div>
-          <div class="sub-caption" id="subCaption" style="display:none;"></div>
-        </div>
-
-        <div class="choices-grid" id="choicesGrid"></div>
-
-        <!-- Gentle Hint Box -->
-        <div class="feedback-box try-again" id="tryAgainBox" role="status">
-          <div class="feedback-title">💡 ลองฟังแล้วเลือกใหม่อีกทีนะคนเก่ง!</div>
-          <div id="hintText" style="margin-top: 4px;"></div>
-        </div>
-
-        <!-- English Tip Box -->
-        <div class="feedback-box learn-card" id="learnBox" role="status">
-          <div class="feedback-header">
-            <div class="feedback-title">🎉 Great job! เก่งมากเลย!</div>
-            <button class="icon-btn" id="speakTipBtn" type="button" title="ฟังเสียงภาษาอังกฤษซ้ำ">🔊 ฟังอีกครั้ง</button>
-          </div>
-          <div class="tip-container">
-            <div class="tip-en" id="tipEn"></div>
-            <div class="tip-th" id="tipTh"></div>
-          </div>
-          <button class="btn-next" id="nextBtn" type="button">ข้อต่อไป ➡️</button>
-        </div>
-      </section>
-    </main>
-
-    <!-- Screen 3: Victory -->
-    <main id="victoryScreen" class="screen">
-      <section class="victory-card">
-        <div class="badge-medal" id="victoryMedal" aria-hidden="true">🏆</div>
-        <h2>Awesome! ผ่านด่านแล้วจ้า!</h2>
-        <div class="victory-badge-name" id="victoryBadgeName">เหรียญเก่งภาษาอังกฤษ</div>
-        <div class="victory-stars" id="victoryStars">⭐⭐⭐⭐⭐</div>
-        <p class="victory-summary" id="victorySummary"></p>
-        <div class="victory-actions">
-          <button class="btn-secondary-action" id="replayBtn" type="button">🔄 เล่นด่านนี้อีกครั้ง</button>
-          <button class="btn-primary-action" id="goHomeVictoryBtn" type="button">🎈 เลือกด่านอื่นเลย</button>
-        </div>
-      </section>
-    </main>
-  </div>
+      <div id="workspaceBody"></div>
+    </section>
+  </main>
 
   <script>
-    (function () {
-      'use strict';
+    // Helper SVG generators for crisp colors and shapes
+    function colorSwatchSvg(hex, stroke) {
+      var border = stroke || "rgba(15,23,42,0.12)";
+      return '<svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24" fill="' + hex + '" stroke="' + border + '" stroke-width="2.5"/></svg>';
+    }
 
-      // =========================================================
-      // 1. ฐานข้อมูลเกมวิชาภาษาอังกฤษ ป.1 (3 ด่าน ด่านละ 5 ข้อ)
-      // =========================================================
-      const WORLDS = [
-        {
-          id: 'phonics',
-          mode: 'phonics',
-          title: 'Phonics: ทายอักษรตัวแรก',
-          tag: 'ด่านที่ 1 • A–Z & Phonics',
-          description: 'ฟังเสียงคำศัพท์ภาษาอังกฤษ แล้วเติมตัวอักษรภาษาอังกฤษตัวแรกให้ครบคำ',
-          themeClass: 'theme-phonics',
-          arenaClass: 'arena-phonics',
-          bannerEmojis: ['🍎', '🐱', '☀️'],
-          badgeIcon: '🔤',
-          badgeName: 'Phonics Star Badge',
-          items: [
-            {
-              emoji: '🍎',
-              word: 'Apple',
-              rest: 'pple',
-              answer: 'A',
-              question: 'ฟังเสียงคำนี้ แล้วเลือกตัวอักษรตัวแรกของคำว่า "_pple" (แอปเปิล)',
-              speakPrompt: 'Apple. A, apple.',
-              hint: 'ออกเสียง "แอะ-แอปเปิล" ขึ้นต้นด้วยตัว A จ้า!',
-              tipEn: 'A is for Apple.',
-              tipTh: 'Apple (แอป-เปิล) แปลว่า แอปเปิล',
-              choices: [
-                { id: 'A', label: 'A', colorClass: 'btn-choice-orange' },
-                { id: 'B', label: 'B', colorClass: 'btn-choice-blue' },
-                { id: 'M', label: 'M', colorClass: 'btn-choice-purple' }
-              ]
-            },
-            {
-              emoji: '🐱',
-              word: 'Cat',
-              rest: 'at',
-              answer: 'C',
-              question: 'ฟังเสียงคำนี้ แล้วเลือกตัวอักษรตัวแรกของคำว่า "_at" (แมว)',
-              speakPrompt: 'Cat. C, cat.',
-              hint: 'ออกเสียง "เคอะ-แคท" ขึ้นต้นด้วยตัว C นะจ๊ะ!',
-              tipEn: 'C is for Cat.',
-              tipTh: 'Cat (แคท) แปลว่า แมว',
-              choices: [
-                { id: 'D', label: 'D', colorClass: 'btn-choice-blue' },
-                { id: 'C', label: 'C', colorClass: 'btn-choice-orange' },
-                { id: 'P', label: 'P', colorClass: 'btn-choice-purple' }
-              ]
-            },
-            {
-              emoji: '🐶',
-              word: 'Dog',
-              rest: 'og',
-              answer: 'D',
-              question: 'ฟังเสียงคำนี้ แล้วเลือกตัวอักษรตัวแรกของคำว่า "_og" (สุนัข)',
-              speakPrompt: 'Dog. D, dog.',
-              hint: 'ออกเสียง "เดอะ-ด็อก" ขึ้นต้นด้วยตัว D จ้า!',
-              tipEn: 'D is for Dog.',
-              tipTh: 'Dog (ด็อก) แปลว่า สุนัข',
-              choices: [
-                { id: 'T', label: 'T', colorClass: 'btn-choice-purple' },
-                { id: 'F', label: 'F', colorClass: 'btn-choice-blue' },
-                { id: 'D', label: 'D', colorClass: 'btn-choice-orange' }
-              ]
-            },
-            {
-              emoji: '☀️',
-              word: 'Sun',
-              rest: 'un',
-              answer: 'S',
-              question: 'ฟังเสียงคำนี้ แล้วเลือกตัวอักษรตัวแรกของคำว่า "_un" (ดวงอาทิตย์)',
-              speakPrompt: 'Sun. S, sun.',
-              hint: 'ออกเสียง "ซึ-ซัน" ขึ้นต้นด้วยตัว S นะจ๊ะ!',
-              tipEn: 'S is for Sun.',
-              tipTh: 'Sun (ซัน) แปลว่า ดวงอาทิตย์',
-              choices: [
-                { id: 'S', label: 'S', colorClass: 'btn-choice-orange' },
-                { id: 'R', label: 'R', colorClass: 'btn-choice-blue' },
-                { id: 'N', label: 'N', colorClass: 'btn-choice-purple' }
-              ]
-            },
-            {
-              emoji: '🐟',
-              word: 'Fish',
-              rest: 'ish',
-              answer: 'F',
-              question: 'ฟังเสียงคำนี้ แล้วเลือกตัวอักษรตัวแรกของคำว่า "_ish" (ปลา)',
-              speakPrompt: 'Fish. F, fish.',
-              hint: 'ออกเสียง "เฟอะ-ฟิช" ขึ้นต้นด้วยตัว F จ้า!',
-              tipEn: 'F is for Fish.',
-              tipTh: 'Fish (ฟิช) แปลว่า ปลา',
-              choices: [
-                { id: 'H', label: 'H', colorClass: 'btn-choice-blue' },
-                { id: 'F', label: 'F', colorClass: 'btn-choice-orange' },
-                { id: 'K', label: 'K', colorClass: 'btn-choice-purple' }
-              ]
-            }
-          ]
-        },
-        {
-          id: 'vocab',
-          mode: 'vocab',
-          title: 'Picture Words: คำศัพท์รอบตัว',
-          tag: 'ด่านที่ 2 • Vocabulary ป.1',
-          description: 'ดูภาพและฟังเสียง แล้วเลือกคำศัพท์ภาษาอังกฤษให้ตรงกับภาพ ทั้งสัตว์ สี ตัวเลข และของใช้',
-          themeClass: 'theme-vocab',
-          arenaClass: 'arena-vocab',
-          bannerEmojis: ['🐘', '✏️', '🍌'],
-          badgeIcon: '📚',
-          badgeName: 'Vocabulary Hero Badge',
-          items: [
-            {
-              emoji: '🐘',
-              caption: 'หมวดสัตว์ (Animals)',
-              question: 'ภาพนี้ภาษาอังกฤษเรียกว่าอะไร?',
-              speakPrompt: 'Elephant',
-              answer: 'Elephant',
-              hint: 'สัตว์ตัวใหญ่มีงวงยาว ขึ้นต้นด้วยตัว E (เอล-เลอะ-เฟินท์) จ้า!',
-              tipEn: 'This is an elephant.',
-              tipTh: 'Elephant (เอล-เลอะ-เฟินท์) = ช้าง • นี่คือช้าง',
-              choices: [
-                { id: 'Elephant', label: 'Elephant', colorClass: 'btn-choice-blue' },
-                { id: 'Lion', label: 'Lion', colorClass: 'btn-choice-orange' },
-                { id: 'Rabbit', label: 'Rabbit', colorClass: 'btn-choice-purple' }
-              ]
-            },
-            {
-              emoji: '🟥',
-              caption: 'หมวดสี (Colors)',
-              question: 'สีแดงภาษาอังกฤษเรียกว่าอะไร?',
-              speakPrompt: 'Red',
-              answer: 'Red',
-              hint: 'คำสั้นๆ 3 ตัวอักษร อ่านว่า "เรด" จ้า!',
-              tipEn: 'It is red.',
-              tipTh: 'Red (เรด) = สีแดง • มันคือสีแดง',
-              choices: [
-                { id: 'Blue', label: 'Blue', colorClass: 'btn-choice-blue' },
-                { id: 'Red', label: 'Red', colorClass: 'btn-choice-orange' },
-                { id: 'Yellow', label: 'Yellow', colorClass: 'btn-choice-purple' }
-              ]
-            },
-            {
-              emoji: '✏️',
-              caption: 'หมวดโรงเรียน (School)',
-              question: 'ดินสอภาษาอังกฤษเรียกว่าอะไร?',
-              speakPrompt: 'Pencil',
-              answer: 'Pencil',
-              hint: 'ขึ้นต้นด้วยตัว P อ่านว่า "เพน-ซิล" นะจ๊ะ!',
-              tipEn: 'I have a pencil.',
-              tipTh: 'Pencil (เพน-ซิล) = ดินสอ • ฉันมีดินสอ 1 แท่ง',
-              choices: [
-                { id: 'Book', label: 'Book', colorClass: 'btn-choice-purple' },
-                { id: 'Bag', label: 'Bag', colorClass: 'btn-choice-orange' },
-                { id: 'Pencil', label: 'Pencil', colorClass: 'btn-choice-blue' }
-              ]
-            },
-            {
-              emoji: '🍌',
-              caption: 'หมวดผลไม้ (Fruits)',
-              question: 'กล้วยสีเหลืองภาษาอังกฤษเรียกว่าอะไร?',
-              speakPrompt: 'Banana',
-              answer: 'Banana',
-              hint: 'ขึ้นต้นด้วยตัว B อ่านว่า "บะ-นา-นะ" จ้า!',
-              tipEn: 'I like bananas.',
-              tipTh: 'Banana (บะ-นา-นะ) = กล้วย • ฉันชอบกินกล้วย',
-              choices: [
-                { id: 'Banana', label: 'Banana', colorClass: 'btn-choice-orange' },
-                { id: 'Orange', label: 'Orange', colorClass: 'btn-choice-blue' },
-                { id: 'Mango', label: 'Mango', colorClass: 'btn-choice-purple' }
-              ]
-            },
-            {
-              emoji: '7️⃣',
-              caption: 'หมวดตัวเลข (Numbers)',
-              question: 'เลข 7 ภาษาอังกฤษเรียกว่าอะไร?',
-              speakPrompt: 'Seven',
-              answer: 'Seven',
-              hint: 'ลองนับดูนะ: One, Two, Three, Four, Five, Six, ...!',
-              tipEn: 'Number seven.',
-              tipTh: 'Seven (เซฟ-เวิน) = เจ็ด (7)',
-              choices: [
-                { id: 'Five', label: 'Five', colorClass: 'btn-choice-purple' },
-                { id: 'Seven', label: 'Seven', colorClass: 'btn-choice-blue' },
-                { id: 'Nine', label: 'Nine', colorClass: 'btn-choice-orange' }
-              ]
-            }
-          ]
-        },
-        {
-          id: 'everyday_talk',
-          mode: 'talk',
-          title: 'Everyday English: ประโยคง่ายๆ',
-          tag: 'ด่านที่ 3 • บทสนทนา ป.1',
-          description: 'ฝึกทักทาย ขอบคุณ และตอบคำถามภาษาอังกฤษง่ายๆ ที่ใช้ได้จริงในห้องเรียน',
-          themeClass: 'theme-talk',
-          arenaClass: 'arena-talk',
-          bannerEmojis: ['👋', '💬', '😊'],
-          badgeIcon: '🌟',
-          badgeName: 'English Speaker Badge',
-          items: [
-            {
-              emoji: '🌅',
-              bubble: 'เจอคุณครูตอนเช้า ☀️',
-              question: 'เจอคุณครูหรือเพื่อนตอนเช้า เราควรทักทายว่าอะไร?',
-              speakPrompt: 'Good morning!',
-              answer: 'Good morning!',
-              hint: 'ตอนเช้าเรียกว่า Morning นะจ๊ะ!',
-              tipEn: 'Good morning!',
-              tipTh: 'Good morning! (กู๊ด มอร์นิ่ง) = สวัสดีตอนเช้า',
-              choices: [
-                { id: 'Good morning!', label: 'Good morning!', colorClass: 'btn-choice-orange' },
-                { id: 'Good night!', label: 'Good night!', colorClass: 'btn-choice-purple' },
-                { id: 'Goodbye!', label: 'Goodbye!', colorClass: 'btn-choice-blue' }
-              ]
-            },
-            {
-              emoji: '🎁',
-              bubble: 'เพื่อนแบ่งขนมให้เรา 🍪',
-              question: 'เมื่อเพื่อนให้ขนมหรือช่วยเรา เราควรพูดขอบคุณว่าอะไร?',
-              speakPrompt: 'Thank you!',
-              answer: 'Thank you!',
-              hint: 'คำพูดน่ารักๆ ที่แปลว่า "ขอบคุณ" คือ Thank you จ้า!',
-              tipEn: 'Thank you! — You are welcome.',
-              tipTh: 'Thank you! (แธงก์ ยู) = ขอบคุณ',
-              choices: [
-                { id: 'Sorry!', label: 'Sorry!', colorClass: 'btn-choice-purple' },
-                { id: 'Thank you!', label: 'Thank you!', colorClass: 'btn-choice-blue' },
-                { id: 'Sit down!', label: 'Sit down!', colorClass: 'btn-choice-orange' }
-              ]
-            },
-            {
-              emoji: '👋',
-              bubble: '"What is your name?"',
-              question: 'ถ้าเพื่อนถามว่า "What is your name?" (คุณชื่ออะไร) ควรตอบอย่างไร?',
-              speakPrompt: 'What is your name?',
-              answer: 'My name is Pim.',
-              hint: 'เพื่อนถามชื่อ (Name) เราก็ต้องตอบว่า My name is ... จ้า!',
-              tipEn: 'My name is Pim.',
-              tipTh: 'My name is ... (มาย เนม อีส ...) = ฉันชื่อ ...',
-              choices: [
-                { id: 'My name is Pim.', label: 'My name is Pim.', colorClass: 'btn-choice-blue' },
-                { id: 'I am seven.', label: 'I am seven.', colorClass: 'btn-choice-orange' },
-                { id: 'It is a dog.', label: 'It is a dog.', colorClass: 'btn-choice-purple' }
-              ]
-            },
-            {
-              emoji: '😊',
-              bubble: '"How are you?"',
-              question: 'ถ้าคุณครูถามว่า "How are you?" (สบายดีไหม) ควรตอบอย่างไร?',
-              speakPrompt: 'How are you?',
-              answer: 'I am fine, thank you.',
-              hint: 'ตอบว่าสบายดีและขอบคุณคือ "I am fine, thank you." จ้า!',
-              tipEn: 'I am fine, thank you.',
-              tipTh: 'I am fine, thank you. = ฉันสบายดี ขอบคุณครับ/ค่ะ',
-              choices: [
-                { id: 'It is red.', label: 'It is red.', colorClass: 'btn-choice-orange' },
-                { id: 'Stand up!', label: 'Stand up!', colorClass: 'btn-choice-purple' },
-                { id: 'I am fine, thank you.', label: 'I am fine, thank you.', colorClass: 'btn-choice-blue' }
-              ]
-            },
-            {
-              emoji: '🌤️',
-              bubble: '"What color is the sky?"',
-              question: 'ฟังคำถาม "What color is the sky?" (ท้องฟ้าสีอะไร) แล้วเลือกคำตอบที่ถูกต้อง',
-              speakPrompt: 'What color is the sky?',
-              answer: 'It is blue.',
-              hint: 'ท้องฟ้าตอนกลางวันเป็นสีฟ้า (Blue) นะจ๊ะ!',
-              tipEn: 'It is blue.',
-              tipTh: 'It is blue. (อิท อีส บลู) = มันเป็นสีฟ้า',
-              choices: [
-                { id: 'It is blue.', label: 'It is blue.', colorClass: 'btn-choice-blue' },
-                { id: 'It is green.', label: 'It is green.', colorClass: 'btn-choice-orange' },
-                { id: 'It is pink.', label: 'It is pink.', colorClass: 'btn-choice-purple' }
-              ]
-            }
-          ]
-        }
-      ];
+    function shapeSvg(type, fill) {
+      var f = fill || "#3b82f6";
+      if (type === "circle") {
+        return '<svg width="58" height="58" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="23" fill="' + f + '"/></svg>';
+      }
+      if (type === "square") {
+        return '<svg width="58" height="58" viewBox="0 0 60 60" aria-hidden="true"><rect x="9" y="9" width="42" height="42" rx="4" fill="' + f + '"/></svg>';
+      }
+      if (type === "triangle") {
+        return '<svg width="58" height="58" viewBox="0 0 60 60" aria-hidden="true"><polygon points="30,7 54,51 6,51" fill="' + f + '"/></svg>';
+      }
+      if (type === "rectangle") {
+        return '<svg width="66" height="52" viewBox="0 0 72 52" aria-hidden="true"><rect x="5" y="10" width="62" height="32" rx="4" fill="' + f + '"/></svg>';
+      }
+      if (type === "star") {
+        return '<svg width="58" height="58" viewBox="0 0 60 60" aria-hidden="true"><polygon points="30,5 37,21 55,22 41,34 45,52 30,42 15,52 19,34 5,22 23,21" fill="' + f + '"/></svg>';
+      }
+      if (type === "heart") {
+        return '<svg width="58" height="58" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 51 C30 51 8 37 8 21 C8 13 14 8 21 8 C25 8 28 10 30 13 C32 10 35 8 39 8 C46 8 52 13 52 21 C52 37 30 51 30 51 Z" fill="' + f + '"/></svg>';
+      }
+      return "";
+    }
 
-      // =========================================================
-      // 2. State & Storage
-      // =========================================================
-      const state = {
-        soundEnabled: true,
-        currentWorld: null,
-        itemIndex: 0,
-        roundSolved: false,
-        stageStars: 0,
-        bestStarsByWorld: {}
-      };
+    // Complete curriculum data covering all 5 topics from the prompt
+    var TOPICS = [
+      {
+        id: "phonics",
+        emoji: "🔤",
+        shortTitle: "ตัวอักษร & Phonics",
+        shortDesc: "A–Z พิมพ์ใหญ่/เล็ก เสียงต้นคำ",
+        title: "ตัวอักษรและการออกเสียง (A–Z & Phonics)",
+        subtitle: "แตะการ์ดเพื่อฟังเสียงตัวอักษรและคำศัพท์ตัวอย่าง เชื่อมโยงตัวพิมพ์ใหญ่–พิมพ์เล็กกับเสียงต้นคำ",
+        subcategories: [
+          {
+            id: "az",
+            label: "A–Z & เสียงต้นคำ",
+            wide: false,
+            items: [
+              { pair: "A a", phonics: "/æ/ แอะ", visual: "🍎", en: "Apple", th: "แอปเปิล", speak: "A, Apple" },
+              { pair: "B b", phonics: "/b/ เบอะ", visual: "⚽", en: "Ball", th: "ลูกบอล", speak: "B, Ball" },
+              { pair: "C c", phonics: "/k/ เคอะ", visual: "🐱", en: "Cat", th: "แมว", speak: "C, Cat" },
+              { pair: "D d", phonics: "/d/ เดอะ", visual: "🐶", en: "Dog", th: "สุนัข", speak: "D, Dog" },
+              { pair: "E e", phonics: "/e/ เอะ", visual: "🥚", en: "Egg", th: "ไข่", speak: "E, Egg" },
+              { pair: "F f", phonics: "/f/ เฟอะ", visual: "🐟", en: "Fish", th: "ปลา", speak: "F, Fish" },
+              { pair: "G g", phonics: "/g/ เกอะ", visual: "🍇", en: "Grape", th: "องุ่น", speak: "G, Grape" },
+              { pair: "H h", phonics: "/h/ เฮอะ", visual: "👒", en: "Hat", th: "หมวก", speak: "H, Hat" },
+              { pair: "I i", phonics: "/ɪ/ อิ", visual: "🍦", en: "Ice cream", th: "ไอศกรีม", speak: "I, Ice cream" },
+              { pair: "J j", phonics: "/dʒ/ เจอะ", visual: "🧃", en: "Juice", th: "น้ำผลไม้", speak: "J, Juice" },
+              { pair: "K k", phonics: "/k/ เคอะ", visual: "🪁", en: "Kite", th: "ว่าว", speak: "K, Kite" },
+              { pair: "L l", phonics: "/l/ เลอะ", visual: "🦁", en: "Lion", th: "สิงโต", speak: "L, Lion" },
+              { pair: "M m", phonics: "/m/ เมอะ", visual: "🐵", en: "Monkey", th: "ลิง", speak: "M, Monkey" },
+              { pair: "N n", phonics: "/n/ เนอะ", visual: "👃", en: "Nose", th: "จมูก", speak: "N, Nose" },
+              { pair: "O o", phonics: "/ɒ/ เอาะ", visual: "🍊", en: "Orange", th: "ส้ม", speak: "O, Orange" },
+              { pair: "P p", phonics: "/p/ เพอะ", visual: "🐷", en: "Pig", th: "หมู", speak: "P, Pig" },
+              { pair: "Q q", phonics: "/kw/ ควะ", visual: "👑", en: "Queen", th: "ราชินี", speak: "Q, Queen" },
+              { pair: "R r", phonics: "/r/ เรอะ", visual: "🐰", en: "Rabbit", th: "กระต่าย", speak: "R, Rabbit" },
+              { pair: "S s", phonics: "/s/ เสอะ", visual: "☀️", en: "Sun", th: "พระอาทิตย์", speak: "S, Sun" },
+              { pair: "T t", phonics: "/t/ เทอะ", visual: "🐯", en: "Tiger", th: "เสือ", speak: "T, Tiger" },
+              { pair: "U u", phonics: "/ʌ/ อะ", visual: "☂️", en: "Umbrella", th: "ร่ม", speak: "U, Umbrella" },
+              { pair: "V v", phonics: "/v/ เวอะ", visual: "🚐", en: "Van", th: "รถตู้", speak: "V, Van" },
+              { pair: "W w", phonics: "/w/ เวอะ", visual: "⌚", en: "Watch", th: "นาฬิกาข้อมือ", speak: "W, Watch" },
+              { pair: "X x", phonics: "/ks/ กซึ", visual: "📦", en: "Box", th: "กล่อง (ลงท้าย x)", speak: "X, Box" },
+              { pair: "Y y", phonics: "/j/ เยอะ", visual: "🪀", en: "Yo-yo", th: "ลูกดิ่งโยโย่", speak: "Y, Yo-yo" },
+              { pair: "Z z", phonics: "/z/ ซึ", visual: "🦓", en: "Zebra", th: "ม้าลาย", speak: "Z, Zebra" }
+            ]
+          }
+        ],
+        quiz: [
+          {
+            tag: "จับคู่เสียงต้นคำ (Phonics)",
+            visual: "🍎",
+            prompt: "รูปนี้ขึ้นต้นด้วยตัวอักษรอะไร?",
+            sub: "กดฟังเสียงคำศัพท์แล้วเลือกตัวอักษรที่ถูกต้อง",
+            speak: "Apple",
+            options: [{ label: "A a" }, { label: "B b" }, { label: "C c" }, { label: "D d" }],
+            answer: 0,
+            explain: "Apple (แอปเปิล) ขึ้นต้นด้วยตัว A a ออกเสียง /æ/ แอะ"
+          },
+          {
+            tag: "ตัวพิมพ์ใหญ่ – พิมพ์เล็ก",
+            visual: "B",
+            prompt: "ตัวพิมพ์เล็กของตัว B คือข้อใด?",
+            sub: "สังเกตทิศทางของตัว b และ d ให้ดีนะ",
+            speak: "Big B, small b",
+            options: [{ label: "d" }, { label: "b" }, { label: "p" }, { label: "q" }],
+            answer: 1,
+            explain: "B พิมพ์ใหญ่ คู่กับ b พิมพ์เล็ก (พุงยื่นไปทางขวา)"
+          },
+          {
+            tag: "เรียงลำดับ A–Z",
+            visual: "D → E → ?",
+            prompt: "ตัวอักษรที่อยู่ถัดจาก E คือตัวอะไร?",
+            sub: "ลองท่อง A B C D E ... แล้วเลือกคำตอบ",
+            speak: "D, E, what comes next?",
+            options: [{ label: "G" }, { label: "H" }, { label: "F" }, { label: "C" }],
+            answer: 2,
+            explain: "ลำดับตัวอักษรคือ A, B, C, D, E, F"
+          },
+          {
+            tag: "จับคู่เสียงต้นคำ (Phonics)",
+            visual: "🐟",
+            prompt: "คำว่า Fish ขึ้นต้นด้วยตัวอักษรใด?",
+            sub: "ฟังเสียง /f/ เฟอะ ที่ต้นคำ",
+            speak: "Fish",
+            options: [{ label: "P" }, { label: "F" }, { label: "V" }, { label: "T" }],
+            answer: 1,
+            explain: "Fish (ปลา) ขึ้นต้นด้วยตัว F ออกเสียง /f/ เฟอะ"
+          },
+          {
+            tag: "ตัวพิมพ์ใหญ่ – พิมพ์เล็ก",
+            visual: "g",
+            prompt: "ตัวพิมพ์ใหญ่ของตัว g คือข้อใด?",
+            sub: "เลือกตัวพิมพ์ใหญ่ที่คู่กับ g",
+            speak: "Small g, big G",
+            options: [{ label: "Q" }, { label: "J" }, { label: "C" }, { label: "G" }],
+            answer: 3,
+            explain: "g พิมพ์เล็ก คู่กับ G พิมพ์ใหญ่ เช่น G for Grape"
+          },
+          {
+            tag: "เรียงลำดับ A–Z",
+            visual: "M → ? → O",
+            prompt: "ตัวอักษรที่หายไประหว่าง M กับ O คือตัวใด?",
+            sub: "ลองท่อง L, M, ..., O, P",
+            speak: "M, blank, O",
+            options: [{ label: "N" }, { label: "K" }, { label: "L" }, { label: "P" }],
+            answer: 0,
+            explain: "ลำดับที่ถูกต้องคือ M, N, O"
+          },
+          {
+            tag: "จับคู่เสียงต้นคำ (Phonics)",
+            visual: "☀️",
+            prompt: "คำว่า Sun ขึ้นต้นด้วยเสียงตัวอักษรใด?",
+            sub: "ฟังเสียง /s/ เสอะ ที่ต้นคำ",
+            speak: "Sun",
+            options: [{ label: "Z" }, { label: "C" }, { label: "S" }, { label: "R" }],
+            answer: 2,
+            explain: "Sun (พระอาทิตย์) ขึ้นต้นด้วยตัว S"
+          },
+          {
+            tag: "จับคู่เสียงต้นคำ (Phonics)",
+            visual: "🦓",
+            prompt: "รูปม้าลาย (Zebra) ขึ้นต้นด้วยตัวอักษรใด?",
+            sub: "เป็นตัวอักษรตัวสุดท้ายของ A–Z เลยนะ",
+            speak: "Zebra",
+            options: [{ label: "X" }, { label: "Y" }, { label: "W" }, { label: "Z" }],
+            answer: 3,
+            explain: "Zebra (ม้าลาย) ขึ้นต้นด้วยตัว Z"
+          }
+        ]
+      },
+      {
+        id: "vocab",
+        emoji: "🎨",
+        shortTitle: "คำศัพท์ใกล้ตัว",
+        shortDesc: "สี รูปทรง เลข สัตว์ ผลไม้ ร่างกาย",
+        title: "คำศัพท์หมวดใกล้ตัว (Everyday Vocabulary)",
+        subtitle: "เลือกหมวดย่อยด้านล่างเพื่อทบทวนคำศัพท์พร้อมเสียงอ่าน แล้วไปลองทำแบบฝึกหัด",
+        subcategories: [
+          {
+            id: "colors",
+            label: "🎨 สี",
+            items: [
+              { svg: colorSwatchSvg("#ef4444"), en: "Red", th: "สีแดง", speak: "Red" },
+              { svg: colorSwatchSvg("#3b82f6"), en: "Blue", th: "สีน้ำเงิน / ฟ้า", speak: "Blue" },
+              { svg: colorSwatchSvg("#facc15"), en: "Yellow", th: "สีเหลือง", speak: "Yellow" },
+              { svg: colorSwatchSvg("#22c55e"), en: "Green", th: "สีเขียว", speak: "Green" },
+              { svg: colorSwatchSvg("#f97316"), en: "Orange", th: "สีส้ม", speak: "Orange" },
+              { svg: colorSwatchSvg("#a855f7"), en: "Purple", th: "สีม่วง", speak: "Purple" },
+              { svg: colorSwatchSvg("#ec4899"), en: "Pink", th: "สีชมพู", speak: "Pink" },
+              { svg: colorSwatchSvg("#1e293b"), en: "Black", th: "สีดำ", speak: "Black" },
+              { svg: colorSwatchSvg("#ffffff", "#cbd5e1"), en: "White", th: "สีขาว", speak: "White" }
+            ]
+          },
+          {
+            id: "shapes",
+            label: "🔺 รูปทรง",
+            items: [
+              { svg: shapeSvg("circle", "#3b82f6"), en: "Circle", th: "วงกลม", speak: "Circle" },
+              { svg: shapeSvg("square", "#10b981"), en: "Square", th: "สี่เหลี่ยมจัตุรัส", speak: "Square" },
+              { svg: shapeSvg("triangle", "#f59e0b"), en: "Triangle", th: "สามเหลี่ยม", speak: "Triangle" },
+              { svg: shapeSvg("rectangle", "#8b5cf6"), en: "Rectangle", th: "สี่เหลี่ยมผืนผ้า", speak: "Rectangle" },
+              { svg: shapeSvg("star", "#eab308"), en: "Star", th: "รูปดาว", speak: "Star" },
+              { svg: shapeSvg("heart", "#ef4444"), en: "Heart", th: "รูปหัวใจ", speak: "Heart" }
+            ]
+          },
+          {
+            id: "numbers",
+            label: "🔢 ตัวเลข 1–10",
+            items: [
+              { visual: "1️⃣", en: "One", th: "หนึ่ง (1)", speak: "One" },
+              { visual: "2️⃣", en: "Two", th: "สอง (2)", speak: "Two" },
+              { visual: "3️⃣", en: "Three", th: "สาม (3)", speak: "Three" },
+              { visual: "4️⃣", en: "Four", th: "สี่ (4)", speak: "Four" },
+              { visual: "5️⃣", en: "Five", th: "ห้า (5)", speak: "Five" },
+              { visual: "6️⃣", en: "Six", th: "หก (6)", speak: "Six" },
+              { visual: "7️⃣", en: "Seven", th: "เจ็ด (7)", speak: "Seven" },
+              { visual: "8️⃣", en: "Eight", th: "แปด (8)", speak: "Eight" },
+              { visual: "9️⃣", en: "Nine", th: "เก้า (9)", speak: "Nine" },
+              { visual: "🔟", en: "Ten", th: "สิบ (10)", speak: "Ten" }
+            ]
+          },
+          {
+            id: "animals",
+            label: "🐘 สัตว์",
+            items: [
+              { visual: "🐶", en: "Dog", th: "สุนัข", speak: "Dog" },
+              { visual: "🐱", en: "Cat", th: "แมว", speak: "Cat" },
+              { visual: "🐦", en: "Bird", th: "นก", speak: "Bird" },
+              { visual: "🐘", en: "Elephant", th: "ช้าง", speak: "Elephant" },
+              { visual: "🦁", en: "Lion", th: "สิงโต", speak: "Lion" },
+              { visual: "🐰", en: "Rabbit", th: "กระต่าย", speak: "Rabbit" },
+              { visual: "🦆", en: "Duck", th: "เป็ด", speak: "Duck" },
+              { visual: "🐸", en: "Frog", th: "กบ", speak: "Frog" }
+            ]
+          },
+          {
+            id: "fruits",
+            label: "🍓 ผลไม้",
+            items: [
+              { visual: "🍎", en: "Apple", th: "แอปเปิล", speak: "Apple" },
+              { visual: "🍌", en: "Banana", th: "กล้วย", speak: "Banana" },
+              { visual: "🍊", en: "Orange", th: "ส้ม", speak: "Orange" },
+              { visual: "🍉", en: "Watermelon", th: "แตงโม", speak: "Watermelon" },
+              { visual: "🍇", en: "Grape", th: "องุ่น", speak: "Grape" },
+              { visual: "🥭", en: "Mango", th: "มะม่วง", speak: "Mango" },
+              { visual: "🍓", en: "Strawberry", th: "สตรอว์เบอร์รี", speak: "Strawberry" },
+              { visual: "🍍", en: "Pineapple", th: "สับปะรด", speak: "Pineapple" }
+            ]
+          },
+          {
+            id: "school",
+            label: "🎒 ของใช้ในโรงเรียน",
+            items: [
+              { visual: "✏️", en: "Pencil", th: "ดินสอ", speak: "Pencil" },
+              { visual: "📖", en: "Book", th: "หนังสือ", speak: "Book" },
+              { visual: "📏", en: "Ruler", th: "ไม้บรรทัด", speak: "Ruler" },
+              { visual: "🎒", en: "School bag", th: "กระเป๋านักเรียน", speak: "School bag" },
+              { visual: "✂️", en: "Scissors", th: "กรรไกร", speak: "Scissors" },
+              { visual: "🖍️", en: "Crayon", th: "สีเทียน", speak: "Crayon" },
+              { visual: "🪑", en: "Chair", th: "เก้าอี้", speak: "Chair" },
+              { visual: "🖊️", en: "Pen", th: "ปากกา", speak: "Pen" }
+            ]
+          },
+          {
+            id: "body",
+            label: "👀 อวัยวะในร่างกาย",
+            items: [
+              { visual: "👀", en: "Eyes", th: "ตา", speak: "Eyes" },
+              { visual: "👂", en: "Ears", th: "หู", speak: "Ears" },
+              { visual: "👃", en: "Nose", th: "จมูก", speak: "Nose" },
+              { visual: "👄", en: "Mouth", th: "ปาก", speak: "Mouth" },
+              { visual: "✋", en: "Hand", th: "มือ", speak: "Hand" },
+              { visual: "🦶", en: "Foot", th: "เท้า", speak: "Foot" },
+              { visual: "🦵", en: "Leg", th: "ขา", speak: "Leg" },
+              { visual: "💪", en: "Arm", th: "แขน", speak: "Arm" }
+            ]
+          }
+        ],
+        quiz: [
+          {
+            tag: "สี (Colors)",
+            svg: colorSwatchSvg("#22c55e"),
+            prompt: "สีในภาพนี้ภาษาอังกฤษเรียกว่าอะไร?",
+            sub: "เลือกคำศัพท์ให้ตรงกับสีที่เห็น",
+            speak: "What color is it?",
+            options: [{ label: "Blue" }, { label: "Green" }, { label: "Yellow" }, { label: "Red" }],
+            answer: 1,
+            explain: "Green แปลว่า สีเขียว"
+          },
+          {
+            tag: "รูปทรง (Shapes)",
+            svg: shapeSvg("triangle", "#f59e0b"),
+            prompt: "รูปทรงที่มี 3 ด้านนี้เรียกว่าอะไร?",
+            sub: "สังเกตมุมทั้ง 3 มุมของรูป",
+            speak: "What shape is this?",
+            options: [{ label: "Circle" }, { label: "Square" }, { label: "Triangle" }, { label: "Star" }],
+            answer: 2,
+            explain: "Triangle แปลว่า รูปสามเหลี่ยม"
+          },
+          {
+            tag: "ตัวเลข & บวกลบง่ายๆ",
+            visual: "🍎🍎 + 🍎🍎🍎 = ?",
+            prompt: "Two plus three equals ... ?",
+            sub: "2 + 3 เท่ากับเท่าไร (ตอบเป็นภาษาอังกฤษ)",
+            speak: "Two plus three equals?",
+            options: [{ label: "Four (4)" }, { label: "Five (5)" }, { label: "Six (6)" }, { label: "Seven (7)" }],
+            answer: 1,
+            explain: "2 + 3 = 5 อ่านเป็นภาษาอังกฤษว่า Five"
+          },
+          {
+            tag: "ตัวเลข & บวกลบง่ายๆ",
+            visual: "7 − 3 = ?",
+            prompt: "Seven minus three equals ... ?",
+            sub: "7 ลบ 3 เหลือเท่าไร",
+            speak: "Seven minus three equals?",
+            options: [{ label: "Three (3)" }, { label: "Five (5)" }, { label: "Four (4)" }, { label: "Two (2)" }],
+            answer: 2,
+            explain: "7 − 3 = 4 อ่านเป็นภาษาอังกฤษว่า Four"
+          },
+          {
+            tag: "สัตว์ (Animals)",
+            visual: "🐘",
+            prompt: "สัตว์ตัวใหญ่มีงวงยาวในภาพคืออะไร?",
+            sub: "เลือกชื่อสัตว์ภาษาอังกฤษให้ถูกต้อง",
+            speak: "Elephant",
+            options: [{ label: "Elephant" }, { label: "Rabbit" }, { label: "Bird" }, { label: "Duck" }],
+            answer: 0,
+            explain: "Elephant แปลว่า ช้าง"
+          },
+          {
+            tag: "ผลไม้ (Fruits)",
+            visual: "🍉",
+            prompt: "ผลไม้ลูกใหญ่เปลือกเขียวเนื้อแดงคืออะไร?",
+            sub: "เลือกคำศัพท์ผลไม้ให้ตรงกับรูป",
+            speak: "Watermelon",
+            options: [{ label: "Banana" }, { label: "Mango" }, { label: "Grape" }, { label: "Watermelon" }],
+            answer: 3,
+            explain: "Watermelon แปลว่า แตงโม"
+          },
+          {
+            tag: "ของใช้ในโรงเรียน",
+            visual: "✏️",
+            prompt: "เราใช้สิ่งนี้เขียนหนังสือ เรียกว่าอะไร?",
+            sub: "ฟังเสียงแล้วเลือกคำตอบ",
+            speak: "Pencil",
+            options: [{ label: "Ruler" }, { label: "Pencil" }, { label: "Chair" }, { label: "Scissors" }],
+            answer: 1,
+            explain: "Pencil แปลว่า ดินสอ"
+          },
+          {
+            tag: "อวัยวะในร่างกาย",
+            visual: "👂",
+            prompt: "เราใช้อวัยวะใดในการฟังเสียง?",
+            sub: "I listen with my ...",
+            speak: "I listen with my ears.",
+            options: [{ label: "Nose", visual: "👃" }, { label: "Eyes", visual: "👀" }, { label: "Ears", visual: "👂" }, { label: "Foot", visual: "🦶" }],
+            answer: 2,
+            explain: "Ears แปลว่า หู ใช้สำหรับฟังเสียง"
+          }
+        ]
+      },
+      {
+        id: "family",
+        emoji: "👨‍👩‍👧‍👦",
+        shortTitle: "ครอบครัว & อาชีพ",
+        shortDesc: "Father, Mother และอาชีพพื้นฐาน",
+        title: "ครอบครัวและคนรอบข้าง (Family & Occupations)",
+        subtitle: "รู้จักสมาชิกในครอบครัวและอาชีพพื้นฐานที่เด็กๆ พบเห็นในชีวิตประจำวัน",
+        subcategories: [
+          {
+            id: "members",
+            label: "👨‍👩‍👧‍👦 สมาชิกในครอบครัว",
+            items: [
+              { visual: "👨", en: "Father", th: "พ่อ (Dad)", speak: "Father" },
+              { visual: "👩", en: "Mother", th: "แม่ (Mom)", speak: "Mother" },
+              { visual: "👦", en: "Brother", th: "พี่ชาย / น้องชาย", speak: "Brother" },
+              { visual: "👧", en: "Sister", th: "พี่สาว / น้องสาว", speak: "Sister" },
+              { visual: "👴", en: "Grandfather", th: "ปู่ / ตา", speak: "Grandfather" },
+              { visual: "👵", en: "Grandmother", th: "ย่า / ยาย", speak: "Grandmother" },
+              { visual: "👶", en: "Baby", th: "น้องทารก", speak: "Baby" }
+            ]
+          },
+          {
+            id: "jobs",
+            label: "👩‍⚕️ อาชีพพื้นฐาน",
+            items: [
+              { visual: "👩‍🏫", en: "Teacher", th: "คุณครู", speak: "Teacher" },
+              { visual: "👨‍⚕️", en: "Doctor", th: "คุณหมอ", speak: "Doctor" },
+              { visual: "👩‍⚕️", en: "Nurse", th: "พยาบาล", speak: "Nurse" },
+              { visual: "👮", en: "Police officer", th: "ตำรวจ", speak: "Police officer" },
+              { visual: "👨‍🌾", en: "Farmer", th: "ชาวนา / เกษตรกร", speak: "Farmer" },
+              { visual: "👨‍🍳", en: "Chef", th: "พ่อครัว / แม่ครัว", speak: "Chef" },
+              { visual: "👨‍🚒", en: "Firefighter", th: "นักดับเพลิง", speak: "Firefighter" },
+              { visual: "🎒", en: "Student", th: "นักเรียน", speak: "Student" }
+            ]
+          }
+        ],
+        quiz: [
+          {
+            tag: "ครอบครัว (Family)",
+            visual: "👩",
+            prompt: "คำว่า \"แม่\" ภาษาอังกฤษคือข้อใด?",
+            sub: "เลือกคำศัพท์สมาชิกในครอบครัวให้ถูกต้อง",
+            speak: "Mother",
+            options: [{ label: "Father" }, { label: "Mother" }, { label: "Brother" }, { label: "Sister" }],
+            answer: 1,
+            explain: "Mother แปลว่า แม่"
+          },
+          {
+            tag: "ครอบครัว (Family)",
+            visual: "👦",
+            prompt: "พี่ชายหรือน้องชาย ภาษาอังกฤษเรียกว่าอะไร?",
+            sub: "ฟังเสียงแล้วเลือกคำตอบ",
+            speak: "Brother",
+            options: [{ label: "Brother" }, { label: "Sister" }, { label: "Mother" }, { label: "Grandmother" }],
+            answer: 0,
+            explain: "Brother แปลว่า พี่ชายหรือน้องชาย"
+          },
+          {
+            tag: "ครอบครัว (Family)",
+            visual: "👴",
+            prompt: "คุณปู่หรือคุณตา เรียกว่าอะไร?",
+            sub: "สังเกตคำว่า Grand + Father",
+            speak: "Grandfather",
+            options: [{ label: "Grandmother" }, { label: "Father" }, { label: "Grandfather" }, { label: "Baby" }],
+            answer: 2,
+            explain: "Grandfather แปลว่า คุณปู่หรือคุณตา"
+          },
+          {
+            tag: "อาชีพพื้นฐาน (Occupations)",
+            visual: "👩‍🏫",
+            prompt: "ใครสอนหนังสือเด็กๆ ที่โรงเรียน?",
+            sub: "Who teaches students at school?",
+            speak: "Who teaches students at school?",
+            options: [{ label: "Doctor", visual: "👨‍⚕️" }, { label: "Teacher", visual: "👩‍🏫" }, { label: "Chef", visual: "👨‍🍳" }, { label: "Farmer", visual: "👨‍🌾" }],
+            answer: 1,
+            explain: "Teacher (คุณครู) ทำหน้าที่สอนหนังสือที่โรงเรียน"
+          },
+          {
+            tag: "อาชีพพื้นฐาน (Occupations)",
+            visual: "👨‍⚕️",
+            prompt: "เมื่อเราไม่สบาย เราไปหาใครที่โรงพยาบาล?",
+            sub: "Who helps sick people at the hospital?",
+            speak: "Doctor",
+            options: [{ label: "Police officer", visual: "👮" }, { label: "Farmer", visual: "👨‍🌾" }, { label: "Doctor", visual: "👨‍⚕️" }, { label: "Chef", visual: "👨‍🍳" }],
+            answer: 2,
+            explain: "Doctor (คุณหมอ) ช่วยรักษาคนป่วยที่โรงพยาบาล"
+          },
+          {
+            tag: "อาชีพพื้นฐาน (Occupations)",
+            visual: "👨‍🍳",
+            prompt: "คนที่ทำอาหารอร่อยๆ ในครัวคืออาชีพใด?",
+            sub: "Who cooks delicious food?",
+            speak: "Chef",
+            options: [{ label: "Chef" }, { label: "Nurse" }, { label: "Student" }, { label: "Police officer" }],
+            answer: 0,
+            explain: "Chef แปลว่า พ่อครัว / แม่ครัว"
+          }
+        ]
+      },
+      {
+        id: "calendar",
+        emoji: "📅",
+        shortTitle: "วัน เดือน & เทศกาล",
+        shortDesc: "7 วัน 12 เดือน และเทศกาลสำคัญ",
+        title: "วัน เดือน และเทศกาล (Days, Months & Festivals)",
+        subtitle: "ฝึกจำวันในสัปดาห์ เดือนสำคัญ และเทศกาลที่เด็กๆ คุ้นเคย",
+        subcategories: [
+          {
+            id: "days",
+            label: "📆 วันในสัปดาห์ (7 วัน)",
+            items: [
+              { svg: colorSwatchSvg("#ef4444"), en: "Sunday", th: "วันอาทิตย์", speak: "Sunday" },
+              { svg: colorSwatchSvg("#facc15"), en: "Monday", th: "วันจันทร์", speak: "Monday" },
+              { svg: colorSwatchSvg("#ec4899"), en: "Tuesday", th: "วันอังคาร", speak: "Tuesday" },
+              { svg: colorSwatchSvg("#22c55e"), en: "Wednesday", th: "วันพุธ", speak: "Wednesday" },
+              { svg: colorSwatchSvg("#f97316"), en: "Thursday", th: "วันพฤหัสบดี", speak: "Thursday" },
+              { svg: colorSwatchSvg("#38bdf8"), en: "Friday", th: "วันศุกร์", speak: "Friday" },
+              { svg: colorSwatchSvg("#a855f7"), en: "Saturday", th: "วันเสาร์", speak: "Saturday" }
+            ]
+          },
+          {
+            id: "months",
+            label: "🗓️ เดือนทั้ง 12 เดือน",
+            items: [
+              { visual: "🎆", en: "January", th: "มกราคม (เดือน 1)", speak: "January" },
+              { visual: "💝", en: "February", th: "กุมภาพันธ์ (เดือน 2)", speak: "February" },
+              { visual: "☀️", en: "March", th: "มีนาคม (เดือน 3)", speak: "March" },
+              { visual: "💦", en: "April", th: "เมษายน (เดือน 4)", speak: "April" },
+              { visual: "🎒", en: "May", th: "พฤษภาคม (เดือน 5)", speak: "May" },
+              { visual: "🌧️", en: "June", th: "มิถุนายน (เดือน 6)", speak: "June" },
+              { visual: "☂️", en: "July", th: "กรกฎาคม (เดือน 7)", speak: "July" },
+              { visual: "💐", en: "August", th: "สิงหาคม (เดือน 8)", speak: "August" },
+              { visual: "🍃", en: "September", th: "กันยายน (เดือน 9)", speak: "September" },
+              { visual: "🎃", en: "October", th: "ตุลาคม (เดือน 10)", speak: "October" },
+              { visual: "🪷", en: "November", th: "พฤศจิกายน (เดือน 11)", speak: "November" },
+              { visual: "🎄", en: "December", th: "ธันวาคม (เดือน 12)", speak: "December" }
+            ]
+          },
+          {
+            id: "festivals",
+            label: "🎉 เทศกาลที่เด็กคุ้นเคย",
+            wide: true,
+            items: [
+              { visual: "🎆", en: "New Year's Day", th: "วันขึ้นปีใหม่ (มกราคม)", speak: "Happy New Year", example: "Happy New Year!" },
+              { visual: "🧒", en: "Children's Day", th: "วันเด็กแห่งชาติ (มกราคม)", speak: "Happy Children's Day", example: "Happy Children's Day!" },
+              { visual: "💦", en: "Songkran Day", th: "วันสงกรานต์ (เมษายน)", speak: "Happy Songkran Day", example: "Happy Songkran Day!" },
+              { visual: "🎃", en: "Halloween", th: "วันฮาโลวีน (ตุลาคม)", speak: "Happy Halloween", example: "Trick or treat!" },
+              { visual: "🪷", en: "Loy Krathong Day", th: "วันลอยกระทง (พฤศจิกายน)", speak: "Happy Loy Krathong Day", example: "Let's float a krathong!" },
+              { visual: "🎄", en: "Christmas Day", th: "วันคริสต์มาส (ธันวาคม)", speak: "Merry Christmas", example: "Merry Christmas!" }
+            ]
+          }
+        ],
+        quiz: [
+          {
+            tag: "วันในสัปดาห์",
+            visual: "Monday → ?",
+            prompt: "วันถัดจากวันจันทร์ (Monday) คือวันอะไร?",
+            sub: "Sunday, Monday, ...",
+            speak: "What day comes after Monday?",
+            options: [{ label: "Tuesday" }, { label: "Friday" }, { label: "Sunday" }, { label: "Thursday" }],
+            answer: 0,
+            explain: "วันถัดจาก Monday (วันจันทร์) คือ Tuesday (วันอังคาร)"
+          },
+          {
+            tag: "วันในสัปดาห์",
+            svg: colorSwatchSvg("#ef4444"),
+            prompt: "วันอาทิตย์ ภาษาอังกฤษคือข้อใด?",
+            sub: "จำง่ายๆ ว่า Sun = พระอาทิตย์",
+            speak: "Sunday",
+            options: [{ label: "Saturday" }, { label: "Monday" }, { label: "Sunday" }, { label: "Wednesday" }],
+            answer: 2,
+            explain: "Sunday แปลว่า วันอาทิตย์"
+          },
+          {
+            tag: "เดือนสำคัญ",
+            visual: "🎆",
+            prompt: "เดือนแรกของปี (มกราคม) ภาษาอังกฤษเรียกว่าอะไร?",
+            sub: "What is the first month of the year?",
+            speak: "What is the first month of the year?",
+            options: [{ label: "December" }, { label: "January" }, { label: "April" }, { label: "May" }],
+            answer: 1,
+            explain: "January (มกราคม) คือเดือนที่ 1 ของปี"
+          },
+          {
+            tag: "เทศกาลที่เด็กคุ้นเคย",
+            visual: "🎄🎅",
+            prompt: "เทศกาลที่มีซานตาคลอสและต้นคริสต์มาสคือวันอะไร?",
+            sub: "ตรงกับเดือนธันวาคม (December)",
+            speak: "Merry Christmas",
+            options: [{ label: "Songkran Day" }, { label: "Halloween" }, { label: "Christmas Day" }, { label: "Loy Krathong Day" }],
+            answer: 2,
+            explain: "Christmas Day (วันคริสต์มาส) อยู่ในเดือนธันวาคม"
+          },
+          {
+            tag: "เทศกาลที่เด็กคุ้นเคย",
+            visual: "💦🔫",
+            prompt: "เทศกาลเล่นน้ำในเดือนเมษายน (April) คือวันอะไร?",
+            sub: "เลือกเทศกาลให้ตรงกับภาพ",
+            speak: "Songkran Day",
+            options: [{ label: "Songkran Day" }, { label: "New Year's Day" }, { label: "Halloween" }, { label: "Christmas Day" }],
+            answer: 0,
+            explain: "Songkran Day (วันสงกรานต์) ตรงกับเดือนเมษายนของทุกปี"
+          },
+          {
+            tag: "เทศกาลที่เด็กคุ้นเคย",
+            visual: "🎃👻",
+            prompt: "เทศกาลฟักทองและแต่งตัวเป็นผีน้อยคือวันอะไร?",
+            sub: "Trick or treat!",
+            speak: "Happy Halloween",
+            options: [{ label: "Children's Day" }, { label: "Loy Krathong Day" }, { label: "New Year's Day" }, { label: "Halloween" }],
+            answer: 3,
+            explain: "Halloween (วันฮาโลวีน) อยู่ในเดือนตุลาคม"
+          }
+        ]
+      },
+      {
+        id: "commands",
+        emoji: "🗣️",
+        shortTitle: "คำสั่ง & การสื่อสาร",
+        shortDesc: "ทักทาย แนะนำตัว คำสั่งในห้องเรียน",
+        title: "คำสั่งและการสื่อสารสั้นๆ (Classroom & Communication)",
+        subtitle: "เน้นการฟังและเข้าใจคำสั่งง่ายๆ ในห้องเรียน การทักทาย แนะนำตัว และบอกความต้องการ",
+        subcategories: [
+          {
+            id: "greetings",
+            label: "👋 ทักทาย & แนะนำตัว",
+            wide: true,
+            items: [
+              { visual: "☀️", en: "Good morning!", th: "สวัสดีตอนเช้า", speak: "Good morning!" },
+              { visual: "👋", en: "Hello! / Hi!", th: "สวัสดี", speak: "Hello!" },
+              { visual: "😊", en: "My name is ...", th: "หนูชื่อ ... (แนะนำตัว)", speak: "My name is Mali." },
+              { visual: "🙏", en: "Thank you.", th: "ขอบคุณครับ / ค่ะ", speak: "Thank you." },
+              { visual: "🙇", en: "I am sorry.", th: "ขอโทษครับ / ค่ะ", speak: "I am sorry." },
+              { visual: "👋", en: "Goodbye! See you.", th: "ลาก่อน แล้วพบกันใหม่", speak: "Goodbye! See you." }
+            ]
+          },
+          {
+            id: "needs",
+            label: "💬 บอกความต้องการ",
+            wide: true,
+            items: [
+              { visual: "🍽️", en: "I am hungry.", th: "หนูหิวข้าว", speak: "I am hungry." },
+              { visual: "🥤", en: "I am thirsty.", th: "หนูหิวน้ำ", speak: "I am thirsty." },
+              { visual: "🚻", en: "May I go to the toilet?", th: "ขออนุญาตไปเข้าห้องน้ำครับ/ค่ะ", speak: "May I go to the toilet?" },
+              { visual: "💧", en: "May I drink water?", th: "ขออนุญาตดื่มน้ำครับ/ค่ะ", speak: "May I drink water?" },
+              { visual: "🤝", en: "Help me, please.", th: "ช่วยหนูหน่อยครับ/ค่ะ", speak: "Help me, please." }
+            ]
+          },
+          {
+            id: "classroom",
+            label: "🏫 คำสั่งในห้องเรียน",
+            wide: true,
+            items: [
+              { visual: "🪑", en: "Sit down.", th: "นั่งลง", speak: "Sit down." },
+              { visual: "🧍", en: "Stand up.", th: "ยืนขึ้น", speak: "Stand up." },
+              { visual: "📖", en: "Open your book.", th: "เปิดหนังสือ", speak: "Open your book." },
+              { visual: "📕", en: "Close your book.", th: "ปิดหนังสือ", speak: "Close your book." },
+              { visual: "🙋", en: "Raise your hand.", th: "ยกมือขึ้น", speak: "Raise your hand." },
+              { visual: "🤫", en: "Be quiet.", th: "เงียบๆ นะ", speak: "Be quiet." },
+              { visual: "👂", en: "Listen to me.", th: "ฟังคุณครูนะ", speak: "Listen to me." },
+              { visual: "👏", en: "Clap your hands.", th: "ปรบมือ", speak: "Clap your hands." }
+            ]
+          }
+        ],
+        quiz: [
+          {
+            tag: "คำสั่งในห้องเรียน",
+            visual: "📖",
+            prompt: "คุณครูพูดว่า \"Open your book.\" เด็กๆ ต้องทำอย่างไร?",
+            sub: "กดฟังเสียงคำสั่งแล้วเลือกความหมายที่ถูกต้อง",
+            speak: "Open your book.",
+            options: [{ label: "เปิดหนังสือ" }, { label: "ปิดหนังสือ" }, { label: "ยืนขึ้น" }, { label: "ปรบมือ" }],
+            answer: 0,
+            explain: "Open your book. แปลว่า เปิดหนังสือ"
+          },
+          {
+            tag: "คำสั่งในห้องเรียน",
+            visual: "🪑",
+            prompt: "คุณครูพูดว่า \"Sit down, please.\" หมายความว่าอย่างไร?",
+            sub: "ฟังเสียงแล้วเลือกคำตอบ",
+            speak: "Sit down, please.",
+            options: [{ label: "ยืนขึ้น" }, { label: "ยกมือขึ้น" }, { label: "นั่งลง" }, { label: "เงียบๆ" }],
+            answer: 2,
+            explain: "Sit down. แปลว่า นั่งลง"
+          },
+          {
+            tag: "คำสั่งในห้องเรียน",
+            visual: "🙋",
+            prompt: "ถ้าต้องการให้เด็กๆ \"ยกมือขึ้น\" คุณครูจะพูดว่าอย่างไร?",
+            sub: "เลือกคำสั่งภาษาอังกฤษที่ถูกต้อง",
+            speak: "Raise your hand.",
+            options: [{ label: "Clap your hands." }, { label: "Raise your hand." }, { label: "Be quiet." }, { label: "Stand up." }],
+            answer: 1,
+            explain: "Raise your hand. แปลว่า ยกมือขึ้น"
+          },
+          {
+            tag: "ทักทาย & แนะนำตัว",
+            visual: "☀️🏫",
+            prompt: "ตอนเช้าเมื่อพบคุณครูที่หน้าโรงเรียน เราควรทักทายว่าอย่างไร?",
+            sub: "เลือกคำทักทายตอนเช้า",
+            speak: "Good morning, teacher!",
+            options: [{ label: "Good night!" }, { label: "Goodbye!" }, { label: "Good morning!" }, { label: "I am sorry." }],
+            answer: 2,
+            explain: "Good morning! ใช้ทักทายสวัสดีตอนเช้า"
+          },
+          {
+            tag: "ทักทาย & แนะนำตัว",
+            visual: "😊",
+            prompt: "ถ้าคุณครูถามว่า \"What is your name?\" เราควรตอบอย่างไร?",
+            sub: "ฟังคำถามแล้วเลือกคำตอบที่เหมาะสม",
+            speak: "What is your name?",
+            options: [{ label: "I am fine." }, { label: "My name is Mali." }, { label: "Thank you." }, { label: "Sit down." }],
+            answer: 1,
+            explain: "What is your name? (คุณชื่ออะไร) ตอบด้วย My name is ..."
+          },
+          {
+            tag: "บอกความต้องการ",
+            visual: "🚻",
+            prompt: "ถ้าปวดปัสสาวะ อยากขออนุญาตคุณครูไปเข้าห้องน้ำ ต้องพูดว่าอย่างไร?",
+            sub: "เลือกประโยคขออนุญาตที่สุภาพ",
+            speak: "May I go to the toilet?",
+            options: [
+              { label: "I am hungry." },
+              { label: "Open your book." },
+              { label: "May I go to the toilet?" },
+              { label: "Good morning." }
+            ],
+            answer: 2,
+            explain: "May I go to the toilet? แปลว่า ขออนุญาตไปเข้าห้องน้ำครับ/ค่ะ"
+          },
+          {
+            tag: "บอกความต้องการ",
+            visual: "🥤",
+            prompt: "ถ้าเราหิวน้ำมาก เราจะบอกคุณครูหรือคุณแม่ว่าอย่างไร?",
+            sub: "เลือกประโยคที่แปลว่า \"หนูหิวน้ำ\"",
+            speak: "I am thirsty.",
+            options: [{ label: "I am thirsty." }, { label: "I am hungry." }, { label: "I am sorry." }, { label: "Be quiet." }],
+            answer: 0,
+            explain: "I am thirsty. แปลว่า หนูหิวน้ำ (ส่วน hungry = หิวข้าว)"
+          }
+        ]
+      }
+    ];
 
+    // App State
+    var state = {
+      topicIndex: 0,
+      mode: "learn", // "learn" | "quiz"
+      subcatIndex: 0,
+      audioEnabled: true,
+      quizIndex: 0,
+      quizScore: 0,
+      answered: false,
+      selectedOption: -1,
+      quizFinished: false
+    };
+
+    // Speech synthesis helper (graceful fallback if unavailable)
+    function speakText(text, cardEl) {
+      if (!state.audioEnabled || !text) return;
+      if (cardEl) {
+        cardEl.classList.add("speaking");
+        setTimeout(function () {
+          cardEl.classList.remove("speaking");
+        }, 700);
+      }
+      if (!("speechSynthesis" in window)) return;
       try {
-        const saved = localStorage.getItem('p1_english_fun_stars_v1');
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (parsed && typeof parsed === 'object') state.bestStarsByWorld = parsed;
-        }
-      } catch (_) {}
-
-      function saveStars() {
-        try {
-          localStorage.setItem('p1_english_fun_stars_v1', JSON.stringify(state.bestStarsByWorld));
-        } catch (_) {}
+        window.speechSynthesis.cancel();
+        var utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "en-US";
+        utter.rate = 0.85;
+        utter.pitch = 1.05;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        // Ignore speech errors in restricted environments
       }
+    }
 
-      // =========================================================
-      // 3. Audio & English Speech Synthesis (en-US)
-      // =========================================================
-      let audioCtx = null;
+    // DOM references
+    var topicNavEl = document.getElementById("topicNav");
+    var topicTitleEl = document.getElementById("topicTitle");
+    var topicSubtitleEl = document.getElementById("topicSubtitle");
+    var workspaceBodyEl = document.getElementById("workspaceBody");
+    var modeLearnBtn = document.getElementById("modeLearn");
+    var modeQuizBtn = document.getElementById("modeQuiz");
+    var audioToggleBtn = document.getElementById("audioToggle");
+    var audioToggleIcon = document.getElementById("audioToggleIcon");
+    var audioToggleText = document.getElementById("audioToggleText");
 
-      function initAudio() {
-        if (!audioCtx) {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (Ctx) audioCtx = new Ctx();
-        }
-        if (audioCtx && audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(() => {});
-        }
-        return audioCtx;
+    audioToggleBtn.addEventListener("click", function () {
+      state.audioEnabled = !state.audioEnabled;
+      audioToggleBtn.setAttribute("aria-pressed", String(state.audioEnabled));
+      audioToggleIcon.textContent = state.audioEnabled ? "🔊" : "🔇";
+      audioToggleText.textContent = state.audioEnabled ? "เปิดเสียงอ่าน" : "ปิดเสียงอ่าน";
+      if (!state.audioEnabled && "speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
       }
+    });
 
-      function playTone(freq, duration, type = 'sine', delay = 0, volume = 0.15) {
-        if (!state.soundEnabled) return;
-        const ctx = initAudio();
-        if (!ctx) return;
-        const now = ctx.currentTime + delay;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + duration + 0.02);
-      }
+    modeLearnBtn.addEventListener("click", function () {
+      if (state.mode === "learn") return;
+      state.mode = "learn";
+      renderAll();
+    });
 
-      function playSuccessSound() {
-        playTone(523.25, 0.14, 'triangle', 0, 0.16);
-        playTone(659.25, 0.14, 'triangle', 0.09, 0.16);
-        playTone(783.99, 0.22, 'triangle', 0.18, 0.18);
-      }
+    modeQuizBtn.addEventListener("click", function () {
+      if (state.mode === "quiz") return;
+      state.mode = "quiz";
+      resetQuiz();
+      renderAll();
+    });
 
-      function playWrongSound() {
-        playTone(290, 0.14, 'sine', 0, 0.13);
-        playTone(230, 0.18, 'sine', 0.1, 0.13);
-      }
+    function resetQuiz() {
+      state.quizIndex = 0;
+      state.quizScore = 0;
+      state.answered = false;
+      state.selectedOption = -1;
+      state.quizFinished = false;
+    }
 
-      function playFanfare() {
-        const notes = [523.25, 659.25, 783.99, 1046.5];
-        notes.forEach((n, i) => playTone(n, 0.26, 'triangle', i * 0.11, 0.17));
-      }
-
-      function stopSpeech() {
-        if ('speechSynthesis' in window) {
-          try { window.speechSynthesis.cancel(); } catch (_) {}
-        }
-      }
-
-      function speakEnglish(text) {
-        if (!state.soundEnabled || !('speechSynthesis' in window)) return;
-        try {
-          window.speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(text);
-          u.lang = 'en-US';
-          u.rate = 0.88;
-          u.pitch = 1.05;
-          window.speechSynthesis.speak(u);
-        } catch (_) {}
-      }
-
-      // =========================================================
-      // 4. DOM References
-      // =========================================================
-      const logoBtn = document.getElementById('logoBtn');
-      const soundBtn = document.getElementById('soundBtn');
-      const soundIcon = document.getElementById('soundIcon');
-      const soundLabel = document.getElementById('soundLabel');
-      const totalStarsText = document.getElementById('totalStarsText');
-
-      const homeScreen = document.getElementById('homeScreen');
-      const gameScreen = document.getElementById('gameScreen');
-      const victoryScreen = document.getElementById('victoryScreen');
-
-      const worldGrid = document.getElementById('worldGrid');
-      const backBtn = document.getElementById('backBtn');
-      const progressDots = document.getElementById('progressDots');
-      const progressText = document.getElementById('progressText');
-      const questionBadge = document.getElementById('questionBadge');
-      const questionText = document.getElementById('questionText');
-      const speakBtn = document.getElementById('speakBtn');
-
-      const arena = document.getElementById('arena');
-      const visualBadge = document.getElementById('visualBadge');
-      const wordTiles = document.getElementById('wordTiles');
-      const speechBubble = document.getElementById('speechBubble');
-      const subCaption = document.getElementById('subCaption');
-
-      const choicesGrid = document.getElementById('choicesGrid');
-      const tryAgainBox = document.getElementById('tryAgainBox');
-      const hintText = document.getElementById('hintText');
-      const learnBox = document.getElementById('learnBox');
-      const tipEn = document.getElementById('tipEn');
-      const tipTh = document.getElementById('tipTh');
-      const speakTipBtn = document.getElementById('speakTipBtn');
-      const nextBtn = document.getElementById('nextBtn');
-
-      const victoryMedal = document.getElementById('victoryMedal');
-      const victoryBadgeName = document.getElementById('victoryBadgeName');
-      const victoryStars = document.getElementById('victoryStars');
-      const victorySummary = document.getElementById('victorySummary');
-      const replayBtn = document.getElementById('replayBtn');
-      const goHomeVictoryBtn = document.getElementById('goHomeVictoryBtn');
-      const confettiLayer = document.getElementById('confettiLayer');
-
-      // =========================================================
-      // 5. Navigation & Rendering
-      // =========================================================
-      function switchScreen(target) {
-        stopSpeech();
-        [homeScreen, gameScreen, victoryScreen].forEach((sc) => sc.classList.remove('active'));
-        target.classList.add('active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      function getTotalStars() {
-        return WORLDS.reduce((sum, w) => sum + (state.bestStarsByWorld[w.id] || 0), 0);
-      }
-
-      function renderHome() {
-        totalStarsText.textContent = String(getTotalStars());
-        worldGrid.innerHTML = '';
-
-        WORLDS.forEach((world) => {
-          const earned = state.bestStarsByWorld[world.id] || 0;
-          const total = world.items.length;
-
-          const card = document.createElement('button');
-          card.type = 'button';
-          card.className = `world-card ${world.themeClass}`;
-          card.innerHTML = `
-            <div class="world-banner" aria-hidden="true">
-              <span>${world.bannerEmojis[0]}</span>
-              <span>${world.bannerEmojis[1]}</span>
-              <span>${world.bannerEmojis[2]}</span>
-            </div>
-            <span class="world-tag">${world.tag}</span>
-            <h2>${world.title}</h2>
-            <p>${world.description}</p>
-            <div class="world-footer">
-              <span class="world-progress">⭐ ${earned} / ${total} ดาว</span>
-              <span class="play-chip">${earned > 0 ? 'เล่นอีกครั้ง' : 'เริ่มเล่น!'}</span>
-            </div>
-          `;
-          card.addEventListener('click', () => startWorld(world.id));
-          worldGrid.appendChild(card);
+    function renderTopicNav() {
+      topicNavEl.innerHTML = "";
+      TOPICS.forEach(function (topic, idx) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "topic-btn" + (idx === state.topicIndex ? " active" : "");
+        btn.innerHTML =
+          '<span class="topic-emoji" aria-hidden="true">' + topic.emoji + '</span>' +
+          '<span>' +
+            '<span class="topic-label">' + topic.shortTitle + '</span>' +
+            '<span class="topic-desc">' + topic.shortDesc + '</span>' +
+          '</span>';
+        btn.addEventListener("click", function () {
+          state.topicIndex = idx;
+          state.subcatIndex = 0;
+          resetQuiz();
+          renderAll();
         });
-      }
+        topicNavEl.appendChild(btn);
+      });
+    }
 
-      function startWorld(worldId) {
-        const world = WORLDS.find((w) => w.id === worldId);
-        if (!world) return;
-        state.currentWorld = world;
-        state.itemIndex = 0;
-        state.stageStars = 0;
-        switchScreen(gameScreen);
-        renderRound();
-      }
+    function renderHeader() {
+      var topic = TOPICS[state.topicIndex];
+      topicTitleEl.textContent = topic.title;
+      topicSubtitleEl.textContent = topic.subtitle;
 
-      function renderPhonicsTiles(restStr, filledLetter) {
-        wordTiles.innerHTML = '';
-        const firstTile = document.createElement('div');
-        firstTile.className = filledLetter ? 'letter-tile is-filled' : 'letter-tile is-blank';
-        firstTile.textContent = filledLetter || '?';
-        wordTiles.appendChild(firstTile);
+      modeLearnBtn.classList.toggle("active", state.mode === "learn");
+      modeLearnBtn.setAttribute("aria-selected", String(state.mode === "learn"));
+      modeQuizBtn.classList.toggle("active", state.mode === "quiz");
+      modeQuizBtn.setAttribute("aria-selected", String(state.mode === "quiz"));
+    }
 
-        for (const ch of restStr) {
-          const t = document.createElement('div');
-          t.className = 'letter-tile';
-          t.textContent = ch;
-          wordTiles.appendChild(t);
-        }
-      }
+    function renderLearnMode(topic) {
+      workspaceBodyEl.innerHTML = "";
 
-      function renderRound() {
-        const world = state.currentWorld;
-        const item = world.items[state.itemIndex];
-        state.roundSolved = false;
-
-        // Progress dots
-        progressDots.innerHTML = '';
-        world.items.forEach((_, idx) => {
-          const dot = document.createElement('div');
-          dot.className = 'dot';
-          if (idx < state.itemIndex) dot.classList.add('done');
-          if (idx === state.itemIndex) dot.classList.add('current');
-          progressDots.appendChild(dot);
-        });
-        progressText.textContent = `${state.itemIndex + 1} / ${world.items.length}`;
-
-        questionBadge.textContent = `${world.title} • ข้อที่ ${state.itemIndex + 1}`;
-        questionText.textContent = item.question;
-
-        arena.className = `arena ${world.arenaClass}`;
-        visualBadge.className = 'visual-badge';
-        visualBadge.textContent = item.emoji;
-
-        wordTiles.style.display = 'none';
-        speechBubble.style.display = 'none';
-        subCaption.style.display = 'none';
-
-        if (world.mode === 'phonics') {
-          wordTiles.style.display = 'flex';
-          renderPhonicsTiles(item.rest, null);
-        } else if (world.mode === 'vocab') {
-          subCaption.style.display = 'inline-block';
-          subCaption.textContent = item.caption;
-        } else if (world.mode === 'talk') {
-          speechBubble.style.display = 'block';
-          speechBubble.textContent = item.bubble;
-        }
-
-        tryAgainBox.classList.remove('show');
-        learnBox.classList.remove('show');
-
-        choicesGrid.innerHTML = '';
-        item.choices.forEach((opt) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = `btn-3d ${opt.colorClass}`;
-          if (world.mode === 'phonics') {
-            btn.innerHTML = `<span class="choice-big-letter">${opt.label}</span>`;
-          } else {
-            btn.textContent = opt.label;
-          }
-          btn.addEventListener('click', () => handleAnswer(opt.id, btn));
-          choicesGrid.appendChild(btn);
-        });
-
-        nextBtn.textContent =
-          state.itemIndex === world.items.length - 1 ? 'ดูเหรียญรางวัล 🏆' : 'ข้อต่อไป ➡️';
-
-        setTimeout(() => {
-          speakEnglish(item.speakPrompt);
-        }, 260);
-      }
-
-      function handleAnswer(selectedId, clickedBtn) {
-        if (state.roundSolved) return;
-        const world = state.currentWorld;
-        const item = world.items[state.itemIndex];
-
-        if (selectedId === item.answer) {
-          state.roundSolved = true;
-          state.stageStars += 1;
-          playSuccessSound();
-
-          Array.from(choicesGrid.children).forEach((btn) => {
-            btn.disabled = true;
-            if (btn === clickedBtn) btn.classList.add('is-correct');
+      // Subcategory pills if more than 1
+      if (topic.subcategories.length > 1) {
+        var bar = document.createElement("div");
+        bar.className = "subcat-bar";
+        topic.subcategories.forEach(function (sub, idx) {
+          var pill = document.createElement("button");
+          pill.type = "button";
+          pill.className = "subcat-pill" + (idx === state.subcatIndex ? " active" : "");
+          pill.textContent = sub.label;
+          pill.addEventListener("click", function () {
+            state.subcatIndex = idx;
+            renderLearnMode(topic);
           });
+          bar.appendChild(pill);
+        });
+        workspaceBodyEl.appendChild(bar);
+      }
 
-          visualBadge.classList.remove('anim-shake');
-          visualBadge.classList.add('anim-pop');
+      var subcat = topic.subcategories[state.subcatIndex] || topic.subcategories[0];
+      var grid = document.createElement("div");
+      grid.className = "cards-grid" + (subcat.wide ? " wide" : "");
 
-          if (world.mode === 'phonics') {
-            renderPhonicsTiles(item.rest, item.answer);
+      subcat.items.forEach(function (item) {
+        var card = document.createElement("button");
+        card.type = "button";
+        card.className = "learn-card";
+        card.setAttribute("aria-label", item.en + " " + item.th + " กดเพื่อฟังเสียง");
+
+        var html = '<span class="card-sound-icon" aria-hidden="true">🔊</span>';
+        if (item.pair) {
+          html += '<div class="letter-pair">' + item.pair + '</div>';
+        }
+        if (item.phonics) {
+          html += '<div class="phonics-tag">' + item.phonics + '</div>';
+        }
+        if (item.svg) {
+          html += '<div class="card-visual">' + item.svg + '</div>';
+        } else if (item.visual) {
+          html += '<div class="card-visual" aria-hidden="true">' + item.visual + '</div>';
+        }
+        html += '<div class="card-en">' + item.en + '</div>';
+        html += '<div class="card-th">' + item.th + '</div>';
+        if (item.example) {
+          html += '<div class="card-example">' + item.example + '</div>';
+        }
+
+        card.innerHTML = html;
+        card.addEventListener("click", function () {
+          speakText(item.speak || item.en, card);
+        });
+        grid.appendChild(card);
+      });
+
+      workspaceBodyEl.appendChild(grid);
+
+      var note = document.createElement("p");
+      note.className = "hint-note";
+      note.textContent = "เคล็ดลับ: แตะที่การ์ดใดก็ได้เพื่อฟังเสียงอ่านภาษาอังกฤษ และฝึกออกเสียงตามดังๆ";
+      workspaceBodyEl.appendChild(note);
+    }
+
+    function renderQuizMode(topic) {
+      workspaceBodyEl.innerHTML = "";
+      var shell = document.createElement("div");
+      shell.className = "quiz-shell";
+
+      var questions = topic.quiz;
+      if (state.quizFinished) {
+        var total = questions.length;
+        var ratio = state.quizScore / total;
+        var emoji = ratio >= 0.8 ? "🌟" : ratio >= 0.5 ? "👏" : "💪";
+        var title = ratio >= 0.8 ? "เก่งมากเลย!" : ratio >= 0.5 ? "ทำได้ดีมาก!" : "ลองทบทวนแล้วฝึกอีกครั้งนะ!";
+        var msg = ratio >= 0.8
+          ? "จำคำศัพท์และเชื่อมโยงเสียงได้แม่นยำ พร้อมสำหรับการสอบเข้า ป.1 แล้ว"
+          : "กลับไปกดฟังเสียงในโหมดเรียนรู้ หรือลองทำแบบฝึกหัดอีกครั้งเพื่อเพิ่มความมั่นใจได้เลย";
+
+        var resultDiv = document.createElement("div");
+        resultDiv.className = "result-card";
+        resultDiv.innerHTML =
+          '<div class="result-emoji" aria-hidden="true">' + emoji + '</div>' +
+          '<h3 class="result-title">' + title + '</h3>' +
+          '<div class="result-score">' + state.quizScore + ' / ' + total + ' คะแนน</div>' +
+          '<p class="result-msg">' + msg + '</p>' +
+          '<div class="result-actions">' +
+            '<button type="button" id="retryQuizBtn" class="btn btn-primary">ฝึกทำข้อสอบอีกครั้ง</button>' +
+            '<button type="button" id="backLearnBtn" class="btn btn-secondary">กลับไปทบทวนคำศัพท์</button>' +
+          '</div>';
+
+        shell.appendChild(resultDiv);
+        workspaceBodyEl.appendChild(shell);
+
+        document.getElementById("retryQuizBtn").addEventListener("click", function () {
+          resetQuiz();
+          renderQuizMode(topic);
+        });
+        document.getElementById("backLearnBtn").addEventListener("click", function () {
+          state.mode = "learn";
+          renderAll();
+        });
+        return;
+      }
+
+      var q = questions[state.quizIndex];
+      var pct = Math.round(((state.quizIndex + (state.answered ? 1 : 0)) / questions.length) * 100);
+
+      var meta = document.createElement("div");
+      meta.className = "quiz-meta";
+      meta.innerHTML =
+        '<span>ข้อที่ ' + (state.quizIndex + 1) + ' จาก ' + questions.length + '</span>' +
+        '<span>คะแนนสะสม: ' + state.quizScore + '</span>';
+      shell.appendChild(meta);
+
+      var track = document.createElement("div");
+      track.className = "progress-track";
+      track.innerHTML = '<div class="progress-fill" style="width:' + pct + '%"></div>';
+      shell.appendChild(track);
+
+      // Question Box
+      var qBox = document.createElement("div");
+      qBox.className = "question-box";
+
+      var qVisualHtml = "";
+      if (q.svg) {
+        qVisualHtml = '<div class="question-visual">' + q.svg + '</div>';
+      } else if (q.visual) {
+        qVisualHtml = '<div class="question-visual">' + q.visual + '</div>';
+      }
+
+      qBox.innerHTML =
+        '<div class="question-tag">' + q.tag + '</div>' +
+        qVisualHtml +
+        '<h3 class="question-text">' + q.prompt + '</h3>' +
+        '<p class="question-sub">' + q.sub + '</p>' +
+        '<button type="button" id="listenPromptBtn" class="btn-listen">🔊 ฟังเสียงภาษาอังกฤษ</button>';
+      shell.appendChild(qBox);
+
+      // Options Grid
+      var optGrid = document.createElement("div");
+      optGrid.className = "options-grid";
+
+      q.options.forEach(function (opt, idx) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        if (state.answered) {
+          btn.disabled = true;
+          if (idx === q.answer) {
+            btn.classList.add("correct");
+          } else if (idx === state.selectedOption) {
+            btn.classList.add("wrong");
           }
-
-          tryAgainBox.classList.remove('show');
-          tipEn.textContent = item.tipEn;
-          tipTh.textContent = item.tipTh;
-          learnBox.classList.add('show');
-
-          speakEnglish(`Great job! ${item.tipEn}`);
-        } else {
-          playWrongSound();
-          clickedBtn.classList.add('is-wrong');
-          clickedBtn.disabled = true;
-
-          visualBadge.classList.remove('anim-shake');
-          void visualBadge.offsetWidth;
-          visualBadge.classList.add('anim-shake');
-
-          hintText.textContent = item.hint;
-          tryAgainBox.classList.add('show');
         }
+
+        var inner = "";
+        if (opt.visual) {
+          inner += '<span class="option-visual" aria-hidden="true">' + opt.visual + '</span>';
+        }
+        inner += '<span>' + opt.label + '</span>';
+        btn.innerHTML = inner;
+
+        btn.addEventListener("click", function () {
+          if (state.answered) return;
+          state.answered = true;
+          state.selectedOption = idx;
+          if (idx === q.answer) {
+            state.quizScore += 1;
+            speakText("Good job!");
+          }
+          renderQuizMode(topic);
+        });
+
+        optGrid.appendChild(btn);
+      });
+      shell.appendChild(optGrid);
+
+      // Feedback area
+      if (state.answered) {
+        var isRight = state.selectedOption === q.answer;
+        var fb = document.createElement("div");
+        fb.className = "feedback-box " + (isRight ? "correct" : "wrong");
+
+        var isLast = state.quizIndex === questions.length - 1;
+        fb.innerHTML =
+          '<div>' +
+            '<p class="feedback-title">' + (isRight ? "✅ ถูกต้อง เก่งมาก!" : "💡 ลองดูเฉลยกันนะ") + '</p>' +
+            '<p class="feedback-detail">' + q.explain + '</p>' +
+          '</div>' +
+          '<button type="button" id="nextQuestionBtn" class="btn btn-primary">' +
+            (isLast ? "ดูผลคะแนน" : "ข้อถัดไป →") +
+          '</button>';
+
+        shell.appendChild(fb);
       }
 
-      function spawnConfetti() {
-        confettiLayer.innerHTML = '';
-        const colors = ['#0ea5e9', '#f97316', '#8b5cf6', '#10b981', '#fbbf24'];
-        for (let i = 0; i < 42; i++) {
-          const piece = document.createElement('div');
-          piece.className = 'confetti-piece';
-          piece.style.left = `${Math.random() * 100}%`;
-          piece.style.background = colors[i % colors.length];
-          piece.style.animationDelay = `${Math.random() * 0.6}s`;
-          piece.style.animationDuration = `${1.9 + Math.random() * 1.1}s`;
-          confettiLayer.appendChild(piece);
-        }
-        setTimeout(() => { confettiLayer.innerHTML = ''; }, 3400);
+      workspaceBodyEl.appendChild(shell);
+
+      var listenBtn = document.getElementById("listenPromptBtn");
+      if (listenBtn) {
+        listenBtn.addEventListener("click", function () {
+          speakText(q.speak || q.prompt);
+        });
       }
 
-      function showVictory() {
-        const world = state.currentWorld;
-        const prev = state.bestStarsByWorld[world.id] || 0;
-        if (state.stageStars > prev) {
-          state.bestStarsByWorld[world.id] = state.stageStars;
-          saveStars();
-        }
-        renderHome();
-
-        victoryMedal.textContent = world.badgeIcon;
-        victoryBadgeName.textContent = world.badgeName;
-        victoryStars.textContent = '⭐'.repeat(state.stageStars);
-        victorySummary.textContent =
-          `หนูฝึกภาษาอังกฤษในด่าน "${world.title}" ครบทั้ง ${world.items.length} ข้อแล้ว! เก่งมากๆ เลยจ้า`;
-
-        switchScreen(victoryScreen);
-        playFanfare();
-        spawnConfetti();
-        speakEnglish(`Awesome! You earned the ${world.badgeName}!`);
+      var nextBtn = document.getElementById("nextQuestionBtn");
+      if (nextBtn) {
+        nextBtn.addEventListener("click", function () {
+          if (state.quizIndex < questions.length - 1) {
+            state.quizIndex += 1;
+            state.answered = false;
+            state.selectedOption = -1;
+          } else {
+            state.quizFinished = true;
+          }
+          renderQuizMode(topic);
+        });
       }
+    }
 
-      // =========================================================
-      // 6. Event Listeners
-      // =========================================================
-      logoBtn.addEventListener('click', () => {
-        renderHome();
-        switchScreen(homeScreen);
-      });
+    function renderAll() {
+      var topic = TOPICS[state.topicIndex];
+      renderTopicNav();
+      renderHeader();
+      if (state.mode === "learn") {
+        renderLearnMode(topic);
+      } else {
+        renderQuizMode(topic);
+      }
+    }
 
-      backBtn.addEventListener('click', () => {
-        renderHome();
-        switchScreen(homeScreen);
-      });
-
-      speakBtn.addEventListener('click', () => {
-        if (!state.currentWorld) return;
-        speakEnglish(state.currentWorld.items[state.itemIndex].speakPrompt);
-      });
-
-      speakTipBtn.addEventListener('click', () => {
-        if (!state.currentWorld) return;
-        speakEnglish(state.currentWorld.items[state.itemIndex].tipEn);
-      });
-
-      nextBtn.addEventListener('click', () => {
-        stopSpeech();
-        const world = state.currentWorld;
-        if (state.itemIndex < world.items.length - 1) {
-          state.itemIndex += 1;
-          renderRound();
-        } else {
-          showVictory();
-        }
-      });
-
-      replayBtn.addEventListener('click', () => {
-        if (state.currentWorld) startWorld(state.currentWorld.id);
-      });
-
-      goHomeVictoryBtn.addEventListener('click', () => {
-        renderHome();
-        switchScreen(homeScreen);
-      });
-
-      soundBtn.addEventListener('click', () => {
-        state.soundEnabled = !state.soundEnabled;
-        soundBtn.setAttribute('aria-pressed', String(state.soundEnabled));
-        soundIcon.textContent = state.soundEnabled ? '🔊' : '🔇';
-        soundLabel.textContent = state.soundEnabled ? 'เสียงเปิด' : 'เสียงปิด';
-        if (!state.soundEnabled) {
-          stopSpeech();
-        } else {
-          initAudio();
-        }
-      });
-
-      renderHome();
-    })();
+    renderAll();
   </script>
 </body>
 </html>
