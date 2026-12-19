@@ -1590,6 +1590,66 @@
       }
 
       /* -----------------------------
+         6.5 Sound Effects (Web Audio API)
+         ----------------------------- */
+      let audioCtx = null;
+
+      function ensureAudioContext() {
+        try {
+          if (!audioCtx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            audioCtx = new AudioCtx();
+          }
+          if (audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+          return audioCtx;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function playTone(ctxAudio, freq, startTime, duration, volume, type = "sine") {
+        const osc = ctxAudio.createOscillator();
+        const gain = ctxAudio.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, startTime);
+
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+        osc.connect(gain);
+        gain.connect(ctxAudio.destination);
+        osc.start(startTime);
+        osc.stop(startTime + duration + 0.02);
+      }
+
+      function playSnapSound() {
+        const ctxAudio = ensureAudioContext();
+        if (!ctxAudio) return;
+        try {
+          const now = ctxAudio.currentTime;
+          // Cheerful two-note ascending pop-ding when a piece locks in place
+          playTone(ctxAudio, 523.25, now, 0.11, 0.18, "triangle");
+          playTone(ctxAudio, 783.99, now + 0.055, 0.20, 0.20, "sine");
+        } catch (_) {}
+      }
+
+      function playVictorySound() {
+        const ctxAudio = ensureAudioContext();
+        if (!ctxAudio) return;
+        try {
+          const now = ctxAudio.currentTime;
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, i) => {
+            playTone(ctxAudio, freq, now + i * 0.09, 0.30, 0.18, "sine");
+          });
+        } catch (_) {}
+      }
+
+      /* -----------------------------
          7. Pointer Drag & Drop
          ----------------------------- */
       function getCanvasPoint(event) {
@@ -1628,6 +1688,7 @@
         const hit = hitTestPiece(pt.x, pt.y);
         if (!hit) return;
 
+        ensureAudioContext();
         startTimerIfNeeded();
         state.activePointerId = e.pointerId;
         state.draggingPiece = hit;
@@ -1680,7 +1741,10 @@
           updateStatusUI();
 
           if (state.lockedCount === state.totalPieces) {
+            playVictorySound();
             handleVictory();
+          } else {
+            playSnapSound();
           }
         }
         render();
