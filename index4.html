@@ -3,36 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ตะลุยวิทย์ เตรียมสอบเข้า ป.1 — ฝึกคิด ฟังเสียง สนุกจำ</title>
+  <title>สวนสนุกพืชจิ๋ว ป.1 — เกมรู้จักส่วนประกอบของพืช</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-top: #e0f2fe;
-      --bg-bottom: #fff7ed;
+      --bg-top: #dcfce7;
+      --bg-bottom: #fefce8;
       --surface: #ffffff;
       --surface-soft: #f8fafc;
       --ink: #1e293b;
       --muted: #475569;
-      --border: #e2e8f0;
+      --border: #d1fae5;
 
-      --sky: #0ea5e9;
-      --sky-dark: #0284c7;
-      --sun: #f59e0b;
-      --sun-dark: #d97706;
       --leaf: #10b981;
       --leaf-dark: #059669;
-      --berry: #8b5cf6;
-      --berry-dark: #6d28d9;
-      --coral: #f97316;
-      --coral-dark: #ea580c;
-      --pink: #ec4899;
+      --sun: #f59e0b;
+      --sun-dark: #d97706;
+      --sky: #0ea5e9;
+      --sky-dark: #0284c7;
+      --berry: #ec4899;
+      --berry-dark: #db2777;
+      --earth: #92400e;
 
       --radius-lg: 24px;
       --radius-md: 18px;
-      --radius-sm: 12px;
-      --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --shadow-card: 0 10px 28px rgba(15, 23, 42, 0.08);
       --shadow-soft: 0 4px 12px rgba(15, 23, 42, 0.05);
 
       --font-display: "Mali", "Prompt", "Leelawadee UI", "Thonburi", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -55,8 +52,7 @@
       line-height: 1.5;
     }
 
-    /* Soft floating elements in background */
-    .bg-clouds {
+    .bg-decor {
       position: fixed;
       inset: 0;
       pointer-events: none;
@@ -65,24 +61,23 @@
     }
     .cloud {
       position: absolute;
-      background: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.78);
       border-radius: 999px;
       filter: blur(1px);
     }
-    .cloud-1 { width: 180px; height: 50px; top: 8%; left: -40px; animation: drift 32s linear infinite; }
-    .cloud-2 { width: 240px; height: 64px; top: 18%; right: -50px; animation: drift 38s linear infinite reverse; }
-    .cloud-3 { width: 140px; height: 44px; top: 45%; left: 75%; animation: drift 28s linear infinite; }
+    .cloud-1 { width: 170px; height: 48px; top: 7%; left: -30px; animation: drift 30s linear infinite; }
+    .cloud-2 { width: 220px; height: 60px; top: 16%; right: -40px; animation: drift 36s linear infinite reverse; }
 
     @keyframes drift {
       0% { transform: translateX(0); }
-      50% { transform: translateX(45px); }
+      50% { transform: translateX(40px); }
       100% { transform: translateX(0); }
     }
 
     .app-shell {
       position: relative;
       z-index: 1;
-      max-width: 980px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 16px 16px 48px;
       min-height: 100vh;
@@ -90,19 +85,19 @@
       flex-direction: column;
     }
 
-    /* Header Panel */
+    /* Header */
     .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
       border: 3px solid #ffffff;
       border-radius: 22px;
-      padding: 12px 20px;
+      padding: 10px 18px;
       box-shadow: var(--shadow-card);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .brand {
@@ -119,27 +114,27 @@
     }
 
     .brand-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #fde047, #f59e0b);
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #34d399, #059669);
       display: grid;
       place-items: center;
-      font-size: 28px;
-      box-shadow: 0 4px 0 #d97706;
+      font-size: 26px;
+      box-shadow: 0 4px 0 #047857;
       flex-shrink: 0;
     }
 
     .brand-title {
       font-family: var(--font-display);
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
       color: var(--ink);
       line-height: 1.2;
     }
 
     .brand-sub {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
       font-weight: 600;
     }
@@ -161,9 +156,8 @@
       font-family: var(--font-display);
       font-weight: 700;
       font-size: 1.05rem;
-      padding: 8px 16px;
+      padding: 6px 14px;
       border-radius: 999px;
-      box-shadow: var(--shadow-soft);
     }
 
     .icon-btn {
@@ -174,7 +168,7 @@
       min-height: 42px;
       padding: 8px 14px;
       border-radius: 14px;
-      border: 2px solid var(--border);
+      border: 2px solid #e2e8f0;
       background: var(--surface);
       color: var(--ink);
       font-family: var(--font-body);
@@ -186,24 +180,32 @@
     }
 
     .icon-btn:hover {
-      background: #f0f9ff;
-      border-color: var(--sky);
+      background: #ecfdf5;
+      border-color: var(--leaf);
     }
 
     .icon-btn:active {
       transform: translateY(2px);
     }
 
-    .icon-btn[aria-pressed="false"] {
-      opacity: 0.65;
-      text-decoration: line-through;
+    .icon-btn:focus-visible,
+    .world-card:focus-visible,
+    .btn-3d:focus-visible,
+    .speak-btn:focus-visible,
+    .btn-next:focus-visible {
+      outline: 3px solid var(--leaf);
+      outline-offset: 2px;
     }
 
-    /* Screen manager */
+    .icon-btn[aria-pressed="false"] {
+      opacity: 0.65;
+    }
+
+    /* Screens */
     .screen {
       display: none;
       flex: 1;
-      animation: fadeSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: fadeSlideIn 0.3s ease;
     }
 
     .screen.active {
@@ -212,46 +214,45 @@
     }
 
     @keyframes fadeSlideIn {
-      from { opacity: 0; transform: translateY(12px); }
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Home Screen Design */
+    /* Home Screen */
     .hero-card {
       background: var(--surface);
       border-radius: var(--radius-lg);
-      padding: 28px;
+      padding: 24px;
       box-shadow: var(--shadow-card);
       border: 4px solid #ffffff;
       display: flex;
       align-items: center;
-      gap: 24px;
-      margin-bottom: 28px;
+      gap: 20px;
+      margin-bottom: 24px;
     }
 
     .mascot-bubble {
-      width: 100px;
-      height: 100px;
-      border-radius: 28px;
-      background: linear-gradient(135deg, #bae6fd, #e0f2fe);
-      border: 3px solid #7dd3fc;
+      width: 96px;
+      height: 96px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #bbf7d0, #dcfce7);
+      border: 3px solid #6ee7b7;
       display: grid;
       place-items: center;
-      font-size: 58px;
+      font-size: 56px;
       flex-shrink: 0;
       animation: floatBob 2.8s ease-in-out infinite;
-      box-shadow: var(--shadow-soft);
     }
 
     @keyframes floatBob {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-8px) rotate(3deg); }
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
     }
 
     .hero-text h1 {
-      margin: 0 0 8px;
+      margin: 0 0 6px;
       font-family: var(--font-display);
-      font-size: clamp(1.45rem, 3.5vw, 2.1rem);
+      font-size: clamp(1.4rem, 3.3vw, 2rem);
       color: var(--ink);
       line-height: 1.3;
     }
@@ -259,120 +260,106 @@
     .hero-text p {
       margin: 0;
       color: var(--muted);
-      font-size: 1.05rem;
-      line-height: 1.45;
+      font-size: 1rem;
     }
 
     .section-label {
       font-family: var(--font-display);
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 700;
       color: var(--ink);
-      margin: 0 0 16px 6px;
+      margin: 0 0 14px 4px;
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .challenge-badge {
-      font-size: 0.75rem;
-      background: var(--coral);
-      color: white;
-      padding: 3px 8px;
-      border-radius: 6px;
+    .level-badge {
+      font-size: 0.78rem;
+      background: var(--leaf);
+      color: #ffffff;
+      padding: 3px 10px;
+      border-radius: 999px;
       font-family: var(--font-body);
       font-weight: 700;
     }
 
     .world-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
     }
 
     .world-card {
-      position: relative;
       display: flex;
       flex-direction: column;
       text-align: left;
       background: var(--surface);
       border: 3px solid transparent;
       border-radius: var(--radius-lg);
-      padding: 22px;
+      padding: 20px;
       cursor: pointer;
       box-shadow: var(--shadow-card);
-      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
       font-family: inherit;
       color: inherit;
     }
 
     .world-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12);
+      transform: translateY(-5px);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
     }
 
-    .world-card:active {
-      transform: translateY(-1px);
-    }
+    .world-card.theme-tap { border-color: #a7f3d0; }
+    .world-card.theme-tap:hover { border-color: var(--leaf); }
 
-    /* World-specific borders */
-    .world-card.theme-nature { border-color: #a7f3d0; }
-    .world-card.theme-nature:hover { border-color: var(--leaf); }
+    .world-card.theme-job { border-color: #bae6fd; }
+    .world-card.theme-job:hover { border-color: var(--sky); }
 
-    .world-card.theme-water { border-color: #bae6fd; }
-    .world-card.theme-water:hover { border-color: var(--sky); }
-
-    .world-card.theme-sky { border-color: #fbcfe8; }
-    .world-card.theme-sky:hover { border-color: var(--pink); }
-
-    .world-card.theme-motion { border-color: #fde047; }
-    .world-card.theme-motion:hover { border-color: var(--sun); }
+    .world-card.theme-eat { border-color: #fde68a; }
+    .world-card.theme-eat:hover { border-color: var(--sun); }
 
     .world-banner {
-      height: 120px;
-      border-radius: 18px;
+      height: 112px;
+      border-radius: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 14px;
-      font-size: 48px;
-      margin-bottom: 16px;
-      position: relative;
-      overflow: hidden;
+      font-size: 46px;
+      margin-bottom: 14px;
     }
 
-    .theme-nature .world-banner { background: linear-gradient(135deg, #d1fae5, #34d399); }
-    .theme-water .world-banner { background: linear-gradient(135deg, #e0f2fe, #38bdf8); }
-    .theme-sky .world-banner { background: linear-gradient(135deg, #fae8ff, #f472b6); }
-    .theme-motion .world-banner { background: linear-gradient(135deg, #fef9c3, #fbbf24); }
+    .theme-tap .world-banner { background: linear-gradient(135deg, #d1fae5, #34d399); }
+    .theme-job .world-banner { background: linear-gradient(135deg, #e0f2fe, #38bdf8); }
+    .theme-eat .world-banner { background: linear-gradient(135deg, #fef3c7, #fbbf24); }
 
     .world-tag {
       display: inline-block;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      padding: 4px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       width: fit-content;
     }
 
-    .theme-nature .world-tag { background: #ecfdf5; color: #047857; }
-    .theme-water .world-tag { background: #f0f9ff; color: #0369a1; }
-    .theme-sky .world-tag { background: #fdf2f8; color: #be185d; }
-    .theme-motion .world-tag { background: #fefdf0; color: #a16207; }
+    .theme-tap .world-tag { background: #ecfdf5; color: #047857; }
+    .theme-job .world-tag { background: #f0f9ff; color: #0369a1; }
+    .theme-eat .world-tag { background: #fffbeb; color: #b45309; }
 
     .world-card h2 {
       margin: 0 0 6px;
       font-family: var(--font-display);
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       color: var(--ink);
     }
 
     .world-card p {
-      margin: 0 0 18px;
-      font-size: 0.94rem;
+      margin: 0 0 16px;
+      font-size: 0.93rem;
       color: var(--muted);
-      line-height: 1.45;
       flex: 1;
     }
 
@@ -381,53 +368,49 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-top: 14px;
-      border-top: 2px dashed var(--border);
+      padding-top: 12px;
+      border-top: 2px dashed #e2e8f0;
     }
 
     .world-progress {
       font-size: 0.9rem;
       font-weight: 700;
-      color: #78350f;
-      display: flex;
-      align-items: center;
-      gap: 5px;
+      color: #92400e;
     }
 
     .play-chip {
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: 0.94rem;
-      padding: 6px 16px;
+      font-size: 0.92rem;
+      padding: 6px 15px;
       border-radius: 999px;
       color: #ffffff;
     }
 
-    .theme-nature .play-chip { background: var(--leaf); box-shadow: 0 3px 0 var(--leaf-dark); }
-    .theme-water .play-chip { background: var(--sky); box-shadow: 0 3px 0 var(--sky-dark); }
-    .theme-sky .play-chip { background: var(--pink); box-shadow: 0 3px 0 #db2777; }
-    .theme-motion .play-chip { background: var(--sun); box-shadow: 0 3px 0 var(--sun-dark); }
+    .theme-tap .play-chip { background: var(--leaf); box-shadow: 0 3px 0 var(--leaf-dark); }
+    .theme-job .play-chip { background: var(--sky); box-shadow: 0 3px 0 var(--sky-dark); }
+    .theme-eat .play-chip { background: var(--sun); box-shadow: 0 3px 0 var(--sun-dark); }
 
-    /* Game Screen Panel */
+    /* Game Screen */
     .game-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
     .progress-track {
       flex: 1;
-      min-width: 200px;
+      min-width: 180px;
       display: flex;
       align-items: center;
       gap: 10px;
       background: var(--surface);
       padding: 8px 16px;
       border-radius: 999px;
-      border: 2px solid var(--border);
+      border: 2px solid #e2e8f0;
       box-shadow: var(--shadow-soft);
     }
 
@@ -439,7 +422,7 @@
     }
 
     .dot {
-      height: 14px;
+      height: 13px;
       flex: 1;
       border-radius: 999px;
       background: #e2e8f0;
@@ -447,7 +430,7 @@
     }
 
     .dot.done { background: #fbbf24; }
-    .dot.current { background: var(--sky); transform: scaleY(1.2); }
+    .dot.current { background: var(--leaf); transform: scaleY(1.2); }
 
     .progress-text {
       font-family: var(--font-display);
@@ -460,19 +443,19 @@
     .stage-card {
       background: var(--surface);
       border-radius: var(--radius-lg);
-      padding: 24px;
+      padding: 22px;
       box-shadow: var(--shadow-card);
       border: 4px solid #ffffff;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
     }
 
     .question-row {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
 
     .question-info {
@@ -481,18 +464,18 @@
 
     .question-badge {
       display: inline-block;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      color: var(--coral);
-      margin-bottom: 6px;
+      color: var(--leaf-dark);
+      margin-bottom: 4px;
     }
 
     .question-title {
       margin: 0;
       font-family: var(--font-display);
-      font-size: clamp(1.25rem, 3vw, 1.6rem);
+      font-size: clamp(1.22rem, 3vw, 1.6rem);
       color: var(--ink);
-      line-height: 1.4;
+      line-height: 1.38;
     }
 
     .speak-btn {
@@ -502,216 +485,159 @@
       border: none;
       background: #fffbeb;
       color: #b45309;
-      font-size: 1.6rem;
+      font-size: 1.55rem;
       cursor: pointer;
       box-shadow: 0 4px 0 #f59e0b;
       flex-shrink: 0;
       display: grid;
       place-items: center;
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      transition: transform 0.1s ease;
     }
 
     .speak-btn:hover { background: #fde68a; }
     .speak-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #f59e0b; }
 
-    /* Interactive Visual Arena */
-    .arena {
+    /* Interactive SVG Plant Stage */
+    .plant-arena {
       position: relative;
       border-radius: 20px;
-      min-height: 240px;
+      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 64%, #b45309 64%, #78350f 100%);
+      padding: 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      padding: 24px;
-      transition: all 0.5s ease;
-      box-shadow: inset 0 4px 12px rgba(0,0,0,0.06);
+      min-height: 310px;
+      box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.06);
     }
 
-    /* Arena Skins */
-    .arena-nature {
-      background: linear-gradient(180deg, #bae6fd 0%, #bae6fd 45%, #a7f3d0 45%, #34d399 100%);
-    }
-    .arena-water {
-      background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 38%, #38bdf8 38%, #0284c7 100%);
-    }
-    .arena-sky {
-      background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 70%, #fef08a 100%);
-    }
-    .arena-motion {
-      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 60%, #e2e8f0 100%);
-    }
-
-    /* Water laboratory wave effect */
-    .water-line {
+    .tap-instruction {
       position: absolute;
-      left: 0;
-      right: 0;
-      top: 38%;
-      height: 12px;
-      background: repeating-radial-gradient(circle at 18px 12px, rgba(255,255,255,0.4) 0 10px, transparent 11px 36px);
-      opacity: 0.8;
-      pointer-events: none;
-    }
-
-    /* Motion Playground lines */
-    .grid-floor {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 40%;
-      background: repeating-linear-gradient(90deg, #cbd5e1 0px, #cbd5e1 2px, transparent 2px, transparent 40px),
-                  repeating-linear-gradient(0deg, #cbd5e1 0px, #cbd5e1 2px, transparent 2px, transparent 40px);
-      opacity: 0.3;
-      pointer-events: none;
-    }
-
-    /* Showcase items styling */
-    .item-showcase {
-      position: relative;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--leaf-dark);
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-soft);
       z-index: 2;
-      display: flex;
+    }
+
+    .plant-svg {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      max-height: 290px;
+      user-select: none;
+      overflow: visible;
+    }
+
+    .plant-part {
+      transition: transform 0.2s ease, filter 0.2s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .plant-arena.interactive-mode .plant-part {
+      cursor: pointer;
+    }
+
+    .plant-arena.interactive-mode .plant-part:hover {
+      filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.95));
+      transform: scale(1.06);
+    }
+
+    .plant-part.is-highlighted {
+      filter: drop-shadow(0 0 14px #facc15) drop-shadow(0 0 6px #ffffff);
+      animation: partPop 0.65s ease;
+    }
+
+    .plant-part.is-wrong-shake {
+      animation: partShake 0.45s ease;
+    }
+
+    @keyframes partPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.14); }
+      75% { transform: scale(0.96); }
+      100% { transform: scale(1.05); }
+    }
+
+    @keyframes partShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      75% { transform: translateX(7px); }
+    }
+
+    .part-label-pill {
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .part-label-pill.visible {
+      opacity: 1;
+    }
+
+    /* Food Showcase Arena (Stage 3) */
+    .food-arena {
+      border-radius: 20px;
+      background: linear-gradient(180deg, #fef9c3 0%, #ffedd5 100%);
+      min-height: 220px;
+      padding: 24px;
+      display: none;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
-      transition: all 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+      justify-content: center;
+      gap: 12px;
+      box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.05);
     }
 
-    .item-wrapper {
-      position: relative;
-      width: 120px;
-      height: 120px;
-      border-radius: 32px;
-      background: rgba(255, 255, 255, 0.95);
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
-      border: 3px solid #ffffff;
+    .food-arena.show {
+      display: flex;
+    }
+
+    .food-circle {
+      width: 124px;
+      height: 124px;
+      border-radius: 34px;
+      background: #ffffff;
+      border: 4px solid #fde68a;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
       display: grid;
       place-items: center;
-      font-size: 68px;
-      user-select: none;
+      font-size: 72px;
+      transition: transform 0.3s ease;
     }
 
-    .item-shadow-effect {
-      position: absolute;
-      bottom: -6px;
-      width: 80px;
-      height: 10px;
-      background: rgba(0, 0, 0, 0.12);
-      border-radius: 50%;
-      filter: blur(2px);
-      transition: all 0.5s ease;
+    .food-circle.anim-jump {
+      animation: partPop 0.6s ease;
     }
 
-    .item-name-badge {
-      background: rgba(255, 255, 255, 0.98);
+    .food-circle.anim-shake {
+      animation: partShake 0.45s ease;
+    }
+
+    .food-name-pill {
+      background: #ffffff;
       color: var(--ink);
       font-family: var(--font-display);
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       font-weight: 700;
       padding: 6px 24px;
       border-radius: 999px;
       box-shadow: var(--shadow-soft);
-      border: 1px solid var(--border);
     }
 
-    /* Custom Item Actions & States */
-    .item-showcase.float-up {
-      transform: translateY(-42px);
-      animation: gentleFloat 2.4s ease-in-out infinite;
-    }
-    .item-showcase.float-up .item-shadow-effect {
-      transform: scale(0.6);
-      background: rgba(0, 0, 0, 0.06);
-    }
-
-    .item-showcase.sink-down {
-      transform: translateY(48px);
-    }
-    .item-showcase.sink-down .item-shadow-effect {
-      transform: scale(1.1);
-      background: rgba(0, 0, 0, 0.22);
-    }
-
-    .item-showcase.action-jump {
-      animation: playJump 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-
-    .item-showcase.action-shake {
-      animation: playShake 0.5s ease;
-    }
-
-    @keyframes gentleFloat {
-      0%, 100% { transform: translateY(-42px) rotate(-1deg); }
-      50% { transform: translateY(-34px) rotate(1deg); }
-    }
-
-    @keyframes playJump {
-      0% { transform: translateY(0) scaleY(1); }
-      30% { transform: translateY(-40px) scaleY(1.08); }
-      60% { transform: translateY(5px) scaleY(0.95); }
-      100% { transform: translateY(0) scaleY(1); }
-    }
-
-    @keyframes playShake {
-      0%, 100% { transform: translateX(0); }
-      20%, 60% { transform: translateX(-12px) rotate(-4deg); }
-      40%, 80% { transform: translateX(12px) rotate(4deg); }
-    }
-
-    /* Bubbles generator for water experiments */
-    .bubble-container {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-    }
-    .bubble {
-      position: absolute;
-      bottom: -20px;
-      background: rgba(255, 255, 255, 0.6);
-      border-radius: 50%;
-      animation: floatBubble 1.6s ease-out forwards;
-    }
-    @keyframes floatBubble {
-      0% { transform: translateY(0) scale(0.5); opacity: 0.8; }
-      100% { transform: translateY(-130px) scale(1.3); opacity: 0; }
-    }
-
-    /* Shadow effect for Sky Observer stage */
-    .shadow-ray {
-      position: absolute;
-      background: rgba(0, 0, 0, 0.18);
-      border-radius: 999px;
-      transform-origin: left center;
-      transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    /* Push/Pull animation for forces stage */
-    .force-arrow {
-      position: absolute;
-      font-size: 2.2rem;
-      color: var(--coral);
-      font-weight: 700;
-      opacity: 0;
-      transform: scale(0.5);
-      transition: all 0.4s ease;
-      z-index: 3;
-      pointer-events: none;
-    }
-    .force-arrow.active {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    /* Choices Area */
+    /* Choices Grid */
     .choices-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
     }
 
     .btn-3d {
@@ -719,9 +645,9 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      padding: 18px 16px;
-      border-radius: 20px;
+      gap: 8px;
+      padding: 16px 12px;
+      border-radius: 18px;
       border: 3px solid transparent;
       font-family: var(--font-display);
       font-size: 1.15rem;
@@ -730,18 +656,16 @@
       transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.2s ease;
       color: var(--ink);
       background: #f8fafc;
-      box-shadow: 0 6px 0 #cbd5e1;
+      box-shadow: 0 5px 0 #cbd5e1;
       border-color: #e2e8f0;
     }
 
     .btn-3d:hover:not(:disabled) {
       transform: translateY(-2px);
-      box-shadow: 0 8px 0 #cbd5e1;
     }
 
     .btn-3d:active:not(:disabled) {
-      transform: translateY(4px);
-      box-shadow: 0 2px 0 #cbd5e1;
+      transform: translateY(3px);
     }
 
     .btn-3d:disabled {
@@ -749,26 +673,20 @@
     }
 
     .btn-3d .choice-emoji {
-      font-size: 2.4rem;
+      font-size: 2.2rem;
       line-height: 1;
-      transition: transform 0.2s ease;
     }
 
-    .btn-3d:hover .choice-emoji {
-      transform: scale(1.1);
-    }
-
-    /* Custom Theme Button Styles */
-    .btn-choice-green { background: #ecfdf5; border-color: #a7f3d0; box-shadow: 0 6px 0 #10b981; color: #065f46; }
-    .btn-choice-blue { background: #f0f9ff; border-color: #bae6fd; box-shadow: 0 6px 0 #0ea5e9; color: #075985; }
-    .btn-choice-purple { background: #f5f3ff; border-color: #ddd6fe; box-shadow: 0 6px 0 #8b5cf6; color: #4c1d95; }
-    .btn-choice-amber { background: #fffbeb; border-color: #fcd34d; box-shadow: 0 6px 0 #f59e0b; color: #92400e; }
-    .btn-choice-indigo { background: #eef2ff; border-color: #c7d2fe; box-shadow: 0 6px 0 #4f46e5; color: #1e1b4b; }
+    .btn-choice-green { background: #ecfdf5; border-color: #a7f3d0; box-shadow: 0 5px 0 #10b981; color: #065f46; }
+    .btn-choice-amber { background: #fffbeb; border-color: #fde68a; box-shadow: 0 5px 0 #f59e0b; color: #92400e; }
+    .btn-choice-pink { background: #fdf2f8; border-color: #fbcfe8; box-shadow: 0 5px 0 #ec4899; color: #9d174d; }
+    .btn-choice-blue { background: #f0f9ff; border-color: #bae6fd; box-shadow: 0 5px 0 #0ea5e9; color: #075985; }
+    .btn-choice-brown { background: #fef3c7; border-color: #fcd34d; box-shadow: 0 5px 0 #b45309; color: #78350f; }
 
     .btn-3d.is-correct {
       background: #dcfce7 !important;
       border-color: #22c55e !important;
-      box-shadow: 0 6px 0 #16a34a !important;
+      box-shadow: 0 5px 0 #16a34a !important;
       color: #14532d !important;
       opacity: 1 !important;
     }
@@ -776,17 +694,17 @@
     .btn-3d.is-wrong {
       background: #fee2e2 !important;
       border-color: #fca5a5 !important;
-      box-shadow: 0 6px 0 #ef4444 !important;
+      box-shadow: 0 5px 0 #ef4444 !important;
       color: #7f1d1d !important;
-      opacity: 0.65;
+      opacity: 0.6;
     }
 
-    /* Hint & Success feedback box */
+    /* Feedback Boxes */
     .feedback-box {
-      border-radius: 20px;
-      padding: 18px 20px;
+      border-radius: 18px;
+      padding: 16px 18px;
       display: none;
-      animation: fadeSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: fadeSlideIn 0.25s ease;
     }
 
     .feedback-box.show {
@@ -809,13 +727,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 10px;
     }
 
     .feedback-title {
       font-family: var(--font-display);
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -825,71 +743,65 @@
     .fact-container {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
+      gap: 10px;
       background: #ffffff;
       border: 2px solid #a7f3d0;
-      border-radius: 16px;
-      padding: 14px 18px;
-      font-size: 1.05rem;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 1.02rem;
       color: var(--ink);
-      margin-bottom: 16px;
-      line-height: 1.5;
-    }
-
-    .fact-icon {
-      font-size: 1.8rem;
-      flex-shrink: 0;
+      margin-bottom: 14px;
     }
 
     .btn-next {
       width: 100%;
-      padding: 16px 24px;
-      border-radius: 18px;
+      padding: 15px 22px;
+      border-radius: 16px;
       border: none;
       background: linear-gradient(135deg, #10b981, #059669);
       color: #ffffff;
       font-family: var(--font-display);
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 6px 0 #047857;
-      transition: all 0.1s ease;
+      box-shadow: 0 5px 0 #047857;
+      transition: transform 0.1s ease;
     }
 
     .btn-next:hover { filter: brightness(1.04); }
-    .btn-next:active { transform: translateY(3px); box-shadow: 0 3px 0 #047857; }
+    .btn-next:active { transform: translateY(3px); box-shadow: 0 2px 0 #047857; }
 
-    /* Victory Celebration Page */
+    /* Victory Screen */
     .victory-card {
       background: var(--surface);
       border-radius: var(--radius-lg);
-      padding: 36px 24px;
+      padding: 34px 24px;
       text-align: center;
       box-shadow: var(--shadow-card);
       border: 4px solid #fde68a;
-      max-width: 620px;
-      margin: 16px auto 0;
+      max-width: 600px;
+      margin: 14px auto 0;
       width: 100%;
     }
 
     .badge-medal {
-      width: 130px;
-      height: 130px;
+      width: 124px;
+      height: 124px;
       border-radius: 50%;
       background: linear-gradient(135deg, #fef08a, #f59e0b);
       border: 6px solid #ffffff;
-      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.35);
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.35);
       display: grid;
       place-items: center;
-      font-size: 68px;
-      margin: 0 auto 20px;
+      font-size: 64px;
+      margin: 0 auto 18px;
       animation: floatBob 2.5s ease-in-out infinite;
     }
 
     .victory-card h2 {
       margin: 0 0 8px;
       font-family: var(--font-display);
-      font-size: 2rem;
+      font-size: 1.85rem;
       color: var(--ink);
     }
 
@@ -899,50 +811,46 @@
       color: #92400e;
       font-family: var(--font-display);
       font-weight: 700;
-      padding: 6px 20px;
+      padding: 6px 18px;
       border-radius: 999px;
-      margin-bottom: 18px;
-      font-size: 1.1rem;
-      border: 1px solid #fcd34d;
+      margin-bottom: 16px;
+      font-size: 1.05rem;
     }
 
     .victory-stars {
-      font-size: 2.3rem;
-      letter-spacing: 6px;
-      margin-bottom: 18px;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.06);
+      font-size: 2.2rem;
+      letter-spacing: 5px;
+      margin-bottom: 16px;
     }
 
     .victory-summary {
       color: var(--muted);
-      margin: 0 0 28px;
-      font-size: 1.05rem;
-      line-height: 1.5;
+      margin: 0 0 26px;
+      font-size: 1.02rem;
     }
 
     .victory-actions {
       display: flex;
-      gap: 14px;
+      gap: 12px;
       justify-content: center;
       flex-wrap: wrap;
     }
 
     .btn-primary-action,
     .btn-secondary-action {
-      padding: 14px 24px;
-      border-radius: 18px;
+      padding: 13px 22px;
+      border-radius: 16px;
       font-family: var(--font-display);
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 700;
       cursor: pointer;
       border: none;
-      transition: all 0.1s ease;
     }
 
     .btn-primary-action {
-      background: var(--sky);
+      background: var(--leaf);
       color: #ffffff;
-      box-shadow: 0 5px 0 var(--sky-dark);
+      box-shadow: 0 5px 0 var(--leaf-dark);
     }
 
     .btn-secondary-action {
@@ -956,7 +864,7 @@
       transform: translateY(3px);
     }
 
-    /* Confetti falling layer */
+    /* Confetti */
     .confetti-layer {
       position: fixed;
       inset: 0;
@@ -971,12 +879,12 @@
       width: 12px;
       height: 12px;
       border-radius: 3px;
-      animation: confettiFall 2.5s ease-in forwards;
+      animation: confettiFall 2.4s ease-in forwards;
     }
 
     @keyframes confettiFall {
       0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+      100% { transform: translateY(105vh) rotate(680deg); opacity: 0; }
     }
 
     @media (max-width: 640px) {
@@ -984,70 +892,60 @@
         flex-direction: column;
         text-align: center;
         padding: 20px 16px;
-        gap: 16px;
-      }
-      .top-bar {
-        padding: 10px 14px;
       }
       .brand-sub {
         display: none;
       }
-      .item-wrapper {
-        width: 100px;
-        height: 100px;
-        font-size: 58px;
-      }
       .choices-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 1fr;
       }
     }
   </style>
 </head>
 <body>
-  <div class="bg-clouds" aria-hidden="true">
+  <div class="bg-decor" aria-hidden="true">
     <div class="cloud cloud-1"></div>
     <div class="cloud cloud-2"></div>
-    <div class="cloud cloud-3"></div>
   </div>
 
   <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
 
   <div class="app-shell">
-    <!-- Header panel -->
+    <!-- Top Header -->
     <header class="top-bar">
-      <button class="brand" id="logoBtn" type="button" aria-label="ไปหน้าแรก">
-        <div class="brand-icon" aria-hidden="true">🔬</div>
+      <button class="brand" id="logoBtn" type="button" aria-label="กลับหน้าแรก">
+        <div class="brand-icon" aria-hidden="true">🌱</div>
         <div>
-          <div class="brand-title">ตะลุยวิทย์ เตรียมสอบเข้า ป.1</div>
-          <div class="brand-sub">ฝึกฟังโจทย์ คิดไว แนวข้อสอบสาธิต</div>
+          <div class="brand-title">สวนสนุกพืชจิ๋ว ป.1</div>
+          <div class="brand-sub">เรียนรู้ส่วนประกอบของพืช 5 ส่วน</div>
         </div>
       </button>
 
       <div class="top-actions">
-        <div class="star-pill" title="คะแนนดาวสะสมจากทุกด่าน">
+        <div class="star-pill" title="ดาวสะสมทั้งหมด">
           <span aria-hidden="true">⭐</span>
           <span id="totalStarsText">0</span>
         </div>
-        <button class="icon-btn" id="soundBtn" type="button" aria-pressed="true" title="เปิด/ปิดเสียงและเสียงอ่านภาษาไทย">
+        <button class="icon-btn" id="soundBtn" type="button" aria-pressed="true" title="เปิดหรือปิดเสียง">
           <span id="soundIcon" aria-hidden="true">🔊</span>
           <span id="soundLabel">เสียงเปิด</span>
         </button>
       </div>
     </header>
 
-    <!-- Screen 1: Home/Menu Selection -->
+    <!-- Screen 1: Home -->
     <main id="homeScreen" class="screen active">
       <section class="hero-card">
-        <div class="mascot-bubble" aria-hidden="true">🦉</div>
+        <div class="mascot-bubble" aria-hidden="true">🌻</div>
         <div class="hero-text">
-          <h1>พร้อมติววิทย์ เตรียมสอบเข้า ป.1 หรือยังเอ่ย?</h1>
-          <p>สวัสดีจ้า! พี่ฮูกเตรียมโจทย์ <strong>แนวข้อสอบเข้า ป.1</strong> ทั้งฟังเสียงและเลือกภาพ ให้หนูฝึกคิด สังเกต และจำความรู้รอบตัวได้แม่นๆ ทั้ง 4 ด่านเลย!</p>
+          <h1>มาทำความรู้จัก "ส่วนประกอบของพืช" กันเถอะ!</h1>
+          <p>สวัสดีจ้า น้องๆ ป.1! มาฝึกชี้ <strong>ราก ลำต้น ใบ ดอก และผล</strong> พร้อมทายหน้าที่และผักผลไม้แสนอร่อยกันเลย มีเสียงอ่านภาษาไทยให้ฟังทุกข้อนะ!</p>
         </div>
       </section>
 
       <div class="section-label">
-        <span>📝 เลือกหมวดติวสอบเข้า ป.1 (4 หมวด 20 ข้อ)</span>
-        <span class="challenge-badge">แนวข้อสอบเข้า ป.1</span>
+        <span>🪴 เลือกด่านผจญภัยในสวน (3 ด่าน 15 ข้อ)</span>
+        <span class="level-badge">วิทยาศาสตร์ ป.1</span>
       </div>
 
       <div class="world-grid" id="worldGrid">
@@ -1055,11 +953,11 @@
       </div>
     </main>
 
-    <!-- Screen 2: Game play screen -->
+    <!-- Screen 2: Game -->
     <main id="gameScreen" class="screen">
       <div class="game-header">
-        <button class="icon-btn" id="backBtn" type="button">⬅️ กลับหน้าหลัก</button>
-        <div class="progress-track" aria-label="แถบแสดงความคืบหน้า">
+        <button class="icon-btn" id="backBtn" type="button">⬅️ เลือกด่านอื่น</button>
+        <div class="progress-track" aria-label="ความคืบหน้าของด่าน">
           <div class="progress-dots" id="progressDots"></div>
           <div class="progress-text" id="progressText">1 / 5</div>
         </div>
@@ -1068,65 +966,145 @@
       <section class="stage-card">
         <div class="question-row">
           <div class="question-info">
-            <span class="question-badge" id="questionBadge">ด่านปริศนาวิทยาศาสตร์</span>
-            <h2 class="question-title" id="questionText">คำถามทดสอบวิเคราะห์</h2>
+            <span class="question-badge" id="questionBadge">ด่านที่ 1</span>
+            <h2 class="question-title" id="questionText">คำถาม</h2>
           </div>
-          <button class="speak-btn" id="speakQuestionBtn" type="button" title="ฟังเสียงอ่านโจทย์ภาษาไทย" aria-label="ฟังเสียงอ่านโจทย์">🔊</button>
+          <button class="speak-btn" id="speakQuestionBtn" type="button" title="ฟังเสียงอ่านโจทย์" aria-label="ฟังเสียงอ่านโจทย์">🔊</button>
         </div>
 
-        <div class="arena" id="arena">
-          <!-- Interactive backgrounds/helpers depending on stage -->
-          <div class="water-line" id="waterLine" style="display:none;"></div>
-          <div class="grid-floor" id="gridFloor" style="display:none;"></div>
-          <div class="bubble-container" id="bubblesLayer"></div>
-          <div class="shadow-ray" id="shadowRay" style="display:none;"></div>
-          <div class="force-arrow" id="forceArrow" style="display:none;">➡️</div>
+        <!-- Interactive SVG Plant Arena (Stage 1 & Stage 2) -->
+        <div class="plant-arena" id="plantArena">
+          <div class="tap-instruction" id="tapInstruction">👆 จิ้มที่ส่วนของต้นไม้ได้เลย!</div>
+          <svg class="plant-svg" viewBox="0 0 360 300" role="img" aria-label="ภาพต้นไม้แสดงส่วนประกอบ 5 ส่วน ได้แก่ ราก ลำต้น ใบ ดอก และผล">
+            <!-- Sun -->
+            <circle cx="52" cy="46" r="24" fill="#fde047" />
+            <circle cx="52" cy="46" r="18" fill="#facc15" />
 
-          <div class="item-showcase" id="itemShowcase">
-            <div class="item-wrapper">
-              <span id="itemEmoji">🌵</span>
-              <div class="item-shadow-effect" id="itemShadow"></div>
-            </div>
-            <div class="item-name-badge" id="itemName">ต้นกระบองเพชร</div>
-          </div>
+            <!-- Grass hill -->
+            <path d="M0 198 Q90 184 180 196 T360 194 L360 212 L0 212 Z" fill="#4ade80" />
+
+            <!-- Soil texture dots -->
+            <circle cx="58" cy="242" r="4" fill="#92400e" opacity="0.55" />
+            <circle cx="105" cy="272" r="5" fill="#92400e" opacity="0.5" />
+            <circle cx="268" cy="248" r="4" fill="#92400e" opacity="0.55" />
+            <circle cx="306" cy="274" r="6" fill="#92400e" opacity="0.45" />
+
+            <!-- 1. ROOTS (ราก) -->
+            <g class="plant-part" data-part="root" tabindex="0" role="button" aria-label="ราก">
+              <!-- Invisible wider hit box for easy tapping -->
+              <rect x="115" y="198" width="130" height="92" fill="transparent" />
+              <path d="M180 198 C176 225, 152 248, 128 268" stroke="#fef3c7" stroke-width="8" stroke-linecap="round" fill="none" />
+              <path d="M180 198 C184 226, 208 248, 232 266" stroke="#fef3c7" stroke-width="8" stroke-linecap="round" fill="none" />
+              <path d="M180 198 C179 235, 178 260, 180 284" stroke="#fde68a" stroke-width="9" stroke-linecap="round" fill="none" />
+              <path d="M162 236 C150 242, 144 252, 142 262" stroke="#fde68a" stroke-width="5" stroke-linecap="round" fill="none" />
+              <path d="M198 234 C210 244, 214 258, 216 270" stroke="#fde68a" stroke-width="5" stroke-linecap="round" fill="none" />
+              <path d="M179 250 C168 258, 162 268, 160 278" stroke="#fde68a" stroke-width="5" stroke-linecap="round" fill="none" />
+              <g class="part-label-pill" data-label="root">
+                <rect x="242" y="236" width="66" height="28" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="2" />
+                <text x="275" y="255" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">ราก</text>
+              </g>
+            </g>
+
+            <!-- 2. STEM (ลำต้น) -->
+            <g class="plant-part" data-part="stem" tabindex="0" role="button" aria-label="ลำต้น">
+              <rect x="158" y="88" width="44" height="114" fill="transparent" />
+              <path d="M180 202 C180 165, 179 130, 180 86" stroke="#15803d" stroke-width="16" stroke-linecap="round" fill="none" />
+              <path d="M177 198 C177 165, 176 130, 177 88" stroke="#22c55e" stroke-width="6" stroke-linecap="round" fill="none" />
+              <!-- Side branch for fruit -->
+              <path d="M182 146 C202 140, 216 138, 226 142" stroke="#15803d" stroke-width="7" stroke-linecap="round" fill="none" />
+              <g class="part-label-pill" data-label="stem">
+                <rect x="206" y="168" width="76" height="28" rx="14" fill="#ffffff" stroke="#15803d" stroke-width="2" />
+                <text x="244" y="187" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">ลำต้น</text>
+              </g>
+            </g>
+
+            <!-- 3. LEAVES (ใบ) -->
+            <g class="plant-part" data-part="leaf" tabindex="0" role="button" aria-label="ใบ">
+              <!-- Left Leaf -->
+              <path d="M174 148 C134 118, 92 128, 86 156 C108 176, 148 176, 174 154 Z" fill="#16a34a" stroke="#15803d" stroke-width="3" />
+              <path d="M168 151 C140 148, 114 150, 96 155" stroke="#bbf7d0" stroke-width="3" stroke-linecap="round" fill="none" />
+              <!-- Right Upper Leaf -->
+              <path d="M186 116 C224 88, 266 96, 272 122 C248 142, 210 140, 186 122 Z" fill="#22c55e" stroke="#15803d" stroke-width="3" />
+              <path d="M192 118 C218 114, 242 116, 260 120" stroke="#dcfce7" stroke-width="3" stroke-linecap="round" fill="none" />
+              <g class="part-label-pill" data-label="leaf">
+                <rect x="44" y="102" width="58" height="28" rx="14" fill="#ffffff" stroke="#16a34a" stroke-width="2" />
+                <text x="73" y="121" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">ใบ</text>
+              </g>
+            </g>
+
+            <!-- 4. FLOWER (ดอก) -->
+            <g class="plant-part" data-part="flower" tabindex="0" role="button" aria-label="ดอก">
+              <circle cx="180" cy="40" r="18" fill="#f472b6" stroke="#db2777" stroke-width="2.5" />
+              <circle cx="206" cy="56" r="18" fill="#f472b6" stroke="#db2777" stroke-width="2.5" />
+              <circle cx="198" cy="84" r="18" fill="#f472b6" stroke="#db2777" stroke-width="2.5" />
+              <circle cx="162" cy="84" r="18" fill="#f472b6" stroke="#db2777" stroke-width="2.5" />
+              <circle cx="154" cy="56" r="18" fill="#f472b6" stroke="#db2777" stroke-width="2.5" />
+              <circle cx="180" cy="64" r="17" fill="#fde047" stroke="#eab308" stroke-width="2.5" />
+              <!-- Cute smiling face on flower -->
+              <circle cx="174" cy="61" r="2.2" fill="#78350f" />
+              <circle cx="186" cy="61" r="2.2" fill="#78350f" />
+              <path d="M174 68 Q180 73 186 68" stroke="#78350f" stroke-width="2.2" stroke-linecap="round" fill="none" />
+              <g class="part-label-pill" data-label="flower">
+                <rect x="234" y="42" width="66" height="28" rx="14" fill="#ffffff" stroke="#db2777" stroke-width="2" />
+                <text x="267" y="61" text-anchor="middle" font-size="14" font-weight="700" fill="#be185d">ดอก</text>
+              </g>
+            </g>
+
+            <!-- 5. FRUIT (ผล) -->
+            <g class="plant-part" data-part="fruit" tabindex="0" role="button" aria-label="ผล">
+              <circle cx="240" cy="156" r="24" fill="#ef4444" stroke="#b91c1c" stroke-width="3" />
+              <ellipse cx="232" cy="148" rx="6" ry="9" fill="#fca5a5" opacity="0.7" transform="rotate(-20 232 148)" />
+              <!-- Little green cap -->
+              <path d="M234 134 Q240 126 246 134 Z" fill="#15803d" />
+              <g class="part-label-pill" data-label="fruit">
+                <rect x="274" y="142" width="62" height="28" rx="14" fill="#ffffff" stroke="#dc2626" stroke-width="2" />
+                <text x="305" y="161" text-anchor="middle" font-size="14" font-weight="700" fill="#b91c1c">ผล</text>
+              </g>
+            </g>
+          </svg>
         </div>
 
-        <div class="choices-grid" id="choicesGrid">
-          <!-- Options dynamically populated by JS -->
+        <!-- Food Showcase Arena (Stage 3) -->
+        <div class="food-arena" id="foodArena">
+          <div class="food-circle" id="foodCircle">🥕</div>
+          <div class="food-name-pill" id="foodName">แครอท</div>
         </div>
 
-        <!-- Try again hint block -->
+        <!-- Choices (Used in Stage 2 & Stage 3) -->
+        <div class="choices-grid" id="choicesGrid"></div>
+
+        <!-- Gentle Hint Box -->
         <div class="feedback-box try-again" id="tryAgainBox" role="status">
-          <div class="feedback-title">💡 คำแนะนำแสนอบอุ่น</div>
-          <div id="hintText" style="margin-top: 6px; font-size: 1rem;">ลองทายสิ่งนี้ใหม่อีกทีนะคนเก่ง!</div>
+          <div class="feedback-title">💡 ลองดูอีกทีนะคนเก่ง!</div>
+          <div id="hintText" style="margin-top: 4px;"></div>
         </div>
 
-        <!-- Answer feedback & Scientific fact box -->
+        <!-- Science Fact Box -->
         <div class="feedback-box science-fact" id="factBox" role="status">
           <div class="feedback-header">
-            <div class="feedback-title">🎉 ถูกต้องแล้วจ้า! ยอดเยี่ยมมาก</div>
-            <button class="icon-btn" id="speakFactBtn" type="button" title="ฟังเสียงคำอธิบายเกร็ดความรู้">🔊 ฟังอธิบาย</button>
+            <div class="feedback-title">🎉 เก่งมากเลย! เกร็ดวิทย์น่ารู้</div>
+            <button class="icon-btn" id="speakFactBtn" type="button" title="ฟังเกร็ดความรู้">🔊 ฟังเสียง</button>
           </div>
           <div class="fact-container">
-            <span class="fact-icon" aria-hidden="true">🔬</span>
-            <div id="factText">เกร็ดความรู้ทางวิทยาศาสตร์สั้นๆ ที่เข้าใจง่ายและเป็นความจริงเชิงวิเคราะห์สำหรับระดับชั้น ป.1</div>
+            <span aria-hidden="true" style="font-size:1.5rem;">🌿</span>
+            <div id="factText"></div>
           </div>
           <button class="btn-next" id="nextBtn" type="button">ข้อต่อไป ➡️</button>
         </div>
       </section>
     </main>
 
-    <!-- Screen 3: Victory Page -->
+    <!-- Screen 3: Victory -->
     <main id="victoryScreen" class="screen">
       <section class="victory-card">
-        <div class="badge-medal" id="victoryMedal" aria-hidden="true">🏅</div>
-        <h2>เก่งมากเลย ยอดนักวิทยาศาสตร์!</h2>
-        <div class="victory-badge-name" id="victoryBadgeName">เหรียญทองเกียรติยศ</div>
+        <div class="badge-medal" id="victoryMedal" aria-hidden="true">🏆</div>
+        <h2>ยอดเยี่ยมมาก! ผ่านด่านแล้ว</h2>
+        <div class="victory-badge-name" id="victoryBadgeName">เหรียญนักสำรวจพืช</div>
         <div class="victory-stars" id="victoryStars">⭐⭐⭐⭐⭐</div>
-        <p class="victory-summary" id="victorySummary">หนูเรียนรู้ได้อย่างถูกต้องครบถ้วนและตอบคำถามได้ยอดเยี่ยม</p>
+        <p class="victory-summary" id="victorySummary"></p>
         <div class="victory-actions">
           <button class="btn-secondary-action" id="replayBtn" type="button">🔄 เล่นด่านนี้อีกครั้ง</button>
-          <button class="btn-primary-action" id="goHomeVictoryBtn" type="button">🗺️ ไปผจญภัยด่านอื่น</button>
+          <button class="btn-primary-action" id="goHomeVictoryBtn" type="button">🪴 เลือกด่านอื่นเลย</button>
         </div>
       </section>
     </main>
@@ -1137,325 +1115,170 @@
       'use strict';
 
       // =========================================================
-      // 1. DATA: 4 Classic Science Categories for ป.1 Entrance Exam Prep
+      // 1. ข้อมูลเกมส่วนประกอบของพืช ป.1 (3 ด่าน ด่านละ 5 ข้อ)
       // =========================================================
+      const PLANT_CHOICES = [
+        { id: 'root', label: 'ราก', emoji: '🪴', colorClass: 'btn-choice-brown' },
+        { id: 'stem', label: 'ลำต้น', emoji: '🎋', colorClass: 'btn-choice-green' },
+        { id: 'leaf', label: 'ใบ', emoji: '🍃', colorClass: 'btn-choice-blue' },
+        { id: 'flower', label: 'ดอก', emoji: '🌸', colorClass: 'btn-choice-pink' },
+        { id: 'fruit', label: 'ผล', emoji: '🍎', colorClass: 'btn-choice-amber' }
+      ];
+
       const WORLDS = [
         {
-          id: 'habitat_detective',
-          title: 'สัตว์และพืชรอบตัว',
-          topic: 'วงจรชีวิต การกินอาหาร และส่วนประกอบพืช',
-          description: 'ฝึกสังเกตลูกสัตว์โตขึ้นเป็นอะไร สัตว์ออกลูกเป็นไข่ อาหารของสัตว์ และหน้าที่ของราก',
-          themeClass: 'theme-nature',
-          arenaClass: 'arena-nature',
-          bannerEmojis: ['🐸', '🦋', '🌱'],
-          badgeIcon: '🌿',
-          badgeName: 'เหรียญเก่งวิทย์ พืชและสัตว์',
+          id: 'tap_parts',
+          mode: 'tap_svg',
+          title: 'ชี้จุดส่วนประกอบของพืช',
+          tag: 'ด่านที่ 1 • จิ้มที่ต้นไม้',
+          description: 'ฟังโจทย์แล้วจิ้มลงบนภาพต้นไม้ให้ถูกส่วน ทั้งราก ลำต้น ใบ ดอก และผล',
+          themeClass: 'theme-tap',
+          bannerEmojis: ['🌱', '🍃', '🌸'],
+          badgeIcon: '🪴',
+          badgeName: 'เหรียญนักสำรวจต้นไม้',
           items: [
             {
-              name: 'ลูกอ๊อดน้อย',
-              emoji: '🐟',
-              question: 'ลูกอ๊อดที่ว่ายน้ำอยู่ในบ่อ โตขึ้นจะกลายเป็นสัตว์อะไร?',
-              answer: 'frog',
-              hint: 'สัตว์ตัวนี้ร้อง "อ๊บๆ" และกระโดดเก่งมากเลยนะจ๊ะ!',
-              fact: 'ลูกอ๊อดเป็นตัวอ่อนของกบ พอโตขึ้นหางจะหดหายไปและงอกขาออกมาเป็นกบ!',
-              choices: [
-                { id: 'frog', label: 'กบ', emoji: '🐸', colorClass: 'btn-choice-green' },
-                { id: 'butterfly', label: 'ผีเสื้อ', emoji: '🦋', colorClass: 'btn-choice-purple' },
-                { id: 'duck', label: 'เป็ด', emoji: '🦆', colorClass: 'btn-choice-amber' }
-              ]
-            },
-            {
-              name: 'สัตว์ออกลูกเป็นไข่',
-              emoji: '🥚',
-              question: 'สัตว์ตัวไหนต่อไปนี้ที่ออกลูกเป็น "ไข่"?',
-              answer: 'chicken',
-              hint: 'สัตว์ที่มีปีกและมีขนปุกปุย ชอบขันตอนเช้าๆ นะจ๊ะ!',
-              fact: 'แม่ไก่ นก เต่า และปลา ออกลูกเป็นไข่ ส่วนแมวและช้างออกลูกเป็นตัว!',
-              choices: [
-                { id: 'cat', label: 'แมว', emoji: '🐱', colorClass: 'btn-choice-amber' },
-                { id: 'chicken', label: 'แม่ไก่', emoji: '🐔', colorClass: 'btn-choice-green' },
-                { id: 'elephant', label: 'ช้าง', emoji: '🐘', colorClass: 'btn-choice-blue' }
-              ]
-            },
-            {
-              name: 'ต้นไม้น้อย',
-              emoji: '🌱',
-              question: 'ส่วนไหนของต้นไม้ที่อยู่ใต้ดิน คอยช่วยดูดน้ำและอาหาร?',
               answer: 'root',
-              hint: 'ส่วนนี้ซ่อนอยู่ใต้ดินและช่วยยึดต้นไม้ไม่ให้ล้มด้วยนะ!',
-              fact: 'รากอยู่ใต้ดิน ทำหน้าที่ดูดน้ำและแร่ธาตุไปเลี้ยงส่วนต่างๆ ของต้นไม้!',
-              choices: [
-                { id: 'root', label: 'ราก', emoji: '🌱', colorClass: 'btn-choice-green' },
-                { id: 'flower', label: 'ดอกไม้', emoji: '🌸', colorClass: 'btn-choice-purple' },
-                { id: 'fruit', label: 'ผลไม้', emoji: '🍎', colorClass: 'btn-choice-amber' }
-              ]
+              question: 'จิ้มที่ส่วนของ "ราก" ที่อยู่ใต้ดินได้เลยจ้า!',
+              hint: 'รากซ่อนอยู่ข้างล่างใต้พื้นดินสีน้ำตาลนะ ลองจิ้มดูสิ!',
+              fact: 'รากอยู่ใต้ดิน ช่วยยึดลำต้นไม่ให้ล้ม และคอยดูดน้ำกับอาหารจากดิน!'
             },
             {
-              name: 'อาหารของสัตว์',
-              emoji: '🥕',
-              question: 'สัตว์ชนิดไหนกินพืชผักเป็นอาหาร?',
-              answer: 'rabbit',
-              hint: 'สัตว์หูยาวๆ ตัวนุ่มๆ ที่ชอบกินแครอทและผักบุ้งจ้า!',
-              fact: 'กระต่ายเป็นสัตว์กินพืช ส่วนสิงโตและจระเข้เป็นสัตว์กินเนื้อ!',
-              choices: [
-                { id: 'lion', label: 'สิงโต', emoji: '🦁', colorClass: 'btn-choice-amber' },
-                { id: 'rabbit', label: 'กระต่าย', emoji: '🐰', colorClass: 'btn-choice-green' },
-                { id: 'croc', label: 'จระเข้', emoji: '🐊', colorClass: 'btn-choice-blue' }
-              ]
+              answer: 'stem',
+              question: 'ส่วนไหนคือ "ลำต้น" ที่ตั้งตรงคอยชูกิ่งและใบ?',
+              hint: 'ลำต้นเป็นแกนสีเขียวตั้งตรงอยู่ตรงกลางต้นไม้จ้า!',
+              fact: 'ลำต้นช่วยชูกิ่งก้านใบ และส่งน้ำจากรากขึ้นไปเลี้ยงส่วนต่างๆ ของพืช!'
             },
             {
-              name: 'หนอนน้อยกินใบไม้',
-              emoji: '🐛',
-              question: 'หนอนผีเสื้อกินใบไม้อิ่มแล้ว พอโตขึ้นจะแปลงร่างเป็นอะไร?',
-              answer: 'butterfly_grow',
-              hint: 'โตขึ้นจะมีปีกสวยๆ หลากสี บินตอมดอกไม้ได้เลยนะ!',
-              fact: 'หนอนผีเสื้อจะเข้าดักแด้แล้วเติบโตกลายเป็นผีเสื้อแสนสวย!',
-              choices: [
-                { id: 'butterfly_grow', label: 'ผีเสื้อ', emoji: '🦋', colorClass: 'btn-choice-purple' },
-                { id: 'fish_grow', label: 'ปลา', emoji: '🐠', colorClass: 'btn-choice-blue' },
-                { id: 'bird_grow', label: 'นก', emoji: '🐦', colorClass: 'btn-choice-amber' }
-              ]
+              answer: 'leaf',
+              question: 'จิ้มที่ "ใบ" สีเขียวของต้นไม้ได้เลย!',
+              hint: 'ใบเป็นแผ่นสีเขียวๆ แตกออกมาด้านข้างของลำต้นนะจ๊ะ!',
+              fact: 'ใบสีเขียวทำหน้าที่สร้างอาหารให้ต้นไม้ (เหมือนห้องครัวของพืช) และช่วยหายใจ!'
+            },
+            {
+              answer: 'flower',
+              question: 'ส่วนไหนคือ "ดอก" สีชมพูสวยๆ อยู่ด้านบนสุด?',
+              hint: 'ดอกไม้สีชมพูมีหน้าตายิ้มแย้มอยู่บนยอดสุดเลยจ้า!',
+              fact: 'ดอกมีสีสันสวยงามและกลิ่นหอม ช่วยล่อผีเสื้อกับผึ้งมาผสมเกสรเพื่อสืบพันธุ์!'
+            },
+            {
+              answer: 'fruit',
+              question: 'จิ้มที่ "ผล" สีแดงกลมๆ ที่ห้อยอยู่บนกิ่งได้เลย!',
+              hint: 'ผลเป็นลูกกลมๆ สีแดงสดอยู่ข้างขวาของต้นไม้นะจ๊ะ!',
+              fact: 'ผลช่วยห่อหุ้มเมล็ดไว้ข้างใน และเมื่อเอาเมล็ดไปปลูกก็จะงอกเป็นต้นใหม่ได้!'
             }
           ]
         },
         {
-          id: 'body_senses',
-          title: 'ร่างกายและประสาทสัมผัสทั้ง 5',
-          topic: 'อวัยวะและการดูแลสุขภาพ',
-          description: 'ทายหน้าที่ของตา หู จมูก ลิ้น ผิวกาย การล้างมือ และอาหารที่มีประโยชน์',
-          themeClass: 'theme-sky',
-          arenaClass: 'arena-nature',
-          bannerEmojis: ['👃', '👅', '🧼'],
-          badgeIcon: '❤️',
-          badgeName: 'เหรียญหนูน้อยสุขภาพดี',
+          id: 'part_jobs',
+          mode: 'quiz_svg',
+          title: 'หน้าที่นี้เป็นของใคร?',
+          tag: 'ด่านที่ 2 • ทายหน้าที่พืช',
+          description: 'อ่านและฟังหน้าที่สำคัญของพืช แล้วเลือกตอบให้ถูกว่าเป็นหน้าที่ของส่วนใด',
+          themeClass: 'theme-job',
+          bannerEmojis: ['💧', '☀️', '🐝'],
+          badgeIcon: '🔬',
+          badgeName: 'เหรียญผู้เชี่ยวชาญหน้าที่พืช',
           items: [
             {
-              name: 'ดอกไม้หอมๆ',
-              emoji: '🌸',
-              question: 'เราใช้อวัยวะใดในการดมกลิ่นดอกไม้หอมๆ?',
-              answer: 'nose',
-              hint: 'อวัยวะนี้อยู่ตรงกลางใบหน้า ใช้หายใจด้วยนะจ๊ะ!',
-              fact: 'จมูกทำหน้าที่หายใจและรับกลิ่นต่างๆ ทั้งกลิ่นหอมและกลิ่นเหม็น!',
-              choices: [
-                { id: 'nose', label: 'จมูก', emoji: '👃', colorClass: 'btn-choice-green' },
-                { id: 'ear', label: 'หู', emoji: '👂', colorClass: 'btn-choice-amber' },
-                { id: 'eye', label: 'ตา', emoji: '👀', colorClass: 'btn-choice-blue' }
-              ]
+              answer: 'root',
+              question: 'ส่วนไหนอยู่ใต้ดิน คอยดูดน้ำและยึดต้นไม้ไม่ให้ล้ม?',
+              hint: 'ส่วนนี้แอบอยู่ใต้พื้นดิน ดูดน้ำเก่งมากเลยนะ!',
+              fact: 'รากอยู่ใต้ดิน ทำหน้าที่ดูดน้ำและแร่ธาตุ และช่วยยึดต้นไม้ให้ตั้งมั่นคง!',
+              options: ['root', 'leaf', 'flower']
             },
             {
-              name: 'ไอศกรีมหวานเย็น',
-              emoji: '🍦',
-              question: 'เวลาชิมรสหวานของไอศกรีม เราใช้อวัยวะใดรับรส?',
-              answer: 'tongue',
-              hint: 'อวัยวะนี้อยู่ข้างในปากของเราจ้า!',
-              fact: 'ลิ้นมีปุ่มรับรส ช่วยให้เรารู้รสหวาน เปรี้ยว เค็ม และขม!',
-              choices: [
-                { id: 'hand', label: 'มือ', emoji: '✋', colorClass: 'btn-choice-blue' },
-                { id: 'tongue', label: 'ลิ้น', emoji: '👅', colorClass: 'btn-choice-purple' },
-                { id: 'nose2', label: 'จมูก', emoji: '👃', colorClass: 'btn-choice-amber' }
-              ]
+              answer: 'leaf',
+              question: 'ส่วนไหนสีเขียว ทำหน้าที่ปรุงอาหารให้ต้นไม้เมื่อโดนแสงแดด?',
+              hint: 'เป็นเหมือนห้องครัวสีเขียวของต้นไม้เลยจ้า!',
+              fact: 'ใบมีสีเขียว เมื่อได้รับแสงแดดจะช่วยสร้างอาหารไปเลี้ยงต้นไม้ได้!',
+              options: ['stem', 'leaf', 'fruit']
             },
             {
-              name: 'ป้องกันเชื้อโรค',
-              emoji: '🧼',
-              question: 'ก่อนกินข้าวและหลังเข้าห้องน้ำ ควรทำอะไรเพื่อไม่ให้เชื้อโรคเข้าปาก?',
-              answer: 'wash_hands',
-              hint: 'ต้องใช้น้ำสะอาดกับสบู่ถูให้สะอาดเลยนะจ๊ะ!',
-              fact: 'การล้างมือด้วยน้ำและสบู่ช่วยล้างเชื้อโรคออก ทำให้เราไม่ปวดท้อง!',
-              choices: [
-                { id: 'wash_hands', label: 'ล้างมือด้วยสบู่', emoji: '🧼', colorClass: 'btn-choice-blue' },
-                { id: 'run_play', label: 'วิ่งเล่นทันที', emoji: '🏃', colorClass: 'btn-choice-amber' },
-                { id: 'sleep_now', label: 'นอนหลับเลย', emoji: '💤', colorClass: 'btn-choice-purple' }
-              ]
+              answer: 'stem',
+              question: 'ส่วนไหนทำหน้าที่ชูกิ่งใบ และส่งน้ำจากรากขึ้นไปด้านบน?',
+              hint: 'เป็นเหมือนท่อส่งน้ำที่ตั้งตรงอยู่ตรงกลางต้นไม้จ้า!',
+              fact: 'ลำต้นทำหน้าที่ชูกิ่งก้านใบ และลำเลียงน้ำกับอาหารไปทั่วทั้งต้น!',
+              options: ['root', 'stem', 'flower']
             },
             {
-              name: 'กระดูกและฟันแข็งแรง',
-              emoji: '🥛',
-              question: 'ของกินชนิดไหนช่วยให้กระดูกและฟันของเราแข็งแรง?',
-              answer: 'milk',
-              hint: 'เครื่องดื่มสีขาวที่มีแคลเซียมสูง ดื่มทุกวันโตไวจ้า!',
-              fact: 'นมสดมีแคลเซียมสูง ช่วยให้กระดูกและฟันแข็งแรง ส่วนลูกอมและน้ำอัดลมทำให้ฟันผุ!',
-              choices: [
-                { id: 'candy', label: 'ลูกอม', emoji: '🍬', colorClass: 'btn-choice-purple' },
-                { id: 'soda', label: 'น้ำอัดลม', emoji: '🥤', colorClass: 'btn-choice-amber' },
-                { id: 'milk', label: 'นมสด', emoji: '🥛', colorClass: 'btn-choice-green' }
-              ]
+              answer: 'flower',
+              question: 'ส่วนไหนมีสีสวยและกลิ่นหอม ช่วยล่อผึ้งและผีเสื้อ?',
+              hint: 'ผึ้งและผีเสื้อชอบบินมาตอมส่วนที่สีสวยๆ นี้มากเลย!',
+              fact: 'ดอกมีสีสวยและกลิ่นหอม ช่วยล่อแมลงมาผสมเกสรเพื่อสืบพันธุ์!',
+              options: ['flower', 'root', 'stem']
             },
             {
-              name: 'ฟังเสียงคุณครู',
-              emoji: '🔊',
-              question: 'เวลาคุณครูอ่านโจทย์ข้อสอบให้ฟัง เราใช้อวัยวะใดในการฟังเสียง?',
-              answer: 'ear_listen',
-              hint: 'อวัยวะนี้มีอยู่ 2 ข้างซ้ายและขวาของศีรษะจ้า!',
-              fact: 'หูทำหน้าที่รับฟังเสียงต่างๆ รอบตัว เราจึงควรดูแลหูไม่แคะหูแรงๆ!',
-              choices: [
-                { id: 'ear_listen', label: 'หู', emoji: '👂', colorClass: 'btn-choice-blue' },
-                { id: 'mouth', label: 'ปาก', emoji: '👄', colorClass: 'btn-choice-amber' },
-                { id: 'foot', label: 'เท้า', emoji: '🦶', colorClass: 'btn-choice-purple' }
-              ]
+              answer: 'fruit',
+              question: 'ส่วนไหนห่อหุ้ม "เมล็ด" ไว้ข้างใน เพื่อนำไปปลูกเป็นต้นใหม่?',
+              hint: 'เวลาเรากินแอปเปิลหรือมะม่วง จะเจอเมล็ดซ่อนอยู่ข้างในส่วนนี้จ้า!',
+              fact: 'ผลช่วยห่อหุ้มและป้องกันเมล็ด เมล็ดข้างในสามารถนำไปปลูกเป็นต้นใหม่ได้!',
+              options: ['leaf', 'stem', 'fruit']
             }
           ]
         },
         {
-          id: 'materials_engineer',
-          title: 'การทดลอง ลอย-จม และแม่เหล็ก',
-          topic: 'ของใช้และการทดลองแนวสาธิต',
-          description: 'ทายผลการทดลองง่ายๆ ทั้งของลอยน้ำ-จมน้ำ แม่เหล็กดูดอะไร น้ำแข็งละลาย และของกันน้ำ',
-          themeClass: 'theme-water',
-          arenaClass: 'arena-water',
-          bannerEmojis: ['🪵', '🧲', '🧊'],
-          badgeIcon: '🧪',
-          badgeName: 'เหรียญนักทดลองตัวจิ๋ว',
+          id: 'edible_parts',
+          mode: 'food_quiz',
+          title: 'ผักผลไม้ กินส่วนไหนกันนะ?',
+          tag: 'ด่านที่ 3 • พืชที่เรากิน',
+          description: 'ทายดูสิว่าผักผลไม้ใกล้ตัวที่เรากินทุกวัน เป็นส่วนไหนของพืชกันเอ่ย?',
+          themeClass: 'theme-eat',
+          bannerEmojis: ['🥕', '🥬', '🍎'],
+          badgeIcon: '🥗',
+          badgeName: 'เหรียญเชฟน้อยนักวิทย์',
           items: [
             {
-              name: 'ทดลองลอยน้ำ',
-              emoji: '🪵',
-              question: 'ถ้าหย่อนของลงอ่างน้ำ ของชิ้นไหนจะ "ลอยน้ำ" ได้?',
-              answer: 'wood_float',
-              hint: 'ก้อนหินกับเหรียญหนักมากจะจมน้ำนะ เลือกของที่เบากว่าน้ำจ้า!',
-              fact: 'ไม้เบากว่าน้ำจึงลอยอยู่บนผิวน้ำได้ ส่วนก้อนหินและเหรียญหนักกว่าน้ำจึงจม!',
-              choices: [
-                { id: 'wood_float', label: 'ท่อนไม้', emoji: '🪵', colorClass: 'btn-choice-green' },
-                { id: 'heavy_rock', label: 'ก้อนหิน', emoji: '🪨', colorClass: 'btn-choice-purple' },
-                { id: 'metal_coin', label: 'เหรียญบาท', emoji: '🪙', colorClass: 'btn-choice-amber' }
-              ]
+              foodName: 'แครอท',
+              foodEmoji: '🥕',
+              answer: 'root',
+              question: 'แครอทสีส้มที่โตอยู่ใต้ดิน เรากินส่วนไหนของพืช?',
+              hint: 'แครอทซ่อนตัวอยู่ใต้ดินเหมือนหัวไชเท้าเลยนะ!',
+              fact: 'แครอทเป็น "ราก" ที่เก็บสะสมอาหารไว้ใต้ดิน มีวิตามินบำรุงสายตาด้วย!',
+              options: ['root', 'leaf', 'flower']
             },
             {
-              name: 'แท่งแม่เหล็กวิเศษ',
-              emoji: '🧲',
-              question: 'แท่งแม่เหล็กสามารถดูดสิ่งของชิ้นไหนติดขึ้นมาได้?',
-              answer: 'paperclip',
-              hint: 'แม่เหล็กชอบดูดของที่ทำจาก "เหล็ก" นะจ๊ะ!',
-              fact: 'แม่เหล็กดูดสิ่งของที่ทำจากเหล็กได้ เช่น คลิปหนีบกระดาษ แต่ดูดไม้และยางลบไม่ได้!',
-              choices: [
-                { id: 'eraser', label: 'ยางลบ', emoji: '🧽', colorClass: 'btn-choice-amber' },
-                { id: 'paperclip', label: 'คลิปหนีบกระดาษเหล็ก', emoji: '📎', colorClass: 'btn-choice-indigo' },
-                { id: 'pencil', label: 'ดินสอไม้', emoji: '✏️', colorClass: 'btn-choice-purple' }
-              ]
+              foodName: 'ผักกาดหอม',
+              foodEmoji: '🥬',
+              answer: 'leaf',
+              question: 'ผักกาดหอมสีเขียวเป็นแผ่นๆ เรากินส่วนไหนของพืช?',
+              hint: 'เป็นแผ่นสีเขียวอ่อนๆ กินกรอบอร่อยมากจ้า!',
+              fact: 'ผักกาดหอม คะน้า และผักบุ้ง เป็นส่วน "ใบ" ของพืชที่มีประโยชน์ต่อร่างกาย!',
+              options: ['root', 'leaf', 'fruit']
             },
             {
-              name: 'น้ำแข็งกลางแดด',
-              emoji: '🧊',
-              question: 'ถ้านำก้อนน้ำแข็งไปวางไว้กลางแดดร้อนๆ จะเกิดอะไรขึ้น?',
-              answer: 'melt_water',
-              hint: 'ความร้อนจากแดดจะทำให้น้ำแข็งเปลี่ยนเป็นของเหลวใสๆ นะ!',
-              fact: 'เมื่อน้ำแข็งได้รับความร้อนจากแดด จะหลอมละลายเปลี่ยนสถานะกลายเป็นน้ำ!',
-              choices: [
-                { id: 'melt_water', label: 'ละลายกลายเป็นน้ำ', emoji: '💧', colorClass: 'btn-choice-blue' },
-                { id: 'bigger_ice', label: 'ก้อนใหญ่ขึ้นกว่าเดิม', emoji: '🧊', colorClass: 'btn-choice-indigo' },
-                { id: 'become_rock', label: 'กลายเป็นก้อนหิน', emoji: '🪨', colorClass: 'btn-choice-amber' }
-              ]
+              foodName: 'บรอกโคลี',
+              foodEmoji: '🥦',
+              answer: 'flower',
+              question: 'บรอกโคลีเป็นช่อๆ สีเขียว เรากินส่วนไหนของพืช?',
+              hint: 'ส่วนช่อกลมๆ ด้านบนเป็นดอกตูมเล็กๆ มารวมกันจ้า!',
+              fact: 'บรอกโคลีและดอกกะหล่ำคือส่วน "ดอก" ของพืชที่เรานำมาทำอาหารอร่อยๆ!',
+              options: ['flower', 'root', 'fruit']
             },
             {
-              name: 'วันฝนตกหนัก',
-              emoji: '☔',
-              question: 'เวลาฝนตกหนัก ของชิ้นไหนช่วยกันน้ำไม่ให้ตัวเราเปียกได้ดีที่สุด?',
-              answer: 'waterproof',
-              hint: 'เลือกของที่น้ำซึมผ่านไม่ได้และใช้กางกันฝนได้จ้า!',
-              fact: 'ร่มทำจากพลาสติกหรือผ้ากันน้ำ น้ำฝนจึงไม่ซึมผ่าน ช่วยให้เราไม่เปียก!',
-              choices: [
-                { id: 'paper_sheet', label: 'แผ่นกระดาษ', emoji: '📄', colorClass: 'btn-choice-amber' },
-                { id: 'waterproof', label: 'ร่มกันฝน', emoji: '☔', colorClass: 'btn-choice-blue' },
-                { id: 'towel', label: 'ผ้าเช็ดหน้า', emoji: '🧣', colorClass: 'btn-choice-purple' }
-              ]
+              foodName: 'แอปเปิล',
+              foodEmoji: '🍎',
+              answer: 'fruit',
+              question: 'แอปเปิลหวานกรอบที่มีเมล็ดอยู่ข้างใน คือส่วนไหนของพืช?',
+              hint: 'ข้างในมีเมล็ดสีน้ำตาลซ่อนอยู่เลยนะจ๊ะ!',
+              fact: 'แอปเปิล ส้ม และมะม่วง คือส่วน "ผล" ของพืชที่ห่อหุ้มเมล็ดไว้ข้างใน!',
+              options: ['stem', 'leaf', 'fruit']
             },
             {
-              name: 'มองทะลุได้',
-              emoji: '🪟',
-              question: 'ของชิ้นไหนที่มีความใส จนเรามองทะลุเห็นข้างนอกได้?',
-              answer: 'clear_glass',
-              hint: 'ใช้ทำหน้าต่างบ้านให้แสงแดดส่องเข้ามาได้จ้า!',
-              fact: 'กระจกใสยอมให้แสงผ่านได้หมด เราจึงมองทะลุเห็นวิวข้างนอกได้ชัดเจน!',
-              choices: [
-                { id: 'wood_wall', label: 'แผ่นไม้ทึบ', emoji: '🪵', colorClass: 'btn-choice-amber' },
-                { id: 'brick', label: 'ก้อนอิฐ', emoji: '🧱', colorClass: 'btn-choice-purple' },
-                { id: 'clear_glass', label: 'กระจกใส', emoji: '🪟', colorClass: 'btn-choice-blue' }
-              ]
-            }
-          ]
-        },
-        {
-          id: 'sky_observer',
-          title: 'ท้องฟ้า ฤดูกาล และรักษ์โลก',
-          topic: 'ธรรมชาติและสิ่งแวดล้อมรอบตัว',
-          description: 'สังเกตกลางวัน-กลางคืน เมฆฝน ฤดูกาลของไทย การปลูกต้นไม้ และการแยกขยะรีไซเคิล',
-          themeClass: 'theme-motion',
-          arenaClass: 'arena-sky',
-          bannerEmojis: ['🌙', '⛈️', '♻️'],
-          badgeIcon: '🌍',
-          badgeName: 'เหรียญผู้พิทักษ์โลกน้อย',
-          items: [
-            {
-              name: 'ท้องฟ้าตอนกลางคืน',
-              emoji: '🌙',
-              question: 'สิ่งใดที่เราจะมองเห็นสว่างชัดที่สุดบนท้องฟ้าเวลากลางคืน?',
-              answer: 'moon_stars',
-              hint: 'ตอนกลางคืนไม่มีดวงอาทิตย์แล้วนะ มีอะไรส่องแสงสวยๆ แทนเอ่ย?',
-              fact: 'เวลากลางคืนท้องฟ้ามืด เราจึงมองเห็นดวงจันทร์และดวงดาวระยิบระยับได้ชัดเจน!',
-              choices: [
-                { id: 'moon_stars', label: 'ดวงจันทร์และดวงดาว', emoji: '🌙', colorClass: 'btn-choice-indigo' },
-                { id: 'sun_bright', label: 'ดวงอาทิตย์', emoji: '☀️', colorClass: 'btn-choice-amber' },
-                { id: 'rainbow', label: 'รุ้งกินน้ำ', emoji: '🌈', colorClass: 'btn-choice-purple' }
-              ]
-            },
-            {
-              name: 'เมฆสีดำก้อนใหญ่',
-              emoji: '⛈️',
-              question: 'ถ้าเห็นเมฆสีดำก้อนใหญ่เต็มท้องฟ้าและลมพัดแรง อะไรกำลังจะมา?',
-              answer: 'rain_coming',
-              hint: 'ท้องฟ้ามืดครึ้มแบบนี้ ต้องรีบเข้าบ้านและเตรียมร่มแล้วนะ!',
-              fact: 'เมฆสีดำมีหยดน้ำอัดแน่นอยู่มาก เป็นสัญญาณบอกว่าฝนกำลังจะตก!',
-              choices: [
-                { id: 'sunny_day', label: 'แดดจะออกจ้า', emoji: '☀️', colorClass: 'btn-choice-amber' },
-                { id: 'rain_coming', label: 'ฝนกำลังจะตก', emoji: '⛈️', colorClass: 'btn-choice-indigo' },
-                { id: 'snow_fall', label: 'หิมะตกในไทย', emoji: '❄️', colorClass: 'btn-choice-blue' }
-              ]
-            },
-            {
-              name: 'ฤดูกาลของไทย',
-              emoji: '☀️',
-              question: 'ฤดูไหนที่อากาศร้อนจัด แดดแรง และคนนิยมไปเที่ยวทะเล?',
-              answer: 'summer',
-              hint: 'เป็นฤดูช่วงปิดเทอมใหญ่เดือนเมษายนที่มีวันสงกรานต์ด้วยจ้า!',
-              fact: 'ฤดูร้อนมีแดดจ้าและอากาศร้อนที่สุด เหมาะแก่การเล่นน้ำและเที่ยวทะเล!',
-              choices: [
-                { id: 'summer', label: 'ฤดูร้อน', emoji: '☀️', colorClass: 'btn-choice-amber' },
-                { id: 'rainy', label: 'ฤดูฝน', emoji: '🌧️', colorClass: 'btn-choice-blue' },
-                { id: 'winter', label: 'ฤดูหนาว', emoji: '❄️', colorClass: 'btn-choice-indigo' }
-              ]
-            },
-            {
-              name: 'ช่วยกันรักษ์โลก',
-              emoji: '🌳',
-              question: 'วิธีไหนช่วยทำให้โลกของเราอากาศสดชื่นและร่มรื่นขึ้น?',
-              answer: 'plant_tree',
-              hint: 'ต้นไม้สีเขียวช่วยบังแดดและสร้างอากาศดีๆ ให้เราหายใจนะ!',
-              fact: 'การปลูกต้นไม้ช่วยเพิ่มออกซิเจน ให้ร่มเงา และช่วยลดภาวะโลกร้อนได้!',
-              choices: [
-                { id: 'throw_river', label: 'ทิ้งขยะลงแม่น้ำ', emoji: '🗑️', colorClass: 'btn-choice-purple' },
-                { id: 'plant_tree', label: 'ช่วยกันปลูกต้นไม้', emoji: '🌳', colorClass: 'btn-choice-green' },
-                { id: 'cut_tree', label: 'ตัดต้นไม้ทิ้ง', emoji: '🪓', colorClass: 'btn-choice-amber' }
-              ]
-            },
-            {
-              name: 'ขวดน้ำพลาสติก',
-              emoji: '♻️',
-              question: 'ขวดน้ำพลาสติกที่ใช้หมดแล้ว ควรนำไปทำอะไรจึงจะดีต่อโลกที่สุด?',
-              answer: 'recycle',
-              hint: 'เราสามารถแยกขยะเพื่อให้เขานำไปแปรรูปกลับมาใช้ใหม่ได้นะจ๊ะ!',
-              fact: 'การแยกขวดพลาสติกทิ้งถังรีไซเคิล ช่วยลดขยะและนำกลับมาทำของใช้ใหม่ได้!',
-              choices: [
-                { id: 'recycle', label: 'ทิ้งถังรีไซเคิล', emoji: '♻️', colorClass: 'btn-choice-green' },
-                { id: 'drop_road', label: 'ทิ้งลงพื้นข้างทาง', emoji: '🛣️', colorClass: 'btn-choice-amber' },
-                { id: 'drop_canal', label: 'โยนลงคลอง', emoji: '🌊', colorClass: 'btn-choice-blue' }
-              ]
+              foodName: 'ต้นอ้อย',
+              foodEmoji: '🎋',
+              answer: 'stem',
+              question: 'ต้นอ้อยเป็นปล้องๆ ที่นำมาคั้นน้ำหวานดื่ม คือส่วนไหนของพืช?',
+              hint: 'เป็นแท่งยาวๆ ตั้งตรงเป็นปล้องๆ เหมือนไม้ไผ่เลยจ้า!',
+              fact: 'อ้อยเป็นส่วน "ลำต้น" ของพืชที่เก็บน้ำตาลหวานๆ ไว้ข้างใน!',
+              options: ['stem', 'flower', 'root']
             }
           ]
         }
       ];
 
       // =========================================================
-      // 2. Local State Management
+      // 2. State & Storage
       // =========================================================
       const state = {
         soundEnabled: true,
@@ -1463,28 +1286,25 @@
         itemIndex: 0,
         roundSolved: false,
         stageStars: 0,
-        bestStarsByWorld: {} // Format: { habitat_detective: 5, ... }
+        bestStarsByWorld: {}
       };
 
-      // Best effort load from localStorage
       try {
-        const saved = localStorage.getItem('p1_science_advanced_stars_v1');
+        const saved = localStorage.getItem('p1_plant_parts_stars_v1');
         if (saved) {
-          const decoded = JSON.parse(saved);
-          if (decoded && typeof decoded === 'object') {
-            state.bestStarsByWorld = decoded;
-          }
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === 'object') state.bestStarsByWorld = parsed;
         }
       } catch (_) {}
 
       function saveStars() {
         try {
-          localStorage.setItem('p1_science_advanced_stars_v1', JSON.stringify(state.bestStarsByWorld));
+          localStorage.setItem('p1_plant_parts_stars_v1', JSON.stringify(state.bestStarsByWorld));
         } catch (_) {}
       }
 
       // =========================================================
-      // 3. Audio engine: Synthesizer & Speech
+      // 3. Audio & Thai Speech Synthesis
       // =========================================================
       let audioCtx = null;
 
@@ -1506,42 +1326,31 @@
         const now = ctx.currentTime + delay;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
-
         osc.type = type;
         osc.frequency.setValueAtTime(freq, now);
-
         gain.gain.setValueAtTime(0.001, now);
         gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
         gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-
         osc.connect(gain);
         gain.connect(ctx.destination);
-
         osc.start(now);
         osc.stop(now + duration + 0.02);
       }
 
       function playSuccessSound() {
-        // Happy major chord arpeggio
-        playTone(523.25, 0.15, 'triangle', 0, 0.15); // C5
-        playTone(659.25, 0.15, 'triangle', 0.08, 0.15); // E5
-        playTone(783.99, 0.15, 'triangle', 0.16, 0.15); // G5
-        playTone(1046.5, 0.3, 'triangle', 0.24, 0.18); // C6
+        playTone(523.25, 0.14, 'triangle', 0, 0.16);
+        playTone(659.25, 0.14, 'triangle', 0.09, 0.16);
+        playTone(783.99, 0.22, 'triangle', 0.18, 0.18);
       }
 
       function playWrongSound() {
-        // Melancholy slide down
-        playTone(293.66, 0.15, 'sine', 0, 0.15); // D4
-        playTone(220.00, 0.22, 'sine', 0.1, 0.15); // A3
+        playTone(290, 0.14, 'sine', 0, 0.13);
+        playTone(230, 0.18, 'sine', 0.1, 0.13);
       }
 
       function playFanfare() {
-        // Epic celebratory sound
-        const notes = [523.25, 523.25, 523.25, 523.25, 659.25, 523.25, 783.99, 1046.50];
-        const timing = [0, 0.1, 0.2, 0.3, 0.45, 0.55, 0.65, 0.8];
-        notes.forEach((note, index) => {
-          playTone(note, index === 7 ? 0.6 : 0.12, 'triangle', timing[index], 0.16);
-        });
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((n, i) => playTone(n, 0.26, 'triangle', i * 0.11, 0.17));
       }
 
       function stopSpeech() {
@@ -1553,17 +1362,17 @@
       function speakText(text) {
         if (!state.soundEnabled || !('speechSynthesis' in window)) return;
         try {
-          window.speechSynthesis.cancel(); // cancel current speech
-          const utterance = new SpeechSynthesisUtterance(text);
-          utterance.lang = 'th-TH';
-          utterance.rate = 0.95; // kids preferred pace
-          utterance.pitch = 1.05;
-          window.speechSynthesis.speak(utterance);
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'th-TH';
+          u.rate = 0.94;
+          u.pitch = 1.06;
+          window.speechSynthesis.speak(u);
         } catch (_) {}
       }
 
       // =========================================================
-      // 4. UI Elements and Navigation
+      // 4. DOM References
       // =========================================================
       const logoBtn = document.getElementById('logoBtn');
       const soundBtn = document.getElementById('soundBtn');
@@ -1579,21 +1388,15 @@
       const backBtn = document.getElementById('backBtn');
       const progressDots = document.getElementById('progressDots');
       const progressText = document.getElementById('progressText');
+      const questionBadge = document.getElementById('questionBadge');
       const questionText = document.getElementById('questionText');
       const speakQuestionBtn = document.getElementById('speakQuestionBtn');
-      const questionBadge = document.getElementById('questionBadge');
 
-      const arena = document.getElementById('arena');
-      const waterLine = document.getElementById('waterLine');
-      const gridFloor = document.getElementById('gridFloor');
-      const bubblesLayer = document.getElementById('bubblesLayer');
-      const shadowRay = document.getElementById('shadowRay');
-      const forceArrow = document.getElementById('forceArrow');
-
-      const itemShowcase = document.getElementById('itemShowcase');
-      const itemEmoji = document.getElementById('itemEmoji');
-      const itemName = document.getElementById('itemName');
-      const itemShadow = document.getElementById('itemShadow');
+      const plantArena = document.getElementById('plantArena');
+      const tapInstruction = document.getElementById('tapInstruction');
+      const foodArena = document.getElementById('foodArena');
+      const foodCircle = document.getElementById('foodCircle');
+      const foodName = document.getElementById('foodName');
 
       const choicesGrid = document.getElementById('choicesGrid');
       const tryAgainBox = document.getElementById('tryAgainBox');
@@ -1611,6 +1414,12 @@
       const goHomeVictoryBtn = document.getElementById('goHomeVictoryBtn');
       const confettiLayer = document.getElementById('confettiLayer');
 
+      const plantPartEls = Array.from(document.querySelectorAll('.plant-part'));
+      const partLabelEls = Array.from(document.querySelectorAll('.part-label-pill'));
+
+      // =========================================================
+      // 5. Navigation & Rendering
+      // =========================================================
       function switchScreen(target) {
         stopSpeech();
         [homeScreen, gameScreen, victoryScreen].forEach((sc) => sc.classList.remove('active'));
@@ -1618,17 +1427,17 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      function calculateTotalStars() {
+      function getTotalStars() {
         return WORLDS.reduce((sum, w) => sum + (state.bestStarsByWorld[w.id] || 0), 0);
       }
 
-      function renderHomeScreen() {
-        totalStarsText.textContent = String(calculateTotalStars());
+      function renderHome() {
+        totalStarsText.textContent = String(getTotalStars());
         worldGrid.innerHTML = '';
 
-        WORLDS.forEach((world, index) => {
+        WORLDS.forEach((world) => {
           const earned = state.bestStarsByWorld[world.id] || 0;
-          const maxStars = world.items.length;
+          const total = world.items.length;
 
           const card = document.createElement('button');
           card.type = 'button';
@@ -1639,69 +1448,111 @@
               <span>${world.bannerEmojis[1]}</span>
               <span>${world.bannerEmojis[2]}</span>
             </div>
-            <span class="world-tag">ด่านที่ ${index + 1} • ${world.items.length} ภารกิจ</span>
+            <span class="world-tag">${world.tag}</span>
             <h2>${world.title}</h2>
             <p>${world.description}</p>
             <div class="world-footer">
-              <span class="world-progress">⭐ ${earned} / ${maxStars} ดาว</span>
-              <span class="play-chip">${earned > 0 ? 'ฝึกฝนอีกครั้ง' : 'เริ่มผจญภัย'}</span>
+              <span class="world-progress">⭐ ${earned} / ${total} ดาว</span>
+              <span class="play-chip">${earned > 0 ? 'เล่นอีกครั้ง' : 'เริ่มเล่น!'}</span>
             </div>
           `;
-          card.addEventListener('click', () => loadWorld(world.id));
+          card.addEventListener('click', () => startWorld(world.id));
           worldGrid.appendChild(card);
         });
       }
 
-      function loadWorld(worldId) {
+      function startWorld(worldId) {
         const world = WORLDS.find((w) => w.id === worldId);
         if (!world) return;
         state.currentWorld = world;
         state.itemIndex = 0;
         state.stageStars = 0;
         switchScreen(gameScreen);
-        renderActiveQuestion();
+        renderRound();
       }
 
-      function renderActiveQuestion() {
+      function resetPlantVisuals() {
+        plantPartEls.forEach((el) => {
+          el.classList.remove('is-highlighted', 'is-wrong-shake');
+        });
+        partLabelEls.forEach((el) => {
+          el.classList.remove('visible');
+        });
+      }
+
+      function highlightPlantPart(partId) {
+        plantPartEls.forEach((el) => {
+          if (el.dataset.part === partId) {
+            el.classList.add('is-highlighted');
+          }
+        });
+        partLabelEls.forEach((el) => {
+          if (el.dataset.label === partId) {
+            el.classList.add('visible');
+          }
+        });
+      }
+
+      function renderRound() {
         const world = state.currentWorld;
         const item = world.items[state.itemIndex];
         state.roundSolved = false;
 
-        // Progress indicators
+        // Progress dots
         progressDots.innerHTML = '';
-        world.items.forEach((_, index) => {
+        world.items.forEach((_, idx) => {
           const dot = document.createElement('div');
           dot.className = 'dot';
-          if (index < state.itemIndex) dot.classList.add('done');
-          if (index === state.itemIndex) dot.classList.add('current');
+          if (idx < state.itemIndex) dot.classList.add('done');
+          if (idx === state.itemIndex) dot.classList.add('current');
           progressDots.appendChild(dot);
         });
         progressText.textContent = `${state.itemIndex + 1} / ${world.items.length}`;
 
-        // Question titles
-        questionBadge.textContent = `${world.title} (ภารกิจที่ ${state.itemIndex + 1})`;
+        questionBadge.textContent = `${world.title} (ข้อที่ ${state.itemIndex + 1})`;
         questionText.textContent = item.question;
 
-        // Arena configurations
-        arena.className = `arena ${world.arenaClass}`;
-        waterLine.style.display = world.id === 'materials_engineer' ? 'block' : 'none';
-        gridFloor.style.display = world.id === 'forces_motion' ? 'block' : 'none';
-        shadowRay.style.display = 'none';
-        forceArrow.className = 'force-arrow';
-        bubblesLayer.innerHTML = '';
-
-        // Reset item showcase position & animations
-        itemShowcase.className = 'item-showcase';
-        itemEmoji.textContent = item.emoji;
-        itemName.textContent = item.name;
-
-        // Reset feedback states
         tryAgainBox.classList.remove('show');
         factBox.classList.remove('show');
+        resetPlantVisuals();
 
-        // Dynamic creation of choices
+        if (world.mode === 'tap_svg') {
+          plantArena.style.display = 'flex';
+          plantArena.classList.add('interactive-mode');
+          tapInstruction.style.display = 'block';
+          foodArena.classList.remove('show');
+          choicesGrid.innerHTML = '';
+          choicesGrid.style.display = 'none';
+        } else if (world.mode === 'quiz_svg') {
+          plantArena.style.display = 'flex';
+          plantArena.classList.remove('interactive-mode');
+          tapInstruction.style.display = 'none';
+          foodArena.classList.remove('show');
+          choicesGrid.style.display = 'grid';
+          renderChoiceButtons(item.options);
+        } else {
+          plantArena.style.display = 'none';
+          foodArena.classList.add('show');
+          foodCircle.className = 'food-circle';
+          foodCircle.textContent = item.foodEmoji;
+          foodName.textContent = item.foodName;
+          choicesGrid.style.display = 'grid';
+          renderChoiceButtons(item.options);
+        }
+
+        nextBtn.textContent =
+          state.itemIndex === world.items.length - 1 ? 'ดูเหรียญรางวัล 🏆' : 'ข้อต่อไป ➡️';
+
+        setTimeout(() => {
+          speakText(item.question);
+        }, 250);
+      }
+
+      function renderChoiceButtons(optionIds) {
         choicesGrid.innerHTML = '';
-        item.choices.forEach((opt) => {
+        optionIds.forEach((optId) => {
+          const opt = PLANT_CHOICES.find((c) => c.id === optId);
+          if (!opt) return;
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = `btn-3d ${opt.colorClass}`;
@@ -1710,181 +1561,135 @@
             <span class="choice-emoji" aria-hidden="true">${opt.emoji}</span>
             <span>${opt.label}</span>
           `;
-          btn.addEventListener('click', () => submitAnswer(opt.id, btn));
+          btn.addEventListener('click', () => handleAnswer(opt.id, btn));
           choicesGrid.appendChild(btn);
         });
-
-        // Speak the question text initially to guide kids
-        setTimeout(() => {
-          speakText(item.question);
-        }, 300);
-
-        nextBtn.textContent =
-          state.itemIndex === world.items.length - 1 ? 'รับเหรียญดวงดาว 🏆' : 'ข้อต่อไป ➡️';
       }
 
-      function createBubblesEffect() {
-        bubblesLayer.innerHTML = '';
-        for (let i = 0; i < 12; i++) {
-          const b = document.createElement('div');
-          b.className = 'bubble';
-          b.style.left = `${20 + Math.random() * 60}%`;
-          b.style.width = `${12 + Math.random() * 12}px`;
-          b.style.height = b.style.width;
-          b.style.animationDelay = `${Math.random() * 0.5}s`;
-          bubblesLayer.appendChild(b);
-        }
-      }
-
-      function submitAnswer(optionId, selectedBtn) {
+      function handleAnswer(selectedPartId, clickedBtnOrEl) {
         if (state.roundSolved) return;
         const world = state.currentWorld;
         const item = world.items[state.itemIndex];
 
-        if (optionId === item.answer) {
-          // Success Path
+        if (selectedPartId === item.answer) {
           state.roundSolved = true;
           state.stageStars += 1;
           playSuccessSound();
 
-          // Highlight correct option & lock others
-          Array.from(choicesGrid.children).forEach((btn) => {
-            btn.disabled = true;
-            if (btn === selectedBtn) {
-              btn.classList.add('is-correct');
-            }
-          });
-
-          // Animation reactions based on stages
-          itemShowcase.classList.remove('action-shake');
-          if (world.id === 'materials_engineer') {
-            if (item.answer === 'waterproof' || item.answer === 'wood_float') {
-              // Floating/protected effect
-              createBubblesEffect();
-              itemShowcase.classList.add('float-up');
-            } else {
-              itemShowcase.classList.add('action-jump');
-            }
-          } else if (world.id === 'sky_observer') {
-            if (item.answer === 'west_behind') {
-              // Shadow casting effect
-              shadowRay.style.display = 'block';
-              shadowRay.style.left = '48%';
-              shadowRay.style.top = '72%';
-              shadowRay.style.width = '120px';
-              shadowRay.style.height = '14px';
-              shadowRay.style.transform = 'rotate(15deg)';
-            } else {
-              arena.className = 'arena arena-sky'; // day light transition
-            }
-            itemShowcase.classList.add('action-jump');
-          } else if (world.id === 'forces_motion') {
-            if (item.answer === 'push_force') {
-              forceArrow.textContent = '➡️';
-              forceArrow.className = 'force-arrow active';
-              forceArrow.style.left = '20%';
-              forceArrow.style.top = '40%';
-            } else if (item.answer === 'pull_cart') {
-              forceArrow.textContent = '⬅️';
-              forceArrow.className = 'force-arrow active';
-              forceArrow.style.left = '20%';
-              forceArrow.style.top = '40%';
-            } else if (item.answer === 'gravity_force') {
-              itemShowcase.classList.add('sink-down');
-            } else {
-              itemShowcase.classList.add('float-up');
-            }
-          } else {
-            itemShowcase.classList.add('action-jump');
+          if (world.mode === 'tap_svg' || world.mode === 'quiz_svg') {
+            highlightPlantPart(item.answer);
           }
 
-          // Show scientific explanation
+          if (world.mode === 'food_quiz') {
+            foodCircle.classList.remove('anim-shake');
+            foodCircle.classList.add('anim-jump');
+          }
+
+          if (world.mode !== 'tap_svg') {
+            Array.from(choicesGrid.children).forEach((btn) => {
+              btn.disabled = true;
+              if (btn === clickedBtnOrEl) btn.classList.add('is-correct');
+            });
+          }
+
           tryAgainBox.classList.remove('show');
           factText.textContent = item.fact;
           factBox.classList.add('show');
-
-          // Speak explanation to help kids learn
-          speakText(`ถูกต้องแล้วจ้า! ${item.fact}`);
+          speakText(`เก่งมากจ้า! ${item.fact}`);
         } else {
-          // Failure Path
           playWrongSound();
-          selectedBtn.classList.add('is-wrong');
-          selectedBtn.disabled = true;
 
-          // Play wobble/shake animation to show "no"
-          itemShowcase.classList.remove('action-shake');
-          void itemShowcase.offsetWidth; // Force CSS reflow
-          itemShowcase.classList.add('action-shake');
+          if (world.mode === 'tap_svg' && clickedBtnOrEl) {
+            clickedBtnOrEl.classList.remove('is-wrong-shake');
+            void clickedBtnOrEl.getBoundingClientRect();
+            clickedBtnOrEl.classList.add('is-wrong-shake');
+          } else if (clickedBtnOrEl) {
+            clickedBtnOrEl.classList.add('is-wrong');
+            clickedBtnOrEl.disabled = true;
+            if (world.mode === 'food_quiz') {
+              foodCircle.classList.remove('anim-shake');
+              void foodCircle.offsetWidth;
+              foodCircle.classList.add('anim-shake');
+            }
+          }
 
           hintText.textContent = item.hint;
           tryAgainBox.classList.add('show');
-
           speakText(item.hint);
         }
       }
 
-      function spawnVictoryConfetti() {
+      function spawnConfetti() {
         confettiLayer.innerHTML = '';
-        const palette = ['#fbbf24', '#34d399', '#38bdf8', '#f472b6', '#a78bfa', '#f59e0b'];
-        for (let i = 0; i < 46; i++) {
+        const colors = ['#10b981', '#fbbf24', '#38bdf8', '#f472b6', '#a78bfa'];
+        for (let i = 0; i < 42; i++) {
           const piece = document.createElement('div');
           piece.className = 'confetti-piece';
           piece.style.left = `${Math.random() * 100}%`;
-          piece.style.background = palette[i % palette.length];
-          piece.style.animationDelay = `${Math.random() * 0.7}s`;
-          piece.style.animationDuration = `${1.8 + Math.random() * 1.2}s`;
+          piece.style.background = colors[i % colors.length];
+          piece.style.animationDelay = `${Math.random() * 0.6}s`;
+          piece.style.animationDuration = `${1.9 + Math.random() * 1.1}s`;
           confettiLayer.appendChild(piece);
         }
-        setTimeout(() => { confettiLayer.innerHTML = ''; }, 3600);
+        setTimeout(() => { confettiLayer.innerHTML = ''; }, 3400);
       }
 
-      function showVictoryScreen() {
+      function showVictory() {
         const world = state.currentWorld;
-        const previousBest = state.bestStarsByWorld[world.id] || 0;
-
-        // Update score if better
-        if (state.stageStars > previousBest) {
+        const prev = state.bestStarsByWorld[world.id] || 0;
+        if (state.stageStars > prev) {
           state.bestStarsByWorld[world.id] = state.stageStars;
           saveStars();
         }
+        renderHome();
 
-        renderHomeScreen(); // Refresh scores on main screen
         victoryMedal.textContent = world.badgeIcon;
         victoryBadgeName.textContent = world.badgeName;
         victoryStars.textContent = '⭐'.repeat(state.stageStars);
-
         victorySummary.textContent =
-          `สุดยอดเลยจ้า! หนูสามารถวิเคราะห์แก้ไขปริศนาใน "${world.title}" ผ่านหมดทั้ง ${world.items.length} ภารกิจเรียบร้อยแล้ว`;
+          `หนูผ่านด่าน "${world.title}" ครบทั้ง ${world.items.length} ข้อแล้ว! เก่งเรื่องส่วนประกอบของพืชมากเลยจ้า`;
 
         switchScreen(victoryScreen);
         playFanfare();
-        spawnVictoryConfetti();
-        speakText(`ยินดีด้วยจ้า! หนูผ่านด่าน ${world.title} ได้รับดาวสะสมและ ${world.badgeName} ไปเลยคนเก่ง`);
+        spawnConfetti();
+        speakText(`ยินดีด้วยจ้า! หนูผ่านด่าน ${world.title} ได้รับ ${world.badgeName} ไปเลย`);
       }
 
       // =========================================================
-      // 5. Global Event Listeners
+      // 6. Event Listeners
       // =========================================================
+      plantPartEls.forEach((el) => {
+        const triggerTap = () => {
+          if (!state.currentWorld || state.currentWorld.mode !== 'tap_svg') return;
+          handleAnswer(el.dataset.part, el);
+        };
+        el.addEventListener('click', triggerTap);
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            triggerTap();
+          }
+        });
+      });
+
       logoBtn.addEventListener('click', () => {
-        renderHomeScreen();
+        renderHome();
         switchScreen(homeScreen);
       });
 
       backBtn.addEventListener('click', () => {
-        renderHomeScreen();
+        renderHome();
         switchScreen(homeScreen);
       });
 
       speakQuestionBtn.addEventListener('click', () => {
         if (!state.currentWorld) return;
-        const item = state.currentWorld.items[state.itemIndex];
-        speakText(item.question);
+        speakText(state.currentWorld.items[state.itemIndex].question);
       });
 
       speakFactBtn.addEventListener('click', () => {
         if (!state.currentWorld) return;
-        const item = state.currentWorld.items[state.itemIndex];
-        speakText(item.fact);
+        speakText(state.currentWorld.items[state.itemIndex].fact);
       });
 
       nextBtn.addEventListener('click', () => {
@@ -1892,20 +1697,18 @@
         const world = state.currentWorld;
         if (state.itemIndex < world.items.length - 1) {
           state.itemIndex += 1;
-          renderActiveQuestion();
+          renderRound();
         } else {
-          showVictoryScreen();
+          showVictory();
         }
       });
 
       replayBtn.addEventListener('click', () => {
-        if (state.currentWorld) {
-          loadWorld(state.currentWorld.id);
-        }
+        if (state.currentWorld) startWorld(state.currentWorld.id);
       });
 
       goHomeVictoryBtn.addEventListener('click', () => {
-        renderHomeScreen();
+        renderHome();
         switchScreen(homeScreen);
       });
 
@@ -1921,8 +1724,7 @@
         }
       });
 
-      // Initialize the app
-      renderHomeScreen();
+      renderHome();
     })();
   </script>
 </body>
