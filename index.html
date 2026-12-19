@@ -1,201 +1,536 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>เกมพิชิตสอบเข้า ป.1 MEP</title>
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;800&display=swap" rel="stylesheet">
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', sans-serif; }
-        body {
-            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-        .container {
-            background: white;
-            border-radius: 25px;
-            padding: 30px;
-            max-width: 500px;
-            width: 100%;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-            text-align: center;
-        }
-        h1 { color: #ff6b6b; font-size: 1.8rem; margin-bottom: 10px; }
-        .emoji-big { font-size: 4rem; margin: 20px 0; display: block; }
-        .btn {
-            background: #4ecdc4;
-            color: white;
-            border: none;
-            padding: 15px 30px;
-            font-size: 1.2rem;
-            border-radius: 50px;
-            cursor: pointer;
-            margin-top: 20px;
-            font-weight: 600;
-            transition: transform 0.2s, background 0.2s;
-            width: 100%;
-        }
-        .btn:hover { transform: scale(1.05); background: #45b7b8; }
-        .btn:active { transform: scale(0.95); }
-        
-        .option-btn {
-            background: #f7f9fc;
-            border: 3px solid #e0e6ed;
-            color: #2d3436;
-            padding: 15px;
-            margin: 10px 0;
-            border-radius: 15px;
-            font-size: 1.1rem;
-            cursor: pointer;
-            transition: all 0.2s;
-            width: 100%;
-            text-align: left;
-            display: flex;
-            align-items: center;
-        }
-        .option-btn:hover { border-color: #4ecdc4; background: #f0fffe; }
-        .option-btn.correct { background: #55efc4; border-color: #00b894; color: #006266; }
-        .option-btn.wrong { background: #ff7675; border-color: #d63031; color: #630000; }
-        
-        .progress { color: #636e72; font-size: 0.9rem; margin-bottom: 15px; font-weight: 600; }
-        .question-text { font-size: 1.4rem; color: #2d3436; margin-bottom: 20px; font-weight: 600; }
-        
-        .hidden { display: none; }
-        .score-display { font-size: 3rem; color: #fdcb6e; font-weight: 800; margin: 20px 0; }
-        .feedback { font-size: 1.2rem; color: #6c5ce7; margin-bottom: 20px; font-weight: 600; }
-        
-        @keyframes pop {
-            0% { transform: scale(0.8); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-        .animate-pop { animation: pop 0.4s ease-out; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚀 นักวิทย์น้อยผจญภัยอวกาศ — เตรียมเข้า ป.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --space:#070d24; --deep:#0e1638; --panel:#15204a; --panel2:#1c2b60;
+  --ink:#f2f6ff; --muted:#a7b6dd;
+  --cyan:#22d3ee; --lime:#a3e635; --amber:#fbbf24; --magenta:#f472b6;
+  --violet:#8b5cf6; --coral:#ff5d73; --green:#34d399;
+  --line:rgba(34,211,238,.28);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Mali','Segoe UI',Tahoma,sans-serif;
+  background:var(--space); color:var(--ink);
+  min-height:100vh; overflow-x:hidden;
+}
+::-webkit-scrollbar{width:11px}
+::-webkit-scrollbar-track{background:var(--space)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--cyan),var(--magenta));border-radius:8px;border:2px solid var(--space)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--lime),var(--amber))}
+*{scrollbar-width:thin;scrollbar-color:var(--cyan) var(--space)}
+
+#bg{position:fixed;inset:0;z-index:0}
+.nebula{position:fixed;inset:-20%;z-index:0;pointer-events:none;filter:blur(60px);opacity:.55;
+  background:
+   radial-gradient(38% 30% at 18% 22%, rgba(139,92,246,.55), transparent 70%),
+   radial-gradient(30% 26% at 82% 18%, rgba(34,211,238,.42), transparent 70%),
+   radial-gradient(34% 30% at 70% 82%, rgba(244,114,182,.38), transparent 70%),
+   radial-gradient(26% 24% at 26% 78%, rgba(163,230,53,.26), transparent 70%);
+  animation:nebulaDrift 26s ease-in-out infinite alternate}
+@keyframes nebulaDrift{from{transform:translate3d(-2%,-1%,0) rotate(-2deg) scale(1)}to{transform:translate3d(2%,2%,0) rotate(3deg) scale(1.08)}}
+.grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+#fx{position:fixed;inset:0;z-index:60;pointer-events:none}
+
+.topbar{position:fixed;top:0;left:0;right:0;z-index:40;height:64px;display:flex;align-items:center;gap:12px;
+  padding:0 16px;background:rgba(7,13,36,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;letter-spacing:.2px}
+.brand .logo{width:38px;height:38px;flex:0 0 auto;filter:drop-shadow(0 0 8px rgba(251,191,36,.5))}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:.72rem}
+.topbar .spacer{flex:1}
+.iconbtn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);background:var(--panel);
+  color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;font-size:.95rem;cursor:pointer;
+  transition:transform .15s,box-shadow .2s,border-color .2s}
+.iconbtn:hover{transform:translateY(-2px);border-color:var(--cyan);box-shadow:0 6px 18px rgba(34,211,238,.25)}
+.iconbtn:active{transform:translateY(1px)}
+.iconbtn.off{border-color:rgba(255,93,115,.5);color:var(--muted)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:12px}
+
+main{position:relative;z-index:3;max-width:760px;margin:0 auto;padding:84px 16px 48px}
+.screen{animation:pop .45s cubic-bezier(.2,.9,.3,1.2)}
+.hide{display:none!important}
+@keyframes pop{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+
+.card{background:linear-gradient(160deg,var(--panel),var(--deep));border:1px solid var(--line);
+  border-radius:26px;padding:26px;box-shadow:0 18px 50px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06)}
+h1{font-size:clamp(1.7rem,5.4vw,2.6rem);line-height:1.2;font-weight:700;
+  background:linear-gradient(92deg,var(--amber),var(--magenta) 45%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);margin-top:6px;font-size:1.02rem}
+.center{text-align:center}
+
+.mascot{width:clamp(120px,30vw,170px);height:auto;margin:6px auto 2px;display:block;animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
+.mascot.happy{animation:jump .6s ease}
+@keyframes jump{0%{transform:translateY(0)}35%{transform:translateY(-26px) rotate(-6deg) scale(1.06)}70%{transform:translateY(0) scale(.96)}100%{transform:translateY(0)}}
+.mascot.sad{animation:wobble .6s ease}
+@keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}60%{transform:rotate(6deg)}}
+
+.planets{display:flex;justify-content:center;gap:14px;margin:18px 0 6px;flex-wrap:wrap}
+.planet{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;
+  border:3px solid var(--pc);box-shadow:0 0 18px color-mix(in srgb,var(--pc) 55%, transparent), inset 0 -8px 14px rgba(0,0,0,.35);
+  background:radial-gradient(circle at 32% 28%, color-mix(in srgb,var(--pc) 40%, #fff 8%), var(--panel2));animation:bob 4s ease-in-out infinite}
+.planet:nth-child(2){animation-delay:.4s}.planet:nth-child(3){animation-delay:.8s}.planet:nth-child(4){animation-delay:1.2s}
+.planet span{filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+
+.field{margin:18px auto 0;max-width:420px;text-align:left}
+.field label{display:block;font-weight:600;color:var(--muted);margin-bottom:6px;font-size:.95rem}
+.field input{width:100%;font:inherit;font-size:1.15rem;font-weight:600;color:var(--ink);background:var(--deep);
+  border:2px solid var(--line);border-radius:16px;padding:12px 16px;transition:border-color .2s,box-shadow .2s}
+.field input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 4px rgba(34,211,238,.18)}
+.seg{display:flex;gap:10px;margin-top:8px}
+.seg button{flex:1;font:inherit;font-weight:700;font-size:1rem;padding:12px;border-radius:16px;cursor:pointer;
+  border:2px solid var(--line);background:var(--deep);color:var(--muted);transition:all .2s}
+.seg button.active{color:#20140a;border-color:var(--amber);background:linear-gradient(135deg,var(--amber),#fde68a);box-shadow:0 6px 18px rgba(251,191,36,.35)}
+.seg button small{display:block;font-weight:500;font-size:.78rem;opacity:.8}
+
+.bigbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:700;
+  font-size:clamp(1.1rem,3.6vw,1.35rem);color:#2b0a1e;border:none;cursor:pointer;border-radius:999px;padding:16px 34px;
+  background:linear-gradient(135deg,var(--amber),var(--magenta));box-shadow:0 8px 0 #7c2d5b,0 16px 34px rgba(244,114,182,.35);
+  transition:transform .12s,box-shadow .12s;margin-top:22px}
+.bigbtn:hover{transform:translateY(-3px);box-shadow:0 11px 0 #7c2d5b,0 20px 40px rgba(244,114,182,.45)}
+.bigbtn:active{transform:translateY(4px);box-shadow:0 3px 0 #7c2d5b,0 8px 18px rgba(244,114,182,.3)}
+.bigbtn.alt{background:linear-gradient(135deg,var(--cyan),var(--lime));color:#062a1e;box-shadow:0 8px 0 #14532d,0 16px 34px rgba(163,230,53,.3)}
+.bigbtn.alt:active{box-shadow:0 3px 0 #14532d}
+.bigbtn.ghost{background:var(--panel2);color:var(--ink);box-shadow:0 6px 0 #0a1130;border:2px solid var(--line)}
+.bigbtn.ghost:active{box-shadow:0 2px 0 #0a1130}
+
+.howto{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.howto div{background:var(--deep);border:1px solid var(--line);border-radius:18px;padding:14px 10px;font-size:.9rem;color:var(--muted)}
+.howto b{display:block;font-size:1.5rem;margin-bottom:6px}
+.bestchip{display:inline-flex;gap:8px;align-items:center;margin-top:16px;background:var(--deep);border:1px dashed var(--amber);
+  color:var(--amber);border-radius:999px;padding:8px 18px;font-weight:600}
+
+/* ---- play ---- */
+.hud{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);
+  border-radius:999px;padding:8px 14px;font-weight:700;font-size:.98rem}
+.chip .ic{font-size:1.15rem}
+.chip.world{border-color:var(--wc);box-shadow:0 0 14px color-mix(in srgb,var(--wc) 35%, transparent)}
+.hud .grow{flex:1}
+.dots{display:flex;gap:6px}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--panel2);border:2px solid var(--line);transition:all .3s}
+.dots i.done{background:var(--green);border-color:var(--green);box-shadow:0 0 10px rgba(52,211,153,.6)}
+.dots i.now{background:var(--amber);border-color:var(--amber);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.35)}}
+.timerrow{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.timerbar{flex:1;height:12px;border-radius:8px;background:var(--deep);border:1px solid var(--line);overflow:hidden}
+.timerbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--cyan),var(--lime));transition:width 1s linear}
+.timerbar.low i{background:linear-gradient(90deg,var(--coral),var(--amber))}
+.listenbtn{flex:0 0 auto}
+
+.qcard{position:relative;overflow:hidden}
+.qemoji{font-size:clamp(3.4rem,12vw,5rem);text-align:center;margin:4px 0 10px;
+  filter:drop-shadow(0 0 22px color-mix(in srgb,var(--wc,#22d3ee) 60%, transparent));animation:bob 3s ease-in-out infinite}
+.qtext{font-size:clamp(1.25rem,4.6vw,1.65rem);font-weight:700;text-align:center;line-height:1.45;margin-bottom:20px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:14px;font:inherit;font-weight:600;font-size:clamp(1.05rem,3.8vw,1.25rem);
+  color:var(--ink);text-align:left;background:var(--panel2);border:2px solid var(--line);border-radius:18px;
+  padding:15px 18px;cursor:pointer;transition:transform .15s,border-color .2s,background .2s,box-shadow .2s}
+.opt .key{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:700;
+  background:linear-gradient(135deg,var(--violet),var(--magenta));color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.opt:hover:not(:disabled){transform:translateX(6px);border-color:var(--cyan);box-shadow:0 6px 20px rgba(34,211,238,.2)}
+.opt:disabled{cursor:default;opacity:.85}
+.opt.ok{background:linear-gradient(135deg,#065f46,#047857);border-color:var(--green);opacity:1;box-shadow:0 0 22px rgba(52,211,153,.45);animation:good .45s}
+.opt.ok .key{background:var(--green);color:#06281a}
+.opt.no{background:linear-gradient(135deg,#7f1d2d,#9f1239);border-color:var(--coral);opacity:1;animation:shake .45s}
+.opt.no .key{background:var(--coral);color:#33060f}
+@keyframes good{50%{transform:scale(1.04)}}
+@keyframes shake{25%{transform:translateX(-8px)}60%{transform:translateX(8px)}}
+.fb{margin-top:16px;border-radius:18px;padding:16px 18px;font-size:1.05rem;line-height:1.55;display:none;border:2px solid}
+.fb.show{display:block;animation:pop .35s}
+.fb.ok{background:rgba(52,211,153,.12);border-color:var(--green);color:#d1fae5}
+.fb.no{background:rgba(255,93,115,.12);border-color:var(--coral);color:#ffe4e6}
+.fb b{font-size:1.15rem}
+.nextrow{display:flex;justify-content:center}
+.playmascot{position:absolute;right:14px;top:10px;width:74px;opacity:.95}
+@media(max-width:560px){.playmascot{display:none}.howto{grid-template-columns:1fr}}
+
+/* ---- travel ---- */
+.travelwrap{text-align:center;padding:30px 10px}
+.rocket{width:120px;margin:10px auto;animation:fly 2.2s ease-in-out infinite}
+@keyframes fly{0%,100%{transform:translateY(6px) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+.route{display:flex;align-items:center;justify-content:center;gap:18px;font-size:2.6rem;margin:14px 0}
+.route .arrow{color:var(--amber);animation:pulse 1s infinite}
+.trail{height:6px;max-width:340px;margin:0 auto;border-radius:6px;background:linear-gradient(90deg,transparent,var(--cyan),var(--magenta),transparent);
+  background-size:200% 100%;animation:trail 1.2s linear infinite}
+@keyframes trail{to{background-position:-200% 0}}
+
+/* ---- end ---- */
+.cert{border:3px double var(--amber);border-radius:24px;padding:26px 20px;text-align:center;
+  background:radial-gradient(120% 90% at 50% 0%, rgba(139,92,246,.28), transparent 60%),linear-gradient(160deg,var(--panel),var(--deep));
+  box-shadow:0 0 40px rgba(251,191,36,.18), inset 0 0 60px rgba(34,211,238,.06)}
+.cert .ttl{color:var(--amber);font-weight:700;letter-spacing:1px;font-size:1.05rem}
+.cert .name{font-size:clamp(1.6rem,6vw,2.3rem);font-weight:700;margin:10px 0 4px;color:var(--ink)}
+.cert .stars{font-size:clamp(1.4rem,5vw,1.9rem);letter-spacing:4px;margin:8px 0;color:var(--amber);text-shadow:0 0 16px rgba(251,191,36,.6)}
+.cert .rank{font-size:1.2rem;font-weight:700;color:var(--cyan)}
+.cert .meta{color:var(--muted);font-size:.9rem;margin-top:12px}
+.endbtns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+.endbtns .bigbtn{margin-top:0;font-size:1.05rem;padding:14px 24px}
+
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);z-index:70;
+  background:var(--panel2);border:2px solid var(--cyan);color:var(--ink);border-radius:999px;padding:12px 22px;
+  font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);pointer-events:none}
+#toast.show{transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
+<canvas id="bg"></canvas>
+<div class="nebula"></div>
+<div class="grain"></div>
 
-<div class="container">
-    <!-- หน้าเริ่มต้น -->
-    <div id="start-screen" class="animate-pop">
-        <span class="emoji-big">🎓🚀</span>
-        <h1>พิชิตสอบเข้า ป.1 MEP</h1>
-        <p style="color: #636e72; margin-bottom: 20px;">เกมทบทวนความรู้ภาษาอังกฤษ คณิตศาสตร์ และเชาวน์ปัญญา สำหรับน้องๆ อนุบาล</p>
-        <button class="btn" onclick="startGame()">เริ่มเล่นเกมกันเลย!</button>
-    </div>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="bear" viewBox="0 0 120 120">
+  <circle cx="30" cy="26" r="14" fill="#b4713d"/><circle cx="90" cy="26" r="14" fill="#b4713d"/>
+  <circle cx="30" cy="26" r="7" fill="#f7c8a0"/><circle cx="90" cy="26" r="7" fill="#f7c8a0"/>
+  <circle cx="60" cy="52" r="34" fill="#c98a4b"/>
+  <ellipse cx="60" cy="64" rx="17" ry="13" fill="#f7c8a0"/>
+  <ellipse cx="60" cy="58" rx="6" ry="4.5" fill="#4a2c17"/>
+  <path d="M52 68 q8 7 16 0" stroke="#4a2c17" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <rect x="24" y="38" width="72" height="8" rx="4" fill="#22d3ee"/>
+  <circle cx="45" cy="44" r="11" fill="#0e1638" stroke="#22d3ee" stroke-width="4"/>
+  <circle cx="75" cy="44" r="11" fill="#0e1638" stroke="#22d3ee" stroke-width="4"/>
+  <circle cx="48" cy="41" r="3" fill="#a5f3fc"/><circle cx="78" cy="41" r="3" fill="#a5f3fc"/>
+  <path d="M28 92 q32 -18 64 0 l-6 22 q-26 10 -52 0 z" fill="#f2f6ff"/>
+  <path d="M60 88 l-7 12 7 16 7 -16 z" fill="#f472b6"/>
+  <circle cx="40" cy="102" r="4" fill="#22d3ee"/><circle cx="80" cy="102" r="4" fill="#a3e635"/>
+</symbol>
+<symbol id="rocket" viewBox="0 0 100 140">
+  <path d="M50 4 C70 26 74 52 74 78 L26 78 C26 52 30 26 50 4Z" fill="#f2f6ff"/>
+  <path d="M50 4 C62 18 68 32 71 46 L29 46 C32 32 38 18 50 4Z" fill="#ff5d73"/>
+  <circle cx="50" cy="60" r="12" fill="#0e1638" stroke="#22d3ee" stroke-width="5"/>
+  <circle cx="46" cy="56" r="3.5" fill="#a5f3fc"/>
+  <path d="M26 78 L8 104 L26 96Z" fill="#f472b6"/><path d="M74 78 L92 104 L74 96Z" fill="#f472b6"/>
+  <rect x="34" y="78" width="32" height="10" rx="4" fill="#8b5cf6"/>
+  <path d="M40 90 q10 26 10 40 q0 -14 10 -40z" fill="#fbbf24"/>
+  <path d="M45 90 q5 16 5 26 q0 -10 5 -26z" fill="#fff7ed"/>
+</symbol>
+</defs></svg>
 
-    <!-- หน้าเล่นเกม -->
-    <div id="quiz-screen" class="hidden">
-        <div class="progress">ข้อที่ <span id="current-q">1</span> / <span id="total-q">10</span></div>
-        <div id="question-emoji" class="emoji-big"></div>
-        <div id="question-text" class="question-text"></div>
-        <div id="options-container"></div>
-    </div>
+<header class="topbar">
+  <div class="brand"><svg class="logo"><use href="#bear"/></svg>
+    <div>นักวิทย์น้อยผจญภัยอวกาศ<small>วิทยาศาสตร์ • เตรียมเข้า ป.1</small></div>
+  </div>
+  <div class="spacer"></div>
+  <button class="iconbtn" id="soundBtn" aria-pressed="true">🔊 <span>เสียงเปิด</span></button>
+</header>
 
-    <!-- หน้าสรุปผล -->
-    <div id="result-screen" class="hidden animate-pop">
-        <span class="emoji-big">🏆🎉</span>
-        <h1>จบเกมแล้วครับ!</h1>
-        <div class="score-display"><span id="final-score">0</span> / <span id="total-score">10</span></div>
-        <div id="feedback-text" class="feedback"></div>
-        <button class="btn" onclick="restartGame()">เล่นอีกครั้ง</button>
+<main>
+  <!-- TITLE -->
+  <section class="screen center" id="s-title">
+    <svg class="mascot" id="mTitle"><use href="#bear"/></svg>
+    <h1>ภารกิจ 4 ดาว<br>นักวิทย์ตัวจิ๋ว</h1>
+    <p class="sub">ตอบคำถามวิทย์สนุก ๆ สะสมคริสตัล แล้วรับใบประกาศ! 🏆</p>
+    <div class="planets">
+      <div class="planet" style="--pc:#22d3ee"><span>🐾</span></div>
+      <div class="planet" style="--pc:#a3e635"><span>🌱</span></div>
+      <div class="planet" style="--pc:#fbbf24"><span>🌦️</span></div>
+      <div class="planet" style="--pc:#f472b6"><span>🧠</span></div>
     </div>
-</div>
+    <div class="field">
+      <label for="nameInput">ชื่อนักวิทย์น้อย ✏️</label>
+      <input id="nameInput" maxlength="14" placeholder="เช่น น้องข้าวปั้น" autocomplete="off">
+    </div>
+    <div class="field">
+      <label>เลือกระดับความท้าทาย 🎚️</label>
+      <div class="seg" id="diffSeg">
+        <button data-diff="easy" class="active">🐢 ง่ายสบาย ๆ<small>ไม่จับเวลา</small></button>
+        <button data-diff="hard">⚡ ท้าทาย<small>จับเวลา 20 วิ</small></button>
+      </div>
+    </div>
+    <button class="bigbtn" id="startBtn">🚀 เริ่มภารกิจ!</button>
+    <div><span class="bestchip" id="bestChip">⭐ สถิติสูงสุด: 0/12</span></div>
+    <div class="howto">
+      <div><b>🔉</b>กดฟังโจทย์ได้ ไม่ต้องอ่านเอง</div>
+      <div><b>💎</b>ตอบถูกติดกัน ได้คริสตัลเพิ่ม</div>
+      <div><b>🎓</b>ผ่านครบ 4 ดาว รับใบประกาศ</div>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section class="screen hide" id="s-play">
+    <div class="hud">
+      <span class="chip world" id="worldChip"><span class="ic" id="worldIcon">🐾</span><span id="worldName">ดาวสัตว์โลก</span></span>
+      <span class="dots" id="dots"><i></i><i></i><i></i></span>
+      <span class="grow"></span>
+      <span class="chip">💎 <span id="cryVal">0</span></span>
+      <span class="chip">⭐ <span id="starVal">0</span>/12</span>
+      <span class="chip" id="comboChip">🔥 x<span id="comboVal">0</span></span>
+      <button class="iconbtn" id="restartBtn" title="เริ่มภารกิจใหม่">🔄</button>
+      <button class="iconbtn" id="homeBtn" title="กลับหน้าแรก">🏠</button>
+    </div>
+    <div class="timerrow" id="timerWrap">
+      <div class="timerbar" id="timerBar"><i></i></div>
+      <button class="iconbtn listenbtn" id="listenBtn">🔉 ฟังโจทย์</button>
+    </div>
+    <div class="card qcard" id="qcard">
+      <svg class="mascot playmascot" id="mPlay"><use href="#bear"/></svg>
+      <div class="qemoji" id="qEmoji">🐦</div>
+      <div class="qtext" id="qText"></div>
+      <div class="opts" id="opts"></div>
+      <div class="fb" id="fb"></div>
+      <div class="nextrow"><button class="bigbtn alt hide" id="nextBtn">ไปต่อ ➜</button></div>
+    </div>
+  </section>
+
+  <!-- TRAVEL -->
+  <section class="screen hide" id="s-travel">
+    <div class="card travelwrap">
+      <h1 id="travelTitle">ออกเดินทาง!</h1>
+      <div class="route"><span id="fromP">🐾</span><span class="arrow">➜</span><span id="toP">🌱</span></div>
+      <svg class="rocket"><use href="#rocket"/></svg>
+      <div class="trail"></div>
+      <p class="sub" id="travelSub">เติมคริสตัลครบแล้ว Rockets พร้อมบิน!</p>
+      <button class="bigbtn ghost" id="skipBtn">ไปเลย ➜</button>
+    </div>
+  </section>
+
+  <!-- RETRY -->
+  <section class="screen hide" id="s-retry">
+    <div class="card center">
+      <svg class="mascot sad"><use href="#bear"/></svg>
+      <h1>อีกนิดเดียว!</h1>
+      <p class="sub" id="retryText">ดาวนี้ต้องตอบถูกอย่างน้อย 2 ใน 3 ข้อ<br>พี่หมีเชื่อว่าหนูทำได้อยู่แล้ว 💪</p>
+      <button class="bigbtn" id="retryBtn">🔄 ลองดาวนี้อีกครั้ง</button>
+      <div><button class="bigbtn ghost" id="retryHome">🏠 กลับหน้าแรก</button></div>
+    </div>
+  </section>
+
+  <!-- END -->
+  <section class="screen hide" id="s-end">
+    <div class="cert">
+      <div class="ttl">✦ ใบประกาศนักวิทย์น้อย ✦</div>
+      <svg class="mascot happy" style="width:110px"><use href="#bear"/></svg>
+      <div class="name" id="certName">นักวิทย์น้อย</div>
+      <div class="sub">พิชิตภารกิจ 4 ดาว สำเร็จ!</div>
+      <div class="stars" id="certStars">⭐⭐⭐</div>
+      <div class="rank" id="certRank"></div>
+      <div class="meta" id="certMeta"></div>
+    </div>
+    <div class="endbtns">
+      <button class="bigbtn" id="dlBtn">📥 ดาวน์โหลดใบประกาศ</button>
+      <button class="bigbtn alt" id="againBtn">🔄 เล่นอีกครั้ง</button>
+      <button class="bigbtn ghost" id="endHome">🏠 หน้าแรก</button>
+    </div>
+  </section>
+</main>
+
+<canvas id="fx"></canvas>
+<div id="toast"></div>
 
 <script>
-    const questions = [
-        { q: "🍎 What is this?", emoji: "🍎", options: ["Banana", "Apple", "Orange"], answer: 1 },
-        { q: "🐶 What animal is this?", emoji: "🐶", options: ["Cat", "Dog", "Bird"], answer: 1 },
-        { q: "2 + 3 = ?", emoji: "🔢", options: ["4", "5", "6"], answer: 1 },
-        { q: "🔴 What color is this?", emoji: "🔴", options: ["Red", "Blue", "Green"], answer: 0 },
-        { q: "\"Good morning\" แปลว่าอะไร?", emoji: "🌅", options: ["สวัสดีตอนเช้า", "ราตรีสวัสดิ์", "ลาก่อน"], answer: 0 },
-        { q: "🦁 What is this?", emoji: "🦁", options: ["Tiger", "Bear", "Lion"], answer: 2 },
-        { q: "สัตว์ใดร้อง \"เมี๊ยว\"?", emoji: "🐱", options: ["สุนัข", "แมว", "วัว"], answer: 1 },
-        { q: "How many fingers on ONE hand?", emoji: "🖐️", options: ["4", "5", "10"], answer: 1 },
-        { q: "1, 2, 3, __, 5 (เติมเลขที่หายไป)", emoji: "🧩", options: ["4", "6", "7"], answer: 0 },
-        { q: "Which one is a fruit? (ข้อใดคือผลไม้)", emoji: "🍇", options: ["Car", "Grape", "Book"], answer: 1 }
-    ];
+"use strict";
+const $=s=>document.querySelector(s);
+const WORLDS=[
+ {name:"ดาวสัตว์โลก",icon:"🐾",color:"#22d3ee",pool:[
+  {e:"🐦",q:"สัตว์ใดบินได้?",o:["ปลา","นก","กบ"],a:1,x:"นกมีปีกและขน จึงบินได้ ปลาว่ายน้ำ กบกระโดด"},
+  {e:"🐟",q:"ปลาหายใจในน้ำด้วยอะไร?",o:["ปอด","เหงือก","จมูก"],a:1,x:"ปลาใช้เหงือกกรองอากาศที่ละลายอยู่ในน้ำ"},
+  {e:"🐜",q:"แมลงมีขาทั้งหมดกี่ขา?",o:["4 ขา","6 ขา","8 ขา"],a:1,x:"แมลงทุกชนิดมี 6 ขา เช่น มด ผีเสื้อ แมลงวัน"},
+  {e:"🐘",q:"ช้างใช้ส่วนใดดูดน้ำส่งเข้าปาก?",o:["หู","งวง","หาง"],a:1,x:"งวงช้างยาว ใช้ดูดน้ำ พ่นน้ำ และจับสิ่งของ"},
+  {e:"🦆",q:"สัตว์ใดว่ายน้ำ giỏi因为有พังผืดที่เท้า?",o:["เป็ด","ไก่","แมว"],a:0,x:"เป็ดมีพังผืดระหว่างนิ้วเท้า ใช้พายน้ำเหมือนไม้พาย"}]},
+ {name:"ดาวพืชพรรณ",icon:"🌱",color:"#a3e635",pool:[
+  {e:"🌻",q:"ต้นไม้ต้องการอะไรเพื่อเติบโต?",o:["น้ำและแสงแดด","ลูกอม","น้ำอัดลม"],a:0,x:"พืชใช้น้ำ แสงแดด และอากาศ สร้างอาหารเองได้"},
+  {e:"🌳",q:"ส่วนใดของพืชดูดน้ำจากดิน?",o:["ใบ","ดอก","ราก"],a:2,x:"รากอยู่ใต้ดิน คอยดูดน้ำและยึดลำต้นให้มั่นคง"},
+  {e:"🍃",q:"ใบไม้ส่วนใหญ่มีสีอะไร?",o:["สีเขียว","สีน้ำเงิน","สีดำ"],a:0,x:"ใบมีสีเขียวจากคลอโรฟิลล์ ซึ่งช่วยสร้างอาหารให้พืช"},
+  {e:"🌸",q:"ดอกไม้บานแล้วจะเจริญกลายเป็นอะไร?",o:["ผล","ก้อนหิน","เมฆ"],a:0,x:"ดอกที่ได้รับการผสมเกสรจะเจริญเป็นผลและเมล็ด"},
+  {e:"🌱",q:"เมล็ดเริ่มงอกต้องได้รับอะไรก่อน?",o:["น้ำ","ทราย","พลาสติก"],a:0,x:"เมล็ดได้น้ำและความอบอุ่น จึงเริ่มแตกหน่องอกขึ้นมา"}]},
+ {name:"ดาวฟ้าและโลก",icon:"🌦️",color:"#fbbf24",pool:[
+  {e:"☀️",q:"ดวงอาทิตย์ให้อะไรแก่โลก?",o:["ความเย็น","แสงและความร้อน","ฝน"],a:1,x:"ดวงอาทิตย์ให้แสงสว่างและความอบอุ่นแก่โลกของเรา"},
+  {e:"🌧️",q:"ฝนตกลงมาจากอะไร?",o:["เมฆ","ดวงจันทร์","ดาว"],a:0,x:"ไอน้ำลอย lên รวมตัวเป็นเมฆ แล้วตกลงมาเป็นฝน"},
+  {e:"🌙",q:"กลางคืนเราเห็นอะไรบนท้องฟ้า?",o:["ดวงอาทิตย์","ดวงจันทร์และดาว","รุ้งกินน้ำ"],a:1,x:"กลางคืนฟ้ามีดวงจันทร์และดาวกระพริบสวย ๆ"},
+  {e:"🪵",q:"สิ่งใดลอยน้ำได้?",o:["ก้อนหิน","ท่อนไม้","เหรียญ"],a:1,x:"ไม้เบากว่าน้ำจึงลอยได้ หินและเหรียญหนักกว่าน้ำจึงจม"},
+  {e:"🪨",q:"สิ่งใดไม่มีชีวิต?",o:["ต้นไม้","แมว","ก้อนหิน"],a:2,x:"หินไม่เติบโต ไม่หายใจ ไม่กินอาหาร จึงไม่มีชีวิต"},
+  {e:"🌈",q:"รุ้งกินน้ำมักเห็นเมื่อใด?",o:["หลังฝนออกแดด","กลางคืน","ตอนหิมะตก"],a:0,x:"แสงแดดส่องผ่านละอองน้ำหลังฝน จึงเกิดเป็นรุ้งสีสวย"}]},
+ {name:"ดาวร่างกายเรา",icon:"🧠",color:"#f472b6",pool:[
+  {e:"👃",q:"เราใช้อะไรหายใจและดมกลิ่น?",o:["จมูก","หู","ตา"],a:0,x:"จมูกผ่านอากาศเข้าสู่ปอด และยังใช้ดมกลิ่นต่าง ๆ"},
+  {e:"👅",q:"ลิ้นมีหน้าที่อะไร?",o:["ดูสี","ฟังเสียง","รับรส"],a:2,x:"ลิ้นรับรส เปรี้ยว หวาน เค็ม ขม ของอาหาร"},
+  {e:"👂",q:"เราใช้อะไรฟังเสียง?",o:["หู","ตา","มือ"],a:0,x:"หูรับคลื่นเสียง ทำให้เราได้ยินเสียงรอบตัว"},
+  {e:"🦷",q:"ฟันมีหน้าที่อะไร?",o:["เคี้ยวอาหาร","หายใจ","ดูดน้ำ"],a:0,x:"ฟันบดเคี้ยวอาหารให้ละเอียด ก่อนกลืนลงท้อง"},
+  {e:"🖐️",q:"เราใช้มือสัมผัสเพื่อรู้อะไร?",o:["ร้อน เย็น แข็ง นุ่ม","สีของดอกไม้","เสียงเพลง"],a:0,x:"ผิวหนังที่มือบอกเราได้ ว่าร้อน เย็น แข็ง หรือนุ่ม"},
+  {e:"👁️",q:"ตา มีหน้าที่อะไร?",o:["มองเห็น","ดมกลิ่น","ชิมรส"],a:0,x:"ตารับแสง ทำให้เราเห็นสีและรูปทรงของสิ่งต่าง ๆ"}]}
+];
+const S={name:"นักวิทย์น้อย",diff:"easy",w:0,q:0,order:[],okWorld:0,stars:0,cry:0,combo:0,
+  locked:false,sound:true,timer:null,left:20,travel:null,best:0};
+try{S.best=+localStorage.getItem("sci_best")||0;S.name=localStorage.getItem("sci_name")||S.name;
+  S.sound=localStorage.getItem("sci_snd")!=="0";S.diff=localStorage.getItem("sci_diff")||"easy";}catch(e){}
 
-    let currentQuestion = 0;
-    let score = 0;
-    let canAnswer = true;
+/* ---------- audio ---------- */
+let AC=null;
+function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C();}if(AC&&AC.state==="suspended")AC.resume();return AC;}
+function tone(f,t0,d,type,g){const c=ac();if(!c||!S.sound)return;const o=c.createOscillator(),v=c.createGain();
+  o.type=type||"sine";o.frequency.value=f;o.connect(v);v.connect(c.destination);
+  const t=c.currentTime+t0;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g||.16,t+.02);
+  v.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d+.05);}
+const SFX={
+ click:()=>tone(660,0,.09,"triangle",.12),
+ ok:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.22,"triangle",.15));},
+ no:()=>{tone(300,0,.18,"sine",.14);tone(220,.14,.26,"sine",.12);},
+ star:()=>{tone(1319,0,.12,"sine",.12);tone(1760,.1,.18,"sine",.1);},
+ launch:()=>{const c=ac();if(!c||!S.sound)return;const o=c.createOscillator(),v=c.createGain();o.type="sawtooth";
+   o.frequency.setValueAtTime(120,c.currentTime);o.frequency.exponentialRampToValueAtTime(900,c.currentTime+.7);
+   v.gain.setValueAtTime(.12,c.currentTime);v.gain.exponentialRampToValueAtTime(.001,c.currentTime+.8);
+   o.connect(v);v.connect(c.destination);o.start();o.stop(c.currentTime+.85);},
+ win:()=>{[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,i*.11,.3,"triangle",.15));},
+ tick:()=>tone(880,0,.05,"square",.05)};
+function speak(txt){if(!S.sound||!("speechSynthesis"in window))return;speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(txt);u.lang="th-TH";u.rate=.92;speechSynthesis.speak(u);}
+function stopSpeak(){if("speechSynthesis"in window)speechSynthesis.cancel();}
 
-    function startGame() {
-        currentQuestion = 0;
-        score = 0;
-        document.getElementById('start-screen').classList.add('hidden');
-        document.getElementById('result-screen').classList.add('hidden');
-        document.getElementById('quiz-screen').classList.remove('hidden');
-        document.getElementById('total-q').innerText = questions.length;
-        loadQuestion();
-    }
+/* ---------- helpers ---------- */
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function show(id){["s-title","s-play","s-travel","s-retry","s-end"].forEach(s=>$("#"+s).classList.toggle("hide",s!==id));window.scrollTo({top:0});}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2200);}
+function stopTimer(){clearInterval(S.timer);S.timer=null;}
+function stopTravel(){clearTimeout(S.travel);S.travel=null;}
+function react(el,cls){el.classList.remove("happy","sad");void el.offsetWidth;el.classList.add(cls);}
 
-    function loadQuestion() {
-        canAnswer = true;
-        const q = questions[currentQuestion];
-        document.getElementById('current-q').innerText = currentQuestion + 1;
-        document.getElementById('question-emoji').innerText = q.emoji;
-        document.getElementById('question-text').innerText = q.q;
-        
-        const container = document.getElementById('options-container');
-        container.innerHTML = '';
-        
-        q.options.forEach((opt, index) => {
-            const btn = document.createElement('button');
-            btn.className = 'option-btn animate-pop';
-            btn.innerText = opt;
-            btn.style.animationDelay = `${index * 0.1}s`;
-            btn.onclick = () => checkAnswer(index, btn);
-            container.appendChild(btn);
-        });
-    }
+/* ---------- background + fx (single rAF) ---------- */
+const bg=$("#bg"),fx=$("#fx"),bctx=bg.getContext("2d"),fctx=fx.getContext("2d");
+let W=0,H=0,DPR=1,stars=[],parts=[],shoot=null,raf=null;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+  [bg,fx].forEach(c=>{c.width=W*DPR;c.height=H*DPR;c.style.width=W+"px";c.style.height=H+"px";});
+  bctx.setTransform(DPR,0,0,DPR,0,0);fctx.setTransform(DPR,0,0,DPR,0,0);
+  stars=Array.from({length:Math.min(150,W/8)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.4,p:Math.random()*6.28,s:Math.random()*.6+.2}));}
+addEventListener("resize",resize);resize();
+const PAL=["#22d3ee","#a3e635","#fbbf24","#f472b6","#8b5cf6","#ff5d73","#34d399","#f2f6ff"];
+function burst(x,y,n){if(reduce)n=Math.min(n,10);for(let i=0;i<n&&parts.length<600;i++){const a=Math.random()*6.28,v=Math.random()*5+2;
+  parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,g:.14,r:Math.random()*5+3,c:PAL[Math.floor(Math.random()*PAL.length)],rot:Math.random()*6.28,vr:(Math.random()-.5)*.3,life:1});}}
+function rain(){for(let i=0;i<(reduce?20:90)&&parts.length<600;i++)parts.push({x:Math.random()*W,y:-20-Math.random()*H*.4,vx:(Math.random()-.5)*1.5,vy:Math.random()*2+2,g:.03,r:Math.random()*6+4,c:PAL[Math.floor(Math.random()*PAL.length)],rot:Math.random()*6.28,vr:(Math.random()-.5)*.2,life:1.4});}
+let t0=performance.now();
+function loop(now){raf=requestAnimationFrame(loop);const dt=Math.min((now-t0)/33,3);t0=now;const t=now/1000;
+  bctx.clearRect(0,0,W,H);
+  for(const s of stars){const tw=.45+.55*Math.abs(Math.sin(t*s.s+s.p));bctx.globalAlpha=tw;bctx.fillStyle="#dbeafe";
+    bctx.beginPath();bctx.arc(s.x,s.y,s.r,0,6.28);bctx.fill();s.y+=.02*dt;if(s.y>H)s.y=0;}
+  bctx.globalAlpha=1;
+  if(!reduce){if(!shoot&&Math.random()<.004)shoot={x:Math.random()*W*.8,y:Math.random()*H*.3,l:0};
+    if(shoot){shoot.l+=14*dt;shoot.x+=9*dt;shoot.y+=5*dt;const g=bctx.createLinearGradient(shoot.x,shoot.y,shoot.x-70,shoot.y-40);
+      g.addColorStop(0,"rgba(255,255,255,.9)");g.addColorStop(1,"transparent");bctx.strokeStyle=g;bctx.lineWidth=2;
+      bctx.beginPath();bctx.moveTo(shoot.x,shoot.y);bctx.lineTo(shoot.x-70,shoot.y-40);bctx.stroke();
+      if(shoot.l>260||shoot.x>W+80)shoot=null;}}
+  fctx.clearRect(0,0,W,H);
+  parts=parts.filter(p=>p.life>0&&p.y<H+40);
+  for(const p of parts){p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;p.life-=.008*dt;
+    fctx.save();fctx.translate(p.x,p.y);fctx.rotate(p.rot);fctx.globalAlpha=Math.max(0,Math.min(1,p.life));
+    fctx.fillStyle=p.c;fctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*.62);fctx.restore();}}
+raf=requestAnimationFrame(loop);
+document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAnimationFrame(raf);raf=null;}else if(!raf){t0=performance.now();raf=requestAnimationFrame(loop);}});
 
-    function checkAnswer(selectedIndex, btnElement) {
-        if (!canAnswer) return;
-        canAnswer = false;
-        
-        const correctIndex = questions[currentQuestion].answer;
-        const allBtns = document.querySelectorAll('.option-btn');
-        
-        if (selectedIndex === correctIndex) {
-            btnElement.classList.add('correct');
-            score++;
-        } else {
-            btnElement.classList.add('wrong');
-            allBtns[correctIndex].classList.add('correct'); // เฉลยข้อที่ถูก
-        }
-        
-        setTimeout(() => {
-            currentQuestion++;
-            if (currentQuestion < questions.length) {
-                loadQuestion();
-            } else {
-                showResult();
-            }
-        }, 1200);
-    }
+/* ---------- game flow ---------- */
+function updateHUD(){const w=WORLDS[S.w];$("#worldIcon").textContent=w.icon;$("#worldName").textContent=w.name;
+  $("#worldChip").style.setProperty("--wc",w.color);$("#qcard").style.setProperty("--wc",w.color);
+  $("#cryVal").textContent=S.cry;$("#starVal").textContent=S.stars;$("#comboVal").textContent=S.combo;
+  $("#comboChip").style.opacity=S.combo>1?1:.45;
+  [...$("#dots").children].forEach((d,i)=>{d.className=i<S.q?"done":(i===S.q?"now":"");});
+  $("#timerWrap").style.display=S.diff==="hard"?"flex":"none";
+  $("#listenBtn").style.display=("speechSynthesis"in window)?"inline-flex":"none";}
+function startWorld(i){S.w=i;S.q=0;S.okWorld=0;
+  S.order=shuffle(WORLDS[i].pool).slice(0,3).map(q=>{const opts=shuffle(q.o.map((t,k)=>({t,ok:k===q.a})));
+    return{e:q.e,q:q.q,x:q.x,opts,ai:opts.findIndex(o=>o.ok)};});
+  show("s-play");renderQ();}
+function renderQ(){const q=S.order[S.q];S.locked=false;stopTimer();stopSpeak();
+  $("#qEmoji").textContent=q.e;$("#qText").textContent=q.q;
+  const box=$("#opts");box.innerHTML="";
+  q.opts.forEach((o,i)=>{const b=document.createElement("button");b.className="opt";
+    b.innerHTML=`<span class="key">${["ก","ข","ค"][i]}</span><span>${o.t}</span>`;
+    b.addEventListener("click",()=>answer(i,b));box.appendChild(b);});
+  $("#fb").className="fb";$("#fb").innerHTML="";$("#nextBtn").classList.add("hide");
+  updateHUD();
+  if(S.diff==="hard"){S.left=20;const bar=$("#timerBar");bar.classList.remove("low");bar.firstElementChild.style.width="100%";
+    S.timer=setInterval(()=>{S.left--;bar.firstElementChild.style.width=(S.left/20*100)+"%";
+      if(S.left<=5){bar.classList.add("low");SFX.tick();}
+      if(S.left<=0){stopTimer();answer(-1,null);}},1000);}}
+function answer(i,btn){if(S.locked)return;S.locked=true;stopTimer();stopSpeak();
+  const q=S.order[S.q],opts=[...$("#opts").children];opts.forEach(b=>b.disabled=true);
+  opts[q.ai].classList.add("ok");
+  const fb=$("#fb");
+  if(i===q.ai){S.combo++;S.stars++;S.okWorld++;const gain=10+(S.combo-1)*2;S.cry+=gain;
+    fb.className="fb ok show";fb.innerHTML=`<b>✅ ถูกต้อง! +${gain} 💎</b><br>${q.x}`;
+    SFX.ok();if(S.combo>1)setTimeout(SFX.star,260);react($("#mPlay"),"happy");
+    const r=(btn||opts[q.ai]).getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,26);}
+  else{S.combo=0;if(btn)btn.classList.add("no");
+    fb.className="fb no show";
+    fb.innerHTML=(i===-1?`<b>⏰ หมดเวลาแล้ว ไม่เป็นไรนะ!</b><br>`:`<b>❌ ยังไม่ใช่จ้ะ คำตอบคือ "${q.opts[q.ai].t}"</b><br>`)+q.x;
+    SFX.no();react($("#mPlay"),"sad");}
+  updateHUD();
+  const nb=$("#nextBtn");nb.classList.remove("hide");
+  nb.textContent=S.q===2?"🛸 สรุปผลดาวนี้":"ไปต่อ ➜";SFX.click();}
+$("#nextBtn").addEventListener("click",()=>{S.q++;if(S.q<3)renderQ();else endWorld();});
+function endWorld(){stopTimer();stopSpeak();
+  if(S.okWorld>=2){if(S.w===3){finish();return;}
+    const nxt=S.w+1;$("#fromP").textContent=WORLDS[S.w].icon;$("#toP").textContent=WORLDS[nxt].icon;
+    $("#travelTitle").textContent="บินสู่ "+WORLDS[nxt].name+"!";
+    $("#travelSub").textContent=`ผ่าน${WORLDS[S.w].name}แล้ว! เก็บคริสตัลรวม ${S.cry} 💎`;
+    show("s-travel");SFX.launch();stopTravel();S.travel=setTimeout(()=>startWorld(nxt),2600);}
+  else{$("#retryText").innerHTML=`ดาวนี้ตอบถูก ${S.okWorld} จาก 3 ข้อ ต้องได้อย่างน้อย 2 ข้อ<br>พี่หมีเชื่อว่าหนูทำได้อยู่แล้ว 💪`;
+    show("s-retry");SFX.no();}}
+$("#skipBtn").addEventListener("click",()=>{stopTravel();startWorld(S.w+1);});
+$("#retryBtn").addEventListener("click",()=>{SFX.click();startWorld(S.w);});
+function finish(){show("s-end");SFX.win();rain();setTimeout(rain,700);setTimeout(rain,1400);
+  const rank=S.stars>=12?"🏆 ยอดนักวิทย์ระดับจักรวาล":S.stars>=10?"🥇 นักวิทย์มือโปร":"🥈 นักวิทย์ดาวรุ่ง";
+  $("#certName").textContent=S.name;$("#certStars").textContent="⭐".repeat(Math.max(1,Math.round(S.stars/2)))+`  ${S.stars}/12`;
+  $("#certRank").textContent=rank;
+  $("#certMeta").textContent=`คริสตัล ${S.cry} 💎 • ${new Date().toLocaleDateString("th-TH",{day:"numeric",month:"long",year:"numeric"})}`;
+  if(S.stars>S.best){S.best=S.stars;try{localStorage.setItem("sci_best",S.best);}catch(e){}}
+  $("#bestChip").textContent=`⭐ สถิติสูงสุด: ${S.best}/12`;}
+function newRun(){S.stars=0;S.cry=0;S.combo=0;stopTimer();stopTravel();stopSpeak();startWorld(0);}
+function goHome(){stopTimer();stopTravel();stopSpeak();show("s-title");}
 
-    function showResult() {
-        document.getElementById('quiz-screen').classList.add('hidden');
-        document.getElementById('result-screen').classList.remove('hidden');
-        document.getElementById('final-score').innerText = score;
-        document.getElementById('total-score').innerText = questions.length;
-        
-        let feedback = "";
-        if (score === 10) feedback = "สุดยอดมาก! น้องเก่งสุดๆ ไปเลย 🌟🌟🌟";
-        else if (score >= 7) feedback = "เก่งมากครับ! ฝึกอีกนิดเก่งแน่นอน 💪";
-        else if (score >= 4) feedback = "ทำได้ดีครับ! ลองเล่นอีกครั้งนะ 😊";
-        else feedback = "สู้ๆ นะครับ! เล่นบ่อยๆ เดี๋ยวก็เก่งเอง 🎈";
-        
-        document.getElementById('feedback-text').innerText = feedback;
-    }
+/* ---------- controls ---------- */
+$("#startBtn").addEventListener("click",()=>{ac();SFX.click();
+  S.name=($("#nameInput").value.trim()||"นักวิทย์น้อย");
+  try{localStorage.setItem("sci_name",S.name);localStorage.setItem("sci_diff",S.diff);}catch(e){}
+  newRun();});
+$("#nameInput").value=S.name==="นักวิทย์น้อย"?"":S.name;
+$("#diffSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  S.diff=b.dataset.diff;[...$("#diffSeg").children].forEach(x=>x.classList.toggle("active",x===b));SFX.click();});
+[...$("#diffSeg").children].forEach(x=>x.classList.toggle("active",x.dataset.diff===S.diff));
+$("#soundBtn").addEventListener("click",()=>{S.sound=!S.sound;if(!S.sound)stopSpeak();else ac();
+  const b=$("#soundBtn");b.classList.toggle("off",!S.sound);b.setAttribute("aria-pressed",S.sound);
+  b.innerHTML=S.sound?"🔊 <span>เสียงเปิด</span>":"🔇 <span>ปิดเสียง</span>";
+  try{localStorage.setItem("sci_snd",S.sound?"1":"0");}catch(e){}if(S.sound)SFX.click();});
+if(!S.sound){$("#soundBtn").classList.add("off");$("#soundBtn").innerHTML="🔇 <span>ปิดเสียง</span>";$("#soundBtn").setAttribute("aria-pressed","false");}
+$("#restartBtn").addEventListener("click",()=>{SFX.click();newRun();toast("เริ่มภารกิจใหม่แล้ว 🚀");});
+$("#homeBtn").addEventListener("click",goHome);
+$("#retryHome").addEventListener("click",goHome);
+$("#endHome").addEventListener("click",goHome);
+$("#againBtn").addEventListener("click",()=>{SFX.click();newRun();});
+$("#listenBtn").addEventListener("click",()=>{const q=S.order[S.q];if(!q)return;SFX.click();
+  speak(q.q+" 。 ตัวเลือก ก "+q.opts[0].t+" 。 ข "+q.opts[1].t+" 。 ค "+q.opts[2].t);});
+addEventListener("keydown",e=>{if($("#s-play").classList.contains("hide"))return;
+  if(!S.locked&&["1","2","3"].includes(e.key)){const b=[...$("#opts").children][+e.key-1];if(b)b.click();}
+  else if(S.locked&&e.key==="Enter")$("#nextBtn").click();});
+$("#bestChip").textContent=`⭐ สถิติสูงสุด: ${S.best}/12`;
 
-    function restartGame() {
-        startGame();
-    }
+/* ---------- certificate export ---------- */
+$("#dlBtn").addEventListener("click",async()=>{SFX.click();
+  try{await document.fonts.ready;}catch(e){}
+  const c=document.createElement("canvas");c.width=1200;c.height=850;const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,1200,850);g.addColorStop(0,"#0e1638");g.addColorStop(.55,"#1b1450");g.addColorStop(1,"#3b0f3f");
+  x.fillStyle=g;x.fillRect(0,0,1200,850);
+  for(let i=0;i<130;i++){x.globalAlpha=Math.random()*.8+.2;x.fillStyle="#dbeafe";x.beginPath();x.arc(Math.random()*1200,Math.random()*850,Math.random()*2+.5,0,6.28);x.fill();}
+  x.globalAlpha=1;x.strokeStyle="#fbbf24";x.lineWidth=6;x.strokeRect(36,36,1128,778);
+  x.strokeStyle="#22d3ee";x.lineWidth=2;x.strokeRect(52,52,1096,746);
+  x.textAlign="center";x.fillStyle="#fbbf24";x.font="700 40px Mali, Tahoma";x.fillText("✦ ใบประกาศนักวิทย์น้อย ✦",600,140);
+  x.fillStyle="#f2f6ff";x.font="700 78px Mali, Tahoma";x.fillText(S.name,600,260);
+  x.fillStyle="#a7b6dd";x.font="500 34px Mali, Tahoma";x.fillText("พิชิตภารกิจวิทยาศาสตร์ 4 ดาว สำเร็จ",600,330);
+  x.fillStyle="#fbbf24";x.font="64px Mali, Tahoma";x.fillText("⭐".repeat(Math.max(1,Math.round(S.stars/2))),600,430);
+  x.fillStyle="#22d3ee";x.font="700 46px Mali, Tahoma";x.fillText(`ดาว ${S.stars}/12  •  คริสตัล ${S.cry} 💎`,600,510);
+  x.fillStyle="#f472b6";x.font="700 44px Mali, Tahoma";x.fillText($("#certRank").textContent,600,590);
+  x.fillStyle="#a7b6dd";x.font="500 30px Mali, Tahoma";
+  x.fillText(new Date().toLocaleDateString("th-TH",{day:"numeric",month:"long",year:"numeric"}),600,660);
+  x.fillText("เกมเตรียมสอบเข้า ป.1 • วิทยาศาสตร์ • พี่หมีนักวิทย์ 🐻",600,740);
+  const a=document.createElement("a");a.download="ใบประกาศนักวิทย์น้อย.png";a.href=c.toDataURL("image/png");a.click();
+  toast("บันทึกใบประกาศแล้ว 🎉");});
 </script>
-
 </body>
 </html>
