@@ -1,533 +1,2006 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🧮 นักคณิตน้อยผจญภัย — นับเลข เตรียมเข้า ป.1</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --space:#0a0d14; --deep:#101a2c; --panel:#18263c; --panel2:#1f3049;
-  --ink:#f4f8ff; --muted:#a9bcd6;
-  --cyan:#2dd4bf; --lime:#a3e635; --amber:#fb923c; --magenta:#f472b6;
-  --violet:#8b5cf6; --coral:#ff5d73; --green:#34d399; --gold:#fbbf24;
-  --line:rgba(45,212,191,.28);
-}
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:'Mali','Segoe UI',Tahoma,sans-serif;background:var(--space);color:var(--ink);min-height:100vh;overflow-x:hidden}
-::-webkit-scrollbar{width:11px}
-::-webkit-scrollbar-track{background:var(--space)}
-::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--cyan),var(--gold));border-radius:8px;border:2px solid var(--space)}
-*{scrollbar-width:thin;scrollbar-color:var(--cyan) var(--space)}
-#bg{position:fixed;inset:0;z-index:0}
-.nebula{position:fixed;inset:-20%;z-index:0;pointer-events:none;filter:blur(60px);opacity:.5;
-  background:radial-gradient(38% 30% at 18% 22%,rgba(45,212,191,.4),transparent 70%),
-   radial-gradient(30% 26% at 82% 18%,rgba(251,146,60,.35),transparent 70%),
-   radial-gradient(34% 30% at 70% 82%,rgba(163,230,53,.28),transparent 70%),
-   radial-gradient(26% 24% at 26% 78%,rgba(244,114,182,.25),transparent 70%);
-  animation:nebulaDrift 26s ease-in-out infinite alternate}
-@keyframes nebulaDrift{from{transform:translate3d(-2%,-1%,0) rotate(-2deg)}to{transform:translate3d(2%,2%,0) rotate(3deg) scale(1.08)}}
-.grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.06;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-#fx{position:fixed;inset:0;z-index:60;pointer-events:none}
-.topbar{position:fixed;top:0;left:0;right:0;z-index:40;height:64px;display:flex;align-items:center;gap:12px;padding:0 16px;
-  background:rgba(10,13,20,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.02rem}
-.brand .logo{width:38px;height:38px;flex:0 0 auto;filter:drop-shadow(0 0 8px rgba(251,191,36,.5))}
-.brand small{display:block;font-weight:500;color:var(--muted);font-size:.72rem}
-.topbar .spacer{flex:1}
-.iconbtn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);background:var(--panel);color:var(--ink);
-  border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;font-size:.92rem;cursor:pointer;transition:transform .15s,box-shadow .2s,border-color .2s}
-.iconbtn:hover{transform:translateY(-2px);border-color:var(--cyan);box-shadow:0 6px 18px rgba(45,212,191,.25)}
-.iconbtn:active{transform:translateY(1px)}
-.iconbtn.off{border-color:rgba(255,93,115,.5);color:var(--muted)}
-.iconbtn.on{border-color:var(--lime);color:var(--lime)}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:12px}
-main{position:relative;z-index:3;max-width:760px;margin:0 auto;padding:84px 16px 48px}
-.screen{animation:pop .45s cubic-bezier(.2,.9,.3,1.2)}
-.hide{display:none!important}
-@keyframes pop{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
-.card{background:linear-gradient(160deg,var(--panel),var(--deep));border:1px solid var(--line);border-radius:26px;padding:26px;
-  box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}
-h1{font-size:clamp(1.7rem,5.4vw,2.6rem);line-height:1.2;font-weight:700;
-  background:linear-gradient(92deg,var(--gold),var(--cyan) 50%,var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--muted);margin-top:6px;font-size:1.02rem}
-.center{text-align:center}
-.mascot{width:clamp(120px,30vw,170px);height:auto;margin:6px auto 2px;display:block;animation:bob 3.2s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
-.mascot.happy{animation:jump .6s ease}
-@keyframes jump{0%{transform:translateY(0)}35%{transform:translateY(-26px) rotate(-6deg) scale(1.06)}70%{transform:translateY(0) scale(.96)}100%{transform:translateY(0)}}
-.mascot.sad{animation:wobble .6s ease}
-@keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}60%{transform:rotate(6deg)}}
-.planets{display:flex;justify-content:center;gap:14px;margin:18px 0 6px;flex-wrap:wrap}
-.planet{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;border:3px solid var(--pc);
-  box-shadow:0 0 18px color-mix(in srgb,var(--pc) 55%,transparent),inset 0 -8px 14px rgba(0,0,0,.35);
-  background:radial-gradient(circle at 32% 28%,color-mix(in srgb,var(--pc) 40%,#fff 8%),var(--panel2));animation:bob 4s ease-in-out infinite}
-.planet:nth-child(2){animation-delay:.4s}.planet:nth-child(3){animation-delay:.8s}.planet:nth-child(4){animation-delay:1.2s}
-.field{margin:18px auto 0;max-width:420px;text-align:left}
-.field label{display:block;font-weight:600;color:var(--muted);margin-bottom:6px;font-size:.95rem}
-.field input{width:100%;font:inherit;font-size:1.15rem;font-weight:600;color:var(--ink);background:var(--deep);
-  border:2px solid var(--line);border-radius:16px;padding:12px 16px;transition:border-color .2s,box-shadow .2s}
-.field input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 4px rgba(45,212,191,.18)}
-.seg{display:flex;gap:10px;margin-top:8px}
-.seg button{flex:1;font:inherit;font-weight:700;font-size:1rem;padding:12px;border-radius:16px;cursor:pointer;
-  border:2px solid var(--line);background:var(--deep);color:var(--muted);transition:all .2s}
-.seg button.active{color:#20140a;border-color:var(--gold);background:linear-gradient(135deg,var(--gold),#fde68a);box-shadow:0 6px 18px rgba(251,191,36,.35)}
-.seg button small{display:block;font-weight:500;font-size:.78rem;opacity:.8}
-.bigbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:700;
-  font-size:clamp(1.1rem,3.6vw,1.35rem);color:#06281c;border:none;cursor:pointer;border-radius:999px;padding:16px 34px;
-  background:linear-gradient(135deg,var(--cyan),var(--lime));box-shadow:0 8px 0 #14532d,0 16px 34px rgba(163,230,53,.3);
-  transition:transform .12s,box-shadow .12s;margin-top:22px}
-.bigbtn:hover{transform:translateY(-3px);box-shadow:0 11px 0 #14532d,0 20px 40px rgba(163,230,53,.4)}
-.bigbtn:active{transform:translateY(4px);box-shadow:0 3px 0 #14532d}
-.bigbtn.alt{background:linear-gradient(135deg,var(--gold),var(--amber));color:#2b1204;box-shadow:0 8px 0 #7c3a0d,0 16px 34px rgba(251,146,60,.3)}
-.bigbtn.alt:active{box-shadow:0 3px 0 #7c3a0d}
-.bigbtn.ghost{background:var(--panel2);color:var(--ink);box-shadow:0 6px 0 #0a1120;border:2px solid var(--line)}
-.bigbtn.ghost:active{box-shadow:0 2px 0 #0a1120}
-.howto{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
-.howto div{background:var(--deep);border:1px solid var(--line);border-radius:18px;padding:14px 10px;font-size:.9rem;color:var(--muted)}
-.howto b{display:block;font-size:1.5rem;margin-bottom:6px}
-.bestchip{display:inline-flex;gap:8px;align-items:center;margin-top:16px;background:var(--deep);border:1px dashed var(--gold);
-  color:var(--gold);border-radius:999px;padding:8px 18px;font-weight:600}
-.hud{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
-.chip{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.95rem}
-.chip.world{border-color:var(--wc);box-shadow:0 0 14px color-mix(in srgb,var(--wc) 35%,transparent)}
-.chip.req{border-color:var(--gold);color:var(--gold)}
-.hud .grow{flex:1}
-.dots{display:flex;gap:6px;align-items:center}
-.dots i{width:12px;height:12px;border-radius:50%;background:var(--panel2);border:2px solid var(--line);transition:all .3s}
-.dots i.done{background:var(--green);border-color:var(--green);box-shadow:0 0 10px rgba(52,211,153,.6)}
-.dots i.now{background:var(--gold);border-color:var(--gold);animation:pulse 1s infinite}
-@keyframes pulse{50%{transform:scale(1.35)}}
-.timerrow{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.timerbar{flex:1;height:12px;border-radius:8px;background:var(--deep);border:1px solid var(--line);overflow:hidden}
-.timerbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--cyan),var(--lime));transition:width 1s linear}
-.timerbar.low i{background:linear-gradient(90deg,var(--coral),var(--gold))}
-.qcard{position:relative;overflow:hidden}
-.qvisual{margin:6px 0 14px}
-.items{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font-size:clamp(2rem,7.5vw,3.1rem)}
-.items span{animation:itemIn .4s backwards;filter:drop-shadow(0 3px 6px rgba(0,0,0,.4))}
-@keyframes itemIn{from{opacity:0;transform:scale(.2) rotate(-20deg)}to{opacity:1;transform:scale(1)}}
-.seqrow{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.numchip{display:grid;place-items:center;min-width:58px;height:58px;padding:0 10px;border-radius:16px;background:var(--panel2);
-  border:2px solid var(--line);font-size:1.7rem;font-weight:700;animation:itemIn .4s backwards}
-.numchip.q{color:var(--gold);border-color:var(--gold);background:rgba(251,191,36,.12)}
-.groups{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.group{background:var(--panel2);border:2px solid var(--line);border-radius:18px;padding:12px 14px;flex:1;min-width:150px;max-width:250px}
-.group .lab{font-weight:700;font-size:1.05rem;margin-bottom:8px;color:var(--muted)}
-.group .items{font-size:clamp(1.6rem,5.5vw,2.3rem)}
-.plusrow{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
-.plus{font-size:2.6rem;font-weight:700;color:var(--gold);text-shadow:0 0 14px rgba(251,191,36,.5)}
-.qtext{font-size:clamp(1.25rem,4.6vw,1.65rem);font-weight:700;text-align:center;line-height:1.45;margin-bottom:20px}
-.opts{display:grid;gap:12px}
-.opt{display:flex;align-items:center;gap:14px;font:inherit;font-weight:600;font-size:clamp(1.05rem,3.8vw,1.25rem);color:var(--ink);
-  text-align:left;background:var(--panel2);border:2px solid var(--line);border-radius:18px;padding:15px 18px;cursor:pointer;
-  transition:transform .15s,border-color .2s,background .2s,box-shadow .2s}
-.opt .key{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:700;
-  background:linear-gradient(135deg,var(--cyan),var(--lime));color:#06281c;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
-.opt:hover:not(:disabled){transform:translateX(6px);border-color:var(--cyan);box-shadow:0 6px 20px rgba(45,212,191,.2)}
-.opt:disabled{cursor:default;opacity:.85}
-.opt.ok{background:linear-gradient(135deg,#065f46,#047857);border-color:var(--green);opacity:1;box-shadow:0 0 22px rgba(52,211,153,.45);animation:good .45s}
-.opt.ok .key{background:var(--green);color:#06281a}
-.opt.no{background:linear-gradient(135deg,#7f1d2d,#9f1239);border-color:var(--coral);opacity:1;animation:shake .45s}
-.opt.no .key{background:var(--coral);color:#33060f}
-@keyframes good{50%{transform:scale(1.04)}}
-@keyframes shake{25%{transform:translateX(-8px)}60%{transform:translateX(8px)}}
-.fb{margin-top:16px;border-radius:18px;padding:16px 18px;font-size:1.05rem;line-height:1.55;display:none;border:2px solid}
-.fb.show{display:block;animation:pop .35s}
-.fb.ok{background:rgba(52,211,153,.12);border-color:var(--green);color:#d1fae5}
-.fb.no{background:rgba(255,93,115,.12);border-color:var(--coral);color:#ffe4e6}
-.fb b{font-size:1.15rem}
-.nextrow{display:flex;justify-content:center}
-.playmascot{position:absolute;right:14px;top:10px;width:74px;opacity:.95}
-@media(max-width:560px){.playmascot{display:none}.howto{grid-template-columns:1fr}}
-.travelwrap{text-align:center;padding:30px 10px}
-.rocket{width:120px;margin:10px auto;animation:fly 2.2s ease-in-out infinite}
-@keyframes fly{0%,100%{transform:translateY(6px) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
-.route{display:flex;align-items:center;justify-content:center;gap:18px;font-size:2.6rem;margin:14px 0}
-.route .arrow{color:var(--gold);animation:pulse 1s infinite}
-.trail{height:6px;max-width:340px;margin:0 auto;border-radius:6px;
-  background:linear-gradient(90deg,transparent,var(--cyan),var(--gold),transparent);background-size:200% 100%;animation:trail 1.2s linear infinite}
-@keyframes trail{to{background-position:-200% 0}}
-.cert{border:3px double var(--gold);border-radius:24px;padding:26px 20px;text-align:center;
-  background:radial-gradient(120% 90% at 50% 0%,rgba(45,212,191,.22),transparent 60%),linear-gradient(160deg,var(--panel),var(--deep));
-  box-shadow:0 0 40px rgba(251,191,36,.18),inset 0 0 60px rgba(45,212,191,.06)}
-.cert .ttl{color:var(--gold);font-weight:700;letter-spacing:1px;font-size:1.05rem}
-.cert .name{font-size:clamp(1.6rem,6vw,2.3rem);font-weight:700;margin:10px 0 4px}
-.cert .stars{font-size:clamp(1.2rem,4.6vw,1.7rem);letter-spacing:3px;margin:8px 0;color:var(--gold);text-shadow:0 0 16px rgba(251,191,36,.6)}
-.cert .stars .dim{opacity:.25;text-shadow:none}
-.cert .rank{font-size:1.2rem;font-weight:700;color:var(--cyan)}
-.cert .meta{color:var(--muted);font-size:.9rem;margin-top:12px}
-.endbtns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
-.endbtns .bigbtn{margin-top:0;font-size:1.05rem;padding:14px 24px}
-#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);z-index:70;background:var(--panel2);
-  border:2px solid var(--cyan);color:var(--ink);border-radius:999px;padding:12px 22px;font-weight:600;
-  box-shadow:0 12px 30px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);pointer-events:none;max-width:92vw;text-align:center}
-#toast.show{transform:translateX(-50%) translateY(0)}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>เตรียมสอบเข้า ป.1 วิชาคณิตศาสตร์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3f8f7;
+      --surface: #ffffff;
+      --surface-soft: #f8fbfa;
+      --border: #dce7e5;
+      --ink: #17252a;
+      --muted: #5c7075;
+      --brand: #0d9488;
+      --brand-hover: #0f766e;
+      --brand-soft: #f0fdfa;
+      --brand-ink: #ffffff;
+      --accent: #f59e0b;
+      --accent-soft: #fffbeb;
+      --accent-ink: #92400e;
+      --success: #10b981;
+      --success-soft: #ecfdf5;
+      --success-ink: #065f46;
+      --danger: #ef4444;
+      --danger-soft: #fef2f2;
+      --danger-ink: #991b1b;
+      --radius-sm: 10px;
+      --radius: 16px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --font: "Noto Sans Thai", "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    /* Header */
+    .app-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: var(--space-4);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--brand);
+      color: var(--brand-ink);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .audio-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .audio-toggle:hover {
+      background: var(--brand-soft);
+      border-color: #99f6e4;
+    }
+
+    .audio-toggle:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .audio-toggle[aria-pressed="false"] {
+      color: var(--muted);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: var(--space-5) var(--space-4) var(--space-8);
+    }
+
+    /* 6-Topic Navigation */
+    .topic-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: var(--space-3);
+      margin-bottom: var(--space-6);
+    }
+
+    .topic-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .topic-btn:hover {
+      border-color: #5eead4;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow);
+    }
+
+    .topic-btn:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .topic-btn.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: var(--brand-ink);
+      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.22);
+    }
+
+    .topic-emoji {
+      font-size: 1.5rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .topic-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.93rem;
+      line-height: 1.25;
+    }
+
+    .topic-desc {
+      display: block;
+      font-size: 0.76rem;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    /* Workspace Panel */
+    .workspace {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: var(--space-5);
+    }
+
+    .workspace-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: var(--space-5);
+    }
+
+    .workspace-heading h2 {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .workspace-heading p {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Mode Switcher */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .mode-btn:hover {
+      color: var(--ink);
+    }
+
+    .mode-btn:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--brand);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Sub-category Filter Pills */
+    .subcat-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-bottom: var(--space-5);
+    }
+
+    .subcat-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .subcat-pill:hover {
+      border-color: #5eead4;
+      background: var(--brand-soft);
+    }
+
+    .subcat-pill:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .subcat-pill.active {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    /* Learn Mode Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .cards-grid.wide {
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    }
+
+    .learn-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: var(--space-5) var(--space-4);
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .learn-card:hover {
+      border-color: #2dd4bf;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .learn-card:active {
+      transform: translateY(0);
+    }
+
+    .learn-card:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .learn-card.speaking {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .card-sound-icon {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      color: var(--brand);
+    }
+
+    .card-visual {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      line-height: 1.15;
+      margin-bottom: var(--space-3);
+      max-width: 100%;
+    }
+
+    .card-visual svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .card-tip {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    /* Keyword highlight */
+    .kw {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 800;
+    }
+
+    /* Quiz Mode */
+    .quiz-shell {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-3);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: var(--space-5);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--brand);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .question-box {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-5);
+      text-align: center;
+      margin-bottom: var(--space-5);
+    }
+
+    .question-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: var(--space-3);
+    }
+
+    .question-visual {
+      font-size: 2.6rem;
+      line-height: 1.25;
+      margin: var(--space-2) 0 var(--space-4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .question-visual svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .question-text {
+      margin: 0 0 var(--space-2);
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .question-sub {
+      margin: 0 0 var(--space-4);
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .btn-listen {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1.5px solid #99f6e4;
+      background: var(--surface);
+      color: var(--brand);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-listen:hover {
+      background: var(--brand-soft);
+      transform: translateY(-1px);
+    }
+
+    .btn-listen:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    /* Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-3);
+      margin-bottom: var(--space-5);
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-3);
+      min-height: 70px;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 1.04rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      transform: translateY(-1px);
+    }
+
+    .option-btn:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: var(--success-ink);
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger-ink);
+    }
+
+    .option-visual {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      line-height: 1;
+    }
+
+    /* Feedback Box */
+    .feedback-box {
+      border-radius: var(--radius);
+      padding: var(--space-4) var(--space-5);
+      margin-bottom: var(--space-4);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .feedback-box.correct {
+      background: var(--success-soft);
+      border: 1.5px solid #a7f3d0;
+      color: var(--success-ink);
+    }
+
+    .feedback-box.wrong {
+      background: var(--danger-soft);
+      border: 1.5px solid #fecaca;
+      color: var(--danger-ink);
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      font-size: 1rem;
+      margin: 0 0 4px;
+    }
+
+    .feedback-detail {
+      margin: 0;
+      font-size: 0.92rem;
+    }
+
+    .feedback-why {
+      margin: 6px 0 0;
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      border: 1.5px solid transparent;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: var(--brand-ink);
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-soft);
+      border-color: #cbd5e1;
+    }
+
+    /* Result Summary */
+    .result-card {
+      text-align: center;
+      padding: var(--space-6) var(--space-4);
+    }
+
+    .result-emoji {
+      font-size: 3.6rem;
+      margin-bottom: var(--space-3);
+    }
+
+    .result-title {
+      margin: 0 0 var(--space-2);
+      font-size: 1.48rem;
+      font-weight: 800;
+    }
+
+    .result-score {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--brand);
+      margin: var(--space-2) 0 var(--space-3);
+    }
+
+    .result-msg {
+      margin: 0 auto var(--space-6);
+      max-width: 480px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-3);
+    }
+
+    .hint-note {
+      margin-top: var(--space-5);
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .header-inner {
+        padding: var(--space-4) var(--space-6);
+      }
+      .container {
+        padding: var(--space-6) var(--space-6) var(--space-8);
+      }
+      .workspace {
+        padding: var(--space-6);
+      }
+    }
+  </style>
 </head>
 <body>
-<canvas id="bg"></canvas>
-<div class="nebula"></div>
-<div class="grain"></div>
-
-<svg width="0" height="0" style="position:absolute"><defs>
-<symbol id="bear" viewBox="0 0 120 120">
-  <circle cx="30" cy="26" r="14" fill="#b4713d"/><circle cx="90" cy="26" r="14" fill="#b4713d"/>
-  <circle cx="30" cy="26" r="7" fill="#f7c8a0"/><circle cx="90" cy="26" r="7" fill="#f7c8a0"/>
-  <circle cx="60" cy="52" r="34" fill="#c98a4b"/>
-  <ellipse cx="60" cy="64" rx="17" ry="13" fill="#f7c8a0"/>
-  <ellipse cx="60" cy="58" rx="6" ry="4.5" fill="#4a2c17"/>
-  <path d="M52 68 q8 7 16 0" stroke="#4a2c17" stroke-width="3" fill="none" stroke-linecap="round"/>
-  <rect x="24" y="38" width="72" height="8" rx="4" fill="#2dd4bf"/>
-  <circle cx="45" cy="44" r="11" fill="#101a2c" stroke="#2dd4bf" stroke-width="4"/>
-  <circle cx="75" cy="44" r="11" fill="#101a2c" stroke="#2dd4bf" stroke-width="4"/>
-  <circle cx="48" cy="41" r="3" fill="#99f6e4"/><circle cx="78" cy="41" r="3" fill="#99f6e4"/>
-  <path d="M28 92 q32 -18 64 0 l-6 22 q-26 10 -52 0 z" fill="#f4f8ff"/>
-  <path d="M60 88 l-7 12 7 16 7 -16 z" fill="#fb923c"/>
-  <circle cx="40" cy="102" r="4" fill="#2dd4bf"/><circle cx="80" cy="102" r="4" fill="#a3e635"/>
-</symbol>
-<symbol id="rocket" viewBox="0 0 100 140">
-  <path d="M50 4 C70 26 74 52 74 78 L26 78 C26 52 30 26 50 4Z" fill="#f4f8ff"/>
-  <path d="M50 4 C62 18 68 32 71 46 L29 46 C32 32 38 18 50 4Z" fill="#ff5d73"/>
-  <circle cx="50" cy="60" r="12" fill="#101a2c" stroke="#2dd4bf" stroke-width="5"/>
-  <circle cx="46" cy="56" r="3.5" fill="#99f6e4"/>
-  <path d="M26 78 L8 104 L26 96Z" fill="#f472b6"/><path d="M74 78 L92 104 L74 96Z" fill="#f472b6"/>
-  <rect x="34" y="78" width="32" height="10" rx="4" fill="#8b5cf6"/>
-  <path d="M40 90 q10 26 10 40 q0 -14 10 -40z" fill="#fbbf24"/>
-  <path d="M45 90 q5 16 5 26 q0 -10 5 -26z" fill="#fff7ed"/>
-</symbol>
-</defs></svg>
-
-<header class="topbar">
-  <div class="brand"><svg class="logo"><use href="#bear"/></svg>
-    <div>นักคณิตน้อยผจญภัย<small>คณิตศาสตร์ • นับเลข • เตรียมเข้า ป.1</small></div>
-  </div>
-  <div class="spacer"></div>
-  <button class="iconbtn" id="soundBtn" aria-pressed="true">🔊 <span>เสียงเปิด</span></button>
-</header>
-
-<main>
-  <section class="screen center" id="s-title">
-    <svg class="mascot"><use href="#bear"/></svg>
-    <h1>ภารกิจ 4 ดาว<br>นักคณิตตัวจิ๋ว</h1>
-    <p class="sub">นับเลข เล่นลำดับ เปรียบเทียบ บวกเลข แล้วรับใบประกาศ! 🏆</p>
-    <div class="planets">
-      <div class="planet" style="--pc:#fb923c"><span>🧮</span></div>
-      <div class="planet" style="--pc:#2dd4bf"><span>🔢</span></div>
-      <div class="planet" style="--pc:#a3e635"><span>⚖️</span></div>
-      <div class="planet" style="--pc:#f472b6"><span>➕</span></div>
-    </div>
-    <div class="field">
-      <label for="nameInput">ชื่อนักคณิตน้อย ✏️</label>
-      <input id="nameInput" maxlength="14" placeholder="เช่น น้องข้าวปั้น" autocomplete="off">
-    </div>
-    <div class="field">
-      <label>เลือกระดับความท้าทาย 🎚️</label>
-      <div class="seg" id="diffSeg">
-        <button data-diff="easy" class="active">🐢 ง่ายสบาย ๆ<small>เลข 1-6 ไม่จับเวลา</small></button>
-        <button data-diff="hard">⚡ ท้าทาย<small>เลขถึง 12 จับเวลา 20 วิ</small></button>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="brand-icon" aria-hidden="true">123</div>
+        <div>
+          <h1 class="brand-title">เตรียมสอบเข้า ป.1 วิชาคณิตศาสตร์</h1>
+          <p class="brand-sub">เน้นความเข้าใจพื้นฐาน การสังเกต เชาวน์ปัญญา และการฟังจับใจความ</p>
+        </div>
       </div>
+      <button type="button" id="audioToggle" class="audio-toggle" aria-pressed="true">
+        <span id="audioToggleIcon" aria-hidden="true">🔊</span>
+        <span id="audioToggleText">เปิดเสียงอ่านโจทย์</span>
+      </button>
     </div>
-    <button class="bigbtn" id="startBtn">🚀 เริ่มภารกิจ!</button>
-    <div><span class="bestchip" id="bestChip">⭐ สถิติสูงสุด: 0/12</span></div>
-    <div class="howto">
-      <div><b>🔉</b>กดฟังโจทย์ได้ ไม่ต้องอ่านเอง</div>
-      <div><b>💎</b>ตอบถูกติดกัน ได้คริสตัลเพิ่ม</div>
-      <div><b>🎓</b>ผ่านครบ 4 ดาว รับใบประกาศ</div>
-    </div>
-  </section>
+  </header>
 
-  <section class="screen hide" id="s-play">
-    <div class="hud">
-      <span class="chip world" id="worldChip"><span id="worldIcon">🧮</span><span id="worldName">ดาวนับสนุก</span></span>
-      <span class="dots" id="dots"><i></i><i></i><i></i></span>
-      <span class="chip req">🎯 ผ่าน 2/3</span>
-      <span class="grow"></span>
-      <span class="chip">💎 <span id="cryVal">0</span></span>
-      <span class="chip">⭐ <span id="starVal">0</span>/12</span>
-      <span class="chip" id="comboChip">🔥 x<span id="comboVal">0</span></span>
-      <button class="iconbtn" id="readBtn" title="อ่านโจทย์อัตโนมัติ">🗣️ <span>อ่านให้ฟัง</span></button>
-      <button class="iconbtn" id="listenBtn">🔉 ฟังโจทย์</button>
-      <button class="iconbtn" id="restartBtn" title="เริ่มภารกิจใหม่">🔄</button>
-      <button class="iconbtn" id="homeBtn" title="กลับหน้าแรก">🏠</button>
-    </div>
-    <div class="timerrow" id="timerWrap"><div class="timerbar" id="timerBar"><i></i></div></div>
-    <div class="card qcard" id="qcard">
-      <svg class="mascot playmascot" id="mPlay"><use href="#bear"/></svg>
-      <div class="qvisual" id="qVisual"></div>
-      <div class="qtext" id="qText"></div>
-      <div class="opts" id="opts"></div>
-      <div class="fb" id="fb"></div>
-      <div class="nextrow"><button class="bigbtn alt hide" id="nextBtn">ไปต่อ ➜</button></div>
-    </div>
-  </section>
+  <main class="container">
+    <nav class="topic-nav" id="topicNav" aria-label="หมวดหมู่คณิตศาสตร์ ป.1"></nav>
 
-  <section class="screen hide" id="s-travel">
-    <div class="card travelwrap">
-      <h1 id="travelTitle">ออกเดินทาง!</h1>
-      <div class="route"><span id="fromP">🧮</span><span class="arrow">➜</span><span id="toP">🔢</span></div>
-      <svg class="rocket"><use href="#rocket"/></svg>
-      <div class="trail"></div>
-      <p class="sub" id="travelSub">จรวดพร้อมบิน!</p>
-      <button class="bigbtn ghost" id="skipBtn">ไปเลย ➜</button>
-    </div>
-  </section>
+    <section class="workspace" aria-live="polite">
+      <div class="workspace-top">
+        <div class="workspace-heading">
+          <h2 id="topicTitle"></h2>
+          <p id="topicSubtitle"></p>
+        </div>
+        <div class="mode-switch" role="tablist" aria-label="เลือกโหมดการฝึก">
+          <button type="button" id="modeLearn" class="mode-btn active" role="tab" aria-selected="true">เรียนรู้ผ่านภาพ</button>
+          <button type="button" id="modeQuiz" class="mode-btn" role="tab" aria-selected="false">ฝึกทำข้อสอบ</button>
+        </div>
+      </div>
 
-  <section class="screen hide" id="s-retry">
-    <div class="card center">
-      <svg class="mascot sad"><use href="#bear"/></svg>
-      <h1>อีกนิดเดียว!</h1>
-      <p class="sub" id="retryText">ดาวนี้ต้องตอบถูกอย่างน้อย 2 ใน 3 ข้อ<br>พี่หมีเชื่อว่าหนูทำได้อยู่แล้ว 💪</p>
-      <button class="bigbtn" id="retryBtn">🔄 ลองดาวนี้อีกครั้ง</button>
-      <div><button class="bigbtn ghost" id="retryHome">🏠 กลับหน้าแรก</button></div>
-    </div>
-  </section>
+      <div id="workspaceBody"></div>
+    </section>
+  </main>
 
-  <section class="screen hide" id="s-end">
-    <div class="cert">
-      <div class="ttl">✦ ใบประกาศนักคณิตน้อย ✦</div>
-      <svg class="mascot happy" style="width:110px"><use href="#bear"/></svg>
-      <div class="name" id="certName">นักคณิตน้อย</div>
-      <div class="sub">พิชิตภารกิจคณิตศาสตร์ 4 ดาว สำเร็จ!</div>
-      <div class="stars" id="certStars"></div>
-      <div class="rank" id="certRank"></div>
-      <div class="meta" id="certMeta"></div>
-    </div>
-    <div class="endbtns">
-      <button class="bigbtn" id="dlBtn">📥 ดาวน์โหลดใบประกาศ</button>
-      <button class="bigbtn alt" id="againBtn">🔄 เล่นอีกครั้ง</button>
-      <button class="bigbtn ghost" id="endHome">🏠 หน้าแรก</button>
-    </div>
-  </section>
-</main>
+  <script>
+    // ---------- Crisp Inline SVG Helpers ----------
 
-<canvas id="fx"></canvas>
-<div id="toast"></div>
+    // 1. Scattered / overlapping dots for counting practice
+    function svgScatteredStars() {
+      var pts = [
+        { x: 34, y: 26, c: "#f59e0b" },
+        { x: 78, y: 42, c: "#ef4444" },
+        { x: 118, y: 22, c: "#3b82f6" },
+        { x: 56, y: 66, c: "#10b981" },
+        { x: 96, y: 64, c: "#f59e0b" },
+        { x: 148, y: 52, c: "#8b5cf6" },
+        { x: 184, y: 28, c: "#ef4444" },
+        { x: 174, y: 74, c: "#0d9488" },
+        { x: 132, y: 80, c: "#ec4899" }
+      ];
+      var out = '<svg width="220" height="104" viewBox="0 0 220 104" aria-hidden="true">' +
+        '<rect x="2" y="2" width="216" height="100" rx="14" fill="#ffffff" stroke="#dce7e5" stroke-width="2"/>';
+      pts.forEach(function (p) {
+        out += '<circle cx="' + p.x + '" cy="' + p.y + '" r="13" fill="' + p.c + '" fill-opacity="0.88" stroke="#ffffff" stroke-width="2"/>';
+      });
+      out += '</svg>';
+      return out;
+    }
 
-<script>
-"use strict";
-const $=s=>document.querySelector(s);
-const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-const ITEMS=[{e:"🍎",n:"แอปเปิ้ล"},{e:"🐟",n:"ปลา"},{e:"⭐",n:"ดาว"},{e:"🎈",n:"ลูกโป่ง"},{e:"🐤",n:"ลูกเจี๊ยบ"},{e:"🍪",n:"คุกกี้"},{e:"🌸",n:"ดอกไม้"},{e:"🚗",n:"รถยนต์"}];
-const ONES=["ศูนย์","หนึ่ง","สอง","สาม","สี่","ห้า","หก","เจ็ด","แปด","เก้า"];
-function thaiNum(n){if(n<10)return ONES[n];if(n===10)return"สิบ";if(n<20)return"สิบ"+(n%10===1?"เอ็ด":ONES[n%10]);
-  if(n===20)return"ยี่สิบ";const t=Math.floor(n/10),ts=t===2?"ยี่สิบ":ONES[t]+"สิบ",o=n%10;return ts+(o===0?"":(o===1?"เอ็ด":ONES[o]));}
-function itemsHTML(e,count,delayBase){let h='<div class="items">';for(let i=0;i<count;i++)h+=`<span style="animation-delay:${(delayBase||0)+i*.06}s">${e}</span>`;return h+"</div>";}
-function numOpts(correct,max){const set=new Set([correct]);let g=0;
-  while(set.size<3&&g<60){g++;const v=correct+(Math.random()<.5?-1:1)*rnd(1,3);if(v>=0&&v<=max)set.add(v);}
-  let ex=1;while(set.size<3){set.add(correct+ex+2);ex++;}
-  return shuffle([...set]).map(v=>({t:String(v),s:thaiNum(v),ok:v===correct}));}
+    // Overlapping triangles counting (5 triangles)
+    function svgOverlappingShapes() {
+      return '<svg width="210" height="100" viewBox="0 0 210 100" aria-hidden="true">' +
+        '<rect x="2" y="2" width="206" height="96" rx="14" fill="#ffffff" stroke="#dce7e5" stroke-width="2"/>' +
+        '<polygon points="36,20 62,76 10,76" fill="#3b82f6" fill-opacity="0.72" stroke="#1d4ed8" stroke-width="2"/>' +
+        '<polygon points="62,24 88,80 36,80" fill="#f59e0b" fill-opacity="0.72" stroke="#b45309" stroke-width="2"/>' +
+        '<polygon points="106,18 132,74 80,74" fill="#10b981" fill-opacity="0.72" stroke="#047857" stroke-width="2"/>' +
+        '<polygon points="146,24 172,80 120,80" fill="#ec4899" fill-opacity="0.72" stroke="#be185d" stroke-width="2"/>' +
+        '<polygon points="172,18 198,74 146,74" fill="#8b5cf6" fill-opacity="0.72" stroke="#6d28d9" stroke-width="2"/>' +
+        '</svg>';
+    }
 
-/* ---- ตัวสร้างโจทย์ 4 ดาว ---- */
-function genCount(diff){const it=pick(ITEMS),n=diff==="hard"?rnd(4,12):rnd(1,6);
-  return{vis:itemsHTML(it.e,n),q:`นับดูซิ มี${it.n}กี่อัน?`,opts:numOpts(n,diff==="hard"?12:9),
-    x:`นับทีละอัน: ${Array.from({length:n},(_,i)=>i+1).join(", ")} รวมได้ ${n} อัน`};}
-function genSeq(diff){const s=diff==="hard"?rnd(3,9):rnd(1,5);
-  const chips=[s,s+1,s+2].map((v,i)=>`<span class="numchip" style="animation-delay:${i*.1}s">${v}</span>`).join("")+`<span class="numchip q" style="animation-delay:.3s">?</span>`;
-  return{vis:`<div class="seqrow">${chips}</div>`,q:"ตัวเลขถัดไปคือจำนวนใด?",opts:numOpts(s+3,diff==="hard"?12:9),
-    x:`ลำดับเพิ่มทีละ 1: ${s}, ${s+1}, ${s+2} ดังนั้นถัดไปคือ ${s+3}`};}
-function genCompare(diff){let A=pick(ITEMS),B=pick(ITEMS);while(B.e===A.e)B=pick(ITEMS);
-  const mx=diff==="hard"?7:5;let a=rnd(1,mx),b=rnd(1,mx);while(b===a)b=rnd(1,mx);
-  const vis=`<div class="groups"><div class="group"><div class="lab">${A.e} กลุ่มซ้าย</div>${itemsHTML(A.e,a)}</div>
-   <div class="group"><div class="lab">${B.e} กลุ่มขวา</div>${itemsHTML(B.e,b,.3)}</div></div>`;
-  const opts=shuffle([{t:`${A.e} กลุ่มซ้าย`,s:`กลุ่มซ้าย ${thaiNum(a)}`,ok:a>b},
-    {t:`${B.e} กลุ่มขวา`,s:`กลุ่มขวา ${thaiNum(b)}`,ok:b>a},{t:"🟰 เท่ากัน",s:"เท่ากัน",ok:false}]);
-  return{vis,q:"กลุ่มใดมีจำนวนมากกว่า?",opts,
-    x:`นับกลุ่มซ้ายได้ ${a} นับกลุ่มขวาได้ ${b} ดังนั้น${a>b?"กลุ่มซ้าย":"กลุ่มขวา"}มากกว่า`};}
-function genAdd(diff){const it=pick(ITEMS),a=diff==="hard"?rnd(2,6):rnd(1,3),b=diff==="hard"?rnd(2,6):rnd(1,3);
-  const vis=`<div class="plusrow">${itemsHTML(it.e,a)}<span class="plus">+</span>${itemsHTML(it.e,b,.25)}</div>`;
-  return{vis,q:`${it.n}รวมกันทั้งหมดกี่อัน?`,opts:numOpts(a+b,diff==="hard"?12:9),
-    x:`${a} บวก ${b} เท่ากับ ${a+b} (นับต่อจาก ${a} ไปอีก ${b} ขั้น)`};}
+    // Even / Odd pair visual
+    function svgPairsVisual(count, color) {
+      var c = color || "#0d9488";
+      var cols = Math.ceil(count / 2);
+      var w = Math.max(120, cols * 38 + 20);
+      var out = '<svg width="' + w + '" height="74" viewBox="0 0 ' + w + ' 74" aria-hidden="true">';
+      for (var i = 0; i < count; i++) {
+        var col = Math.floor(i / 2);
+        var row = i % 2;
+        var cx = 24 + col * 38;
+        var cy = row === 0 ? 22 : 52;
+        if (row === 1) {
+          out += '<line x1="' + cx + '" y1="22" x2="' + cx + '" y2="52" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="3 2"/>';
+        }
+        out += '<circle cx="' + cx + '" cy="' + cy + '" r="10" fill="' + c + '"/>';
+      }
+      out += '</svg>';
+      return out;
+    }
 
-const WORLDS=[
- {name:"ดาวนับสนุก",icon:"🧮",color:"#fb923c",gen:genCount},
- {name:"ดาวลำดับเลข",icon:"🔢",color:"#2dd4bf",gen:genSeq},
- {name:"ดาวมากกว่าน้อยกว่า",icon:"⚖️",color:"#a3e635",gen:genCompare},
- {name:"ดาวบวกเลข",icon:"➕",color:"#f472b6",gen:genAdd}];
+    // 2. Comparison SVGs: Tall-Short, Long-Short, Balance Scale
+    function svgHeightCompare() {
+      return '<svg width="210" height="106" viewBox="0 0 210 106" aria-hidden="true">' +
+        '<line x1="16" y1="92" x2="194" y2="92" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>' +
+        '<rect x="30" y="42" width="30" height="50" rx="6" fill="#60a5fa"/><text x="45" y="34" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">A</text>' +
+        '<rect x="90" y="16" width="30" height="76" rx="6" fill="#0d9488"/><text x="105" y="11" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">B</text>' +
+        '<rect x="150" y="58" width="30" height="34" rx="6" fill="#f59e0b"/><text x="165" y="50" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">C</text>' +
+        '</svg>';
+    }
 
-const S={name:"นักคณิตน้อย",diff:"easy",w:0,q:0,order:[],okWorld:0,stars:0,cry:0,combo:0,
-  locked:false,sound:true,autoRead:true,timer:null,left:20,travel:null,best:0};
-try{S.best=+localStorage.getItem("math_best")||0;S.name=localStorage.getItem("kid_name")||localStorage.getItem("math_name")||S.name;
-  S.sound=localStorage.getItem("math_snd")!=="0";S.diff=localStorage.getItem("math_diff")||"easy";
-  S.autoRead=localStorage.getItem("math_read")!=="0";}catch(e){}
+    function svgLengthCompare() {
+      return '<svg width="220" height="96" viewBox="0 0 220 96" aria-hidden="true">' +
+        '<text x="14" y="26" font-size="13" font-weight="800" fill="#1e293b">A</text><rect x="34" y="14" width="110" height="14" rx="7" fill="#3b82f6"/>' +
+        '<text x="14" y="54" font-size="13" font-weight="800" fill="#1e293b">B</text><rect x="34" y="42" width="64" height="14" rx="7" fill="#f59e0b"/>' +
+        '<text x="14" y="82" font-size="13" font-weight="800" fill="#1e293b">C</text><rect x="34" y="70" width="166" height="14" rx="7" fill="#10b981"/>' +
+        '</svg>';
+    }
 
-let AC=null;
-function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C();}if(AC&&AC.state==="suspended")AC.resume();return AC;}
-function tone(f,t0,d,type,g){const c=ac();if(!c||!S.sound)return;const o=c.createOscillator(),v=c.createGain();
-  o.type=type||"sine";o.frequency.value=f;o.connect(v);v.connect(c.destination);
-  const t=c.currentTime+t0;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g||.16,t+.02);
-  v.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d+.05);}
-const SFX={
- click:()=>tone(660,0,.09,"triangle",.12),
- ok:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.22,"triangle",.15));},
- no:()=>{tone(300,0,.18,"sine",.14);tone(220,.14,.26,"sine",.12);},
- star:()=>{tone(1319,0,.12,"sine",.12);tone(1760,.1,.18,"sine",.1);},
- launch:()=>{const c=ac();if(!c||!S.sound)return;const o=c.createOscillator(),v=c.createGain();o.type="sawtooth";
-   o.frequency.setValueAtTime(120,c.currentTime);o.frequency.exponentialRampToValueAtTime(900,c.currentTime+.7);
-   v.gain.setValueAtTime(.12,c.currentTime);v.gain.exponentialRampToValueAtTime(.001,c.currentTime+.8);
-   o.connect(v);v.connect(c.destination);o.start();o.stop(c.currentTime+.85);},
- win:()=>{[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,i*.11,.3,"triangle",.15));},
- tick:()=>tone(880,0,.05,"square",.05)};
-const canSpeak="speechSynthesis"in window;
-function speak(t){if(!S.sound||!canSpeak)return;speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(t);u.lang="th-TH";u.rate=.92;speechSynthesis.speak(u);}
-function stopSpeak(){if(canSpeak)speechSynthesis.cancel();}
-function readQuestion(){const q=S.order[S.q];if(!q)return;
-  speak(q.q+" , ตัวเลือก ก "+q.opts[0].s+" , ข "+q.opts[1].s+" , ค "+q.opts[2].s);}
+    function svgBalanceScale(leftEmoji, rightEmoji, heavySide) {
+      var tilt = heavySide === "left" ? -12 : heavySide === "right" ? 12 : 0;
+      var ly = heavySide === "left" ? 66 : heavySide === "right" ? 40 : 53;
+      var ry = heavySide === "left" ? 40 : heavySide === "right" ? 66 : 53;
+      return '<svg width="220" height="110" viewBox="0 0 220 110" aria-hidden="true">' +
+        '<polygon points="110,56 96,98 124,98" fill="#64748b"/>' +
+        '<rect x="76" y="96" width="68" height="8" rx="4" fill="#475569"/>' +
+        '<g transform="rotate(' + tilt + ' 110 56)">' +
+          '<line x1="42" y1="56" x2="178" y2="56" stroke="#0d9488" stroke-width="5" stroke-linecap="round"/>' +
+          '<circle cx="110" cy="56" r="5" fill="#1e293b"/>' +
+        '</g>' +
+        '<rect x="26" y="' + (ly + 10) + '" width="44" height="6" rx="3" fill="#94a3b8"/>' +
+        '<text x="48" y="' + (ly + 5) + '" text-anchor="middle" font-size="26">' + leftEmoji + '</text>' +
+        '<rect x="150" y="' + (ry + 10) + '" width="44" height="6" rx="3" fill="#94a3b8"/>' +
+        '<text x="172" y="' + (ry + 5) + '" text-anchor="middle" font-size="26">' + rightEmoji + '</text>' +
+        '</svg>';
+    }
 
-function show(id){["s-title","s-play","s-travel","s-retry","s-end"].forEach(s=>$("#"+s).classList.toggle("hide",s!==id));window.scrollTo({top:0});}
-function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2200);}
-function stopTimer(){clearInterval(S.timer);S.timer=null;}
-function stopTravel(){clearTimeout(S.travel);S.travel=null;}
-function react(el,cls){el.classList.remove("happy","sad");void el.offsetWidth;el.classList.add(cls);
-  clearTimeout(el._r);el._r=setTimeout(()=>el.classList.remove("happy","sad"),700);}
+    // 3. Shapes & Spatial SVGs
+    function svgBasicShape(kind, fill, size) {
+      var s = size || 62;
+      var f = fill || "#0d9488";
+      if (kind === "circle") return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="' + f + '"/></svg>';
+      if (kind === "oval") return '<svg width="' + (s + 14) + '" height="' + s + '" viewBox="0 0 80 64" aria-hidden="true"><ellipse cx="40" cy="32" rx="33" ry="20" fill="' + f + '"/></svg>';
+      if (kind === "triangle") return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,8 56,54 8,54" fill="' + f + '"/></svg>';
+      if (kind === "square") return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="10" width="44" height="44" rx="4" fill="' + f + '"/></svg>';
+      if (kind === "rectangle") return '<svg width="' + (s + 14) + '" height="' + s + '" viewBox="0 0 80 64" aria-hidden="true"><rect x="6" y="14" width="68" height="36" rx="4" fill="' + f + '"/></svg>';
+      return "";
+    }
 
-const bg=$("#bg"),fx=$("#fx"),bctx=bg.getContext("2d"),fctx=fx.getContext("2d");
-let W=0,H=0,stars=[],parts=[],shoot=null,raf=null;
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-function resize(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
-  [bg,fx].forEach(c=>{c.width=W*d;c.height=H*d;c.style.width=W+"px";c.style.height=H+"px";});
-  bctx.setTransform(d,0,0,d,0,0);fctx.setTransform(d,0,0,d,0,0);
-  stars=Array.from({length:Math.min(150,Math.floor(W/8))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.4,p:Math.random()*6.28,s:Math.random()*.6+.2}));}
-addEventListener("resize",resize);resize();
-const PAL=["#2dd4bf","#a3e635","#fbbf24","#f472b6","#8b5cf6","#ff5d73","#34d399","#f4f8ff"];
-function burst(x,y,n){if(reduce)n=Math.min(n,10);for(let i=0;i<n&&parts.length<600;i++){const a=Math.random()*6.28,v=Math.random()*5+2;
-  parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,g:.14,r:Math.random()*5+3,c:PAL[Math.floor(Math.random()*PAL.length)],rot:Math.random()*6.28,vr:(Math.random()-.5)*.3,life:1});}}
-function rain(){for(let i=0;i<(reduce?20:90)&&parts.length<600;i++)parts.push({x:Math.random()*W,y:-20-Math.random()*H*.4,vx:(Math.random()-.5)*1.5,vy:Math.random()*2+2,g:.03,r:Math.random()*6+4,c:PAL[Math.floor(Math.random()*PAL.length)],rot:Math.random()*6.28,vr:(Math.random()-.5)*.2,life:1.4});}
-let t0=performance.now();
-function loop(now){raf=requestAnimationFrame(loop);const dt=Math.min((now-t0)/33,3);t0=now;const t=now/1000;
-  bctx.clearRect(0,0,W,H);
-  for(const s of stars){bctx.globalAlpha=.45+.55*Math.abs(Math.sin(t*s.s+s.p));bctx.fillStyle="#e6f7ff";
-    bctx.beginPath();bctx.arc(s.x,s.y,s.r,0,6.28);bctx.fill();s.y+=.02*dt;if(s.y>H)s.y=0;}
-  bctx.globalAlpha=1;
-  if(!reduce){if(!shoot&&Math.random()<.004)shoot={x:Math.random()*W*.8,y:Math.random()*H*.3,l:0};
-    if(shoot){shoot.l+=14*dt;shoot.x+=9*dt;shoot.y+=5*dt;const g=bctx.createLinearGradient(shoot.x,shoot.y,shoot.x-70,shoot.y-40);
-      g.addColorStop(0,"rgba(255,255,255,.9)");g.addColorStop(1,"transparent");bctx.strokeStyle=g;bctx.lineWidth=2;
-      bctx.beginPath();bctx.moveTo(shoot.x,shoot.y);bctx.lineTo(shoot.x-70,shoot.y-40);bctx.stroke();
-      if(shoot.l>260||shoot.x>W+80)shoot=null;}}
-  fctx.clearRect(0,0,W,H);
-  parts=parts.filter(p=>p.life>0&&p.y<H+40);
-  for(const p of parts){p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;p.life-=.008*dt;
-    fctx.save();fctx.translate(p.x,p.y);fctx.rotate(p.rot);fctx.globalAlpha=Math.max(0,Math.min(1,p.life));
-    fctx.fillStyle=p.c;fctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*.62);fctx.restore();}}
-raf=requestAnimationFrame(loop);
-document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAnimationFrame(raf);raf=null;}else if(!raf){t0=performance.now();raf=requestAnimationFrame(loop);}});
+    // L-shape rotated by degrees (for spatial rotation)
+    function svgLShape(deg, color, size) {
+      var s = size || 58;
+      var c = color || "#4f46e5";
+      return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 64 64" aria-hidden="true">' +
+        '<g transform="rotate(' + deg + ' 32 32)">' +
+          '<path d="M16 10 H32 V38 H50 V54 H16 Z" fill="' + c + '" rx="3"/>' +
+          '<circle cx="24" cy="18" r="3.5" fill="#fbbf24"/>' +
+        '</g></svg>';
+    }
 
-function updateHUD(){const w=WORLDS[S.w];$("#worldIcon").textContent=w.icon;$("#worldName").textContent=w.name;
-  $("#worldChip").style.setProperty("--wc",w.color);$("#qcard").style.setProperty("--wc",w.color);
-  $("#cryVal").textContent=S.cry;$("#starVal").textContent=S.stars;$("#comboVal").textContent=S.combo;
-  $("#comboChip").style.opacity=S.combo>1?1:.45;
-  [...$("#dots").children].forEach((d,i)=>{d.className=i<S.q?"done":(i===S.q?"now":"");});
-  $("#timerWrap").style.display=S.diff==="hard"?"flex":"none";
-  $("#listenBtn").style.display=canSpeak?"inline-flex":"none";
-  $("#readBtn").style.display=canSpeak?"inline-flex":"none";
-  $("#readBtn").classList.toggle("on",S.autoRead);$("#readBtn").classList.toggle("off",!S.autoRead);}
-function startWorld(i){S.w=i;S.q=0;S.okWorld=0;
-  S.order=[WORLDS[i].gen(S.diff),WORLDS[i].gen(S.diff),WORLDS[i].gen(S.diff)];
-  show("s-play");renderQ();}
-function renderQ(){const q=S.order[S.q];S.locked=false;stopTimer();stopSpeak();
-  $("#qVisual").innerHTML=q.vis;$("#qText").textContent=q.q;
-  const box=$("#opts");box.innerHTML="";
-  q.opts.forEach((o,i)=>{const b=document.createElement("button");b.className="opt";
-    b.innerHTML=`<span class="key">${["ก","ข","ค"][i]}</span><span>${o.t}</span>`;
-    b.addEventListener("click",()=>answer(i,b));box.appendChild(b);});
-  $("#fb").className="fb";$("#fb").innerHTML="";$("#nextBtn").classList.add("hide");
-  updateHUD();
-  if(S.diff==="hard"){S.left=20;const bar=$("#timerBar");bar.classList.remove("low");bar.firstElementChild.style.width="100%";
-    S.timer=setInterval(()=>{S.left--;bar.firstElementChild.style.width=(S.left/20*100)+"%";
-      if(S.left<=5){bar.classList.add("low");SFX.tick();}
-      if(S.left<=0){stopTimer();answer(-1,null);}},1000);}
-  if(S.autoRead)setTimeout(()=>{if(!S.locked&&S.sound)readQuestion();},350);}
-function answer(i,btn){if(S.locked)return;S.locked=true;stopTimer();stopSpeak();
-  const q=S.order[S.q],ai=q.opts.findIndex(o=>o.ok),opts=[...$("#opts").children];
-  opts.forEach(b=>b.disabled=true);opts[ai].classList.add("ok");
-  const fb=$("#fb");
-  if(i===ai){S.combo++;S.stars++;S.okWorld++;const gain=10+(S.combo-1)*2;S.cry+=gain;
-    fb.className="fb ok show";fb.innerHTML=`<b>✅ ถูกต้อง! +${gain} 💎</b><br>${q.x}`;
-    SFX.ok();if(S.combo>1)setTimeout(SFX.star,260);react($("#mPlay"),"happy");
-    const r=(btn||opts[ai]).getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,26);}
-  else{S.combo=0;if(btn)btn.classList.add("no");
-    fb.className="fb no show";
-    fb.innerHTML=(i===-1?`<b>⏰ หมดเวลาแล้ว ไม่เป็นไรนะ!</b><br>`:`<b>❌ ยังไม่ใช่จ้ะ คำตอบคือ "${q.opts[ai].t}"</b><br>`)+q.x;
-    SFX.no();react($("#mPlay"),"sad");}
-  updateHUD();
-  const nb=$("#nextBtn");nb.classList.remove("hide");
-  nb.textContent=S.q===2?"🛸 สรุปผลดาวนี้":"ไปต่อ ➜";}
-$("#nextBtn").addEventListener("click",()=>{SFX.click();S.q++;if(S.q<3)renderQ();else endWorld();});
-function endWorld(){stopTimer();stopSpeak();
-  if(S.okWorld>=2){if(S.w===3){finish();return;}
-    const nxt=S.w+1;$("#fromP").textContent=WORLDS[S.w].icon;$("#toP").textContent=WORLDS[nxt].icon;
-    $("#travelTitle").textContent="บินสู่ "+WORLDS[nxt].name+"!";
-    $("#travelSub").textContent=`ผ่าน${WORLDS[S.w].name}แล้ว! เก็บคริสตัลรวม ${S.cry} 💎`;
-    show("s-travel");SFX.launch();stopTravel();S.travel=setTimeout(()=>startWorld(nxt),2600);}
-  else{$("#retryText").innerHTML=`ดาวนี้ตอบถูก ${S.okWorld} จาก 3 ข้อ ต้องได้อย่างน้อย 2 ข้อ<br>พี่หมีเชื่อว่าหนูทำได้อยู่แล้ว 💪`;
-    show("s-retry");SFX.no();}}
-$("#skipBtn").addEventListener("click",()=>{stopTravel();SFX.click();startWorld(S.w+1);});
-$("#retryBtn").addEventListener("click",()=>{SFX.click();startWorld(S.w);});
-function starRow(n){let h="";for(let i=0;i<12;i++)h+=i<n?"⭐":'<span class="dim">☆</span>';return h;}
-function finish(){show("s-end");SFX.win();rain();setTimeout(rain,700);setTimeout(rain,1400);
-  const rank=S.stars>=12?"🏆 ยอดนักคณิตระดับจักรวาล":S.stars>=10?"🥇 นักคณิตมือโปร":"🥈 นักคณิตดาวรุ่ง";
-  $("#certName").textContent=S.name;$("#certStars").innerHTML=starRow(S.stars);
-  $("#certRank").textContent=rank;
-  $("#certMeta").textContent=`คริสตัล ${S.cry} 💎 • ${new Date().toLocaleDateString("th-TH",{day:"numeric",month:"long",year:"numeric"})}`;
-  if(S.stars>S.best){S.best=S.stars;try{localStorage.setItem("math_best",S.best);}catch(e){}}
-  $("#bestChip").textContent=`⭐ สถิติสูงสุด: ${S.best}/12`;}
-function newRun(){S.stars=0;S.cry=0;S.combo=0;stopTimer();stopTravel();stopSpeak();startWorld(0);}
-function goHome(){stopTimer();stopTravel();stopSpeak();show("s-title");}
+    // 2x2 puzzle grid with missing bottom-right corner
+    function svgPuzzleGrid() {
+      return '<svg width="108" height="108" viewBox="0 0 108 108" aria-hidden="true">' +
+        '<rect x="6" y="6" width="46" height="46" rx="6" fill="#0d9488"/>' +
+        '<circle cx="29" cy="29" r="10" fill="#ffffff"/>' +
+        '<rect x="56" y="6" width="46" height="46" rx="6" fill="#f59e0b"/>' +
+        '<polygon points="79,17 91,40 67,40" fill="#ffffff"/>' +
+        '<rect x="6" y="56" width="46" height="46" rx="6" fill="#f59e0b"/>' +
+        '<polygon points="29,67 41,90 17,90" fill="#ffffff"/>' +
+        '<rect x="56" y="56" width="46" height="46" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="5 4"/>' +
+        '<text x="79" y="86" text-anchor="middle" font-size="22" font-weight="800" fill="#64748b">?</text>' +
+        '</svg>';
+    }
 
-$("#startBtn").addEventListener("click",()=>{ac();SFX.click();
-  S.name=($("#nameInput").value.trim()||"นักคณิตน้อย");
-  try{localStorage.setItem("kid_name",S.name);localStorage.setItem("math_diff",S.diff);}catch(e){}
-  newRun();});
-$("#nameInput").value=(S.name==="นักคณิตน้อย")?"":S.name;
-$("#diffSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-  S.diff=b.dataset.diff;[...$("#diffSeg").children].forEach(x=>x.classList.toggle("active",x===b));SFX.click();});
-[...$("#diffSeg").children].forEach(x=>x.classList.toggle("active",x.dataset.diff===S.diff));
-$("#soundBtn").addEventListener("click",()=>{S.sound=!S.sound;if(!S.sound)stopSpeak();else ac();
-  const b=$("#soundBtn");b.classList.toggle("off",!S.sound);b.setAttribute("aria-pressed",S.sound);
-  b.innerHTML=S.sound?"🔊 <span>เสียงเปิด</span>":"🔇 <span>ปิดเสียง</span>";
-  try{localStorage.setItem("math_snd",S.sound?"1":"0");}catch(e){}if(S.sound)SFX.click();});
-if(!S.sound){$("#soundBtn").classList.add("off");$("#soundBtn").innerHTML="🔇 <span>ปิดเสียง</span>";$("#soundBtn").setAttribute("aria-pressed","false");}
-$("#readBtn").addEventListener("click",()=>{S.autoRead=!S.autoRead;
-  try{localStorage.setItem("math_read",S.autoRead?"1":"0");}catch(e){}
-  if(!S.autoRead)stopSpeak();else readQuestion();updateHUD();SFX.click();});
-$("#listenBtn").addEventListener("click",()=>{SFX.click();readQuestion();});
-$("#restartBtn").addEventListener("click",()=>{SFX.click();newRun();toast("เริ่มภารกิจใหม่แล้ว 🚀");});
-$("#homeBtn").addEventListener("click",goHome);
-$("#retryHome").addEventListener("click",goHome);
-$("#endHome").addEventListener("click",goHome);
-$("#againBtn").addEventListener("click",()=>{SFX.click();newRun();});
-addEventListener("keydown",e=>{if($("#s-play").classList.contains("hide"))return;
-  if(!S.locked&&["1","2","3"].includes(e.key)){const b=[...$("#opts").children][+e.key-1];if(b)b.click();}
-  else if(S.locked&&e.key==="Enter"&&!$("#nextBtn").classList.contains("hide"))$("#nextBtn").click();});
-$("#bestChip").textContent=`⭐ สถิติสูงสุด: ${S.best}/12`;
+    function svgPuzzlePiece(bg, shape) {
+      var inner = shape === "circle"
+        ? '<circle cx="24" cy="24" r="9" fill="#ffffff"/>'
+        : shape === "triangle"
+          ? '<polygon points="24,13 35,34 13,34" fill="#ffffff"/>'
+          : '<rect x="15" y="15" width="18" height="18" fill="#ffffff"/>';
+      return '<svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">' +
+        '<rect x="2" y="2" width="44" height="44" rx="6" fill="' + bg + '"/>' + inner + '</svg>';
+    }
 
-$("#dlBtn").addEventListener("click",async()=>{SFX.click();
-  try{await document.fonts.ready;}catch(e){}
-  const c=document.createElement("canvas");c.width=1200;c.height=850;const x=c.getContext("2d");
-  const g=x.createLinearGradient(0,0,1200,850);g.addColorStop(0,"#101a2c");g.addColorStop(.55,"#0f2b2b");g.addColorStop(1,"#3b2a0f");
-  x.fillStyle=g;x.fillRect(0,0,1200,850);
-  for(let i=0;i<130;i++){x.globalAlpha=Math.random()*.8+.2;x.fillStyle="#e6f7ff";x.beginPath();x.arc(Math.random()*1200,Math.random()*850,Math.random()*2+.5,0,6.28);x.fill();}
-  x.globalAlpha=1;x.strokeStyle="#fbbf24";x.lineWidth=6;x.strokeRect(36,36,1128,778);
-  x.strokeStyle="#2dd4bf";x.lineWidth=2;x.strokeRect(52,52,1096,746);
-  x.textAlign="center";x.fillStyle="#fbbf24";x.font="700 40px Mali, Tahoma";x.fillText("✦ ใบประกาศนักคณิตน้อย ✦",600,140);
-  x.fillStyle="#f4f8ff";x.font="700 78px Mali, Tahoma";x.fillText(S.name,600,260);
-  x.fillStyle="#a9bcd6";x.font="500 34px Mali, Tahoma";x.fillText("พิชิตภารกิจคณิตศาสตร์ 4 ดาว สำเร็จ",600,330);
-  x.font="52px Mali, Tahoma";let sx=600-(12*40)/2+20;
-  for(let i=0;i<12;i++){x.fillStyle=i<S.stars?"#fbbf24":"rgba(244,248,255,.22)";x.fillText(i<S.stars?"★":"☆",sx,430);sx+=40;}
-  x.fillStyle="#2dd4bf";x.font="700 46px Mali, Tahoma";x.fillText(`ดาว ${S.stars}/12  •  คริสตัล ${S.cry}`,600,510);
-  x.fillStyle="#f472b6";x.font="700 44px Mali, Tahoma";x.fillText($("#certRank").textContent,600,590);
-  x.fillStyle="#a9bcd6";x.font="500 30px Mali, Tahoma";
-  x.fillText(new Date().toLocaleDateString("th-TH",{day:"numeric",month:"long",year:"numeric"}),600,660);
-  x.fillText("เกมเตรียมสอบเข้า ป.1 • คณิตศาสตร์ • พี่หมีนักคิด",600,740);
-  const a=document.createElement("a");a.download="ใบประกาศนักคณิตน้อย.png";a.href=c.toDataURL("image/png");a.click();
-  toast("บันทึกใบประกาศแล้ว 🎉");});
-</script>
+    // Cone / Party hat side view for top-view spatial reasoning
+    function svgConeSide() {
+      return '<svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">' +
+        '<polygon points="48,12 82,78 14,78" fill="#ec4899"/>' +
+        '<ellipse cx="48" cy="78" rx="34" ry="8" fill="#be185d"/>' +
+        '<circle cx="48" cy="12" r="5" fill="#fbbf24"/>' +
+        '</svg>';
+    }
+
+    // 4. Pattern SVGs
+    function svgColorPattern() {
+      var colors = ["#ef4444", "#3b82f6", "#ef4444", "#3b82f6", "#ef4444"];
+      var out = '<svg width="260" height="54" viewBox="0 0 260 54" aria-hidden="true">';
+      colors.forEach(function (c, i) {
+        out += '<circle cx="' + (24 + i * 42) + '" cy="27" r="16" fill="' + c + '"/>';
+      });
+      out += '<circle cx="234" cy="27" r="16" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5" stroke-dasharray="4 3"/>' +
+        '<text x="234" y="33" text-anchor="middle" font-size="18" font-weight="800" fill="#475569">?</text></svg>';
+      return out;
+    }
+
+    function svgSizePattern() {
+      var sizes = [18, 10, 18, 10, 18];
+      var out = '<svg width="260" height="54" viewBox="0 0 260 54" aria-hidden="true">';
+      sizes.forEach(function (r, i) {
+        out += '<circle cx="' + (24 + i * 42) + '" cy="27" r="' + r + '" fill="#0d9488"/>';
+      });
+      out += '<rect x="218" y="11" width="32" height="32" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/>' +
+        '<text x="234" y="33" text-anchor="middle" font-size="18" font-weight="800" fill="#475569">?</text></svg>';
+      return out;
+    }
+
+    function svgShapePattern() {
+      return '<svg width="272" height="54" viewBox="0 0 272 54" aria-hidden="true">' +
+        '<circle cx="22" cy="27" r="15" fill="#f59e0b"/>' +
+        '<polygon points="66,12 81,42 51,42" fill="#3b82f6"/>' +
+        '<rect x="96" y="13" width="28" height="28" rx="3" fill="#10b981"/>' +
+        '<circle cx="154" cy="27" r="15" fill="#f59e0b"/>' +
+        '<polygon points="198,12 213,42 183,42" fill="#3b82f6"/>' +
+        '<rect x="228" y="12" width="30" height="30" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/>' +
+        '<text x="243" y="33" text-anchor="middle" font-size="18" font-weight="800" fill="#475569">?</text></svg>';
+    }
+
+    // 5. Clock & Thai Coin SVGs
+    function svgClock(hour, minute, size) {
+      var s = size || 84;
+      var hAngle = ((hour % 12) + minute / 60) * 30;
+      var mAngle = minute * 6;
+      return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 100 100" aria-hidden="true">' +
+        '<circle cx="50" cy="50" r="45" fill="#ffffff" stroke="#0d9488" stroke-width="4"/>' +
+        '<text x="50" y="19" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">12</text>' +
+        '<text x="85" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">3</text>' +
+        '<text x="50" y="90" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">6</text>' +
+        '<text x="15" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">9</text>' +
+        '<line x1="50" y1="50" x2="50" y2="27" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round" transform="rotate(' + hAngle + ' 50 50)"/>' +
+        '<line x1="50" y1="50" x2="50" y2="18" stroke="#1e293b" stroke-width="3" stroke-linecap="round" transform="rotate(' + mAngle + ' 50 50)"/>' +
+        '<circle cx="50" cy="50" r="4" fill="#0d9488"/>' +
+        '</svg>';
+    }
+
+    function svgThaiCoin(val, size) {
+      var s = size || 62;
+      if (val === 10) {
+        return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 64 64" aria-hidden="true">' +
+          '<circle cx="32" cy="32" r="29" fill="#cbd5e1" stroke="#64748b" stroke-width="2.5"/>' +
+          '<circle cx="32" cy="32" r="20" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>' +
+          '<text x="32" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#78350f">10</text>' +
+          '</svg>';
+      }
+      if (val === 5) {
+        return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 64 64" aria-hidden="true">' +
+          '<circle cx="32" cy="32" r="27" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/>' +
+          '<text x="32" y="39" text-anchor="middle" font-size="21" font-weight="800" fill="#1e293b">5</text>' +
+          '</svg>';
+      }
+      if (val === 2) {
+        return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 64 64" aria-hidden="true">' +
+          '<circle cx="32" cy="32" r="24" fill="#fde047" stroke="#ca8a04" stroke-width="2.5"/>' +
+          '<text x="32" y="39" text-anchor="middle" font-size="20" font-weight="800" fill="#713f12">2</text>' +
+          '</svg>';
+      }
+      return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 64 64" aria-hidden="true">' +
+        '<circle cx="32" cy="32" r="21" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.5"/>' +
+        '<text x="32" y="38" text-anchor="middle" font-size="19" font-weight="800" fill="#334155">1</text>' +
+        '</svg>';
+    }
+
+    // ---------- Complete 6-Topic Math Curriculum ----------
+    var TOPICS = [
+      {
+        id: "counting",
+        emoji: "🔢",
+        shortTitle: "การนับ & จำนวน",
+        shortDesc: "นับภาพซ้อน จับคู่ 1:1 คู่–คี่",
+        title: "การนับและค่าจำนวน (Counting & Number Sense)",
+        subtitle: "ฝึกสังเกตนับจำนวนจากภาพที่เรียงไม่เป็นระเบียบ การจับคู่ 1 ต่อ 1 และแยกเลขคู่–เลขคี่",
+        subcategories: [
+          {
+            id: "count_basics",
+            label: "นับภาพ & จับคู่ 1 ต่อ 1",
+            wide: true,
+            items: [
+              {
+                svg: svgScatteredStars(),
+                title: "การนับภาพที่เรียงไม่เป็นระเบียบ",
+                desc: "ค่อยๆ ใช้นิ้วชี้ไล่นับจากซ้ายไปขวา หรือทีละแถว เพื่อไม่ให้นับซ้ำ (ภาพนี้มี 9 วง)",
+                tip: "เทคนิค: นับแล้วจำจุดเริ่มต้นไว้",
+                speak: "การนับภาพที่เรียงไม่เป็นระเบียบ ให้ค่อยๆ ไล่นับจากซ้ายไปขวา ภาพนี้มีวงกลมทั้งหมด 9 วง"
+              },
+              {
+                svg: svgOverlappingShapes(),
+                title: "การนับภาพซ้อนทับกัน",
+                desc: "มองแยกทีละรูปตามเส้นขอบหรือสี จะเห็นว่ามีรูปสามเหลี่ยมซ้อนกันอยู่ 5 รูป",
+                tip: "เทคนิค: นับทีละยอดแหลมของสามเหลี่ยม",
+                speak: "การนับภาพซ้อนทับกัน ให้สังเกตเส้นขอบหรือยอดแหลม ภาพนี้มีสามเหลี่ยม 5 รูป"
+              },
+              {
+                visual: "🐶 🐶 🐶<br>🦴 🦴 🦴",
+                title: "การจับคู่ 1 ต่อ 1",
+                desc: "สุนัข 3 ตัว คู่กับกระดูก 3 ชิ้น พอดีกัน แสดงว่ามีจำนวน \"เท่ากัน\"",
+                tip: "ถ้ามีของเหลือ แสดงว่าฝั่งนั้นมากกว่า",
+                speak: "การจับคู่ 1 ต่อ 1 สุนัข 3 ตัว คู่กับกระดูก 3 ชิ้น พอดีกัน แสดงว่ามีจำนวนเท่ากัน"
+              }
+            ]
+          },
+          {
+            id: "even_odd",
+            label: "เลขคู่ – เลขคี่",
+            wide: true,
+            items: [
+              {
+                svg: svgPairsVisual(6, "#0d9488"),
+                title: "เลขคู่ (จับคู่ได้ลงตัว)",
+                desc: "เช่น 2, 4, 6, 8, 10 เมื่อนำมาจับคู่ทีละ 2 จะไม่มีเศษเหลือเลย",
+                tip: "จำง่ายๆ: คู่ = มีเพื่อนครบทุกตัว",
+                speak: "เลขคู่ เช่น 2 4 6 8 10 เมื่อนำมาจับคู่ทีละ 2 จะลงตัวพอดี ไม่มีเศษเหลือ"
+              },
+              {
+                svg: svgPairsVisual(5, "#f59e0b"),
+                title: "เลขคี่ (จับคู่แล้วเหลือเศษ 1)",
+                desc: "เช่น 1, 3, 5, 7, 9 เมื่อนำมาจับคู่ทีละ 2 จะมี 1 ตัวที่ไม่มีคู่",
+                tip: "จำง่ายๆ: คี่ = เหลือเศษ 1 ตัว",
+                speak: "เลขคี่ เช่น 1 3 5 7 9 เมื่อนำมาจับคู่ทีละ 2 จะเหลือเศษ 1 ตัวที่ไม่มีคู่"
+              }
+            ]
+          }
+        ],
+        quiz: [
+          {
+            tag: "นับจำนวนจากภาพไม่เป็นระเบียบ",
+            svg: svgScatteredStars(),
+            prompt: "ในกรอบนี้มีวงกลมสีทั้งหมดกี่วง?",
+            sub: "ลองใช้นิ้วชี้ไล่นับทีละวงให้ครบนะ",
+            speak: "ในกรอบนี้มีวงกลมสีทั้งหมดกี่วง",
+            options: [{ label: "7 วง" }, { label: "8 วง" }, { label: "9 วง" }, { label: "10 วง" }],
+            answer: 2,
+            explain: "มีวงกลมทั้งหมด 9 วง",
+            why: "ชวนลูกชี้ทีละวงจากซ้ายไปขวา เพื่อฝึกไม่ให้นับซ้ำ"
+          },
+          {
+            tag: "นับจำนวนจากภาพซ้อน",
+            svg: svgOverlappingShapes(),
+            prompt: "ในภาพนี้มีรูปสามเหลี่ยมซ้อนกันอยู่ทั้งหมดกี่รูป?",
+            sub: "ลองนับทีละยอดแหลมด้านบน",
+            speak: "ในภาพนี้มีรูปสามเหลี่ยมซ้อนกันอยู่ทั้งหมดกี่รูป",
+            options: [{ label: "3 รูป" }, { label: "4 รูป" }, { label: "5 รูป" }, { label: "6 รูป" }],
+            answer: 2,
+            explain: "มีสามเหลี่ยมทั้งหมด 5 รูป (น้ำเงิน ส้ม เขียว ชมพู ม่วง)",
+            why: "ถามลูกว่าสังเกตจากอะไรถึงรู้ว่ามี 5 รูป (สี หรือ ยอดแหลม)"
+          },
+          {
+            tag: "จับคู่ 1 ต่อ 1",
+            visual: "👧 👦 👧 👦 👧<br>🍎 🍎 🍎",
+            prompt: "มีเด็ก 5 คน แต่มีแอปเปิล 3 ผล ต้องหาแอปเปิลเพิ่มอีกกี่ผลจึงจะครบทุกคน?",
+            sub: "ลองจับคู่เด็ก 1 คน กับแอปเปิล 1 ผล",
+            speak: "มีเด็ก 5 คน แต่มีแอปเปิล 3 ผล ต้องหาแอปเปิลเพิ่มอีกกี่ผลจึงจะครบทุกคน",
+            options: [{ label: "1 ผล" }, { label: "2 ผล" }, { label: "3 ผล" }, { label: "4 ผล" }],
+            answer: 1,
+            explain: "จับคู่ได้ 3 คน ยังเหลือเด็กอีก 2 คนที่ยังไม่ได้ จึงต้องเพิ่มอีก 2 ผล",
+            why: "ให้ลูกลองนับเด็กที่ยังไม่ได้จับคู่กับแอปเปิล"
+          },
+          {
+            tag: "เลขคู่ – เลขคี่",
+            svg: svgPairsVisual(7, "#6366f1"),
+            prompt: "เลข 7 เป็นเลขคู่หรือเลขคี่?",
+            sub: "สังเกตจากการจับคู่ในภาพว่ามีเศษเหลือหรือไม่",
+            speak: "เลข 7 เป็นเลขคู่หรือเลขคี่",
+            options: [{ label: "เลขคู่ (จับคู่ลงตัว)" }, { label: "เลขคี่ (เหลือเศษ 1)" }],
+            answer: 1,
+            explain: "7 จับคู่ได้ 3 คู่ แล้วเหลือเศษ 1 จึงเป็น \"เลขคี่\"",
+            why: "ให้ลูกชี้จุดที่ไม่มีคู่ในภาพ"
+          },
+          {
+            tag: "เลขคู่ – เลขคี่",
+            visual: "3 , 5 , 8 , 9",
+            prompt: "ตัวเลขใดต่อไปนี้เป็น \"เลขคู่\"?",
+            sub: "ลองนึกว่าเลขไหนแบ่งเป็น 2 กลุ่มเท่าๆ กันได้พอดี",
+            speak: "ตัวเลข 3 5 8 9 ตัวเลขใดเป็นเลขคู่",
+            options: [{ label: "3" }, { label: "5" }, { label: "8" }, { label: "9" }],
+            answer: 2,
+            explain: "8 เป็นเลขคู่ เพราะจับคู่ได้ 4 คู่พอดี ไม่มีเศษ",
+            why: "ชวนลูกลองชูนิ้ว 8 นิ้วแล้วจับคู่ทีละ 2 นิ้ว"
+          }
+        ]
+      },
+      {
+        id: "compare",
+        emoji: "⚖️",
+        shortTitle: "เปรียบเทียบ & เรียงลำดับ",
+        shortDesc: "สูง–ต่ำ ยาว–สั้น หนัก–เบา",
+        title: "การเปรียบเทียบและเรียงลำดับ (Comparison & Ordering)",
+        subtitle: "ฝึกสังเกตความแตกต่างของจำนวน ความสูง ความยาว น้ำหนัก และการเรียงลำดับ",
+        subcategories: [
+          {
+            id: "comp_all",
+            label: "แนวคิดการเปรียบเทียบ",
+            wide: true,
+            items: [
+              {
+                svg: svgHeightCompare(),
+                title: "สูงกว่า – เตี้ยกว่า (สูง–ต่ำ)",
+                desc: "แท่ง B สูงที่สุด และแท่ง C เตี้ยที่สุด ต้องวางฐานให้อยู่ระดับเดียวกันก่อนเทียบ",
+                tip: "สังเกตเส้นฐานด้านล่างเสมอ",
+                speak: "การเปรียบเทียบสูงและต่ำ ต้องวางฐานให้อยู่ระดับเดียวกันก่อน ภาพนี้แท่ง B สูงที่สุด และแท่ง C เตี้ยที่สุด"
+              },
+              {
+                svg: svgLengthCompare(),
+                title: "ยาวกว่า – สั้นกว่า",
+                desc: "เส้น C ยาวที่สุด และเส้น B สั้นที่สุด เมื่อเริ่มจุดเริ่มต้นตรงกันด้านซ้าย",
+                tip: "ดูจุดเริ่มต้นและจุดปลายสุด",
+                speak: "การเปรียบเทียบยาวและสั้น เมื่อเริ่มตรงกันด้านซ้าย เส้น C ยาวที่สุด และเส้น B สั้นที่สุด"
+              },
+              {
+                svg: svgBalanceScale("🍉", "🍎", "left"),
+                title: "หนักกว่า – เบากว่า (ตาชั่งสองแขน)",
+                desc: "ฝั่งที่ \"ต่ำลง\" คือฝั่งที่หนักกว่า (แตงโมหนักกว่าแอปเปิล) ฝั่งที่ลอยสูงคือฝั่งที่เบากว่า",
+                tip: "จำง่ายๆ: หนัก = กดลงต่ำ",
+                speak: "ตาชั่งสองแขน ฝั่งที่กดลงต่ำคือฝั่งที่หนักกว่า ในภาพแตงโมหนักกว่าแอปเปิล"
+              },
+              {
+                visual: "2 &lt; 5 &lt; 9",
+                title: "เรียงลำดับ น้อยไปมาก / มากไปน้อย",
+                desc: "น้อยไปมาก: 2, 5, 9 | มากไปน้อย: 9, 5, 2",
+                tip: "ฟังโจทย์ให้ชัดว่าถาม \"น้อยไปมาก\" หรือ \"มากไปน้อย\"",
+                speak: "การเรียงลำดับจากน้อยไปมาก คือ 2 5 9 และจากมากไปน้อย คือ 9 5 2"
+              }
+            ]
+          }
+        ],
+        quiz: [
+          {
+            tag: "สูง – ต่ำ",
+            svg: svgHeightCompare(),
+            prompt: "แท่งใด \"เตี้ยที่สุด\"?",
+            sub: "สังเกตความสูงของแท่ง A, B และ C",
+            speak: "จากภาพ แท่งใดเตี้ยที่สุด",
+            options: [{ label: "แท่ง A" }, { label: "แท่ง B" }, { label: "แท่ง C" }, { label: "สูงเท่ากันหมด" }],
+            answer: 2,
+            explain: "แท่ง C เตี้ยที่สุด ส่วนแท่ง B สูงที่สุด",
+            why: "ถามลูกว่าถ้าเรียงจากสูงที่สุดไปเตี้ยที่สุดจะเป็นลำดับไหน (B → A → C)"
+          },
+          {
+            tag: "ยาว – สั้น",
+            svg: svgLengthCompare(),
+            prompt: "แท่งใด \"ยาวที่สุด\"?",
+            sub: "สังเกตปลายด้านขวาของแท่ง A, B และ C",
+            speak: "จากภาพ แท่งใดยาวที่สุด",
+            options: [{ label: "แท่ง A" }, { label: "แท่ง B" }, { label: "แท่ง C" }],
+            answer: 2,
+            explain: "แท่ง C ยาวที่สุด เพราะยื่นออกไปทางขวามากที่สุด",
+            why: "ชวนลูกดูว่าแท่ง B สั้นกว่าแท่ง A และ C อย่างไร"
+          },
+          {
+            tag: "หนัก – เบา",
+            svg: svgBalanceScale("🍌", "🍍", "right"),
+            prompt: "จากตาชั่ง ผลไม้ชนิดใด \"หนักกว่า\"?",
+            sub: "สังเกตว่าฝั่งไหนของตาชั่งเอียงลงต่ำกว่า",
+            speak: "จากตาชั่ง ผลไม้ชนิดใดหนักกว่า ระหว่างกล้วยกับสับปะรด",
+            options: [{ label: "กล้วย 🍌" }, { label: "สับปะรด 🍍" }, { label: "หนักเท่ากัน" }],
+            answer: 1,
+            explain: "สับปะรดหนักกว่า เพราะฝั่งสับปะรดกดตาชั่งลงต่ำกว่า",
+            why: "ให้ลูกอธิบายว่าทำไมฝั่งที่หนักถึงอยู่ด้านล่าง (แรงดึงลง)"
+          },
+          {
+            tag: "เรียงลำดับจากน้อยไปมาก",
+            visual: "7 , 3 , 9 , 5",
+            prompt: "ข้อใดเรียงตัวเลขจาก \"น้อยไปมาก\" ได้ถูกต้อง?",
+            sub: "หาตัวที่น้อยที่สุดไว้ตัวแรก แล้วค่อยๆ เพิ่มขึ้น",
+            speak: "ข้อใดเรียงตัวเลข 7 3 9 5 จากน้อยไปมากได้ถูกต้อง",
+            options: [
+              { label: "3, 5, 7, 9" },
+              { label: "9, 7, 5, 3" },
+              { label: "3, 7, 5, 9" },
+              { label: "5, 3, 7, 9" }
+            ],
+            answer: 0,
+            explain: "เรียงจากน้อยไปมากคือ 3 → 5 → 7 → 9",
+            why: "ถามลูกว่าเลขไหนน้อยที่สุด และเลขไหนมากที่สุด"
+          },
+          {
+            tag: "เรียงลำดับจากมากไปน้อย",
+            visual: "4 , 12 , 8 , 15",
+            prompt: "ข้อใดเรียงตัวเลขจาก \"มากไปน้อย\" ได้ถูกต้อง?",
+            sub: "ระวังคำสั่งนะ ข้อนี้ให้เริ่มจากตัวที่ \"มากที่สุด\"",
+            speak: "ข้อใดเรียงตัวเลข 4 12 8 15 จากมากไปน้อยได้ถูกต้อง",
+            options: [
+              { label: "4, 8, 12, 15" },
+              { label: "15, 12, 8, 4" },
+              { label: "15, 8, 12, 4" },
+              { label: "12, 15, 8, 4" }
+            ],
+            answer: 1,
+            explain: "เรียงจากมากไปน้อยคือ 15 → 12 → 8 → 4",
+            why: "เน้นให้ลูกฟังคำสำคัญว่า \"มากไปน้อย\" ต่างจาก \"น้อยไปมาก\""
+          }
+        ]
+      },
+      {
+        id: "addsub",
+        emoji: "➕",
+        shortTitle: "บวก–ลบ & โจทย์สั้น",
+        shortDesc: "คำสำคัญ รวมกัน เหลือ ต่างกัน",
+        title: "การบวก–ลบเบื้องต้น และโจทย์ปัญหาสั้นๆ",
+        subtitle: "เริ่มจากภาพและจำนวนไม่เกิน 20 พร้อมฝึกจับคำสำคัญเวลาฟังโจทย์",
+        subcategories: [
+          {
+            id: "keywords",
+            label: "คำสำคัญที่ต้องฟังให้ชัด",
+            wide: true,
+            items: [
+              {
+                visual: "🍎🍎🍎 + 🍎🍎 = 5",
+                title: "การบวก (+) : นำมารวมกัน",
+                desc: "คำสำคัญที่พบบ่อย: \"รวมกัน\", \"ทั้งหมด\", \"ได้เพิ่มมา\", \"ซื้อเพิ่ม\"",
+                tip: "บวก = จำนวนจะมากขึ้น",
+                speak: "การบวก คือนำมารวมกัน คำสำคัญคือ รวมกัน ทั้งหมด และได้เพิ่มมา เช่น 3 บวก 2 เท่ากับ 5"
+              },
+              {
+                visual: "🍪🍪🍪🍪🍪 − 🍪🍪 = 3",
+                title: "การลบ (−) : หักออก / เหลือเท่าไร",
+                desc: "คำสำคัญที่พบบ่อย: \"เหลือ\", \"กินไป\", \"ให้เพื่อนไป\", \"หายไป\"",
+                tip: "ลบ = จำนวนจะน้อยลง",
+                speak: "การลบ คือการหักออก คำสำคัญคือ เหลือ กินไป หรือให้เพื่อนไป เช่น 5 ลบ 2 เหลือ 3"
+              },
+              {
+                visual: "🎈🎈🎈🎈🎈 (5)<br>🎈🎈 (2) → ต่างกัน 3",
+                title: "คำว่า \"ต่างกัน\" / \"มากกว่าอยู่เท่าไร\"",
+                desc: "เป็นการเปรียบเทียบสองฝั่ง ให้เอาตัวมาก ลบ ตัวน้อย (5 − 2 = 3)",
+                tip: "ต่างกัน = เอาตัวมากลบตัวน้อย",
+                speak: "คำว่าต่างกัน หรือมากกว่าอยู่เท่าไร ใช้วิธีลบ โดยเอาจำนวนที่มากกว่าลบจำนวนที่น้อยกว่า"
+              }
+            ]
+          }
+        ],
+        quiz: [
+          {
+            tag: "การบวกจากภาพ",
+            visual: "🍓🍓🍓🍓 + 🍓🍓🍓 = ?",
+            prompt: "มีสตรอว์เบอร์รี 4 ลูก ซื้อเพิ่มอีก 3 ลูก มี<span class=\"kw\">รวมกัน</span>กี่ลูก?",
+            sub: "ลองนับต่อจาก 4 ไปอีก 3 (5, 6, 7)",
+            speak: "มีสตรอว์เบอร์รี 4 ลูก ซื้อเพิ่มอีก 3 ลูก มีรวมกันกี่ลูก",
+            options: [{ label: "6 ลูก" }, { label: "7 ลูก" }, { label: "8 ลูก" }, { label: "5 ลูก" }],
+            answer: 1,
+            explain: "4 + 3 = 7 ลูก (คำว่า \"รวมกัน\" ใช้การบวก)",
+            why: "ฝึกเทคนิค \"เอาเลขมากไว้ในใจ แล้วชูนิ้วนับต่อ\""
+          },
+          {
+            tag: "การลบจากภาพ",
+            visual: "🐥🐥🐥🐥🐥🐥🐥🐥 (8) → บินไป 3 ตัว",
+            prompt: "มีลูกเจี๊ยบ 8 ตัว เดินหนีไป 3 ตัว จะ<span class=\"kw\">เหลือ</span>ลูกเจี๊ยบกี่ตัว?",
+            sub: "คำว่า \"เหลือ\" ใช้วิธีบวกหรือลบนะ?",
+            speak: "มีลูกเจี๊ยบ 8 ตัว เดินหนีไป 3 ตัว จะเหลือลูกเจี๊ยบกี่ตัว",
+            options: [{ label: "4 ตัว" }, { label: "5 ตัว" }, { label: "6 ตัว" }, { label: "11 ตัว" }],
+            answer: 1,
+            explain: "8 − 3 = 5 ตัว (คำว่า \"เหลือ\" ใช้การลบ)",
+            why: "ถามลูกว่าทำไมคำตอบต้องน้อยกว่า 8"
+          },
+          {
+            tag: "โจทย์ปัญหาสั้นๆ (ไม่เกิน 20)",
+            visual: "🚗 9 คัน + 🚗 5 คัน",
+            prompt: "น้องต้นมีรถของเล่น 9 คัน คุณพ่อซื้อให้เพิ่มอีก 5 คัน น้องต้นมีรถ<span class=\"kw\">ทั้งหมด</span>กี่คัน?",
+            sub: "เอา 9 ไว้ในใจ แล้วนับต่อไปอีก 5",
+            speak: "น้องต้นมีรถของเล่น 9 คัน คุณพ่อซื้อให้เพิ่มอีก 5 คัน น้องต้นมีรถทั้งหมดกี่คัน",
+            options: [{ label: "13 คัน" }, { label: "14 คัน" }, { label: "15 คัน" }, { label: "4 คัน" }],
+            answer: 1,
+            explain: "9 + 5 = 14 คัน",
+            why: "ให้ลูกลองนับต่อจาก 9: 10, 11, 12, 13, 14"
+          },
+          {
+            tag: "โจทย์ปัญหาสั้นๆ (คำว่า ต่างกัน)",
+            visual: "พี่มีดินสอ 10 แท่ง ✏️<br>น้องมีดินสอ 6 แท่ง ✏️",
+            prompt: "พี่มีดินสอ 10 แท่ง น้องมี 6 แท่ง พี่กับน้องมีดินสอ<span class=\"kw\">ต่างกัน</span>กี่แท่ง?",
+            sub: "สังเกตคำว่า \"ต่างกัน\" ให้เปรียบเทียบสองจำนวน",
+            speak: "พี่มีดินสอ 10 แท่ง น้องมี 6 แท่ง พี่กับน้องมีดินสอต่างกันกี่แท่ง",
+            options: [{ label: "3 แท่ง" }, { label: "4 แท่ง" }, { label: "5 แท่ง" }, { label: "16 แท่ง" }],
+            answer: 1,
+            explain: "10 − 6 = 4 แท่ง (พี่มีมากกว่าน้อง 4 แท่ง)",
+            why: "ถามลูกว่าทำไมข้อนี้ไม่เอา 10 + 6"
+          },
+          {
+            tag: "โจทย์ปัญหาสั้นๆ (2 ขั้นตอนง่ายๆ)",
+            visual: "🍬 12 เม็ด → กินไป 4 เม็ด",
+            prompt: "มีลูกอม 12 เม็ด กินไป 4 เม็ด จะ<span class=\"kw\">เหลือ</span>ลูกอมกี่เม็ด?",
+            sub: "ลองนับถอยหลังจาก 12 ลงไป 4 ครั้ง",
+            speak: "มีลูกอม 12 เม็ด กินไป 4 เม็ด จะเหลือลูกอมกี่เม็ด",
+            options: [{ label: "7 เม็ด" }, { label: "8 เม็ด" }, { label: "9 เม็ด" }, { label: "16 เม็ด" }],
+            answer: 1,
+            explain: "12 − 4 = 8 เม็ด",
+            why: "ลองให้ลูกตรวจคำตอบกลับว่า 8 + 4 ได้ 12 จริงไหม"
+          }
+        ]
+      },
+      {
+        id: "spatial",
+        emoji: "🧩",
+        shortTitle: "รูปทรง & มิติสัมพันธ์",
+        shortDesc: "รูปทรง หมุนรูป จิ๊กซอว์ มุมมอง",
+        title: "รูปทรงและมิติสัมพันธ์ (Shapes & Spatial Reasoning)",
+        subtitle: "จำแนกรูปทรงพื้นฐาน ฝึกลองหมุนภาพในใจ ต่อชิ้นส่วนจิ๊กซอว์ และมองจากมุมอื่น",
+        subcategories: [
+          {
+            id: "shapes_list",
+            label: "รูปทรงพื้นฐาน",
+            items: [
+              { svg: svgBasicShape("circle", "#3b82f6"), title: "วงกลม", desc: "เส้นโค้งกลม ไม่มีเหลี่ยม ไม่มีมุม", speak: "วงกลม ไม่มีเหลี่ยม ไม่มีมุม" },
+              { svg: svgBasicShape("oval", "#8b5cf6"), title: "วงรี", desc: "คล้ายไข่ไก่ โค้งยาวกว่าวงกลม ไม่มีมุม", speak: "วงรี รูปร่างคล้ายไข่ไก่ ไม่มีมุม" },
+              { svg: svgBasicShape("triangle", "#f59e0b"), title: "สามเหลี่ยม", desc: "มี 3 ด้าน และมี 3 มุมแหลม", speak: "สามเหลี่ยม มี 3 ด้าน และ 3 มุม" },
+              { svg: svgBasicShape("square", "#10b981"), title: "สี่เหลี่ยมจัตุรัส", desc: "มี 4 ด้านเท่ากันทุกด้าน และมี 4 มุม", speak: "สี่เหลี่ยมจัตุรัส มี 4 ด้านยาวเท่ากันทุกด้าน" },
+              { svg: svgBasicShape("rectangle", "#0d9488"), title: "สี่เหลี่ยมผืนผ้า", desc: "มี 4 ด้าน ด้านตรงข้ามยาวเท่ากัน", speak: "สี่เหลี่ยมผืนผ้า มี 4 ด้าน ด้านตรงข้ามยาวเท่ากัน" }
+            ]
+          },
+          {
+            id: "spatial_skills",
+            label: "มิติสัมพันธ์ (หมุนรูป / จิ๊กซอว์ / มุมมอง)",
+            wide: true,
+            items: [
+              {
+                svg: svgLShape(0, "#4f46e5", 52) + '<span style="font-size:1.3rem;margin:0 8px;">↻</span>' + svgLShape(90, "#4f46e5", 52),
+                title: "การหมุนรูปทรง",
+                desc: "เมื่อหมุนรูป จุดสีเหลืองและขาตัว L จะหมุนตามไปด้วย แต่รูปร่างยังคงเหมือนเดิม",
+                tip: "มองหา \"จุดสังเกต\" เช่น จุดสีเหลือง",
+                speak: "การหมุนรูปทรง รูปร่างยังคงเหมือนเดิม แต่ทิศทางจะหมุนเปลี่ยนไป ให้สังเกตจุดเด่นบนรูป"
+              },
+              {
+                svg: svgPuzzleGrid(),
+                title: "การต่อชิ้นส่วนจิ๊กซอว์",
+                desc: "สังเกตสีและลวดลายของชิ้นส่วนรอบๆ เพื่อหาชิ้นที่หายไปให้ครบคู่",
+                tip: "ดูแนวทแยงและแถวที่เหมือนกัน",
+                speak: "การต่อชิ้นส่วนจิ๊กซอว์ ให้สังเกตสีและลวดลายรอบข้างเพื่อหาชิ้นที่เข้ากัน"
+              },
+              {
+                svg: svgConeSide(),
+                title: "การมองจากมุมอื่น (Top View)",
+                desc: "หมวกปาร์ตี้ทรงกรวย มองด้านข้างเป็นสามเหลี่ยม แต่ถ้ามองตรงลงมาจากด้านบนจะเห็นเป็น \"วงกลม\"",
+                tip: "ลองหยิบแก้วน้ำหรือกรวยจริงมามองจากด้านบน",
+                speak: "การมองจากมุมอื่น หมวกทรงกรวยมองด้านข้างเป็นสามเหลี่ยม แต่ถ้ามองจากด้านบนจะเห็นเป็นวงกลม"
+              }
+            ]
+          }
+        ],
+        quiz: [
+          {
+            tag: "จำแนกรูปทรง",
+            svg: svgBasicShape("oval", "#8b5cf6", 74),
+            prompt: "รูปทรงนี้เรียกว่าอะไร?",
+            sub: "สังเกตว่ารูปร่างคล้ายลูกบอลกลมๆ หรือคล้ายไข่ไก่",
+            speak: "รูปทรงในภาพนี้เรียกว่าอะไร",
+            options: [{ label: "วงกลม" }, { label: "วงรี" }, { label: "สามเหลี่ยม" }, { label: "สี่เหลี่ยม" }],
+            answer: 1,
+            explain: "คือ \"วงรี\" เพราะมีลักษณะเรียวยาวคล้ายไข่ไก่",
+            why: "ชวนลูกเปรียบเทียบว่าวงรีต่างจากวงกลมอย่างไร"
+          },
+          {
+            tag: "หมุนรูปทรง",
+            svg: svgLShape(0, "#4f46e5", 72),
+            prompt: "ถ้านำรูปตัว L นี้ \"หมุนตามเข็มนาฬิกา 1 ครั้ง\" (เอียงขวา) จะได้รูปใด?",
+            sub: "สังเกตตำแหน่งของจุดสีเหลืองว่าจะย้ายไปทางขวา",
+            speak: "ถ้านำรูปตัวแอลนี้หมุนตามเข็มนาฬิกา 1 ครั้ง จะได้รูปใด",
+            options: [
+              { label: "ข้อ A", svg: svgLShape(90, "#4f46e5", 50) },
+              { label: "ข้อ B", svg: svgLShape(180, "#4f46e5", 50) },
+              { label: "ข้อ C", svg: svgLShape(270, "#4f46e5", 50) },
+              { label: "ข้อ D", svg: svgLShape(0, "#4f46e5", 50) }
+            ],
+            answer: 0,
+            explain: "เมื่อหมุนตามเข็มนาฬิกา 90 องศา จุดสีเหลืองจากด้านบนจะย้ายไปอยู่ด้านขวา (ข้อ A)",
+            why: "ลองให้ลูกเอียงหัวตามภาพ หรือใช้มือทำรูปตัว L แล้วหมุนตาม"
+          },
+          {
+            tag: "ต่อชิ้นส่วนจิ๊กซอว์",
+            svg: svgPuzzleGrid(),
+            prompt: "ชิ้นส่วนใดที่ควรนำมาวางในช่องเครื่องหมาย \"?\" เพื่อให้ลายสมมาตรกัน?",
+            sub: "สังเกตแนวทแยง: มุมบนซ้ายเป็นสีเขียววงกลม มุมล่างซ้ายและบนขวาเป็นสีส้มสามเหลี่ยม",
+            speak: "ชิ้นส่วนใดควรนำมาวางในช่องเครื่องหมายคำถามเพื่อให้ลายเข้าคู่กัน",
+            options: [
+              { label: "สีส้ม-สามเหลี่ยม", svg: svgPuzzlePiece("#f59e0b", "triangle") },
+              { label: "สีเขียว-วงกลม", svg: svgPuzzlePiece("#0d9488", "circle") },
+              { label: "สีเขียว-สี่เหลี่ยม", svg: svgPuzzlePiece("#0d9488", "square") },
+              { label: "สีส้ม-วงกลม", svg: svgPuzzlePiece("#f59e0b", "circle") }
+            ],
+            answer: 1,
+            explain: "ต้องเป็น \"สีเขียว-วงกลม\" เพื่อให้สลับลายกันเป็นตารางหมากรุก",
+            why: "ชวนลูกดูว่าแต่ละแถวมีสีเขียว 1 ช่อง และสีส้ม 1 ช่อง"
+          },
+          {
+            tag: "มองจากมุมอื่น (Top View)",
+            svg: svgConeSide(),
+            prompt: "ถ้าเรามองหมวกปาร์ตี้ทรงกรวยนี้ \"จากด้านบนตรงลงมา\" จะเห็นเป็นรูปทรงใด?",
+            sub: "ลองนึกภาพว่าเรากำลังเป็นนกบินอยู่เหนือหมวกแล้วมองลงมา",
+            speak: "ถ้าเรามองหมวกปาร์ตี้ทรงกรวยนี้จากด้านบนตรงลงมา จะเห็นเป็นรูปทรงใด",
+            options: [
+              { label: "สามเหลี่ยม", svg: svgBasicShape("triangle", "#ec4899", 40) },
+              { label: "สี่เหลี่ยม", svg: svgBasicShape("square", "#ec4899", 40) },
+              { label: "วงกลม", svg: svgBasicShape("circle", "#ec4899", 40) },
+              { label: "วงรี", svg: svgBasicShape("oval", "#ec4899", 40) }
+            ],
+            answer: 2,
+            explain: "ฐานของทรงกรวยเป็นวงกลม เมื่อมองจากด้านบนตรงๆ จะเห็นเป็น \"วงกลม\" ที่มีจุดยอดอยู่ตรงกลาง",
+            why: "ลองหากรวยกระดาษหรือแก้วน้ำที่บ้านให้ลูกมองจากด้านบนเทียบดูจริง"
+          }
+        ]
+      },
+      {
+        id: "patterns",
+        emoji: "🔁",
+        shortTitle: "แบบรูป (Patterns)",
+        shortDesc: "ต่อชุดตัวเลข สี ขนาด รูปทรง",
+        title: "แบบรูปและความสัมพันธ์ (Patterns)",
+        subtitle: "ฝึกสังเกตลำดับที่ซ้ำกันหรือเพิ่มขึ้นอย่างเป็นระบบ ทั้งสี ขนาด รูปทรง และตัวเลข",
+        subcategories: [
+          {
+            id: "pat_learn",
+            label: "ตัวอย่างแบบรูป 4 แบบ",
+            wide: true,
+            items: [
+              {
+                svg: svgColorPattern(),
+                title: "แบบรูปของสี (ABAB)",
+                desc: "แดง → น้ำเงิน → แดง → น้ำเงิน → แดง → ต่อไปคือ \"สีน้ำเงิน\"",
+                tip: "ออกเสียงเป็นจังหวะช่วยจำง่ายขึ้น",
+                speak: "แบบรูปของสี แดง น้ำเงิน แดง น้ำเงิน แดง ตัวต่อไปคือสีน้ำเงิน"
+              },
+              {
+                svg: svgSizePattern(),
+                title: "แบบรูปของขนาด",
+                desc: "ใหญ่ → เล็ก → ใหญ่ → เล็ก → ใหญ่ → ต่อไปคือ \"วงกลมเล็ก\"",
+                tip: "สลับใหญ่–เล็กเป็นคู่ๆ",
+                speak: "แบบรูปของขนาด ใหญ่ เล็ก ใหญ่ เล็ก ใหญ่ ตัวต่อไปคือวงกลมเล็ก"
+              },
+              {
+                svg: svgShapePattern(),
+                title: "แบบรูปของรูปทรง (ABC)",
+                desc: "วงกลม → สามเหลี่ยม → สี่เหลี่ยม ซ้ำเป็นชุดละ 3 รูป ต่อไปคือ \"สี่เหลี่ยม\"",
+                tip: "ขีดเส้นแบ่งเป็นชุดๆ ทีละ 3 รูป",
+                speak: "แบบรูปของรูปทรง วงกลม สามเหลี่ยม สี่เหลี่ยม ซ้ำทีละ 3 รูป ตัวต่อไปคือสี่เหลี่ยม"
+              },
+              {
+                visual: "2 , 4 , 6 , 8 , ?",
+                title: "แบบรูปของตัวเลข",
+                desc: "สังเกตว่าเพิ่มขึ้นทีละ 2 (2 → 4 → 6 → 8) ตัวถัดไปคือ 10",
+                tip: "หาว่าแต่ละขั้นเพิ่มหรือลดทีละเท่าไร",
+                speak: "แบบรูปของตัวเลข 2 4 6 8 เพิ่มขึ้นทีละ 2 ตัวถัดไปคือ 10"
+              }
+            ]
+          }
+        ],
+        quiz: [
+          {
+            tag: "แบบรูปของสี",
+            svg: svgColorPattern(),
+            prompt: "วงกลมสีใดที่ควรอยู่ในช่อง \"?\"",
+            sub: "ลองออกเสียงตามลำดับสี: แดง น้ำเงิน แดง น้ำเงิน แดง ...",
+            speak: "จากแบบรูปของสี วงกลมสีใดควรอยู่ในช่องเครื่องหมายคำถาม",
+            options: [
+              { label: "สีแดง", svg: svgBasicShape("circle", "#ef4444", 34) },
+              { label: "สีน้ำเงิน", svg: svgBasicShape("circle", "#3b82f6", 34) },
+              { label: "สีเขียว", svg: svgBasicShape("circle", "#10b981", 34) },
+              { label: "สีเหลือง", svg: svgBasicShape("circle", "#f59e0b", 34) }
+            ],
+            answer: 1,
+            explain: "สีสลับกันทีละ 2 สี (แดง–น้ำเงิน) หลังสีแดงจึงเป็น \"สีน้ำเงิน\"",
+            why: "ให้ลูกลองบอกว่าถ้ามีช่องต่อไปอีก 1 ช่องจะเป็นสีอะไร"
+          },
+          {
+            tag: "แบบรูปของขนาด",
+            svg: svgSizePattern(),
+            prompt: "รูปถัดไปในช่อง \"?\" ควรมีขนาดใด?",
+            sub: "สังเกตจังหวะ: ใหญ่ เล็ก ใหญ่ เล็ก ใหญ่ ...",
+            speak: "จากแบบรูปของขนาด รูปถัดไปควรเป็นวงกลมใหญ่หรือวงกลมเล็ก",
+            options: [
+              { label: "วงกลมใหญ่", svg: '<svg width="42" height="42" viewBox="0 0 42 42"><circle cx="21" cy="21" r="17" fill="#0d9488"/></svg>' },
+              { label: "วงกลมเล็ก", svg: '<svg width="42" height="42" viewBox="0 0 42 42"><circle cx="21" cy="21" r="9" fill="#0d9488"/></svg>' }
+            ],
+            answer: 1,
+            explain: "สลับใหญ่–เล็ก หลังวงกลมใหญ่จึงต้องเป็น \"วงกลมเล็ก\"",
+            why: "ชวนลูกปรบมือเสียงดัง (ใหญ่) สลับเสียงเบา (เล็ก) ตามแบบรูป"
+          },
+          {
+            tag: "แบบรูปของรูปทรง",
+            svg: svgShapePattern(),
+            prompt: "รูปทรงใดที่หายไปในช่อง \"?\"?",
+            sub: "แบ่งเป็นชุดละ 3 รูป: วงกลม → สามเหลี่ยม → สี่เหลี่ยม",
+            speak: "จากแบบรูปของรูปทรง รูปทรงใดที่หายไปในช่องเครื่องหมายคำถาม",
+            options: [
+              { label: "วงกลม", svg: svgBasicShape("circle", "#f59e0b", 36) },
+              { label: "สามเหลี่ยม", svg: svgBasicShape("triangle", "#3b82f6", 36) },
+              { label: "สี่เหลี่ยม", svg: svgBasicShape("square", "#10b981", 36) }
+            ],
+            answer: 2,
+            explain: "ชุดที่ 1: วงกลม–สามเหลี่ยม–สี่เหลี่ยม ชุดที่ 2: วงกลม–สามเหลี่ยม–สี่เหลี่ยม",
+            why: "ให้ลูกชี้ว่าชุดแรกจบที่รูปไหน และชุดที่สองเริ่มที่รูปไหน"
+          },
+          {
+            tag: "แบบรูปของตัวเลข",
+            visual: "2 , 4 , 6 , 8 , ?",
+            prompt: "ตัวเลขที่หายไปในช่อง \"?\" คือเลขใด?",
+            sub: "สังเกตว่าเลขเพิ่มขึ้นทีละเท่าไร",
+            speak: "2 4 6 8 ตัวเลขถัดไปคือเลขใด",
+            options: [{ label: "9" }, { label: "10" }, { label: "11" }, { label: "12" }],
+            answer: 1,
+            explain: "เพิ่มขึ้นทีละ 2 (2+2=4, 4+2=6, 6+2=8, 8+2=10)",
+            why: "ชวนลูกนับข้ามทีละ 2 ไปด้วยกัน"
+          },
+          {
+            tag: "แบบรูปของตัวเลข (ลดลง)",
+            visual: "10 , 9 , 8 , 7 , ?",
+            prompt: "ตัวเลขที่อยู่ถัดจาก 7 คือเลขใด?",
+            sub: "ข้อนี้ตัวเลขกำลังนับถอยหลังนะ",
+            speak: "10 9 8 7 ตัวเลขถัดไปคือเลขใด",
+            options: [{ label: "5" }, { label: "6" }, { label: "8" }, { label: "4" }],
+            answer: 1,
+            explain: "ตัวเลขลดลงทีละ 1 (10 → 9 → 8 → 7 → 6)",
+            why: "ฝึกสังเกตก่อนว่าชุดตัวเลขกำลัง \"เพิ่มขึ้น\" หรือ \"ลดลง\""
+          }
+        ]
+      },
+      {
+        id: "measure",
+        emoji: "🪙",
+        shortTitle: "จัดหมวดหมู่ & การวัด",
+        shortDesc: "แยกประเภท เวลา และเงินเหรียญ",
+        title: "การจัดหมวดหมู่ เวลา และเงินเหรียญพื้นฐาน",
+        subtitle: "ฝึกแยกของที่เข้าพวก–ไม่เข้าพวก อ่านนาฬิกาเบื้องต้น และรู้จักค่าเงินเหรียญไทย",
+        subcategories: [
+          {
+            id: "classify",
+            label: "🗂️ การจัดหมวดหมู่",
+            wide: true,
+            items: [
+              {
+                visual: "🍎 🍌 🍊 | 🚗",
+                title: "แยกของตามประเภท (หาสิ่งที่ไม่เข้าพวก)",
+                desc: "แอปเปิล กล้วย ส้ม เป็น \"ผลไม้\" แต่รถยนต์เป็น \"ยานพาหนะ\" จึงไม่เข้าพวก",
+                tip: "ถามลูกเสมอว่า \"อีก 3 อย่างเป็นกลุ่มอะไร?\"",
+                speak: "การจัดหมวดหมู่ แอปเปิล กล้วย ส้ม เป็นผลไม้ แต่รถยนต์เป็นยานพาหนะ จึงไม่เข้าพวก"
+              },
+              {
+                visual: "☀️ เช้า–กลางวัน | 🌙 กลางคืน",
+                title: "ช่วงเวลาในหนึ่งวัน",
+                desc: "เช้าไปโรงเรียน กลางวันกินข้าวเที่ยง เย็นกลับบ้าน และกลางคืนเข้านอน",
+                tip: "เชื่อมโยงกับกิจวัตรประจำวันของลูก",
+                speak: "ช่วงเวลาในหนึ่งวัน ตอนเช้าไปโรงเรียน ตอนกลางวันกินข้าวเที่ยง และตอนกลางคืนเข้านอน"
+              }
+            ]
+          },
+          {
+            id: "time_coins",
+            label: "⏰ นาฬิกา & 🪙 เงินเหรียญไทย",
+            items: [
+              {
+                svg: svgClock(8, 0, 76),
+                title: "8 นาฬิกาตรง (8:00)",
+                desc: "เข็มสั้นสีแดงชี้เลข 8 เข็มยาวสีดำชี้เลข 12",
+                tip: "เข็มยาวชี้ 12 = โมงตรง",
+                speak: "8 นาฬิกาตรง เข็มสั้นชี้เลข 8 เข็มยาวชี้เลข 12"
+              },
+              {
+                svg: svgThaiCoin(1, 64),
+                title: "เหรียญ 1 บาท",
+                desc: "เหรียญสีเงิน ขนาดเล็กที่สุด มีค่า 1 บาท",
+                speak: "เหรียญ 1 บาท สีเงิน ขนาดเล็กที่สุด"
+              },
+              {
+                svg: svgThaiCoin(2, 64),
+                title: "เหรียญ 2 บาท",
+                desc: "เหรียญสีทอง ขนาดใหญ่กว่าเหรียญ 1 บาทเล็กน้อย",
+                speak: "เหรียญ 2 บาท สีทอง มีค่าเท่ากับเหรียญ 1 บาท 2 เหรียญ"
+              },
+              {
+                svg: svgThaiCoin(5, 64),
+                title: "เหรียญ 5 บาท",
+                desc: "เหรียญสีเงิน ขนาดใหญ่กว่าเหรียญ 1 บาท มีค่า 5 บาท",
+                speak: "เหรียญ 5 บาท สีเงินขนาดใหญ่ มีค่า 5 บาท"
+              },
+              {
+                svg: svgThaiCoin(10, 64),
+                title: "เหรียญ 10 บาท",
+                desc: "เหรียญสองสี ขอบสีเงิน ตรงกลางสีทอง มีค่ามากที่สุดในกลุ่มเหรียญ",
+                speak: "เหรียญ 10 บาท เป็นเหรียญสองสี ขอบเงิน ตรงกลางสีทอง"
+              }
+            ]
+          }
+        ],
+        quiz: [
+          {
+            tag: "จัดหมวดหมู่ (ไม่เข้าพวก)",
+            visual: "🐶 &nbsp; 🐱 &nbsp; 🐰 &nbsp; 🪑",
+            prompt: "สิ่งใด \"ไม่เข้าพวก\" กับข้ออื่น?",
+            sub: "ลองดูว่า 3 อย่างที่เหมือนกันอยู่ในกลุ่มอะไร",
+            speak: "สุนัข แมว กระต่าย และเก้าอี้ สิ่งใดไม่เข้าพวก",
+            options: [
+              { label: "สุนัข 🐶" },
+              { label: "แมว 🐱" },
+              { label: "กระต่าย 🐰" },
+              { label: "เก้าอี้ 🪑" }
+            ],
+            answer: 3,
+            explain: "เก้าอี้ไม่เข้าพวก เพราะอีก 3 อย่างเป็น \"สัตว์\" แต่เก้าอี้เป็น \"สิ่งของ\"",
+            why: "ให้ลูกอธิบายเหตุผลด้วยตัวเองว่าทำไมถึงเลือกเก้าอี้"
+          },
+          {
+            tag: "อ่านนาฬิกาเบื้องต้น",
+            svg: svgClock(3, 0, 96),
+            prompt: "นาฬิกาเรือนนี้บอกเวลา \"กี่นาฬิกา\"?",
+            sub: "ดูที่เข็มสั้นสีแดง (บอกชั่วโมง) และเข็มยาวชี้เลข 12",
+            speak: "นาฬิกาเรือนนี้บอกเวลากี่นาฬิกา",
+            options: [{ label: "12 นาฬิกา" }, { label: "3 นาฬิกา" }, { label: "6 นาฬิกา" }, { label: "9 นาฬิกา" }],
+            answer: 1,
+            explain: "เข็มสั้นชี้เลข 3 และเข็มยาวชี้เลข 12 คือ \"3 นาฬิกา\" (บ่าย 3 โมง)",
+            why: "ย้ำให้ลูกแยกเข็มสั้น (ชั่วโมง) กับเข็มยาว (นาที)"
+          },
+          {
+            tag: "เงินเหรียญพื้นฐาน",
+            svg: svgThaiCoin(5, 58) + '<span style="font-size:1.6rem;font-weight:800;">+</span>' + svgThaiCoin(2, 54) + '<span style="font-size:1.6rem;font-weight:800;">+</span>' + svgThaiCoin(1, 50),
+            prompt: "ในภาพมีเงินรวมกันทั้งหมดกี่บาท?",
+            sub: "ค่อยๆ บวกค่าของเหรียญ 5 บาท + 2 บาท + 1 บาท",
+            speak: "เหรียญ 5 บาท รวมกับเหรียญ 2 บาท และเหรียญ 1 บาท มีเงินทั้งหมดกี่บาท",
+            options: [{ label: "6 บาท" }, { label: "7 บาท" }, { label: "8 บาท" }, { label: "9 บาท" }],
+            answer: 2,
+            explain: "5 + 2 + 1 = 8 บาท",
+            why: "ชวนลูกหยิบเหรียญจริงที่บ้านมานับรวมกันเป็นเกมขายของ"
+          },
+          {
+            tag: "เปรียบเทียบค่าเงินเหรียญ",
+            svg: svgThaiCoin(10, 68),
+            prompt: "เหรียญ 10 บาท 1 เหรียญ มีค่าเท่ากับเหรียญ 5 บาท กี่เหรียญ?",
+            sub: "ลองคิดดูว่า 5 บวกกับอะไรได้ 10",
+            speak: "เหรียญ 10 บาท 1 เหรียญ มีค่าเท่ากับเหรียญ 5 บาทกี่เหรียญ",
+            options: [{ label: "1 เหรียญ" }, { label: "2 เหรียญ" }, { label: "3 เหรียญ" }, { label: "5 เหรียญ" }],
+            answer: 1,
+            explain: "5 + 5 = 10 ดังนั้นเหรียญ 10 บาท 1 เหรียญ เท่ากับเหรียญ 5 บาท 2 เหรียญ",
+            why: "ฝึกแลกเหรียญจริง (10 บาท แลก 5 บาทได้กี่เหรียญ)"
+          }
+        ]
+      }
+    ];
+
+    // ---------- App State ----------
+    var state = {
+      topicIndex: 0,
+      mode: "learn", // "learn" | "quiz"
+      subcatIndex: 0,
+      audioEnabled: true,
+      quizIndex: 0,
+      quizScore: 0,
+      answered: false,
+      selectedOption: -1,
+      quizFinished: false
+    };
+
+    // Thai Speech Synthesis helper (graceful fallback)
+    function speakThai(text, cardEl) {
+      if (!state.audioEnabled || !text) return;
+      if (cardEl) {
+        cardEl.classList.add("speaking");
+        setTimeout(function () {
+          cardEl.classList.remove("speaking");
+        }, 700);
+      }
+      if (!("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        var utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "th-TH";
+        utter.rate = 0.95;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        // Ignore if speech synthesis is unavailable
+      }
+    }
+
+    // DOM Elements
+    var topicNavEl = document.getElementById("topicNav");
+    var topicTitleEl = document.getElementById("topicTitle");
+    var topicSubtitleEl = document.getElementById("topicSubtitle");
+    var workspaceBodyEl = document.getElementById("workspaceBody");
+    var modeLearnBtn = document.getElementById("modeLearn");
+    var modeQuizBtn = document.getElementById("modeQuiz");
+    var audioToggleBtn = document.getElementById("audioToggle");
+    var audioToggleIcon = document.getElementById("audioToggleIcon");
+    var audioToggleText = document.getElementById("audioToggleText");
+
+    audioToggleBtn.addEventListener("click", function () {
+      state.audioEnabled = !state.audioEnabled;
+      audioToggleBtn.setAttribute("aria-pressed", String(state.audioEnabled));
+      audioToggleIcon.textContent = state.audioEnabled ? "🔊" : "🔇";
+      audioToggleText.textContent = state.audioEnabled ? "เปิดเสียงอ่านโจทย์" : "ปิดเสียงอ่านโจทย์";
+      if (!state.audioEnabled && "speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    });
+
+    modeLearnBtn.addEventListener("click", function () {
+      if (state.mode === "learn") return;
+      state.mode = "learn";
+      renderAll();
+    });
+
+    modeQuizBtn.addEventListener("click", function () {
+      if (state.mode === "quiz") return;
+      state.mode = "quiz";
+      resetQuiz();
+      renderAll();
+    });
+
+    function resetQuiz() {
+      state.quizIndex = 0;
+      state.quizScore = 0;
+      state.answered = false;
+      state.selectedOption = -1;
+      state.quizFinished = false;
+    }
+
+    function renderTopicNav() {
+      topicNavEl.innerHTML = "";
+      TOPICS.forEach(function (topic, idx) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "topic-btn" + (idx === state.topicIndex ? " active" : "");
+        btn.innerHTML =
+          '<span class="topic-emoji" aria-hidden="true">' + topic.emoji + '</span>' +
+          '<span>' +
+            '<span class="topic-label">' + topic.shortTitle + '</span>' +
+            '<span class="topic-desc">' + topic.shortDesc + '</span>' +
+          '</span>';
+        btn.addEventListener("click", function () {
+          state.topicIndex = idx;
+          state.subcatIndex = 0;
+          resetQuiz();
+          renderAll();
+        });
+        topicNavEl.appendChild(btn);
+      });
+    }
+
+    function renderHeader() {
+      var topic = TOPICS[state.topicIndex];
+      topicTitleEl.textContent = topic.title;
+      topicSubtitleEl.textContent = topic.subtitle;
+
+      modeLearnBtn.classList.toggle("active", state.mode === "learn");
+      modeLearnBtn.setAttribute("aria-selected", String(state.mode === "learn"));
+      modeQuizBtn.classList.toggle("active", state.mode === "quiz");
+      modeQuizBtn.setAttribute("aria-selected", String(state.mode === "quiz"));
+    }
+
+    function renderLearnMode(topic) {
+      workspaceBodyEl.innerHTML = "";
+
+      if (topic.subcategories.length > 1) {
+        var bar = document.createElement("div");
+        bar.className = "subcat-bar";
+        topic.subcategories.forEach(function (sub, idx) {
+          var pill = document.createElement("button");
+          pill.type = "button";
+          pill.className = "subcat-pill" + (idx === state.subcatIndex ? " active" : "");
+          pill.textContent = sub.label;
+          pill.addEventListener("click", function () {
+            state.subcatIndex = idx;
+            renderLearnMode(topic);
+          });
+          bar.appendChild(pill);
+        });
+        workspaceBodyEl.appendChild(bar);
+      }
+
+      var subcat = topic.subcategories[state.subcatIndex] || topic.subcategories[0];
+      var grid = document.createElement("div");
+      grid.className = "cards-grid" + (subcat.wide ? " wide" : "");
+
+      subcat.items.forEach(function (item) {
+        var card = document.createElement("button");
+        card.type = "button";
+        card.className = "learn-card";
+        card.setAttribute("aria-label", item.title + " กดเพื่อฟังคำอธิบาย");
+
+        var html = '<span class="card-sound-icon" aria-hidden="true">🔊</span>';
+        if (item.svg) {
+          html += '<div class="card-visual">' + item.svg + '</div>';
+        } else if (item.visual) {
+          html += '<div class="card-visual">' + item.visual + '</div>';
+        }
+        html += '<div class="card-title">' + item.title + '</div>';
+        html += '<div class="card-desc">' + item.desc + '</div>';
+        if (item.tip) {
+          html += '<div class="card-tip">💡 ' + item.tip + '</div>';
+        }
+
+        card.innerHTML = html;
+        card.addEventListener("click", function () {
+          speakThai(item.speak || (item.title + " " + item.desc), card);
+        });
+        grid.appendChild(card);
+      });
+
+      workspaceBodyEl.appendChild(grid);
+
+      var note = document.createElement("p");
+      note.className = "hint-note";
+      note.textContent = "วิธีฝึกแบบไม่เครียด: แตะการ์ดเพื่อฟังคำอธิบาย แล้วลองเล่นผ่านของจริงรอบตัวก่อนทำข้อสอบ (วันละ 10–15 นาที)";
+      workspaceBodyEl.appendChild(note);
+    }
+
+    function renderQuizMode(topic) {
+      workspaceBodyEl.innerHTML = "";
+      var shell = document.createElement("div");
+      shell.className = "quiz-shell";
+      var questions = topic.quiz;
+
+      if (state.quizFinished) {
+        var total = questions.length;
+        var ratio = state.quizScore / total;
+        var emoji = ratio >= 0.8 ? "🌟" : ratio >= 0.5 ? "👏" : "💪";
+        var title = ratio >= 0.8 ? "ยอดเยี่ยมมาก!" : ratio >= 0.5 ? "เก่งมากเลย!" : "ค่อยๆ ฝึกไปด้วยกันนะ!";
+        var msg = ratio >= 0.8
+          ? "น้องสังเกตและคิดอย่างมีเหตุผลได้ดีมาก พร้อมสำหรับแนวข้อสอบเข้า ป.1 แล้ว"
+          : "ชวนน้องกลับไปดูภาพตัวอย่างในโหมดเรียนรู้ หรือลองอธิบายเหตุผลทีละข้อแล้วฝึกอีกครั้งได้เลย";
+
+        var resultDiv = document.createElement("div");
+        resultDiv.className = "result-card";
+        resultDiv.innerHTML =
+          '<div class="result-emoji" aria-hidden="true">' + emoji + '</div>' +
+          '<h3 class="result-title">' + title + '</h3>' +
+          '<div class="result-score">' + state.quizScore + ' / ' + total + ' คะแนน</div>' +
+          '<p class="result-msg">' + msg + '</p>' +
+          '<div class="result-actions">' +
+            '<button type="button" id="retryQuizBtn" class="btn btn-primary">ฝึกทำข้อสอบอีกครั้ง</button>' +
+            '<button type="button" id="backLearnBtn" class="btn btn-secondary">กลับไปดูภาพตัวอย่าง</button>' +
+          '</div>';
+
+        shell.appendChild(resultDiv);
+        workspaceBodyEl.appendChild(shell);
+
+        document.getElementById("retryQuizBtn").addEventListener("click", function () {
+          resetQuiz();
+          renderQuizMode(topic);
+        });
+        document.getElementById("backLearnBtn").addEventListener("click", function () {
+          state.mode = "learn";
+          renderAll();
+        });
+        return;
+      }
+
+      var q = questions[state.quizIndex];
+      var pct = Math.round(((state.quizIndex + (state.answered ? 1 : 0)) / questions.length) * 100);
+
+      var meta = document.createElement("div");
+      meta.className = "quiz-meta";
+      meta.innerHTML =
+        '<span>ข้อที่ ' + (state.quizIndex + 1) + ' จาก ' + questions.length + '</span>' +
+        '<span>คะแนนสะสม: ' + state.quizScore + '</span>';
+      shell.appendChild(meta);
+
+      var track = document.createElement("div");
+      track.className = "progress-track";
+      track.innerHTML = '<div class="progress-fill" style="width:' + pct + '%"></div>';
+      shell.appendChild(track);
+
+      // Question Box
+      var qBox = document.createElement("div");
+      qBox.className = "question-box";
+
+      var qVisualHtml = "";
+      if (q.svg) {
+        qVisualHtml = '<div class="question-visual">' + q.svg + '</div>';
+      } else if (q.visual) {
+        qVisualHtml = '<div class="question-visual">' + q.visual + '</div>';
+      }
+
+      qBox.innerHTML =
+        '<div class="question-tag">' + q.tag + '</div>' +
+        qVisualHtml +
+        '<h3 class="question-text">' + q.prompt + '</h3>' +
+        '<p class="question-sub">' + q.sub + '</p>' +
+        '<button type="button" id="listenPromptBtn" class="btn-listen">🔊 ฟังโจทย์ (ฝึกจับใจความ)</button>';
+      shell.appendChild(qBox);
+
+      // Options Grid
+      var optGrid = document.createElement("div");
+      optGrid.className = "options-grid";
+
+      q.options.forEach(function (opt, idx) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        if (state.answered) {
+          btn.disabled = true;
+          if (idx === q.answer) {
+            btn.classList.add("correct");
+          } else if (idx === state.selectedOption) {
+            btn.classList.add("wrong");
+          }
+        }
+
+        var inner = "";
+        if (opt.svg) {
+          inner += '<span class="option-visual">' + opt.svg + '</span>';
+        }
+        inner += '<span>' + opt.label + '</span>';
+        btn.innerHTML = inner;
+
+        btn.addEventListener("click", function () {
+          if (state.answered) return;
+          state.answered = true;
+          state.selectedOption = idx;
+          if (idx === q.answer) {
+            state.quizScore += 1;
+            speakThai("เก่งมากครับ ถูกต้องแล้ว");
+          }
+          renderQuizMode(topic);
+        });
+
+        optGrid.appendChild(btn);
+      });
+      shell.appendChild(optGrid);
+
+      // Feedback & "Why?" Prompt
+      if (state.answered) {
+        var isRight = state.selectedOption === q.answer;
+        var fb = document.createElement("div");
+        fb.className = "feedback-box " + (isRight ? "correct" : "wrong");
+
+        var isLast = state.quizIndex === questions.length - 1;
+        fb.innerHTML =
+          '<div style="flex:1;min-width:220px;">' +
+            '<p class="feedback-title">' + (isRight ? "✅ ถูกต้อง เก่งมาก!" : "💡 มาดูวิธีคิดกันนะ") + '</p>' +
+            '<p class="feedback-detail">' + q.explain + '</p>' +
+            (q.why ? '<p class="feedback-why">🗣️ ชวนลูกคุย: ' + q.why + '</p>' : '') +
+          '</div>' +
+          '<button type="button" id="nextQuestionBtn" class="btn btn-primary">' +
+            (isLast ? "ดูผลคะแนน" : "ข้อถัดไป →") +
+          '</button>';
+
+        shell.appendChild(fb);
+      }
+
+      workspaceBodyEl.appendChild(shell);
+
+      var listenBtn = document.getElementById("listenPromptBtn");
+      if (listenBtn) {
+        listenBtn.addEventListener("click", function () {
+          speakThai(q.speak || q.prompt);
+        });
+      }
+
+      var nextBtn = document.getElementById("nextQuestionBtn");
+      if (nextBtn) {
+        nextBtn.addEventListener("click", function () {
+          if (state.quizIndex < questions.length - 1) {
+            state.quizIndex += 1;
+            state.answered = false;
+            state.selectedOption = -1;
+          } else {
+            state.quizFinished = true;
+          }
+          renderQuizMode(topic);
+        });
+      }
+    }
+
+    function renderAll() {
+      var topic = TOPICS[state.topicIndex];
+      renderTopicNav();
+      renderHeader();
+      if (state.mode === "learn") {
+        renderLearnMode(topic);
+      } else {
+        renderQuizMode(topic);
+      }
+    }
+
+    renderAll();
+  </script>
 </body>
 </html>
