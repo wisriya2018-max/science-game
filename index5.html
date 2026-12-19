@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>เชาว์ปัญญา ⭐ Game 5</title>
+<style>
+  :root{ --card:#fff; --ink:#1e293b; --good:#22c55e; --bad:#ef4444; }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{margin:0;min-height:100vh;font-family:"Comic Sans MS","Segoe UI",system-ui,sans-serif;
+    background:linear-gradient(160deg,#f9a8d4,#818cf8);display:flex;align-items:center;
+    justify-content:center;color:var(--ink);padding:16px;}
+  .card{background:var(--card);width:min(560px,100%);border-radius:24px;
+    box-shadow:0 20px 50px rgba(0,0,0,.25);padding:24px;text-align:center;position:relative;overflow:hidden;}
+  h1{margin:0 0 6px;font-size:1.6rem;}
+  .sub{margin:0 0 14px;color:#64748b;font-size:.95rem;}
+  .stars{font-size:1.6rem;letter-spacing:6px;margin-bottom:8px;}
+  .big{font-size:1.5rem;font-weight:bold;margin:6px 0 10px;}
+  .emoji-area{font-size:2.2rem;line-height:1.5;margin:8px 0 18px;min-height:70px;word-break:break-word;}
+  .choices{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+  button{font:inherit;border:none;cursor:pointer;border-radius:16px;padding:14px 22px;
+    font-size:1.2rem;background:#eef2ff;color:var(--ink);box-shadow:0 4px 0 #c7d2fe;
+    transition:transform .08s,box-shadow .08s;}
+  button:active{transform:translateY(3px);box-shadow:0 1px 0 #c7d2fe;}
+  button.correct{background:var(--good);color:#fff;box-shadow:0 4px 0 #15803d;}
+  button.wrong{background:var(--bad);color:#fff;box-shadow:0 4px 0 #b91c1c;animation:shake .3s;}
+  @keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+  .tag{display:inline-block;background:#dcfce7;color:#166534;border-radius:99px;padding:4px 12px;font-size:.85rem;margin-bottom:10px;}
+  #mute{position:absolute;top:12px;right:12px;padding:8px 10px;font-size:1rem;background:#f1f5f9;box-shadow:none;}
+  .confetti{position:absolute;top:-10px;font-size:1.4rem;animation:fall linear forwards;pointer-events:none;}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9;}}
+  .hidden{display:none;}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <button id="mute" title="เปิด/ปิดเสียง">🔊</button>
+
+  <div id="screen-start">
+    <h1>🧠 เชาว์ปัญญา</h1>
+    <p class="sub">ฝึกสอบเข้า ป.1 • 5 ด่าน 5 แบบ ⭐</p>
+    <p class="sub">ต่อภาพ • ไม่เข้าพวก • นับรูปทรง • ลำดับภาพ • เปรียบเทียบขนาด</p>
+    <div class="choices"><button id="btn-start">▶️ เริ่มเกม</button></div>
+  </div>
+
+  <div id="screen-game" class="hidden">
+    <div class="tag" id="round-name"></div>
+    <div class="stars" id="stars"></div>
+    <div class="big" id="question"></div>
+    <div class="emoji-area" id="visual"></div>
+    <div class="choices" id="choices"></div>
+  </div>
+
+  <div id="screen-end" class="hidden">
+    <h1 id="end-title">🎉 เก่งมาก!</h1>
+    <div class="stars" id="end-stars"></div>
+    <p class="sub" id="end-msg"></p>
+    <div class="choices">
+      <button id="btn-again">🔁 เล่นอีกครั้ง</button>
+      <button id="btn-home">🏠 หน้าแรก</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+let round=0,stars=0,muted=false,currentAnswer=null,locked=false;
+
+function speak(t){
+  if(muted||!('speechSynthesis' in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);
+  u.lang='th-TH'; u.rate=.95; speechSynthesis.speak(u);
+}
+
+const SHAPES=["🔴","🔵","🟡","🟢","🟣","🟠","⭐","🔺","🟦","❤️"];
+const CATS=[
+ ["🍎","🍌","🍇","🍊","🍓","🍉","🥭"],
+ ["🐶","🐱","🐰","🐸","🐷","🐵","🐔"],
+ ["🚗","🚌","🚲","✈️","🚂","🚀","🚓"],
+ ["✏️","📏","📚","✂️","🖍️","📐","📎"],
+];
+function numOptions(ans,min,max){
+  const s=new Set([ans]);
+  while(s.size<3){let d=ans+pick([-2,-1,1,2]);(d>=min&&d<=max)?s.add(d):s.add(rand(min,max));}
+  return shuffle([...s]).map(v=>({label:v,value:v}));
+}
+
+/* 1️⃣ ต่อภาพตามแบบรูป */
+function genPattern(){
+  const [a,b]=shuffle([...SHAPES]).slice(0,2);
+  let seq,answer;
+  if(Math.random()<.5){seq=[a,b,a,b,a];answer=b;}
+  else{seq=[a,a,b,a,a,b,a];answer=a;}
+  const others=SHAPES.filter(x=>x!==a&&x!==b);
+  const opts=shuffle([answer,...shuffle(others).slice(0,2)]);
+  return {q:"ภาพถัดไปคือข้อไหน? 🤔",
+    visual:seq.join(' ')+'  <span style="color:#f59e0b">❓</span>',
+    answer,options:opts.map(e=>({label:e,value:e})),say:"ภาพถัดไปคือข้อไหนคะ"};
+}
+/* 2️⃣ หาข้อที่แตกต่าง */
+function genOdd(){
+  const [c1,c2]=shuffle([...CATS]).slice(0,2);
+  const mains=shuffle([...c1]).slice(0,3);
+  const odd=pick(c2);
+  const opts=shuffle([...mains,odd]);
+  return {q:"ข้อไหนไม่เข้าพวก? 🧐",visual:"",
+    answer:odd,options:opts.map(e=>({label:e,value:e})),say:"ข้อไหนไม่เข้าพวกคะ"};
+}
+/* 3️⃣ นับรูปทรง */
+function genCount(){
+  const [a,b]=shuffle([...SHAPES]).slice(0,2);
+  const na=rand(2,6),nb=rand(2,6);
+  const arr=shuffle([...Array(na).fill(a),...Array(nb).fill(b)]);
+  const target=Math.random()<.5?a:b, ans=target===a?na:nb;
+  return {q:`นับ ${target} ให้หน่อย มีกี่ตัว?`,visual:arr.join(' '),
+    answer:ans,options:numOptions(ans,1,8),say:"มีกี่ตัวคะ"};
+}
+/* 4️⃣ ลำดับภาพเพิ่มจำนวน */
+function genSeq(){
+  const e=pick(SHAPES), step=Math.random()<.5?1:2, start=step===1?1:2;
+  const counts=[start,start+step,start+2*step], ans=start+3*step;
+  const disp=counts.map(c=>e.repeat(c)).join('  •  ');
+  return {q:"ข้อต่อไปคือข้อไหน? ➡️",visual:disp+'  •  <span style="color:#f59e0b">?</span>',
+    answer:ans,options:numOptions(ans,1,12),say:"ข้อต่อไปคือข้อไหนคะ"};
+}
+/* 5️⃣ เปรียบเทียบขนาด */
+function genSize(){
+  const e=pick([...SHAPES,"🐘","🐭","🎈","⚽"]);
+  const big=rand(70,100), small=rand(26,44), bigLeft=Math.random()<.5;
+  const askBig=Math.random()<.5;
+  const answer=(askBig?bigLeft:!bigLeft)?'L':'R';
+  return {q:askBig?"ด้านไหน ใหญ่กว่า? 📏":"ด้านไหน เล็กกว่า? 🔍",
+    visual:`<span style="font-size:${bigLeft?big:small}px">${e}</span>  vs  <span style="font-size:${bigLeft?small:big}px">${e}</span>`,
+    answer,options:[{label:'👈 ซ้าย',value:'L'},{label:'ขวา 👉',value:'R'}],
+    say:askBig?"ด้านไหนใหญ่กว่าคะ":"ด้านไหนเล็กกว่าคะ"};
+}
+
+const ROUNDS=[
+ {name:"1️⃣ ต่อภาพ",gen:genPattern},
+ {name:"2️⃣ ไม่เข้าพวก",gen:genOdd},
+ {name:"3️⃣ นับรูปทรง",gen:genCount},
+ {name:"4️⃣ ลำดับภาพ",gen:genSeq},
+ {name:"5️⃣ เปรียบเทียบขนาด",gen:genSize},
+];
+
+function show(s){['start','game','end'].forEach(x=>$('screen-'+x).classList.toggle('hidden',x!==s));}
+function setStars(){$('stars').textContent='⭐'.repeat(stars)+'☆'.repeat(5-stars);}
+function startRound(){
+  locked=false;
+  const q=ROUNDS[round].gen();
+  currentAnswer=q.answer;
+  $('round-name').textContent=ROUNDS[round].name;
+  $('question').innerHTML=q.q;
+  $('visual').innerHTML=q.visual||'';
+  const c=$('choices');c.innerHTML='';
+  q.options.forEach(o=>{
+    const b=document.createElement('button');
+    b.innerHTML=o.label;b.dataset.value=o.value;
+    b.onclick=()=>choose(b,o.value);
+    c.appendChild(b);
+  });
+  setStars();speak(q.say);
+}
+function choose(btn,val){
+  if(locked)return;
+  if(String(val)===String(currentAnswer)){
+    locked=true;stars++;setStars();btn.classList.add('correct');
+    speak(pick(["เก่งมากค่ะ","เยี่ยมเลย","ถูกต้อง","สุดยอด!"]));
+    setTimeout(nextRound,1200);
+  }else{
+    btn.classList.add('wrong');speak("ลองใหม่อีกครั้งนะ");
+    setTimeout(()=>btn.classList.remove('wrong'),450);
+  }
+}
+function nextRound(){round++;round<5?startRound():endGame();}
+function endGame(){
+  show('end');
+  $('end-stars').textContent='⭐'.repeat(stars)+'☆'.repeat(5-stars);
+  const msg=stars===5?"เต็ม 5 ดาว! พร้อมสอบ ป.1 แล้ว! 🏆":stars>=3?"เก่งมาก! เล่นอีกรอบให้ได้ 5 ดาวนะ":"พยายามต่อไป! เล่นใหม่อีกครั้งนะ";
+  $('end-title').textContent=stars===5?"🎉 คะแนนเต็ม!":"🎉 จบเกม!";
+  $('end-msg').textContent=msg;
+  speak(msg);confetti();
+}
+function confetti(){
+  for(let i=0;i<28;i++){
+    const s=document.createElement('span');
+    s.className='confetti';s.textContent=pick(['🎉','⭐','🎈','✨','🧠']);
+    s.style.left=Math.random()*100+'%';
+    s.style.animationDuration=(1.5+Math.random()*2)+'s';
+    $('card').appendChild(s);
+    setTimeout(()=>s.remove(),4000);
+  }
+}
+$('btn-start').onclick=()=>{round=0;stars=0;show('game');startRound();};
+$('btn-again').onclick=()=>{round=0;stars=0;show('game');startRound();};
+$('btn-home').onclick=()=>show('start');
+$('mute').onclick=()=>{
+  muted=!muted;$('mute').textContent=muted?'🔇':'🔊';
+  if(muted&&'speechSynthesis' in window)speechSynthesis.cancel();
+};
+</script>
+</body>
+</html>
