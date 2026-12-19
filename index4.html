@@ -1,0 +1,1904 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เกมยอดนักวิทย์น้อย ป.1 (ชุดท้าทายความคิด) — Play & Learn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-top: #e0f2fe;
+      --bg-bottom: #fff7ed;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --ink: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+
+      --sky: #0ea5e9;
+      --sky-dark: #0284c7;
+      --sun: #f59e0b;
+      --sun-dark: #d97706;
+      --leaf: #10b981;
+      --leaf-dark: #059669;
+      --berry: #8b5cf6;
+      --berry-dark: #6d28d9;
+      --coral: #f97316;
+      --coral-dark: #ea580c;
+      --pink: #ec4899;
+
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --shadow-soft: 0 4px 12px rgba(15, 23, 42, 0.05);
+
+      --font-display: "Mali", "Prompt", "Leelawadee UI", "Thonburi", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: "Prompt", "Leelawadee UI", "Thonburi", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      background-attachment: fixed;
+      line-height: 1.5;
+    }
+
+    /* Soft floating elements in background */
+    .bg-clouds {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 999px;
+      filter: blur(1px);
+    }
+    .cloud-1 { width: 180px; height: 50px; top: 8%; left: -40px; animation: drift 32s linear infinite; }
+    .cloud-2 { width: 240px; height: 64px; top: 18%; right: -50px; animation: drift 38s linear infinite reverse; }
+    .cloud-3 { width: 140px; height: 44px; top: 45%; left: 75%; animation: drift 28s linear infinite; }
+
+    @keyframes drift {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(45px); }
+      100% { transform: translateX(0); }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 16px 48px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header Panel */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 3px solid #ffffff;
+      border-radius: 22px;
+      padding: 12px 20px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      padding: 0;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      box-shadow: 0 4px 0 #d97706;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .star-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fffbeb;
+      border: 2px solid #fcd34d;
+      color: #92400e;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: all 0.12s ease;
+    }
+
+    .icon-btn:hover {
+      background: #f0f9ff;
+      border-color: var(--sky);
+    }
+
+    .icon-btn:active {
+      transform: translateY(2px);
+    }
+
+    .icon-btn[aria-pressed="false"] {
+      opacity: 0.65;
+      text-decoration: line-through;
+    }
+
+    /* Screen manager */
+    .screen {
+      display: none;
+      flex: 1;
+      animation: fadeSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Home Screen Design */
+    .hero-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+      border: 4px solid #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .mascot-bubble {
+      width: 100px;
+      height: 100px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #bae6fd, #e0f2fe);
+      border: 3px solid #7dd3fc;
+      display: grid;
+      place-items: center;
+      font-size: 58px;
+      flex-shrink: 0;
+      animation: floatBob 2.8s ease-in-out infinite;
+      box-shadow: var(--shadow-soft);
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(3deg); }
+    }
+
+    .hero-text h1 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 3.5vw, 2.1rem);
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .hero-text p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.45;
+    }
+
+    .section-label {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 16px 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .challenge-badge {
+      font-size: 0.75rem;
+      background: var(--coral);
+      color: white;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-family: var(--font-body);
+      font-weight: 700;
+    }
+
+    .world-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .world-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      background: var(--surface);
+      border: 3px solid transparent;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .world-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12);
+    }
+
+    .world-card:active {
+      transform: translateY(-1px);
+    }
+
+    /* World-specific borders */
+    .world-card.theme-nature { border-color: #a7f3d0; }
+    .world-card.theme-nature:hover { border-color: var(--leaf); }
+
+    .world-card.theme-water { border-color: #bae6fd; }
+    .world-card.theme-water:hover { border-color: var(--sky); }
+
+    .world-card.theme-sky { border-color: #fbcfe8; }
+    .world-card.theme-sky:hover { border-color: var(--pink); }
+
+    .world-card.theme-motion { border-color: #fde047; }
+    .world-card.theme-motion:hover { border-color: var(--sun); }
+
+    .world-banner {
+      height: 120px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-size: 48px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .theme-nature .world-banner { background: linear-gradient(135deg, #d1fae5, #34d399); }
+    .theme-water .world-banner { background: linear-gradient(135deg, #e0f2fe, #38bdf8); }
+    .theme-sky .world-banner { background: linear-gradient(135deg, #fae8ff, #f472b6); }
+    .theme-motion .world-banner { background: linear-gradient(135deg, #fef9c3, #fbbf24); }
+
+    .world-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .theme-nature .world-tag { background: #ecfdf5; color: #047857; }
+    .theme-water .world-tag { background: #f0f9ff; color: #0369a1; }
+    .theme-sky .world-tag { background: #fdf2f8; color: #be185d; }
+    .theme-motion .world-tag { background: #fefdf0; color: #a16207; }
+
+    .world-card h2 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: var(--ink);
+    }
+
+    .world-card p {
+      margin: 0 0 18px;
+      font-size: 0.94rem;
+      color: var(--muted);
+      line-height: 1.45;
+      flex: 1;
+    }
+
+    .world-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 2px dashed var(--border);
+    }
+
+    .world-progress {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #78350f;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .play-chip {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.94rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+      color: #ffffff;
+    }
+
+    .theme-nature .play-chip { background: var(--leaf); box-shadow: 0 3px 0 var(--leaf-dark); }
+    .theme-water .play-chip { background: var(--sky); box-shadow: 0 3px 0 var(--sky-dark); }
+    .theme-sky .play-chip { background: var(--pink); box-shadow: 0 3px 0 #db2777; }
+    .theme-motion .play-chip { background: var(--sun); box-shadow: 0 3px 0 var(--sun-dark); }
+
+    /* Game Screen Panel */
+    .game-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 200px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .progress-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .dot {
+      height: 14px;
+      flex: 1;
+      border-radius: 999px;
+      background: #e2e8f0;
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .dot.done { background: #fbbf24; }
+    .dot.current { background: var(--sky); transform: scaleY(1.2); }
+
+    .progress-text {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .stage-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      border: 4px solid #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .question-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .question-info {
+      flex: 1;
+    }
+
+    .question-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--coral);
+      margin-bottom: 6px;
+    }
+
+    .question-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 3vw, 1.6rem);
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .speak-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      border: none;
+      background: #fffbeb;
+      color: #b45309;
+      font-size: 1.6rem;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #f59e0b;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .speak-btn:hover { background: #fde68a; }
+    .speak-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #f59e0b; }
+
+    /* Interactive Visual Arena */
+    .arena {
+      position: relative;
+      border-radius: 20px;
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 24px;
+      transition: all 0.5s ease;
+      box-shadow: inset 0 4px 12px rgba(0,0,0,0.06);
+    }
+
+    /* Arena Skins */
+    .arena-nature {
+      background: linear-gradient(180deg, #bae6fd 0%, #bae6fd 45%, #a7f3d0 45%, #34d399 100%);
+    }
+    .arena-water {
+      background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 38%, #38bdf8 38%, #0284c7 100%);
+    }
+    .arena-sky {
+      background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 70%, #fef08a 100%);
+    }
+    .arena-motion {
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 60%, #e2e8f0 100%);
+    }
+
+    /* Water laboratory wave effect */
+    .water-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 38%;
+      height: 12px;
+      background: repeating-radial-gradient(circle at 18px 12px, rgba(255,255,255,0.4) 0 10px, transparent 11px 36px);
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    /* Motion Playground lines */
+    .grid-floor {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 40%;
+      background: repeating-linear-gradient(90deg, #cbd5e1 0px, #cbd5e1 2px, transparent 2px, transparent 40px),
+                  repeating-linear-gradient(0deg, #cbd5e1 0px, #cbd5e1 2px, transparent 2px, transparent 40px);
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    /* Showcase items styling */
+    .item-showcase {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .item-wrapper {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      border-radius: 32px;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+      border: 3px solid #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 68px;
+      user-select: none;
+    }
+
+    .item-shadow-effect {
+      position: absolute;
+      bottom: -6px;
+      width: 80px;
+      height: 10px;
+      background: rgba(0, 0, 0, 0.12);
+      border-radius: 50%;
+      filter: blur(2px);
+      transition: all 0.5s ease;
+    }
+
+    .item-name-badge {
+      background: rgba(255, 255, 255, 0.98);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      padding: 6px 24px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border);
+    }
+
+    /* Custom Item Actions & States */
+    .item-showcase.float-up {
+      transform: translateY(-42px);
+      animation: gentleFloat 2.4s ease-in-out infinite;
+    }
+    .item-showcase.float-up .item-shadow-effect {
+      transform: scale(0.6);
+      background: rgba(0, 0, 0, 0.06);
+    }
+
+    .item-showcase.sink-down {
+      transform: translateY(48px);
+    }
+    .item-showcase.sink-down .item-shadow-effect {
+      transform: scale(1.1);
+      background: rgba(0, 0, 0, 0.22);
+    }
+
+    .item-showcase.action-jump {
+      animation: playJump 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .item-showcase.action-shake {
+      animation: playShake 0.5s ease;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(-42px) rotate(-1deg); }
+      50% { transform: translateY(-34px) rotate(1deg); }
+    }
+
+    @keyframes playJump {
+      0% { transform: translateY(0) scaleY(1); }
+      30% { transform: translateY(-40px) scaleY(1.08); }
+      60% { transform: translateY(5px) scaleY(0.95); }
+      100% { transform: translateY(0) scaleY(1); }
+    }
+
+    @keyframes playShake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-12px) rotate(-4deg); }
+      40%, 80% { transform: translateX(12px) rotate(4deg); }
+    }
+
+    /* Bubbles generator for water experiments */
+    .bubble-container {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .bubble {
+      position: absolute;
+      bottom: -20px;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 50%;
+      animation: floatBubble 1.6s ease-out forwards;
+    }
+    @keyframes floatBubble {
+      0% { transform: translateY(0) scale(0.5); opacity: 0.8; }
+      100% { transform: translateY(-130px) scale(1.3); opacity: 0; }
+    }
+
+    /* Shadow effect for Sky Observer stage */
+    .shadow-ray {
+      position: absolute;
+      background: rgba(0, 0, 0, 0.18);
+      border-radius: 999px;
+      transform-origin: left center;
+      transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Push/Pull animation for forces stage */
+    .force-arrow {
+      position: absolute;
+      font-size: 2.2rem;
+      color: var(--coral);
+      font-weight: 700;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 0.4s ease;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .force-arrow.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Choices Area */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    .btn-3d {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 18px 16px;
+      border-radius: 20px;
+      border: 3px solid transparent;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.2s ease;
+      color: var(--ink);
+      background: #f8fafc;
+      box-shadow: 0 6px 0 #cbd5e1;
+      border-color: #e2e8f0;
+    }
+
+    .btn-3d:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 #cbd5e1;
+    }
+
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #cbd5e1;
+    }
+
+    .btn-3d:disabled {
+      cursor: default;
+    }
+
+    .btn-3d .choice-emoji {
+      font-size: 2.4rem;
+      line-height: 1;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-3d:hover .choice-emoji {
+      transform: scale(1.1);
+    }
+
+    /* Custom Theme Button Styles */
+    .btn-choice-green { background: #ecfdf5; border-color: #a7f3d0; box-shadow: 0 6px 0 #10b981; color: #065f46; }
+    .btn-choice-blue { background: #f0f9ff; border-color: #bae6fd; box-shadow: 0 6px 0 #0ea5e9; color: #075985; }
+    .btn-choice-purple { background: #f5f3ff; border-color: #ddd6fe; box-shadow: 0 6px 0 #8b5cf6; color: #4c1d95; }
+    .btn-choice-amber { background: #fffbeb; border-color: #fcd34d; box-shadow: 0 6px 0 #f59e0b; color: #92400e; }
+    .btn-choice-indigo { background: #eef2ff; border-color: #c7d2fe; box-shadow: 0 6px 0 #4f46e5; color: #1e1b4b; }
+
+    .btn-3d.is-correct {
+      background: #dcfce7 !important;
+      border-color: #22c55e !important;
+      box-shadow: 0 6px 0 #16a34a !important;
+      color: #14532d !important;
+      opacity: 1 !important;
+    }
+
+    .btn-3d.is-wrong {
+      background: #fee2e2 !important;
+      border-color: #fca5a5 !important;
+      box-shadow: 0 6px 0 #ef4444 !important;
+      color: #7f1d1d !important;
+      opacity: 0.65;
+    }
+
+    /* Hint & Success feedback box */
+    .feedback-box {
+      border-radius: 20px;
+      padding: 18px 20px;
+      display: none;
+      animation: fadeSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.try-again {
+      background: #fff7ed;
+      border: 3px solid #fdba74;
+      color: #9a3412;
+    }
+
+    .feedback-box.science-fact {
+      background: #ecfdf5;
+      border: 3px solid #6ee7b7;
+      color: #064e3b;
+    }
+
+    .feedback-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .feedback-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fact-container {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #ffffff;
+      border: 2px solid #a7f3d0;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-size: 1.05rem;
+      color: var(--ink);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .fact-icon {
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+
+    .btn-next {
+      width: 100%;
+      padding: 16px 24px;
+      border-radius: 18px;
+      border: none;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #047857;
+      transition: all 0.1s ease;
+    }
+
+    .btn-next:hover { filter: brightness(1.04); }
+    .btn-next:active { transform: translateY(3px); box-shadow: 0 3px 0 #047857; }
+
+    /* Victory Celebration Page */
+    .victory-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      border: 4px solid #fde68a;
+      max-width: 620px;
+      margin: 16px auto 0;
+      width: 100%;
+    }
+
+    .badge-medal {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fef08a, #f59e0b);
+      border: 6px solid #ffffff;
+      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.35);
+      display: grid;
+      place-items: center;
+      font-size: 68px;
+      margin: 0 auto 20px;
+      animation: floatBob 2.5s ease-in-out infinite;
+    }
+
+    .victory-card h2 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--ink);
+    }
+
+    .victory-badge-name {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-family: var(--font-display);
+      font-weight: 700;
+      padding: 6px 20px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      font-size: 1.1rem;
+      border: 1px solid #fcd34d;
+    }
+
+    .victory-stars {
+      font-size: 2.3rem;
+      letter-spacing: 6px;
+      margin-bottom: 18px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.06);
+    }
+
+    .victory-summary {
+      color: var(--muted);
+      margin: 0 0 28px;
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+
+    .victory-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary-action,
+    .btn-secondary-action {
+      padding: 14px 24px;
+      border-radius: 18px;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.1s ease;
+    }
+
+    .btn-primary-action {
+      background: var(--sky);
+      color: #ffffff;
+      box-shadow: 0 5px 0 var(--sky-dark);
+    }
+
+    .btn-secondary-action {
+      background: #f1f5f9;
+      color: var(--ink);
+      box-shadow: 0 5px 0 #cbd5e1;
+    }
+
+    .btn-primary-action:active,
+    .btn-secondary-action:active {
+      transform: translateY(3px);
+    }
+
+    /* Confetti falling layer */
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -16px;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      animation: confettiFall 2.5s ease-in forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+
+    @media (max-width: 640px) {
+      .hero-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 16px;
+        gap: 16px;
+      }
+      .top-bar {
+        padding: 10px 14px;
+      }
+      .brand-sub {
+        display: none;
+      }
+      .item-wrapper {
+        width: 100px;
+        height: 100px;
+        font-size: 58px;
+      }
+      .choices-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-clouds" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+  </div>
+
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Header panel -->
+    <header class="top-bar">
+      <button class="brand" id="logoBtn" type="button" aria-label="ไปหน้าแรก">
+        <div class="brand-icon" aria-hidden="true">🔬</div>
+        <div>
+          <div class="brand-title">ยอดนักวิทย์น้อย ป.1</div>
+          <div class="brand-sub">ฝึกคิดวิเคราะห์และท้าทายปัญญา</div>
+        </div>
+      </button>
+
+      <div class="top-actions">
+        <div class="star-pill" title="คะแนนดาวสะสมจากทุกด่าน">
+          <span aria-hidden="true">⭐</span>
+          <span id="totalStarsText">0</span>
+        </div>
+        <button class="icon-btn" id="soundBtn" type="button" aria-pressed="true" title="เปิด/ปิดเสียงและเสียงอ่านภาษาไทย">
+          <span id="soundIcon" aria-hidden="true">🔊</span>
+          <span id="soundLabel">เสียงเปิด</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Screen 1: Home/Menu Selection -->
+    <main id="homeScreen" class="screen active">
+      <section class="hero-card">
+        <div class="mascot-bubble" aria-hidden="true">🦉</div>
+        <div class="hero-text">
+          <h1>พร้อมเรียนรู้วิทยาศาสตร์หรือยังเอ่ย?</h1>
+          <p>สวัสดีจ้า! พี่ฮูกเตรียมคำถามแนว **วิเคราะห์ สังเกต และทดลอง** เพื่อท้าทายความเป็นยอดนักวิทย์ในตัวหนูๆ ป.1 แล้ว สนุกและตื่นเต้นแน่นอน เลือกด่านกันเลย!</p>
+        </div>
+      </section>
+
+      <div class="section-label">
+        <span>🗺️ เลือกด่านที่หนูอยากท้าทายปัญญา</span>
+        <span class="challenge-badge">โหมดวิเคราะห์คิดสนุก</span>
+      </div>
+
+      <div class="world-grid" id="worldGrid">
+        <!-- Rendered by JS -->
+      </div>
+    </main>
+
+    <!-- Screen 2: Game play screen -->
+    <main id="gameScreen" class="screen">
+      <div class="game-header">
+        <button class="icon-btn" id="backBtn" type="button">⬅️ กลับหน้าหลัก</button>
+        <div class="progress-track" aria-label="แถบแสดงความคืบหน้า">
+          <div class="progress-dots" id="progressDots"></div>
+          <div class="progress-text" id="progressText">1 / 5</div>
+        </div>
+      </div>
+
+      <section class="stage-card">
+        <div class="question-row">
+          <div class="question-info">
+            <span class="question-badge" id="questionBadge">ด่านปริศนาวิทยาศาสตร์</span>
+            <h2 class="question-title" id="questionText">คำถามทดสอบวิเคราะห์</h2>
+          </div>
+          <button class="speak-btn" id="speakQuestionBtn" type="button" title="ฟังเสียงอ่านโจทย์ภาษาไทย" aria-label="ฟังเสียงอ่านโจทย์">🔊</button>
+        </div>
+
+        <div class="arena" id="arena">
+          <!-- Interactive backgrounds/helpers depending on stage -->
+          <div class="water-line" id="waterLine" style="display:none;"></div>
+          <div class="grid-floor" id="gridFloor" style="display:none;"></div>
+          <div class="bubble-container" id="bubblesLayer"></div>
+          <div class="shadow-ray" id="shadowRay" style="display:none;"></div>
+          <div class="force-arrow" id="forceArrow" style="display:none;">➡️</div>
+
+          <div class="item-showcase" id="itemShowcase">
+            <div class="item-wrapper">
+              <span id="itemEmoji">🌵</span>
+              <div class="item-shadow-effect" id="itemShadow"></div>
+            </div>
+            <div class="item-name-badge" id="itemName">ต้นกระบองเพชร</div>
+          </div>
+        </div>
+
+        <div class="choices-grid" id="choicesGrid">
+          <!-- Options dynamically populated by JS -->
+        </div>
+
+        <!-- Try again hint block -->
+        <div class="feedback-box try-again" id="tryAgainBox" role="status">
+          <div class="feedback-title">💡 คำแนะนำแสนอบอุ่น</div>
+          <div id="hintText" style="margin-top: 6px; font-size: 1rem;">ลองทายสิ่งนี้ใหม่อีกทีนะคนเก่ง!</div>
+        </div>
+
+        <!-- Answer feedback & Scientific fact box -->
+        <div class="feedback-box science-fact" id="factBox" role="status">
+          <div class="feedback-header">
+            <div class="feedback-title">🎉 ถูกต้องแล้วจ้า! ยอดเยี่ยมมาก</div>
+            <button class="icon-btn" id="speakFactBtn" type="button" title="ฟังเสียงคำอธิบายเกร็ดความรู้">🔊 ฟังอธิบาย</button>
+          </div>
+          <div class="fact-container">
+            <span class="fact-icon" aria-hidden="true">🔬</span>
+            <div id="factText">เกร็ดความรู้ทางวิทยาศาสตร์สั้นๆ ที่เข้าใจง่ายและเป็นความจริงเชิงวิเคราะห์สำหรับระดับชั้น ป.1</div>
+          </div>
+          <button class="btn-next" id="nextBtn" type="button">ข้อต่อไป ➡️</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Screen 3: Victory Page -->
+    <main id="victoryScreen" class="screen">
+      <section class="victory-card">
+        <div class="badge-medal" id="victoryMedal" aria-hidden="true">🏅</div>
+        <h2>เก่งมากเลย ยอดนักวิทยาศาสตร์!</h2>
+        <div class="victory-badge-name" id="victoryBadgeName">เหรียญทองเกียรติยศ</div>
+        <div class="victory-stars" id="victoryStars">⭐⭐⭐⭐⭐</div>
+        <p class="victory-summary" id="victorySummary">หนูเรียนรู้ได้อย่างถูกต้องครบถ้วนและตอบคำถามได้ยอดเยี่ยม</p>
+        <div class="victory-actions">
+          <button class="btn-secondary-action" id="replayBtn" type="button">🔄 เล่นด่านนี้อีกครั้ง</button>
+          <button class="btn-primary-action" id="goHomeVictoryBtn" type="button">🗺️ ไปผจญภัยด่านอื่น</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================
+      // 1. DATA: 4 Challenging and Analytical Stages for Grade 1
+      // =========================================================
+      const WORLDS = [
+        {
+          id: 'habitat_detective',
+          title: 'ยอดนักสืบพืชและสัตว์',
+          topic: 'การปรับตัวและโครงสร้างสิ่งมีชีวิต',
+          description: 'วิเคราะห์ความเชื่อมโยงระหว่างลักษณะของสัตว์และพืชกับสิ่งแวดล้อมที่มันอาศัยอยู่',
+          themeClass: 'theme-nature',
+          arenaClass: 'arena-nature',
+          bannerEmojis: ['🌵', '🐄', '🦉'],
+          badgeIcon: '🌿',
+          badgeName: 'เหรียญยอดนักสืบชีววิทยา',
+          items: [
+            {
+              name: 'ต้นกระบองเพชร',
+              emoji: '🌵',
+              question: 'ต้นไม้ชนิดนี้ขึ้นในทะเลทรายที่แห้งแล้งและไม่มีน้ำมาหลายเดือน มันน่าจะมีลักษณะอย่างไร?',
+              answer: 'cactus_stem',
+              hint: 'พืชในทะเลทรายต้องเปลี่ยนใบเพื่อไม่ให้น้ำระเหยออกไป และต้องเก็บน้ำเก่งๆ นะจ๊ะ!',
+              fact: 'ต้นกระบองเพชรเปลี่ยนใบเป็นหนามแหลมเพื่อช่วยลดการคายน้ำ และมีลำต้นอวบน้ำเพื่อเก็บน้ำไว้ใช้!',
+              choices: [
+                { id: 'cactus_stem', label: 'มีลำต้นอวบน้ำและมีหนามแทนใบ', emoji: '🌵', colorClass: 'btn-choice-green' },
+                { id: 'cactus_leaf', label: 'มีใบกว้างใหญ่แผ่นบางลอยน้ำ', emoji: '🍃', colorClass: 'btn-choice-amber' }
+              ]
+            },
+            {
+              name: 'วัวกินหญ้า',
+              emoji: '🐄',
+              question: 'สัตว์ชนิดนี้กินหญ้าเป็นอาหารในทุ่งกว้าง ฟันของมันน่าจะมีลักษณะแบบใดเพื่อบดหญ้า?',
+              answer: 'flat_teeth',
+              hint: 'สัตว์กินพืชไม่ต้องไปล่าเนื้อใคร จึงไม่มีความจำเป็นต้องมีเขี้ยวเจาะแหลมคมนะจ๊ะ',
+              fact: 'สัตว์กินพืช เช่น วัว ควาย มีฟันหน้าและฟันกรามที่แบนกว้างสำหรับบดและเคี้ยวหญ้าให้ละเอียด!',
+              choices: [
+                { id: 'flat_teeth', label: 'ฟันหน้าและฟันกรามแบนเรียบ', emoji: '🦷', colorClass: 'btn-choice-blue' },
+                { id: 'sharp_teeth', label: 'เขี้ยวและฟันแหลมคมสำหรับฉีกเนื้อ', emoji: '🦁', colorClass: 'btn-choice-indigo' }
+              ]
+            },
+            {
+              name: 'สัตว์ในถ้ำมืด',
+              emoji: '🐠',
+              question: 'สัตว์ที่อาศัยอยู่ในน้ำลึกในถ้ำที่มืดสนิทตลอดเวลา มันควรใช้อวัยวะใดช่วยในการนำทางแทนดวงตา?',
+              answer: 'sensory_whiskers',
+              hint: 'ในที่ที่มืดสนิท ดวงตาจะไม่สามารถมองเห็นได้เลย อวัยวะที่สัมผัสความสั่นสะเทือนจะช่วยได้ดีกว่า!',
+              fact: 'สัตว์ในที่มืดสนิทมักพัฒนาอวัยวะรับสัมผัส เช่น หนวด หรือประสาทรับความรู้สึกรอบตัว เพื่อนำทางแทนการมองเห็น!',
+              choices: [
+                { id: 'big_eyes', label: 'ดวงตากลมหงายโตสีสันสดใส', emoji: '👁️', colorClass: 'btn-choice-purple' },
+                { id: 'sensory_whiskers', label: 'หนวดสัมผัสไวต่อแรงสั่นสะเทือน', emoji: '🐡', colorClass: 'btn-choice-green' }
+              ]
+            },
+            {
+              name: 'นกอินทรี',
+              emoji: '🦅',
+              question: 'นกอินทรีชอบโฉบจับเหยื่อและปลาในแม่น้ำเป็นอาหาร เท้าและเล็บของมันควรเป็นแบบใด?',
+              answer: 'curved_claws',
+              hint: 'นกต้องใช้เท้าล็อกตัวเหยื่อแน่นๆ ไม่ให้หลุดลอยไประหว่างบินนะจ๊ะ!',
+              fact: 'นกล่าเหยื่อมีกรงเล็บที่โค้งแหลมคมและแข็งแรงมาก เพื่อจับเหยื่อได้อย่างมั่นคงไม่ให้หลุดลอยไป!',
+              choices: [
+                { id: 'curved_claws', label: 'กรงเล็บโค้งยาวแหลมคมจับแน่น', emoji: '🦅', colorClass: 'btn-choice-indigo' },
+                { id: 'paddle_feet', label: 'มีพังผืดระหว่างนิ้วเท้าแบนเหมือนใบพาย', emoji: '🦆', colorClass: 'btn-choice-blue' }
+              ]
+            },
+            {
+              name: 'สุนัขแสนรู้',
+              emoji: '🐶',
+              question: 'เมื่อสุนัขวิ่งเล่นแดดจัดจนรู้สึกร้อนมากๆ มันจะทำอย่างไรเพื่อระบายความร้อนออกจากร่างกาย?',
+              answer: 'pant_tongue',
+              hint: 'สุนัขไม่มีต่อมเหงื่อตามผิวหนังเหมือนมนุษย์เรา มันจึงต้องใช้วิธีระเหยน้ำออกจากทางปากแทนนะจ๊ะ',
+              fact: 'สุนัขระบายความร้อนโดยการอ้าปากหอบยาวและแลบลิ้น เพื่อให้ความร้อนระเหยออกไปกับไอน้ำบนลิ้น!',
+              choices: [
+                { id: 'pant_tongue', label: 'อ้าปากหอบและแลบลิ้นยาว', emoji: '👅', colorClass: 'btn-choice-amber' },
+                { id: 'curl_sleep', label: 'ม้วนหางและขดตัวหลับเงียบๆ', emoji: '💤', colorClass: 'btn-choice-purple' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'materials_engineer',
+          title: 'ยอดวิศวกร: เลือกวัสดุ',
+          topic: 'สมบัติทางกายภาพของวัสดุ',
+          description: 'เลือกใช้วัสดุชนิดต่างๆ ให้เหมาะสมกับการใช้งาน โดยพิจารณาจากสมบัติความทนทาน กันน้ำ โปร่งใส หรือนำความร้อน',
+          themeClass: 'theme-water',
+          arenaClass: 'arena-water',
+          bannerEmojis: ['☔', '🪟', '🧲'],
+          badgeIcon: '🧪',
+          badgeName: 'เหรียญวิศวกรวัสดุศาสตร์ดุษฎี',
+          items: [
+            {
+              name: 'ร่มกันฝน',
+              emoji: '☔',
+              question: 'ถ้าหนูต้องการประดิษฐ์ "ร่มกันฝน" เพื่อไม่ให้ตัวเราเปียกฝน หนูควรเลือกใช้วัสดุที่มีสมบัติอย่างไร?',
+              answer: 'waterproof',
+              hint: 'วัสดุนั้นจะต้องไม่ยอมให้น้ำซึมผ่านเข้ามาหาตัวเราได้เด็ดขาด!',
+              fact: 'พลาสติกและผ้าใบเคลือบสารกันน้ำมีสมบัติ "ไม่ซับน้ำ" น้ำจึงไม่ซึมผ่าน ช่วยกันฝนให้เราแห้งสบาย!',
+              choices: [
+                { id: 'sponge_absorb', label: 'ดูดซับน้ำได้ดีและแห้งไว', emoji: '🧽', colorClass: 'btn-choice-amber' },
+                { id: 'waterproof', label: 'กันน้ำได้และไม่ซึมซับน้ำ', emoji: '☔', colorClass: 'btn-choice-blue' }
+              ]
+            },
+            {
+              name: 'หน้าต่างห้องนั่งเล่น',
+              emoji: '🪟',
+              question: 'คุณยายต้องการทำหน้าต่างที่ช่วยกันลมฝนได้ดี แต่ก็อยากให้แสงแดดธรรมชาติส่องผ่านสว่างเข้ามาในห้องได้ด้วย ควรใช้อะไร?',
+              answer: 'clear_glass',
+              hint: 'เราต้องเลือกวัสดุที่มีความโปร่งใส ให้สายตาและแสงทะลุผ่านได้จ้า!',
+              fact: 'กระจกแก้วมีสมบัติ "โปร่งใส" ยอมให้แสงแดดส่องทะลุผ่านเข้ามาได้ดี ช่วยเพิ่มแสงสว่างและกันลมฝนไปพร้อมกัน!',
+              choices: [
+                { id: 'clear_glass', label: 'กระจกแก้วแผ่นใสโปร่งแสง', emoji: '🪟', colorClass: 'btn-choice-blue' },
+                { id: 'wood_board', label: 'แผ่นไม้กระดานทึบและหนา', emoji: '🪵', colorClass: 'btn-choice-amber' }
+              ]
+            },
+            {
+              name: 'ของเล่นเด็กเล็ก',
+              emoji: '🧸',
+              question: 'ของเล่นเด็กชิ้นนี้ต้องทนทาน ตกจากที่สูงแล้วไม่แตกกระจาย และสามารถบีบดัดโค้งงอได้โดยไม่หัก ควรทำจากอะไร?',
+              answer: 'rubber_plastic',
+              hint: 'วัสดุชิ้นนี้ต้องยืดหยุ่นได้สูง ไม่เปราะแตกเหมือนแก้วหรือเซรามิกนะจ๊ะ!',
+              fact: 'ยางและพลาสติกมีความเหนียวและยืดหยุ่นได้สูง ตกแล้วไม่แตกร้าวเสียหาย จึงปลอดภัยสำหรับทำของเล่นเด็ก!',
+              choices: [
+                { id: 'clay_ceramic', label: 'ดินเผาหรือเซรามิกเคลือบเงา', emoji: '🏺', colorClass: 'btn-choice-purple' },
+                { id: 'rubber_plastic', label: 'ยางเนื้อนุ่มหรือพลาสติกเหนียว', emoji: '🧸', colorClass: 'btn-choice-green' }
+              ]
+            },
+            {
+              name: 'หม้อต้มแกงจืด',
+              emoji: '🍳',
+              question: 'ถ้าต้องการต้มแกงจืดให้เดือดสุกรวดเร็วที่สุด ลำตัวของหม้อควรประดิษฐ์ขึ้นจากวัสดุใดเพราะอะไร?',
+              answer: 'metal_conduct',
+              hint: 'เราต้องการวัสดุที่ส่งผ่านความร้อนจากเปลวไฟเตาแก๊สเข้าไปยังน้ำแกงได้ดีและไวที่สุด!',
+              fact: 'โลหะต่างๆ เช่น อลูมิเนียม สแตนเลส เป็นตัวนำความร้อนที่ดีมาก ช่วยส่งความร้อนไปสู่อาหารได้อย่างรวดเร็ว!',
+              choices: [
+                { id: 'wood_pot', label: 'ไม้ขัดเรียบช่วยกักอุณหภูมิ', emoji: '🪵', colorClass: 'btn-choice-amber' },
+                { id: 'metal_conduct', label: 'โลหะนำความร้อนได้ดีเยี่ยม', emoji: '🍳', colorClass: 'btn-choice-indigo' }
+              ]
+            },
+            {
+              name: 'เปลือกนอกสายไฟ',
+              emoji: '⚡',
+              question: 'ทำไมเราต้องใช้ "พลาสติกหรือยางหนา" ห่อหุ้มสายทองแดงด้านในของสายไฟเครื่องใช้ไฟฟ้าต่างๆ?',
+              answer: 'insulator_protect',
+              hint: 'เพื่อความปลอดภัยไม่ให้กระแสไฟฟ้ารั่วไหลออกมาสัมผัสกับผิวหนังของเราเวลาไปจับใช้งานจ้า!',
+              fact: 'พลาสติกและยางเป็น "ฉนวนไฟฟ้า" ซึ่งไม่นำไฟฟ้า ช่วยกั้นและป้องกันกระแสไฟดูดไฟรั่วมาทำอันตรายคนเรา!',
+              choices: [
+                { id: 'beauty_color', label: 'เพื่อให้สายไฟงอได้สวยงามสะดุดตา', emoji: '🌈', colorClass: 'btn-choice-purple' },
+                { id: 'insulator_protect', label: 'เป็นฉนวนช่วยป้องกันกระแสไฟดูด', emoji: '🛡️', colorClass: 'btn-choice-green' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'sky_observer',
+          title: 'นักสังเกตการณ์ท้องฟ้าและเงา',
+          topic: 'ดวงดาว ทิศทาง และแสงเงา',
+          description: 'สังเกตการเคลื่อนที่ของดวงอาทิตย์ การเกิดเงา ทรงกลมดวงจันทร์ และปรากฏการณ์ในชั้นบรรยากาศ',
+          themeClass: 'theme-sky',
+          arenaClass: 'arena-sky',
+          bannerEmojis: ['☀️', '👤', '🌕'],
+          badgeIcon: '🔭',
+          badgeName: 'เหรียญผู้บัญชาการอวกาศ',
+          items: [
+            {
+              name: 'เงามือถือในตอนเช้า',
+              emoji: '🌅',
+              question: 'ในตอนเช้าตรู่ ถ้าเรายืนหันหน้าตรงไปยังดวงอาทิตย์ (ทิศตะวันออก) เงาของตัวเราจะทอดยาวไปทิศใด?',
+              answer: 'west_behind',
+              hint: 'เงาจะเกิดขึ้นในทิศทางตรงกันข้ามกับแหล่งกำเนิดแสงเสมอ ลองจินตนาการดูสิ!',
+              fact: 'เพราะแสงแดดส่องมาจากด้านหน้า (ทิศตะวันออก) ตัวเราจึงบังแสงไว้ ทำให้เงาทอดลงสู่พื้นเยื้องไปข้างหลัง (ทิศตะวันตก)!',
+              choices: [
+                { id: 'east_front', label: 'ทิศตะวันออก (ข้างหน้าเรา)', emoji: '☀️', colorClass: 'btn-choice-amber' },
+                { id: 'west_behind', label: 'ทิศตะวันตก (ข้างหลังเรา)', emoji: '👤', colorClass: 'btn-choice-indigo' }
+              ]
+            },
+            {
+              name: 'แสงแดดยามเที่ยงวัน',
+              emoji: '☀️',
+              question: 'ช่วงเวลาใดของวันที่มีแสงแดดส่องมาร้อนแรงที่สุด และเงาตัวเราสั้นที่สุดอยู่ตรงใต้ฝ่าเท้าเราพอดี?',
+              answer: 'midday',
+              hint: 'เวลาที่ดวงอาทิตย์ลอยอยู่ตรงตำแหน่งสูงที่สุดบนกลางท้องฟ้าขนานกับศีรษะของเราพอดีจ้ะ!',
+              fact: 'ตอนเที่ยงวัน ดวงอาทิตย์จะโคจรมาอยู่ตรงศีรษะเราพอดี แสงส่องตั้งฉากลงมา เงาจึงสั้นที่สุดอยู่ใต้เท้าเราพอดี!',
+              choices: [
+                { id: 'morning_early', label: 'ตอนเช้าตรู่ช่วงนกออกหากิน', emoji: '🌅', colorClass: 'btn-choice-blue' },
+                { id: 'midday', label: 'ตอนเที่ยงวันดวงอาทิตย์ตรงหัว', emoji: '☀️', colorClass: 'btn-choice-amber' }
+              ]
+            },
+            {
+              name: 'คืนวันลอยกระทง',
+              emoji: '🌕',
+              question: 'หากค่ำคืนนี้เป็นคืนวันเพ็ญ "ขึ้น 15 ค่ำ" เราจะสามารถมองเห็นดวงจันทร์มีลักษณะรูปทรงและแสงสว่างอย่างไร?',
+              answer: 'full_moon',
+              hint: 'เป็นคืนที่ดวงจันทร์สว่างไสวที่สุดและสว่างทั่วทั้งดวงเลยนะจ๊ะ!',
+              fact: 'ในคืนวันเพ็ญ ดวงจันทร์โคจรมาในมุมที่ได้รับแสงสะท้อนจากดวงอาทิตย์เต็มที่ ทำให้มองเห็นกลมโตสีทองสว่างเต็มดวง!',
+              choices: [
+                { id: 'crescent_moon', label: 'ดวงจันทร์เป็นรูปเสี้ยวโค้งบางระยิบ', emoji: '🌙', colorClass: 'btn-choice-indigo' },
+                { id: 'full_moon', label: 'ดวงจันทร์กลมโตสว่างสีทองเต็มดวง', emoji: '🌕', colorClass: 'btn-choice-amber' }
+              ]
+            },
+            {
+              name: 'เมฆฝนก้อนใหญ่',
+              emoji: '⛈️',
+              question: 'ถ้าหากบ่ายวันนี้มีลมพัดแรงจัด และมีกลุ่มเมฆก้อนสีดำทะมึนแผ่ปกคลุมมืดมิดเต็มฟ้า สิ่งนี้เป็นสัญญาณบอกอะไร?',
+              answer: 'rain_coming',
+              hint: 'ท้องฟ้าเปลี่ยนเป็นสีมืดเพราะแสงดวงอาทิตย์ส่องผ่านกลุ่มเมฆที่หนาไปด้วยไอน้ำไม่ได้จ้า!',
+              fact: 'เมฆสีเทาดำเข้มคือเมฆฝนที่กักเก็บละอองน้ำไว้จนหนาแน่นบดบังแดด เป็นสัญญาณเตือนว่าพายุฝนกำลังจะตกหนัก!',
+              choices: [
+                { id: 'rain_coming', label: 'พายุฝนฟ้าคะนองกำลังจะตกลงมา', emoji: '⛈️', colorClass: 'btn-choice-indigo' },
+                { id: 'earthquake_happen', label: 'แผ่นดินไหวขนาดใหญ่จะเกิดขึ้น', emoji: '🌋', colorClass: 'btn-choice-purple' }
+              ]
+            },
+            {
+              name: 'ดวงดาวในตอนกลางวัน',
+              emoji: '✨',
+              question: 'ดวงดาวระยิบระยับอยู่บนท้องฟ้าตลอดเวลา แต่เหตุใดในเวลากลางวันเราถึงไม่สามารถมองเห็นดวงดาวเหล่านั้นได้เลย?',
+              answer: 'sun_too_bright',
+              hint: 'ดวงอาทิตย์ของเราอยู่ใกล้โลกมากและส่งแสงเจิดจ้าล้นหลามในเวลากลางวันนะจ๊ะ!',
+              fact: 'ตอนกลางวันดวงอาทิตย์สว่างจ้ามาก แสงกระเจิงเต็มท้องฟ้ากลบแสงริบหรี่ของดวงดาวดวงอื่นที่อยู่ห่างไกลจนหมด!',
+              choices: [
+                { id: 'stars_sleeping', label: 'ดวงดาวดับแสงแอบนอนหลับพักผ่อน', emoji: '💤', colorClass: 'btn-choice-purple' },
+                { id: 'sun_too_bright', label: 'แสงแดดที่เจิดจ้ากลบแสงดาวจนหมด', emoji: '☀️', colorClass: 'btn-choice-amber' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'forces_motion',
+          title: 'ปริศนาแรงและการเคลื่อนที่',
+          topic: 'แรงผลัก แรงดึง และแรงเสียดทาน',
+          description: 'วิเคราะห์ผลของการออกแรงผลักและดึง การดึงดูดของแรงโน้มถ่วง แรงแม่เหล็ก และแรงเสียดทานรอบตัวเรา',
+          themeClass: 'theme-motion',
+          arenaClass: 'arena-motion',
+          bannerEmojis: ['🧲', '🚲', '🌎'],
+          badgeIcon: '🧲',
+          badgeName: 'เหรียญเกียรติคุณนักฟิสิกส์รุ่นเยาว์',
+          items: [
+            {
+              name: 'การปิดประตูห้อง',
+              emoji: '🚪',
+              question: 'หากหนูต้องการปิดประตูบ้านที่เปิดกว้างอยู่ให้ปิดสนิทราบเรียบ หนูต้องออกแรงประเภทใดกระทำต่อประตู?',
+              answer: 'push_force',
+              hint: 'ทิศทางการออกแรงของเราคือต้องดันให้หน้าบานประตูเคลื่อนที่ห่างออกไปจากตัวเรา!',
+              fact: 'แรงผลักคือการออกแรงทิศทางให้วัตถุเคลื่อนที่ห่างตัวเราออกไป ส่วนแรงดึงจะดึงวัตถุเข้าหาตัวเราจ้ะ!',
+              choices: [
+                { id: 'pull_force', label: 'แรงดึงเพื่อรั้งดึงเข้ามาหาตัวเรา', emoji: '⬅️', colorClass: 'btn-choice-indigo' },
+                { id: 'push_force', label: 'แรงผลักเพื่อดันมันออกจากตัวเรา', emoji: '➡️', colorClass: 'btn-choice-amber' }
+              ]
+            },
+            {
+              name: 'ลูกบอลหล่นจากฟ้า',
+              emoji: '⚽',
+              question: 'หากเราโยนลูกฟุตบอลขึ้นไปบนท้องฟ้าสูงมากสุดแรงเกิด ทำไมในตอนท้ายสุดลูกบอลต้องร่วงตกกลับสู่พื้นดินเสมอ?',
+              answer: 'gravity_force',
+              hint: 'มีแรงวิเศษชนิดหนึ่งของดาวโลกคอยดึงรั้งดูดสิ่งของทุกชิ้นไม่ให้ลอยเคว้งออกไปอวกาศนะ!',
+              fact: 'โลกมี "แรงโน้มถ่วง" (Gravity) คอยดึงดูดสรรพสิ่งและสิ่งของทุกอย่างให้ร่วงตกลงสู่จุดศูนย์กลางโลกเสมอ!',
+              choices: [
+                { id: 'gravity_force', label: 'โลกมีแรงโน้มถ่วงคอยดึงดูดลงพื้น', emoji: '🌎', colorClass: 'btn-choice-blue' },
+                { id: 'wind_force', label: 'แรงลมด้านบนช่วยกันกดทับลูกบอลลงมา', emoji: '🍃', colorClass: 'btn-choice-amber' }
+              ]
+            },
+            {
+              name: 'ทางปั่นจักรยานแข่งกัน',
+              emoji: '🚲',
+              question: 'เพื่อนๆ ปั่นจักรยานบนทางแบบไหนจะไหลไปข้างหน้าได้สะดวกและเร่งความเร็วได้ง่ายเบาแรงมากที่สุด?',
+              answer: 'concrete_road',
+              hint: 'พื้นผิวที่เรียบและตึงจะช่วยลดแรงต้านทาน (แรงเสียดทาน) ที่คอยเบรกและขัดล้อรถไม่ให้เคลื่อนที่ได้ดีนะ!',
+              fact: 'พื้นถนนคอนกรีตเรียบแข็งมีแรงเสียดทานน้อย ล้อจึงสัมผัสลื่นไถลไปได้ดีกว่าผิวสนามทรายนุ่มแฉะที่คอยหน่วงล้อ!',
+              choices: [
+                { id: 'sandy_beach', label: 'สนามทรายแฉะๆ นุ่มๆ คอยยุบตามล้อ', emoji: '🏖️', colorClass: 'btn-choice-amber' },
+                { id: 'concrete_road', label: 'ถนนคอนกรีตพื้นราบเรียบสนิท', emoji: '🛣️', colorClass: 'btn-choice-green' }
+              ]
+            },
+            {
+              name: 'คลิปหนีบกระดาษเหล็ก',
+              emoji: '📎',
+              question: 'ถ้าคลิปหนีบกระดาษเหล็กชิ้นเล็กตกลงไปในซอกตู้ที่แคบและลึกมากจนเอื้อมไม่ถึง หนูควรเอาอะไรไปดูดดึงมันขึ้นมาง่ายที่สุด?',
+              answer: 'magnet_stick',
+              hint: 'วัสดุนั้นจะต้องส่งแรงวิเศษดึงดูดโลหะเหล็กเข้ามาติดเหนียวแน่นได้โดยไม่ต้องอาศัยกาว!',
+              fact: 'แม่เหล็กมีแรงดึงดูดวัตถุที่ทำจากเหล็ก จึงสามารถดูดคลิปหนีบเหล็กขึ้นมาจากซอกที่แคบๆ ได้อย่างสบายๆ!',
+              choices: [
+                { id: 'magnet_stick', label: 'แท่งแม่เหล็กพลังดูดสูง', emoji: '🧲', colorClass: 'btn-choice-indigo' },
+                { id: 'straw_plastic', label: 'หลอดน้ำพลาสติกงอได้ยาวๆ', emoji: '🥤', colorClass: 'btn-choice-purple' }
+              ]
+            },
+            {
+              name: 'ขนย้ายกล่องของเล่นหนัก',
+              emoji: '📦',
+              question: 'หากหนูต้องการลากกล่องของเล่นหนักๆ ไปตามพื้นห้องไม้ การโรย "แป้งฝุ่นลื่นๆ" บนพื้นก่อนลากจะช่วยเราได้อย่างไร?',
+              answer: 'less_friction',
+              hint: 'แป้งฝุ่นลื่นๆ เข้าไปแทรกระหว่างก้นกล่องกับพื้นไม้เพื่อลดความขรุขระต้านทานนะจ๊ะ!',
+              fact: 'แป้งฝุ่นช่วยลื่นหล่อลื่นและลดแรงเสียดทานระหว่างพื้นผิวกล่องกับพื้นไม้ ทำให้ลากย้ายกล่องได้เบาแรงมากยิ่งขึ้น!',
+              choices: [
+                { id: 'less_friction', label: 'ช่วยลดแรงเสียดทานทำให้ลากลื่นและเบาแรง', emoji: '🧼', colorClass: 'btn-choice-green' },
+                { id: 'more_friction', label: 'เพิ่มแรงต้านทำให้กล่องอยู่นิ่งไม่สไลด์ลื่น', emoji: '🧱', colorClass: 'btn-choice-purple' }
+              ]
+            }
+          ]
+        }
+      ];
+
+      // =========================================================
+      // 2. Local State Management
+      // =========================================================
+      const state = {
+        soundEnabled: true,
+        currentWorld: null,
+        itemIndex: 0,
+        roundSolved: false,
+        stageStars: 0,
+        bestStarsByWorld: {} // Format: { habitat_detective: 5, ... }
+      };
+
+      // Best effort load from localStorage
+      try {
+        const saved = localStorage.getItem('p1_science_advanced_stars_v1');
+        if (saved) {
+          const decoded = JSON.parse(saved);
+          if (decoded && typeof decoded === 'object') {
+            state.bestStarsByWorld = decoded;
+          }
+        }
+      } catch (_) {}
+
+      function saveStars() {
+        try {
+          localStorage.setItem('p1_science_advanced_stars_v1', JSON.stringify(state.bestStarsByWorld));
+        } catch (_) {}
+      }
+
+      // =========================================================
+      // 3. Audio engine: Synthesizer & Speech
+      // =========================================================
+      let audioCtx = null;
+
+      function initAudio() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, duration, type = 'sine', delay = 0, volume = 0.15) {
+        if (!state.soundEnabled) return;
+        const ctx = initAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      function playSuccessSound() {
+        // Happy major chord arpeggio
+        playTone(523.25, 0.15, 'triangle', 0, 0.15); // C5
+        playTone(659.25, 0.15, 'triangle', 0.08, 0.15); // E5
+        playTone(783.99, 0.15, 'triangle', 0.16, 0.15); // G5
+        playTone(1046.5, 0.3, 'triangle', 0.24, 0.18); // C6
+      }
+
+      function playWrongSound() {
+        // Melancholy slide down
+        playTone(293.66, 0.15, 'sine', 0, 0.15); // D4
+        playTone(220.00, 0.22, 'sine', 0.1, 0.15); // A3
+      }
+
+      function playFanfare() {
+        // Epic celebratory sound
+        const notes = [523.25, 523.25, 523.25, 523.25, 659.25, 523.25, 783.99, 1046.50];
+        const timing = [0, 0.1, 0.2, 0.3, 0.45, 0.55, 0.65, 0.8];
+        notes.forEach((note, index) => {
+          playTone(note, index === 7 ? 0.6 : 0.12, 'triangle', timing[index], 0.16);
+        });
+      }
+
+      function stopSpeech() {
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (_) {}
+        }
+      }
+
+      function speakText(text) {
+        if (!state.soundEnabled || !('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel(); // cancel current speech
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = 'th-TH';
+          utterance.rate = 0.95; // kids preferred pace
+          utterance.pitch = 1.05;
+          window.speechSynthesis.speak(utterance);
+        } catch (_) {}
+      }
+
+      // =========================================================
+      // 4. UI Elements and Navigation
+      // =========================================================
+      const logoBtn = document.getElementById('logoBtn');
+      const soundBtn = document.getElementById('soundBtn');
+      const soundIcon = document.getElementById('soundIcon');
+      const soundLabel = document.getElementById('soundLabel');
+      const totalStarsText = document.getElementById('totalStarsText');
+
+      const homeScreen = document.getElementById('homeScreen');
+      const gameScreen = document.getElementById('gameScreen');
+      const victoryScreen = document.getElementById('victoryScreen');
+
+      const worldGrid = document.getElementById('worldGrid');
+      const backBtn = document.getElementById('backBtn');
+      const progressDots = document.getElementById('progressDots');
+      const progressText = document.getElementById('progressText');
+      const questionText = document.getElementById('questionText');
+      const speakQuestionBtn = document.getElementById('speakQuestionBtn');
+      const questionBadge = document.getElementById('questionBadge');
+
+      const arena = document.getElementById('arena');
+      const waterLine = document.getElementById('waterLine');
+      const gridFloor = document.getElementById('gridFloor');
+      const bubblesLayer = document.getElementById('bubblesLayer');
+      const shadowRay = document.getElementById('shadowRay');
+      const forceArrow = document.getElementById('forceArrow');
+
+      const itemShowcase = document.getElementById('itemShowcase');
+      const itemEmoji = document.getElementById('itemEmoji');
+      const itemName = document.getElementById('itemName');
+      const itemShadow = document.getElementById('itemShadow');
+
+      const choicesGrid = document.getElementById('choicesGrid');
+      const tryAgainBox = document.getElementById('tryAgainBox');
+      const hintText = document.getElementById('hintText');
+      const factBox = document.getElementById('factBox');
+      const factText = document.getElementById('factText');
+      const speakFactBtn = document.getElementById('speakFactBtn');
+      const nextBtn = document.getElementById('nextBtn');
+
+      const victoryMedal = document.getElementById('victoryMedal');
+      const victoryBadgeName = document.getElementById('victoryBadgeName');
+      const victoryStars = document.getElementById('victoryStars');
+      const victorySummary = document.getElementById('victorySummary');
+      const replayBtn = document.getElementById('replayBtn');
+      const goHomeVictoryBtn = document.getElementById('goHomeVictoryBtn');
+      const confettiLayer = document.getElementById('confettiLayer');
+
+      function switchScreen(target) {
+        stopSpeech();
+        [homeScreen, gameScreen, victoryScreen].forEach((sc) => sc.classList.remove('active'));
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function calculateTotalStars() {
+        return WORLDS.reduce((sum, w) => sum + (state.bestStarsByWorld[w.id] || 0), 0);
+      }
+
+      function renderHomeScreen() {
+        totalStarsText.textContent = String(calculateTotalStars());
+        worldGrid.innerHTML = '';
+
+        WORLDS.forEach((world, index) => {
+          const earned = state.bestStarsByWorld[world.id] || 0;
+          const maxStars = world.items.length;
+
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = `world-card ${world.themeClass}`;
+          card.innerHTML = `
+            <div class="world-banner" aria-hidden="true">
+              <span>${world.bannerEmojis[0]}</span>
+              <span>${world.bannerEmojis[1]}</span>
+              <span>${world.bannerEmojis[2]}</span>
+            </div>
+            <span class="world-tag">ด่านที่ ${index + 1} • ${world.items.length} ภารกิจ</span>
+            <h2>${world.title}</h2>
+            <p>${world.description}</p>
+            <div class="world-footer">
+              <span class="world-progress">⭐ ${earned} / ${maxStars} ดาว</span>
+              <span class="play-chip">${earned > 0 ? 'ฝึกฝนอีกครั้ง' : 'เริ่มผจญภัย'}</span>
+            </div>
+          `;
+          card.addEventListener('click', () => loadWorld(world.id));
+          worldGrid.appendChild(card);
+        });
+      }
+
+      function loadWorld(worldId) {
+        const world = WORLDS.find((w) => w.id === worldId);
+        if (!world) return;
+        state.currentWorld = world;
+        state.itemIndex = 0;
+        state.stageStars = 0;
+        switchScreen(gameScreen);
+        renderActiveQuestion();
+      }
+
+      function renderActiveQuestion() {
+        const world = state.currentWorld;
+        const item = world.items[state.itemIndex];
+        state.roundSolved = false;
+
+        // Progress indicators
+        progressDots.innerHTML = '';
+        world.items.forEach((_, index) => {
+          const dot = document.createElement('div');
+          dot.className = 'dot';
+          if (index < state.itemIndex) dot.classList.add('done');
+          if (index === state.itemIndex) dot.classList.add('current');
+          progressDots.appendChild(dot);
+        });
+        progressText.textContent = `${state.itemIndex + 1} / ${world.items.length}`;
+
+        // Question titles
+        questionBadge.textContent = `${world.title} (ภารกิจที่ ${state.itemIndex + 1})`;
+        questionText.textContent = item.question;
+
+        // Arena configurations
+        arena.className = `arena ${world.arenaClass}`;
+        waterLine.style.display = world.id === 'materials_engineer' ? 'block' : 'none';
+        gridFloor.style.display = world.id === 'forces_motion' ? 'block' : 'none';
+        shadowRay.style.display = 'none';
+        forceArrow.className = 'force-arrow';
+        bubblesLayer.innerHTML = '';
+
+        // Reset item showcase position & animations
+        itemShowcase.className = 'item-showcase';
+        itemEmoji.textContent = item.emoji;
+        itemName.textContent = item.name;
+
+        // Reset feedback states
+        tryAgainBox.classList.remove('show');
+        factBox.classList.remove('show');
+
+        // Dynamic creation of choices
+        choicesGrid.innerHTML = '';
+        item.choices.forEach((opt) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `btn-3d ${opt.colorClass}`;
+          btn.dataset.optionId = opt.id;
+          btn.innerHTML = `
+            <span class="choice-emoji" aria-hidden="true">${opt.emoji}</span>
+            <span>${opt.label}</span>
+          `;
+          btn.addEventListener('click', () => submitAnswer(opt.id, btn));
+          choicesGrid.appendChild(btn);
+        });
+
+        // Speak the question text initially to guide kids
+        setTimeout(() => {
+          speakText(item.question);
+        }, 300);
+
+        nextBtn.textContent =
+          state.itemIndex === world.items.length - 1 ? 'รับเหรียญดวงดาว 🏆' : 'ข้อต่อไป ➡️';
+      }
+
+      function createBubblesEffect() {
+        bubblesLayer.innerHTML = '';
+        for (let i = 0; i < 12; i++) {
+          const b = document.createElement('div');
+          b.className = 'bubble';
+          b.style.left = `${20 + Math.random() * 60}%`;
+          b.style.width = `${12 + Math.random() * 12}px`;
+          b.style.height = b.style.width;
+          b.style.animationDelay = `${Math.random() * 0.5}s`;
+          bubblesLayer.appendChild(b);
+        }
+      }
+
+      function submitAnswer(optionId, selectedBtn) {
+        if (state.roundSolved) return;
+        const world = state.currentWorld;
+        const item = world.items[state.itemIndex];
+
+        if (optionId === item.answer) {
+          // Success Path
+          state.roundSolved = true;
+          state.stageStars += 1;
+          playSuccessSound();
+
+          // Highlight correct option & lock others
+          Array.from(choicesGrid.children).forEach((btn) => {
+            btn.disabled = true;
+            if (btn === selectedBtn) {
+              btn.classList.add('is-correct');
+            }
+          });
+
+          // Animation reactions based on stages
+          itemShowcase.classList.remove('action-shake');
+          if (world.id === 'materials_engineer') {
+            if (item.answer === 'waterproof') {
+              // Floating/protected effect
+              itemShowcase.classList.add('float-up');
+            } else {
+              createBubblesEffect();
+              itemShowcase.classList.add('sink-down');
+            }
+          } else if (world.id === 'sky_observer') {
+            if (item.answer === 'west_behind') {
+              // Shadow casting effect
+              shadowRay.style.display = 'block';
+              shadowRay.style.left = '48%';
+              shadowRay.style.top = '72%';
+              shadowRay.style.width = '120px';
+              shadowRay.style.height = '14px';
+              shadowRay.style.transform = 'rotate(15deg)';
+            } else {
+              arena.className = 'arena arena-sky'; // day light transition
+            }
+            itemShowcase.classList.add('action-jump');
+          } else if (world.id === 'forces_motion') {
+            if (item.answer === 'push_force') {
+              forceArrow.textContent = '➡️';
+              forceArrow.className = 'force-arrow active';
+              forceArrow.style.left = '20%';
+              forceArrow.style.top = '40%';
+            } else if (item.answer === 'gravity_force') {
+              itemShowcase.classList.add('sink-down');
+            } else {
+              itemShowcase.classList.add('float-up');
+            }
+          } else {
+            itemShowcase.classList.add('action-jump');
+          }
+
+          // Show scientific explanation
+          tryAgainBox.classList.remove('show');
+          factText.textContent = item.fact;
+          factBox.classList.add('show');
+
+          // Speak explanation to help kids learn
+          speakText(`ถูกต้องแล้วจ้า! ${item.fact}`);
+        } else {
+          // Failure Path
+          playWrongSound();
+          selectedBtn.classList.add('is-wrong');
+          selectedBtn.disabled = true;
+
+          // Play wobble/shake animation to show "no"
+          itemShowcase.classList.remove('action-shake');
+          void itemShowcase.offsetWidth; // Force CSS reflow
+          itemShowcase.classList.add('action-shake');
+
+          hintText.textContent = item.hint;
+          tryAgainBox.classList.add('show');
+
+          speakText(item.hint);
+        }
+      }
+
+      function spawnVictoryConfetti() {
+        confettiLayer.innerHTML = '';
+        const palette = ['#fbbf24', '#34d399', '#38bdf8', '#f472b6', '#a78bfa', '#f59e0b'];
+        for (let i = 0; i < 46; i++) {
+          const piece = document.createElement('div');
+          piece.className = 'confetti-piece';
+          piece.style.left = `${Math.random() * 100}%`;
+          piece.style.background = palette[i % palette.length];
+          piece.style.animationDelay = `${Math.random() * 0.7}s`;
+          piece.style.animationDuration = `${1.8 + Math.random() * 1.2}s`;
+          confettiLayer.appendChild(piece);
+        }
+        setTimeout(() => { confettiLayer.innerHTML = ''; }, 3600);
+      }
+
+      function showVictoryScreen() {
+        const world = state.currentWorld;
+        const previousBest = state.bestStarsByWorld[world.id] || 0;
+
+        // Update score if better
+        if (state.stageStars > previousBest) {
+          state.bestStarsByWorld[world.id] = state.stageStars;
+          saveStars();
+        }
+
+        renderHomeScreen(); // Refresh scores on main screen
+        victoryMedal.textContent = world.badgeIcon;
+        victoryBadgeName.textContent = world.badgeName;
+        victoryStars.textContent = '⭐'.repeat(state.stageStars);
+
+        victorySummary.textContent =
+          `สุดยอดเลยจ้า! หนูสามารถวิเคราะห์แก้ไขปริศนาใน "${world.title}" ผ่านหมดทั้ง ${world.items.length} ภารกิจเรียบร้อยแล้ว`;
+
+        switchScreen(victoryScreen);
+        playFanfare();
+        spawnVictoryConfetti();
+        speakText(`ยินดีด้วยจ้า! หนูผ่านด่าน ${world.title} ได้รับดาวสะสมและ ${world.badgeName} ไปเลยคนเก่ง`);
+      }
+
+      // =========================================================
+      // 5. Global Event Listeners
+      // =========================================================
+      logoBtn.addEventListener('click', () => {
+        renderHomeScreen();
+        switchScreen(homeScreen);
+      });
+
+      backBtn.addEventListener('click', () => {
+        renderHomeScreen();
+        switchScreen(homeScreen);
+      });
+
+      speakQuestionBtn.addEventListener('click', () => {
+        if (!state.currentWorld) return;
+        const item = state.currentWorld.items[state.itemIndex];
+        speakText(item.question);
+      });
+
+      speakFactBtn.addEventListener('click', () => {
+        if (!state.currentWorld) return;
+        const item = state.currentWorld.items[state.itemIndex];
+        speakText(item.fact);
+      });
+
+      nextBtn.addEventListener('click', () => {
+        stopSpeech();
+        const world = state.currentWorld;
+        if (state.itemIndex < world.items.length - 1) {
+          state.itemIndex += 1;
+          renderActiveQuestion();
+        } else {
+          showVictoryScreen();
+        }
+      });
+
+      replayBtn.addEventListener('click', () => {
+        if (state.currentWorld) {
+          loadWorld(state.currentWorld.id);
+        }
+      });
+
+      goHomeVictoryBtn.addEventListener('click', () => {
+        renderHomeScreen();
+        switchScreen(homeScreen);
+      });
+
+      soundBtn.addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        soundBtn.setAttribute('aria-pressed', String(state.soundEnabled));
+        soundIcon.textContent = state.soundEnabled ? '🔊' : '🔇';
+        soundLabel.textContent = state.soundEnabled ? 'เสียงเปิด' : 'เสียงปิด';
+        if (!state.soundEnabled) {
+          stopSpeech();
+        } else {
+          initAudio();
+        }
+      });
+
+      // Initialize the app
+      renderHomeScreen();
+    })();
+  </script>
+</body>
+</html>
