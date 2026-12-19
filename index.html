@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เกมพิชิตสอบเข้า ป.1 MEP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', sans-serif; }
+        body {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+        h1 { color: #ff6b6b; font-size: 1.8rem; margin-bottom: 10px; }
+        .emoji-big { font-size: 4rem; margin: 20px 0; display: block; }
+        .btn {
+            background: #4ecdc4;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: 600;
+            transition: transform 0.2s, background 0.2s;
+            width: 100%;
+        }
+        .btn:hover { transform: scale(1.05); background: #45b7b8; }
+        .btn:active { transform: scale(0.95); }
+        
+        .option-btn {
+            background: #f7f9fc;
+            border: 3px solid #e0e6ed;
+            color: #2d3436;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            text-align: left;
+            display: flex;
+            align-items: center;
+        }
+        .option-btn:hover { border-color: #4ecdc4; background: #f0fffe; }
+        .option-btn.correct { background: #55efc4; border-color: #00b894; color: #006266; }
+        .option-btn.wrong { background: #ff7675; border-color: #d63031; color: #630000; }
+        
+        .progress { color: #636e72; font-size: 0.9rem; margin-bottom: 15px; font-weight: 600; }
+        .question-text { font-size: 1.4rem; color: #2d3436; margin-bottom: 20px; font-weight: 600; }
+        
+        .hidden { display: none; }
+        .score-display { font-size: 3rem; color: #fdcb6e; font-weight: 800; margin: 20px 0; }
+        .feedback { font-size: 1.2rem; color: #6c5ce7; margin-bottom: 20px; font-weight: 600; }
+        
+        @keyframes pop {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop { animation: pop 0.4s ease-out; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- หน้าเริ่มต้น -->
+    <div id="start-screen" class="animate-pop">
+        <span class="emoji-big">🎓🚀</span>
+        <h1>พิชิตสอบเข้า ป.1 MEP</h1>
+        <p style="color: #636e72; margin-bottom: 20px;">เกมทบทวนความรู้ภาษาอังกฤษ คณิตศาสตร์ และเชาวน์ปัญญา สำหรับน้องๆ อนุบาล</p>
+        <button class="btn" onclick="startGame()">เริ่มเล่นเกมกันเลย!</button>
+    </div>
+
+    <!-- หน้าเล่นเกม -->
+    <div id="quiz-screen" class="hidden">
+        <div class="progress">ข้อที่ <span id="current-q">1</span> / <span id="total-q">10</span></div>
+        <div id="question-emoji" class="emoji-big"></div>
+        <div id="question-text" class="question-text"></div>
+        <div id="options-container"></div>
+    </div>
+
+    <!-- หน้าสรุปผล -->
+    <div id="result-screen" class="hidden animate-pop">
+        <span class="emoji-big">🏆🎉</span>
+        <h1>จบเกมแล้วครับ!</h1>
+        <div class="score-display"><span id="final-score">0</span> / <span id="total-score">10</span></div>
+        <div id="feedback-text" class="feedback"></div>
+        <button class="btn" onclick="restartGame()">เล่นอีกครั้ง</button>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "🍎 What is this?", emoji: "🍎", options: ["Banana", "Apple", "Orange"], answer: 1 },
+        { q: "🐶 What animal is this?", emoji: "🐶", options: ["Cat", "Dog", "Bird"], answer: 1 },
+        { q: "2 + 3 = ?", emoji: "🔢", options: ["4", "5", "6"], answer: 1 },
+        { q: "🔴 What color is this?", emoji: "🔴", options: ["Red", "Blue", "Green"], answer: 0 },
+        { q: "\"Good morning\" แปลว่าอะไร?", emoji: "🌅", options: ["สวัสดีตอนเช้า", "ราตรีสวัสดิ์", "ลาก่อน"], answer: 0 },
+        { q: "🦁 What is this?", emoji: "🦁", options: ["Tiger", "Bear", "Lion"], answer: 2 },
+        { q: "สัตว์ใดร้อง \"เมี๊ยว\"?", emoji: "🐱", options: ["สุนัข", "แมว", "วัว"], answer: 1 },
+        { q: "How many fingers on ONE hand?", emoji: "🖐️", options: ["4", "5", "10"], answer: 1 },
+        { q: "1, 2, 3, __, 5 (เติมเลขที่หายไป)", emoji: "🧩", options: ["4", "6", "7"], answer: 0 },
+        { q: "Which one is a fruit? (ข้อใดคือผลไม้)", emoji: "🍇", options: ["Car", "Grape", "Book"], answer: 1 }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let canAnswer = true;
+
+    function startGame() {
+        currentQuestion = 0;
+        score = 0;
+        document.getElementById('start-screen').classList.add('hidden');
+        document.getElementById('result-screen').classList.add('hidden');
+        document.getElementById('quiz-screen').classList.remove('hidden');
+        document.getElementById('total-q').innerText = questions.length;
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        canAnswer = true;
+        const q = questions[currentQuestion];
+        document.getElementById('current-q').innerText = currentQuestion + 1;
+        document.getElementById('question-emoji').innerText = q.emoji;
+        document.getElementById('question-text').innerText = q.q;
+        
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+        
+        q.options.forEach((opt, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn animate-pop';
+            btn.innerText = opt;
+            btn.style.animationDelay = `${index * 0.1}s`;
+            btn.onclick = () => checkAnswer(index, btn);
+            container.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(selectedIndex, btnElement) {
+        if (!canAnswer) return;
+        canAnswer = false;
+        
+        const correctIndex = questions[currentQuestion].answer;
+        const allBtns = document.querySelectorAll('.option-btn');
+        
+        if (selectedIndex === correctIndex) {
+            btnElement.classList.add('correct');
+            score++;
+        } else {
+            btnElement.classList.add('wrong');
+            allBtns[correctIndex].classList.add('correct'); // เฉลยข้อที่ถูก
+        }
+        
+        setTimeout(() => {
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }, 1200);
+    }
+
+    function showResult() {
+        document.getElementById('quiz-screen').classList.add('hidden');
+        document.getElementById('result-screen').classList.remove('hidden');
+        document.getElementById('final-score').innerText = score;
+        document.getElementById('total-score').innerText = questions.length;
+        
+        let feedback = "";
+        if (score === 10) feedback = "สุดยอดมาก! น้องเก่งสุดๆ ไปเลย 🌟🌟🌟";
+        else if (score >= 7) feedback = "เก่งมากครับ! ฝึกอีกนิดเก่งแน่นอน 💪";
+        else if (score >= 4) feedback = "ทำได้ดีครับ! ลองเล่นอีกครั้งนะ 😊";
+        else feedback = "สู้ๆ นะครับ! เล่นบ่อยๆ เดี๋ยวก็เก่งเอง 🎈";
+        
+        document.getElementById('feedback-text').innerText = feedback;
+    }
+
+    function restartGame() {
+        startGame();
+    }
+</script>
+
+</body>
+</html>
