@@ -1,0 +1,1876 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>เกมต่อจิ๊กซอว์ 2D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f1ec;
+      --surface: #ffffff;
+      --surface-subtle: #f8f7f4;
+      --border: #e2dfd7;
+      --border-strong: #cfc9bc;
+      --ink: #1e2428;
+      --muted: #626c75;
+      --brand: #0f766e;
+      --brand-hover: #0d625b;
+      --brand-soft: #e6f4f1;
+      --brand-ink: #ffffff;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --stage-bg: #ebe7de;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 2px 8px rgba(30, 36, 40, 0.06), 0 1px 2px rgba(30, 36, 40, 0.04);
+      --shadow-lg: 0 14px 32px rgba(30, 36, 40, 0.16);
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-6: 24px;
+      --font: "Noto Sans Thai", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    /* Header */
+    .header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: var(--space-4) var(--space-6);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--brand);
+      color: var(--brand-ink);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .header-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    .header-subtitle {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .status-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-pill .label {
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* Controls Bar */
+    .controls-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: var(--space-3) var(--space-4);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .control-section {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .control-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+
+    .art-thumbs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .art-btn {
+      position: relative;
+      padding: 0;
+      width: 52px;
+      height: 36px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--surface-subtle);
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .art-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+    }
+
+    .art-btn.active {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 2px var(--brand-soft);
+    }
+
+    .art-btn:focus-visible,
+    .btn:focus-visible,
+    .seg-btn:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .art-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 11px;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--brand);
+      box-shadow: 0 1px 2px rgba(30, 36, 40, 0.08);
+    }
+
+    .btn {
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease, color 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: var(--brand-ink);
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary.is-on {
+      background: var(--brand-soft);
+      color: var(--brand);
+      border-color: #99d5cc;
+    }
+
+    .file-input-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* Stage */
+    .stage-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: var(--space-3);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: clamp(460px, 68vh, 680px);
+      background: var(--stage-bg);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #puzzleCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+
+    #puzzleCanvas.dragging {
+      cursor: grabbing;
+    }
+
+    .error-banner {
+      display: none;
+      margin-top: var(--space-2);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+
+    .error-banner.visible {
+      display: block;
+    }
+
+    /* Victory Overlay */
+    .victory-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(24, 30, 34, 0.42);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-4);
+      z-index: 10;
+    }
+
+    .victory-overlay.visible {
+      display: flex;
+      animation: fadeIn 0.24s ease;
+    }
+
+    .victory-modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      padding: var(--space-6);
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      animation: popIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .victory-badge {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto var(--space-3);
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+    }
+
+    .victory-title {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .victory-desc {
+      margin: 0 0 var(--space-4);
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .victory-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-2);
+      margin-bottom: var(--space-4);
+    }
+
+    .victory-stat {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+    }
+
+    .victory-stat-label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .victory-stat-value {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .victory-actions {
+      display: flex;
+      gap: var(--space-2);
+      justify-content: center;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      .app-shell {
+        padding: var(--space-2);
+        gap: var(--space-3);
+      }
+
+      .header {
+        padding: var(--space-3) var(--space-4);
+      }
+
+      .controls-card {
+        padding: var(--space-3);
+      }
+
+      .canvas-wrap {
+        height: clamp(460px, 72vh, 620px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="header">
+      <div class="brand-group">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="header-title">เกมต่อจิ๊กซอว์ 2D</h1>
+          <p class="header-subtitle">ลากชิ้นส่วนมาวางบนกระดานให้ครบทุกชิ้น</p>
+        </div>
+      </div>
+
+      <div class="status-group">
+        <div class="stat-pill" aria-live="polite">
+          <span class="label">ต่อแล้ว</span>
+          <span id="progressText">0 / 16</span>
+        </div>
+        <div class="stat-pill" aria-live="off">
+          <span class="label">เวลา</span>
+          <span id="timerText">00:00</span>
+        </div>
+        <button type="button" class="btn btn-primary" id="shuffleBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8" />
+            <path d="M21 3v5h-5" />
+          </svg>
+          เริ่มใหม่
+        </button>
+      </div>
+    </header>
+
+    <section class="controls-card" aria-label="ตั้งค่าเกม">
+      <div class="control-section">
+        <span class="control-label">เลือกรูปภาพ</span>
+        <div class="art-thumbs" id="artThumbs"></div>
+        <label class="btn btn-secondary" for="imageUpload">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          อัปโหลดรูป
+        </label>
+        <input type="file" id="imageUpload" class="file-input-hidden" accept="image/*" />
+      </div>
+
+      <div class="control-section">
+        <span class="control-label">ระดับความยาก</span>
+        <div class="segmented" id="difficultyGroup" role="group" aria-label="ระดับความยาก">
+          <button type="button" class="seg-btn" data-size="3">3×3</button>
+          <button type="button" class="seg-btn active" data-size="4">4×4</button>
+          <button type="button" class="seg-btn" data-size="5">5×5</button>
+          <button type="button" class="seg-btn" data-size="6">6×6</button>
+        </div>
+
+        <button type="button" class="btn btn-secondary is-on" id="guideToggleBtn" aria-pressed="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          ภาพตัวอย่าง
+        </button>
+      </div>
+    </section>
+
+    <main class="stage-card">
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="puzzleCanvas" aria-label="กระดานเกมต่อจิ๊กซอว์"></canvas>
+
+        <div class="victory-overlay" id="victoryOverlay" role="dialog" aria-modal="true" aria-labelledby="victoryTitle">
+          <div class="victory-modal">
+            <div class="victory-badge" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                <path d="M4 22h16" />
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+              </svg>
+            </div>
+            <h2 class="victory-title" id="victoryTitle">ต่อจิ๊กซอว์สำเร็จ!</h2>
+            <p class="victory-desc">คุณประกอบภาพได้ครบสมบูรณ์ทุกชิ้น</p>
+            <div class="victory-stats">
+              <div class="victory-stat">
+                <span class="victory-stat-label">จำนวนชิ้น</span>
+                <span class="victory-stat-value" id="winPieces">16 ชิ้น</span>
+              </div>
+              <div class="victory-stat">
+                <span class="victory-stat-label">เวลาที่ใช้</span>
+                <span class="victory-stat-value" id="winTime">00:00</span>
+              </div>
+            </div>
+            <div class="victory-actions">
+              <button type="button" class="btn btn-secondary" id="viewImageBtn">ดูภาพเต็ม</button>
+              <button type="button" class="btn btn-primary" id="playAgainBtn">เล่นอีกครั้ง</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="error-banner" id="errorBanner" role="alert"></div>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* -----------------------------
+         1. Built-in Procedural Artworks
+         ----------------------------- */
+      const ART_W = 900;
+      const ART_H = 600;
+
+      function createArtCanvas(drawFn) {
+        const c = document.createElement("canvas");
+        c.width = ART_W;
+        c.height = ART_H;
+        const ctx = c.getContext("2d");
+        drawFn(ctx, ART_W, ART_H);
+        return c;
+      }
+
+      const BUILTIN_ARTS = [
+        {
+          id: "fuji",
+          name: "ภูเขาไฟฟูจิยามเย็น",
+          draw(ctx, w, h) {
+            // Sky gradient
+            const sky = ctx.createLinearGradient(0, 0, 0, h * 0.68);
+            sky.addColorStop(0, "#1d2b53");
+            sky.addColorStop(0.38, "#7e2553");
+            sky.addColorStop(0.72, "#ff7755");
+            sky.addColorStop(1, "#ffd56b");
+            ctx.fillStyle = sky;
+            ctx.fillRect(0, 0, w, h);
+
+            // Glowing sun
+            const sunX = w * 0.72;
+            const sunY = h * 0.34;
+            const sunGlow = ctx.createRadialGradient(sunX, sunY, 12, sunX, sunY, 150);
+            sunGlow.addColorStop(0, "rgba(255, 248, 200, 1)");
+            sunGlow.addColorStop(0.35, "rgba(255, 210, 115, 0.7)");
+            sunGlow.addColorStop(1, "rgba(255, 140, 80, 0)");
+            ctx.fillStyle = sunGlow;
+            ctx.beginPath();
+            ctx.arc(sunX, sunY, 150, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = "#fff4c2";
+            ctx.beginPath();
+            ctx.arc(sunX, sunY, 54, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Soft clouds
+            ctx.fillStyle = "rgba(255, 215, 175, 0.45)";
+            const drawCloud = (cx, cy, s) => {
+              ctx.beginPath();
+              ctx.ellipse(cx, cy, 70 * s, 18 * s, 0, 0, Math.PI * 2);
+              ctx.ellipse(cx - 35 * s, cy + 5 * s, 44 * s, 14 * s, 0, 0, Math.PI * 2);
+              ctx.ellipse(cx + 42 * s, cy + 4 * s, 48 * s, 13 * s, 0, 0, Math.PI * 2);
+              ctx.fill();
+            };
+            drawCloud(210, 130, 1.1);
+            drawCloud(510, 95, 0.9);
+            drawCloud(760, 155, 0.8);
+
+            // Distant hills
+            ctx.fillStyle = "#5c335e";
+            ctx.beginPath();
+            ctx.moveTo(0, h * 0.65);
+            ctx.quadraticCurveTo(180, h * 0.48, 360, h * 0.62);
+            ctx.quadraticCurveTo(640, h * 0.50, w, h * 0.60);
+            ctx.lineTo(w, h * 0.70);
+            ctx.lineTo(0, h * 0.70);
+            ctx.closePath();
+            ctx.fill();
+
+            // Mount Fuji
+            const peakX = w * 0.46;
+            const peakY = h * 0.24;
+            ctx.fillStyle = "#312e59";
+            ctx.beginPath();
+            ctx.moveTo(peakX - 310, h * 0.67);
+            ctx.quadraticCurveTo(peakX - 110, h * 0.56, peakX - 34, peakY);
+            ctx.lineTo(peakX + 34, peakY);
+            ctx.quadraticCurveTo(peakX + 115, h * 0.56, peakX + 320, h * 0.67);
+            ctx.closePath();
+            ctx.fill();
+
+            // Snow cap
+            ctx.fillStyle = "#fff5eb";
+            ctx.beginPath();
+            ctx.moveTo(peakX - 34, peakY);
+            ctx.lineTo(peakX + 34, peakY);
+            ctx.lineTo(peakX + 94, peakY + 86);
+            ctx.lineTo(peakX + 54, peakY + 72);
+            ctx.lineTo(peakX + 26, peakY + 104);
+            ctx.lineTo(peakX - 6, peakY + 74);
+            ctx.lineTo(peakX - 42, peakY + 100);
+            ctx.lineTo(peakX - 68, peakY + 72);
+            ctx.lineTo(peakX - 96, peakY + 88);
+            ctx.closePath();
+            ctx.fill();
+
+            // Lake
+            const lake = ctx.createLinearGradient(0, h * 0.67, 0, h);
+            lake.addColorStop(0, "#f29479");
+            lake.addColorStop(0.35, "#783f6e");
+            lake.addColorStop(1, "#1e2040");
+            ctx.fillStyle = lake;
+            ctx.fillRect(0, h * 0.67, w, h * 0.33);
+
+            // Lake reflection of Fuji
+            ctx.fillStyle = "rgba(49, 46, 89, 0.45)";
+            ctx.beginPath();
+            ctx.moveTo(peakX - 240, h * 0.67);
+            ctx.lineTo(peakX + 240, h * 0.67);
+            ctx.lineTo(peakX + 32, h * 0.94);
+            ctx.lineTo(peakX - 32, h * 0.94);
+            ctx.closePath();
+            ctx.fill();
+
+            // Water ripples
+            ctx.strokeStyle = "rgba(255, 224, 166, 0.35)";
+            ctx.lineWidth = 2;
+            for (let i = 0; i < 12; i++) {
+              const ry = h * 0.70 + i * 16;
+              const rw = 65 + (i % 4) * 35;
+              const rx = sunX - rw / 2 + Math.sin(i * 1.7) * 28;
+              ctx.beginPath();
+              ctx.moveTo(rx, ry);
+              ctx.lineTo(rx + rw, ry);
+              ctx.stroke();
+            }
+
+            // Torii gate on right shore
+            const gx = w * 0.77;
+            const gy = h * 0.68;
+            ctx.fillStyle = "#c9302c";
+            ctx.fillRect(gx - 38, gy - 72, 10, 74);
+            ctx.fillRect(gx + 28, gy - 72, 10, 74);
+            ctx.fillRect(gx - 50, gy - 54, 100, 9);
+            ctx.beginPath();
+            ctx.moveTo(gx - 62, gy - 78);
+            ctx.quadraticCurveTo(gx, gy - 64, gx + 62, gy - 78);
+            ctx.lineTo(gx + 56, gy - 66);
+            ctx.quadraticCurveTo(gx, gy - 56, gx - 56, gy - 66);
+            ctx.closePath();
+            ctx.fill();
+
+            // Foreground sakura branch left
+            ctx.strokeStyle = "#2b1c26";
+            ctx.lineWidth = 10;
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.moveTo(-10, 145);
+            ctx.quadraticCurveTo(95, 130, 190, 185);
+            ctx.moveTo(75, 148);
+            ctx.quadraticCurveTo(130, 100, 185, 92);
+            ctx.stroke();
+
+            const blossoms = [
+              [42, 128, 16], [82, 136, 18], [122, 124, 15], [160, 102, 17],
+              [192, 92, 14], [148, 166, 19], [186, 182, 16], [108, 170, 14],
+              [22, 160, 15], [216, 164, 12]
+            ];
+            for (const [bx, by, br] of blossoms) {
+              ctx.fillStyle = "#ffb7c5";
+              ctx.beginPath();
+              ctx.arc(bx, by, br, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.fillStyle = "#ffe4ea";
+              ctx.beginPath();
+              ctx.arc(bx - 3, by - 3, br * 0.45, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        },
+        {
+          id: "reef",
+          name: "โลกใต้ทะเล",
+          draw(ctx, w, h) {
+            const bg = ctx.createLinearGradient(0, 0, 0, h);
+            bg.addColorStop(0, "#38bdf8");
+            bg.addColorStop(0.42, "#0284c7");
+            bg.addColorStop(1, "#0f294a");
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, w, h);
+
+            // Sunbeams
+            for (let i = 0; i < 5; i++) {
+              const bx = 110 + i * 170;
+              const beam = ctx.createLinearGradient(bx, 0, bx + 90, h * 0.78);
+              beam.addColorStop(0, "rgba(224, 247, 255, 0.34)");
+              beam.addColorStop(1, "rgba(224, 247, 255, 0)");
+              ctx.fillStyle = beam;
+              ctx.beginPath();
+              ctx.moveTo(bx - 25, 0);
+              ctx.lineTo(bx + 35, 0);
+              ctx.lineTo(bx + 150, h * 0.78);
+              ctx.lineTo(bx + 30, h * 0.78);
+              ctx.closePath();
+              ctx.fill();
+            }
+
+            // Sandy seabed
+            ctx.fillStyle = "#e8c589";
+            ctx.beginPath();
+            ctx.moveTo(0, h * 0.80);
+            ctx.quadraticCurveTo(w * 0.28, h * 0.74, w * 0.55, h * 0.82);
+            ctx.quadraticCurveTo(w * 0.80, h * 0.88, w, h * 0.78);
+            ctx.lineTo(w, h);
+            ctx.lineTo(0, h);
+            ctx.closePath();
+            ctx.fill();
+
+            // Seaweed
+            const drawKelp = (x, baseY, height, color) => {
+              ctx.strokeStyle = color;
+              ctx.lineWidth = 14;
+              ctx.lineCap = "round";
+              ctx.beginPath();
+              ctx.moveTo(x, baseY);
+              ctx.bezierCurveTo(x - 28, baseY - height * 0.35, x + 28, baseY - height * 0.68, x - 8, baseY - height);
+              ctx.stroke();
+            };
+            drawKelp(80, h * 0.88, 220, "#0d9488");
+            drawKelp(122, h * 0.90, 170, "#14b8a6");
+            drawKelp(790, h * 0.88, 210, "#0d9488");
+            drawKelp(835, h * 0.86, 165, "#10b981");
+
+            // Corals
+            const drawCoral = (cx, cy, color, scale) => {
+              ctx.fillStyle = color;
+              ctx.beginPath();
+              ctx.arc(cx, cy - 45 * scale, 26 * scale, 0, Math.PI * 2);
+              ctx.arc(cx - 28 * scale, cy - 22 * scale, 22 * scale, 0, Math.PI * 2);
+              ctx.arc(cx + 28 * scale, cy - 26 * scale, 24 * scale, 0, Math.PI * 2);
+              ctx.arc(cx, cy - 8 * scale, 28 * scale, 0, Math.PI * 2);
+              ctx.fill();
+            };
+            drawCoral(240, h * 0.86, "#fb7185", 1.35);
+            drawCoral(650, h * 0.88, "#f97316", 1.25);
+            drawCoral(460, h * 0.89, "#c084fc", 1.1);
+
+            // Tropical fish helper
+            const drawFish = (x, y, size, bodyColor, stripeColor, flip = 1) => {
+              ctx.save();
+              ctx.translate(x, y);
+              ctx.scale(flip, 1);
+              // Tail
+              ctx.fillStyle = stripeColor;
+              ctx.beginPath();
+              ctx.moveTo(-size * 0.9, 0);
+              ctx.lineTo(-size * 1.45, -size * 0.48);
+              ctx.lineTo(-size * 1.45, size * 0.48);
+              ctx.closePath();
+              ctx.fill();
+              // Body
+              ctx.fillStyle = bodyColor;
+              ctx.beginPath();
+              ctx.ellipse(0, 0, size, size * 0.62, 0, 0, Math.PI * 2);
+              ctx.fill();
+              // Stripes
+              ctx.fillStyle = stripeColor;
+              ctx.fillRect(-size * 0.25, -size * 0.56, size * 0.18, size * 1.12);
+              ctx.fillRect(size * 0.15, -size * 0.52, size * 0.16, size * 1.04);
+              // Eye
+              ctx.fillStyle = "#ffffff";
+              ctx.beginPath();
+              ctx.arc(size * 0.56, -size * 0.12, size * 0.14, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.fillStyle = "#0f172a";
+              ctx.beginPath();
+              ctx.arc(size * 0.60, -size * 0.12, size * 0.07, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            };
+
+            drawFish(265, 220, 48, "#fb923c", "#fff7ed", 1);
+            drawFish(610, 175, 42, "#facc15", "#0f766e", -1);
+            drawFish(470, 345, 56, "#f43f5e", "#fde047", 1);
+            drawFish(735, 315, 34, "#a855f7", "#e0f2fe", -1);
+            drawFish(175, 385, 32, "#34d399", "#ecfdf5", 1);
+
+            // Bubbles
+            const bubbles = [
+              [210, 120, 10], [230, 88, 6], [540, 110, 12], [562, 74, 7],
+              [390, 210, 8], [710, 180, 9], [140, 270, 7], [650, 420, 11]
+            ];
+            for (const [bx, by, br] of bubbles) {
+              ctx.strokeStyle = "rgba(255, 255, 255, 0.72)";
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.arc(bx, by, br, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+              ctx.beginPath();
+              ctx.arc(bx - br * 0.3, by - br * 0.3, br * 0.28, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        },
+        {
+          id: "nightcity",
+          name: "เมืองใต้แสงดาว",
+          draw(ctx, w, h) {
+            const sky = ctx.createLinearGradient(0, 0, 0, h * 0.72);
+            sky.addColorStop(0, "#0b1120");
+            sky.addColorStop(0.55, "#1e293b");
+            sky.addColorStop(1, "#334155");
+            ctx.fillStyle = sky;
+            ctx.fillRect(0, 0, w, h);
+
+            // Stars
+            const starCoords = [
+              [80, 62, 2.2], [150, 110, 1.6], [230, 48, 2.4], [310, 95, 1.5],
+              [395, 58, 2.0], [470, 128, 1.8], [560, 72, 2.5], [645, 108, 1.6],
+              [790, 56, 2.2], [845, 132, 1.8], [115, 185, 1.5], [430, 175, 2.0],
+              [690, 185, 1.7], [280, 165, 1.4]
+            ];
+            ctx.fillStyle = "#fef9c3";
+            for (const [sx, sy, sr] of starCoords) {
+              ctx.beginPath();
+              ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            // Crescent moon
+            ctx.fillStyle = "#fde68a";
+            ctx.beginPath();
+            ctx.arc(730, 112, 42, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#162033";
+            ctx.beginPath();
+            ctx.arc(748, 102, 36, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Skyline buildings
+            const buildings = [
+              { x: 30, w: 92, h: 215, c: "#1e293b" },
+              { x: 112, w: 80, h: 280, c: "#0f172a" },
+              { x: 186, w: 108, h: 245, c: "#1e293b" },
+              { x: 286, w: 76, h: 335, c: "#0f172a" },
+              { x: 356, w: 112, h: 295, c: "#1e293b" },
+              { x: 462, w: 88, h: 365, c: "#0f172a" },
+              { x: 544, w: 102, h: 260, c: "#1e293b" },
+              { x: 640, w: 86, h: 310, c: "#0f172a" },
+              { x: 720, w: 95, h: 235, c: "#1e293b" },
+              { x: 808, w: 80, h: 190, c: "#0f172a" }
+            ];
+
+            const baseLine = h * 0.72;
+            for (const b of buildings) {
+              ctx.fillStyle = b.c;
+              ctx.fillRect(b.x, baseLine - b.h, b.w, b.h);
+
+              // Glowing windows
+              const cols = Math.floor((b.w - 20) / 18);
+              const rows = Math.floor((b.h - 24) / 22);
+              for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                  const seed = (b.x * 7 + r * 13 + c * 29) % 11;
+                  if (seed > 3) {
+                    ctx.fillStyle = seed % 2 === 0 ? "#fbbf24" : "#fde68a";
+                    ctx.fillRect(b.x + 12 + c * 18, baseLine - b.h + 14 + r * 22, 10, 12);
+                  }
+                }
+              }
+            }
+
+            // River
+            const river = ctx.createLinearGradient(0, baseLine, 0, h);
+            river.addColorStop(0, "#0f172a");
+            river.addColorStop(1, "#1e3a5f");
+            ctx.fillStyle = river;
+            ctx.fillRect(0, baseLine, w, h - baseLine);
+
+            // Reflected city lights in water
+            for (const b of buildings) {
+              ctx.fillStyle = "rgba(251, 191, 36, 0.25)";
+              for (let i = 0; i < 6; i++) {
+                const ry = baseLine + 14 + i * 24;
+                const rw = b.w * (0.45 + (i % 3) * 0.15);
+                ctx.fillRect(b.x + (b.w - rw) / 2, ry, rw, 5);
+              }
+            }
+
+            // Suspension bridge arch
+            ctx.strokeStyle = "#e11d48";
+            ctx.lineWidth = 6;
+            ctx.beginPath();
+            ctx.moveTo(0, baseLine + 24);
+            ctx.lineTo(w, baseLine + 24);
+            ctx.stroke();
+
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(140, baseLine + 24);
+            ctx.quadraticCurveTo(450, baseLine - 95, 760, baseLine + 24);
+            ctx.stroke();
+          }
+        },
+        {
+          id: "bauhaus",
+          name: "ศิลปะเรขาคณิต",
+          draw(ctx, w, h) {
+            ctx.fillStyle = "#faf6ee";
+            ctx.fillRect(0, 0, w, h);
+
+            // Bold Bauhaus composition
+            ctx.fillStyle = "#e63946";
+            ctx.fillRect(0, 0, 300, 300);
+
+            ctx.fillStyle = "#1d3557";
+            ctx.fillRect(300, 0, 300, 200);
+
+            ctx.fillStyle = "#f4a261";
+            ctx.fillRect(600, 0, 300, 300);
+
+            ctx.fillStyle = "#2a9d8f";
+            ctx.fillRect(0, 300, 450, 300);
+
+            ctx.fillStyle = "#e9c46a";
+            ctx.fillRect(450, 300, 450, 300);
+
+            // Overlapping circles and arcs
+            ctx.fillStyle = "#faf6ee";
+            ctx.beginPath();
+            ctx.arc(300, 300, 145, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = "#264653";
+            ctx.beginPath();
+            ctx.arc(300, 300, 92, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = "#e76f51";
+            ctx.beginPath();
+            ctx.arc(300, 300, 44, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Diagonal triangle
+            ctx.fillStyle = "#1d3557";
+            ctx.beginPath();
+            ctx.moveTo(600, 300);
+            ctx.lineTo(900, 300);
+            ctx.lineTo(600, 600);
+            ctx.closePath();
+            ctx.fill();
+
+            // Stripes block
+            ctx.fillStyle = "#1d3557";
+            for (let i = 0; i < 6; i++) {
+              ctx.fillRect(40 + i * 32, 340, 16, 220);
+            }
+
+            // Concentric rings top right
+            ctx.strokeStyle = "#1d3557";
+            ctx.lineWidth = 14;
+            ctx.beginPath();
+            ctx.arc(750, 150, 96, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.fillStyle = "#e63946";
+            ctx.beginPath();
+            ctx.arc(750, 150, 46, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Grid lines
+            ctx.strokeStyle = "#1e2428";
+            ctx.lineWidth = 6;
+            ctx.beginPath();
+            ctx.moveTo(300, 0);
+            ctx.lineTo(300, 600);
+            ctx.moveTo(600, 0);
+            ctx.lineTo(600, 600);
+            ctx.moveTo(0, 300);
+            ctx.lineTo(900, 300);
+            ctx.stroke();
+          }
+        }
+      ];
+
+      /* -----------------------------
+         2. DOM References & Game State
+         ----------------------------- */
+      const canvas = document.getElementById("puzzleCanvas");
+      const ctx = canvas.getContext("2d");
+      const canvasWrap = document.getElementById("canvasWrap");
+      const artThumbsEl = document.getElementById("artThumbs");
+      const imageUploadInput = document.getElementById("imageUpload");
+      const difficultyGroup = document.getElementById("difficultyGroup");
+      const guideToggleBtn = document.getElementById("guideToggleBtn");
+      const shuffleBtn = document.getElementById("shuffleBtn");
+      const progressText = document.getElementById("progressText");
+      const timerText = document.getElementById("timerText");
+      const errorBanner = document.getElementById("errorBanner");
+      const victoryOverlay = document.getElementById("victoryOverlay");
+      const winPiecesEl = document.getElementById("winPieces");
+      const winTimeEl = document.getElementById("winTime");
+      const playAgainBtn = document.getElementById("playAgainBtn");
+      const viewImageBtn = document.getElementById("viewImageBtn");
+
+      const state = {
+        gridSize: 4,
+        showGuide: true,
+        sourceCanvas: null,
+        activeArtId: "fuji",
+        pieces: [],
+        draggingPiece: null,
+        dragOffsetX: 0,
+        dragOffsetY: 0,
+        activePointerId: null,
+        board: { x: 0, y: 0, w: 0, h: 0, pw: 0, ph: 0 },
+        stageW: 0,
+        stageH: 0,
+        dpr: 1,
+        lockedCount: 0,
+        totalPieces: 16,
+        startedAt: null,
+        elapsedSec: 0,
+        timerId: null,
+        completed: false,
+        snapFlashes: [],
+        confetti: [],
+        rafId: null
+      };
+
+      const builtInCanvases = new Map();
+
+      /* -----------------------------
+         3. Jigsaw Geometry (Symmetric Interlocking Curves)
+         ----------------------------- */
+      function drawJigsawEdge(context, x1, y1, x2, y2, dir) {
+        if (dir === 0) {
+          context.lineTo(x2, y2);
+          return;
+        }
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const len = Math.hypot(dx, dy);
+        const tx = dx / len;
+        const ty = dy / len;
+        // Outward normal for clockwise path in canvas (+x right, +y down)
+        const nx = ty * dir;
+        const ny = -tx * dir;
+
+        const pt = (u, v) => [
+          x1 + tx * (u * len) + nx * (v * len),
+          y1 + ty * (u * len) + ny * (v * len)
+        ];
+
+        const [c1x, c1y] = pt(0.20, 0.00);
+        const [c2x, c2y] = pt(0.34, -0.04);
+        const [p1x, p1y] = pt(0.38, 0.03);
+        context.bezierCurveTo(c1x, c1y, c2x, c2y, p1x, p1y);
+
+        const [c3x, c3y] = pt(0.42, 0.09);
+        const [c4x, c4y] = pt(0.35, 0.22);
+        const [p2x, p2y] = pt(0.50, 0.22);
+        context.bezierCurveTo(c3x, c3y, c4x, c4y, p2x, p2y);
+
+        const [c5x, c5y] = pt(0.65, 0.22);
+        const [c6x, c6y] = pt(0.58, 0.09);
+        const [p3x, p3y] = pt(0.62, 0.03);
+        context.bezierCurveTo(c5x, c5y, c6x, c6y, p3x, p3y);
+
+        const [c7x, c7y] = pt(0.66, -0.04);
+        const [c8x, c8y] = pt(0.80, 0.00);
+        context.bezierCurveTo(c7x, c7y, c8x, c8y, x2, y2);
+      }
+
+      function tracePiecePath(context, x, y, w, h, edges) {
+        context.beginPath();
+        context.moveTo(x, y);
+        drawJigsawEdge(context, x, y, x + w, y, edges.top);
+        drawJigsawEdge(context, x + w, y, x + w, y + h, edges.right);
+        drawJigsawEdge(context, x + w, y + h, x, y + h, edges.bottom);
+        drawJigsawEdge(context, x, y + h, x, y, edges.left);
+        context.closePath();
+      }
+
+      /* -----------------------------
+         4. Layout & Piece Sprite Baking
+         ----------------------------- */
+      function computeBoardLayout() {
+        const w = state.stageW;
+        const h = state.stageH;
+        const isNarrow = w < 720;
+        const aspect = state.sourceCanvas
+          ? state.sourceCanvas.width / state.sourceCanvas.height
+          : 1.5;
+
+        let maxBoardW, maxBoardH, bx, by;
+        if (isNarrow) {
+          maxBoardW = w * 0.88;
+          maxBoardH = h * 0.54;
+        } else {
+          maxBoardW = w * 0.58;
+          maxBoardH = h * 0.80;
+        }
+
+        let bw = maxBoardW;
+        let bh = bw / aspect;
+        if (bh > maxBoardH) {
+          bh = maxBoardH;
+          bw = bh * aspect;
+        }
+
+        bw = Math.floor(bw);
+        bh = Math.floor(bh);
+        bx = Math.floor((w - bw) / 2);
+        by = isNarrow ? Math.floor(20) : Math.floor((h - bh) / 2);
+
+        const cols = state.gridSize;
+        const rows = state.gridSize;
+        state.board = {
+          x: bx,
+          y: by,
+          w: bw,
+          h: bh,
+          pw: bw / cols,
+          ph: bh / rows
+        };
+      }
+
+      function bakePieceSprite(piece) {
+        const { pw, ph, w: bw, h: bh } = state.board;
+        const pad = Math.ceil(Math.max(pw, ph) * 0.30);
+        const spriteW = Math.ceil(pw + pad * 2);
+        const spriteH = Math.ceil(ph + pad * 2);
+        const dpr = state.dpr;
+
+        const off = document.createElement("canvas");
+        off.width = Math.max(1, Math.round(spriteW * dpr));
+        off.height = Math.max(1, Math.round(spriteH * dpr));
+        const octx = off.getContext("2d");
+        octx.scale(dpr, dpr);
+
+        octx.save();
+        tracePiecePath(octx, pad, pad, pw, ph, piece.edges);
+        octx.clip();
+
+        // Draw corresponding region of the source image
+        const imgX = pad - piece.col * pw;
+        const imgY = pad - piece.row * ph;
+        octx.drawImage(state.sourceCanvas, imgX, imgY, bw, bh);
+
+        // Subtle inner highlight for 3D tactile bevel
+        octx.strokeStyle = "rgba(255, 255, 255, 0.42)";
+        octx.lineWidth = 2.2;
+        tracePiecePath(octx, pad + 0.6, pad + 0.6, pw, ph, piece.edges);
+        octx.stroke();
+        octx.restore();
+
+        // Crisp dark outline
+        octx.strokeStyle = "rgba(24, 30, 36, 0.55)";
+        octx.lineWidth = 1.25;
+        tracePiecePath(octx, pad, pad, pw, ph, piece.edges);
+        octx.stroke();
+
+        piece.sprite = off;
+        piece.spritePad = pad;
+        piece.spriteW = spriteW;
+        piece.spriteH = spriteH;
+      }
+
+      function scatterPiecePosition(index, total) {
+        const { x: bx, y: by, w: bw, h: bh, pw, ph } = state.board;
+        const margin = 16;
+        const isNarrow = state.stageW < 720;
+
+        if (isNarrow) {
+          // Tray below board
+          const trayTop = by + bh + 18;
+          const trayBottom = Math.max(trayTop + ph + 8, state.stageH - margin);
+          const minX = margin;
+          const maxX = Math.max(minX, state.stageW - pw - margin);
+          const minY = trayTop;
+          const maxY = Math.max(minY, trayBottom - ph);
+          return {
+            x: minX + Math.random() * (maxX - minX),
+            y: minY + Math.random() * (maxY - minY)
+          };
+        }
+
+        // Left & right wings beside the centered board
+        const leftSpace = bx - margin * 2 - pw;
+        const rightStart = bx + bw + margin;
+        const rightSpace = state.stageW - rightStart - margin - pw;
+        const useLeft = index % 2 === 0;
+
+        const minY = margin;
+        const maxY = Math.max(minY, state.stageH - ph - margin);
+
+        if (useLeft && leftSpace > 0) {
+          return {
+            x: margin + Math.random() * leftSpace,
+            y: minY + Math.random() * (maxY - minY)
+          };
+        }
+        if (!useLeft && rightSpace > 0) {
+          return {
+            x: rightStart + Math.random() * rightSpace,
+            y: minY + Math.random() * (maxY - minY)
+          };
+        }
+        // Fallback anywhere within stage bounds
+        return {
+          x: margin + Math.random() * Math.max(0, state.stageW - pw - margin * 2),
+          y: minY + Math.random() * (maxY - minY)
+        };
+      }
+
+      function clampPieceToStage(piece) {
+        const { pw, ph } = state.board;
+        const pad = 8;
+        const maxX = Math.max(pad, state.stageW - pw - pad);
+        const maxY = Math.max(pad, state.stageH - ph - pad);
+        piece.x = Math.min(Math.max(piece.x, pad), maxX);
+        piece.y = Math.min(Math.max(piece.y, pad), maxY);
+      }
+
+      /* -----------------------------
+         5. New Game / Reset
+         ----------------------------- */
+      function formatTime(totalSec) {
+        const m = Math.floor(totalSec / 60);
+        const s = totalSec % 60;
+        return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      }
+
+      function stopTimer() {
+        if (state.timerId !== null) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+        }
+      }
+
+      function startTimerIfNeeded() {
+        if (state.startedAt !== null || state.completed) return;
+        state.startedAt = Date.now() - state.elapsedSec * 1000;
+        state.timerId = setInterval(() => {
+          state.elapsedSec = Math.floor((Date.now() - state.startedAt) / 1000);
+          timerText.textContent = formatTime(state.elapsedSec);
+        }, 500);
+      }
+
+      function updateStatusUI() {
+        progressText.textContent = `${state.lockedCount} / ${state.totalPieces}`;
+        timerText.textContent = formatTime(state.elapsedSec);
+      }
+
+      function startNewGame() {
+        stopTimer();
+        state.startedAt = null;
+        state.elapsedSec = 0;
+        state.completed = false;
+        state.lockedCount = 0;
+        state.draggingPiece = null;
+        state.activePointerId = null;
+        state.snapFlashes = [];
+        state.confetti = [];
+        victoryOverlay.classList.remove("visible");
+
+        computeBoardLayout();
+
+        const n = state.gridSize;
+        state.totalPieces = n * n;
+
+        // Generate interlocking edge matrix
+        const hEdges = Array.from({ length: n - 1 }, () =>
+          Array.from({ length: n }, () => (Math.random() < 0.5 ? 1 : -1))
+        );
+        const vEdges = Array.from({ length: n }, () =>
+          Array.from({ length: n - 1 }, () => (Math.random() < 0.5 ? 1 : -1))
+        );
+
+        const pieces = [];
+        let idx = 0;
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            const edges = {
+              top: r === 0 ? 0 : -hEdges[r - 1][c],
+              bottom: r === n - 1 ? 0 : hEdges[r][c],
+              left: c === 0 ? 0 : -vEdges[r][c - 1],
+              right: c === n - 1 ? 0 : vEdges[r][c]
+            };
+            const targetX = state.board.x + c * state.board.pw;
+            const targetY = state.board.y + r * state.board.ph;
+            const pos = scatterPiecePosition(idx, state.totalPieces);
+            const piece = {
+              id: `${r}-${c}`,
+              row: r,
+              col: c,
+              edges,
+              targetX,
+              targetY,
+              x: pos.x,
+              y: pos.y,
+              locked: false,
+              sprite: null,
+              spritePad: 0,
+              spriteW: 0,
+              spriteH: 0
+            };
+            clampPieceToStage(piece);
+            bakePieceSprite(piece);
+            pieces.push(piece);
+            idx++;
+          }
+        }
+
+        // Randomize z-order so pieces stack naturally
+        for (let i = pieces.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pieces[i], pieces[j]] = [pieces[j], pieces[i]];
+        }
+
+        state.pieces = pieces;
+        updateStatusUI();
+        render();
+      }
+
+      /* -----------------------------
+         6. Rendering & Animations
+         ----------------------------- */
+      function spawnSnapFlash(piece) {
+        state.snapFlashes.push({
+          x: piece.targetX,
+          y: piece.targetY,
+          edges: piece.edges,
+          createdAt: performance.now(),
+          duration: 360
+        });
+        ensureAnimationLoop();
+      }
+
+      function spawnConfetti() {
+        const colors = ["#0f766e", "#f59e0b", "#ef4444", "#3b82f6", "#10b981", "#ec4899"];
+        const { x, y, w, h } = state.board;
+        state.confetti = Array.from({ length: 65 }, () => ({
+          x: x + Math.random() * w,
+          y: y + Math.random() * h * 0.4,
+          vx: (Math.random() - 0.5) * 4.5,
+          vy: -2.5 - Math.random() * 4,
+          size: 5 + Math.random() * 6,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.25,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1
+        }));
+        ensureAnimationLoop();
+      }
+
+      function ensureAnimationLoop() {
+        if (state.rafId !== null) return;
+        const step = () => {
+          state.rafId = null;
+          render();
+          if (state.snapFlashes.length > 0 || state.confetti.length > 0) {
+            state.rafId = requestAnimationFrame(step);
+          }
+        };
+        state.rafId = requestAnimationFrame(step);
+      }
+
+      function render() {
+        const w = state.stageW;
+        const h = state.stageH;
+        const { x: bx, y: by, w: bw, h: bh, pw, ph } = state.board;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Subtle tabletop dot grid
+        ctx.fillStyle = "rgba(30, 36, 40, 0.06)";
+        for (let gx = 20; gx < w; gx += 28) {
+          for (let gy = 20; gy < h; gy += 28) {
+            ctx.fillRect(gx, gy, 1.5, 1.5);
+          }
+        }
+
+        // Board recess surface
+        ctx.save();
+        ctx.shadowColor = "rgba(30, 36, 40, 0.10)";
+        ctx.shadowBlur = 16;
+        ctx.shadowOffsetY = 4;
+        ctx.fillStyle = "#faf8f4";
+        ctx.fillRect(bx, by, bw, bh);
+        ctx.restore();
+
+        // Faint guide image
+        if (state.showGuide && state.sourceCanvas && !state.completed) {
+          ctx.save();
+          ctx.globalAlpha = 0.22;
+          ctx.drawImage(state.sourceCanvas, bx, by, bw, bh);
+          ctx.restore();
+        }
+
+        // Subtle grid guide lines on board
+        if (!state.completed) {
+          ctx.save();
+          ctx.strokeStyle = "rgba(30, 36, 40, 0.10)";
+          ctx.lineWidth = 1;
+          for (let i = 1; i < state.gridSize; i++) {
+            ctx.beginPath();
+            ctx.moveTo(bx + i * pw, by);
+            ctx.lineTo(bx + i * pw, by + bh);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(bx, by + i * ph);
+            ctx.lineTo(bx + bw, by + i * ph);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // Board border
+        ctx.strokeStyle = "#cbc4b6";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(bx, by, bw, bh);
+
+        // If completed, draw clean seamless full artwork
+        if (state.completed && state.sourceCanvas) {
+          ctx.drawImage(state.sourceCanvas, bx, by, bw, bh);
+          ctx.strokeStyle = "#0f766e";
+          ctx.lineWidth = 3;
+          ctx.strokeRect(bx, by, bw, bh);
+        } else {
+          // Draw locked pieces first, then unlocked pieces, then dragging piece on top
+          for (const piece of state.pieces) {
+            if (!piece.locked) continue;
+            ctx.drawImage(
+              piece.sprite,
+              piece.x - piece.spritePad,
+              piece.y - piece.spritePad,
+              piece.spriteW,
+              piece.spriteH
+            );
+          }
+
+          for (const piece of state.pieces) {
+            if (piece.locked || piece === state.draggingPiece) continue;
+            ctx.save();
+            ctx.shadowColor = "rgba(15, 23, 42, 0.18)";
+            ctx.shadowBlur = 7;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = 3;
+            ctx.drawImage(
+              piece.sprite,
+              piece.x - piece.spritePad,
+              piece.y - piece.spritePad,
+              piece.spriteW,
+              piece.spriteH
+            );
+            ctx.restore();
+          }
+
+          if (state.draggingPiece) {
+            const p = state.draggingPiece;
+            ctx.save();
+            ctx.shadowColor = "rgba(15, 23, 42, 0.30)";
+            ctx.shadowBlur = 18;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = 10;
+            const scale = 1.03;
+            const cx = p.x + pw / 2;
+            const cy = p.y + ph / 2;
+            ctx.translate(cx, cy);
+            ctx.scale(scale, scale);
+            ctx.translate(-cx, -cy);
+            ctx.drawImage(
+              p.sprite,
+              p.x - p.spritePad,
+              p.y - p.spritePad,
+              p.spriteW,
+              p.spriteH
+            );
+            ctx.restore();
+          }
+        }
+
+        // Snap golden pulse flashes
+        const now = performance.now();
+        state.snapFlashes = state.snapFlashes.filter((f) => {
+          const t = (now - f.createdAt) / f.duration;
+          if (t >= 1) return false;
+          ctx.save();
+          ctx.strokeStyle = `rgba(217, 119, 6, ${(1 - t) * 0.9})`;
+          ctx.lineWidth = 4 * (1 - t) + 1.5;
+          tracePiecePath(ctx, f.x, f.y, pw, ph, f.edges);
+          ctx.stroke();
+          ctx.restore();
+          return true;
+        });
+
+        // Confetti particles
+        if (state.confetti.length > 0) {
+          state.confetti = state.confetti.filter((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.14;
+            p.rot += p.vrot;
+            p.alpha -= 0.008;
+            if (p.alpha <= 0 || p.y > h + 20) return false;
+
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+            ctx.restore();
+            return true;
+          });
+        }
+      }
+
+      /* -----------------------------
+         7. Pointer Drag & Drop
+         ----------------------------- */
+      function getCanvasPoint(event) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: event.clientX - rect.left,
+          y: event.clientY - rect.top
+        };
+      }
+
+      function hitTestPiece(px, py) {
+        const { pw, ph } = state.board;
+        for (let i = state.pieces.length - 1; i >= 0; i--) {
+          const piece = state.pieces[i];
+          if (piece.locked) continue;
+          const pad = piece.spritePad;
+          if (
+            px < piece.x - pad ||
+            px > piece.x + pw + pad ||
+            py < piece.y - pad ||
+            py > piece.y + ph + pad
+          ) {
+            continue;
+          }
+          tracePiecePath(ctx, piece.x, piece.y, pw, ph, piece.edges);
+          if (ctx.isPointInPath(px * state.dpr, py * state.dpr)) {
+            return piece;
+          }
+        }
+        return null;
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (state.completed || state.activePointerId !== null) return;
+        const pt = getCanvasPoint(e);
+        const hit = hitTestPiece(pt.x, pt.y);
+        if (!hit) return;
+
+        startTimerIfNeeded();
+        state.activePointerId = e.pointerId;
+        state.draggingPiece = hit;
+        state.dragOffsetX = pt.x - hit.x;
+        state.dragOffsetY = pt.y - hit.y;
+
+        // Bring dragged piece to front
+        const idx = state.pieces.indexOf(hit);
+        if (idx !== -1) {
+          state.pieces.splice(idx, 1);
+          state.pieces.push(hit);
+        }
+
+        canvas.classList.add("dragging");
+        try {
+          canvas.setPointerCapture(e.pointerId);
+        } catch (_) {}
+        render();
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (!state.draggingPiece || e.pointerId !== state.activePointerId) return;
+        const pt = getCanvasPoint(e);
+        state.draggingPiece.x = pt.x - state.dragOffsetX;
+        state.draggingPiece.y = pt.y - state.dragOffsetY;
+        clampPieceToStage(state.draggingPiece);
+        render();
+      });
+
+      function finishDrag(e) {
+        if (!state.draggingPiece || e.pointerId !== state.activePointerId) return;
+        const piece = state.draggingPiece;
+        state.draggingPiece = null;
+        state.activePointerId = null;
+        canvas.classList.remove("dragging");
+
+        try {
+          canvas.releasePointerCapture(e.pointerId);
+        } catch (_) {}
+
+        // Snap check
+        const snapThreshold = Math.max(18, Math.min(state.board.pw, state.board.ph) * 0.28);
+        const dist = Math.hypot(piece.x - piece.targetX, piece.y - piece.targetY);
+        if (dist <= snapThreshold) {
+          piece.x = piece.targetX;
+          piece.y = piece.targetY;
+          piece.locked = true;
+          state.lockedCount++;
+          spawnSnapFlash(piece);
+          updateStatusUI();
+
+          if (state.lockedCount === state.totalPieces) {
+            handleVictory();
+          }
+        }
+        render();
+      }
+
+      canvas.addEventListener("pointerup", finishDrag);
+      canvas.addEventListener("pointercancel", finishDrag);
+
+      function handleVictory() {
+        state.completed = true;
+        stopTimer();
+        spawnConfetti();
+        winPiecesEl.textContent = `${state.totalPieces} ชิ้น`;
+        winTimeEl.textContent = formatTime(state.elapsedSec);
+        setTimeout(() => {
+          if (state.completed) {
+            victoryOverlay.classList.add("visible");
+          }
+        }, 420);
+      }
+
+      /* -----------------------------
+         8. Resize Handling
+         ----------------------------- */
+      function resizeCanvas(isInitial = false) {
+        const rect = canvasWrap.getBoundingClientRect();
+        const newW = Math.max(280, Math.floor(rect.width));
+        const newH = Math.max(320, Math.floor(rect.height));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        const prevW = state.stageW || newW;
+        const prevH = state.stageH || newH;
+
+        state.stageW = newW;
+        state.stageH = newH;
+        state.dpr = dpr;
+
+        canvas.width = Math.round(newW * dpr);
+        canvas.height = Math.round(newH * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        if (isInitial) return;
+
+        computeBoardLayout();
+        const scaleX = newW / prevW;
+        const scaleY = newH / prevH;
+
+        for (const piece of state.pieces) {
+          piece.targetX = state.board.x + piece.col * state.board.pw;
+          piece.targetY = state.board.y + piece.row * state.board.ph;
+          if (piece.locked) {
+            piece.x = piece.targetX;
+            piece.y = piece.targetY;
+          } else {
+            piece.x *= scaleX;
+            piece.y *= scaleY;
+            clampPieceToStage(piece);
+          }
+          bakePieceSprite(piece);
+        }
+        render();
+      }
+
+      let resizeTimer = null;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => resizeCanvas(false), 120);
+      });
+
+      /* -----------------------------
+         9. Controls & Image Upload
+         ----------------------------- */
+      function showError(msg) {
+        errorBanner.textContent = msg;
+        errorBanner.classList.add("visible");
+      }
+
+      function clearError() {
+        errorBanner.textContent = "";
+        errorBanner.classList.remove("visible");
+      }
+
+      function selectBuiltInArt(artId) {
+        clearError();
+        state.activeArtId = artId;
+        state.sourceCanvas = builtInCanvases.get(artId);
+        document.querySelectorAll(".art-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.art === artId);
+        });
+        startNewGame();
+      }
+
+      function initArtThumbnails() {
+        for (const art of BUILTIN_ARTS) {
+          const artCanvas = createArtCanvas(art.draw);
+          builtInCanvases.set(art.id, artCanvas);
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "art-btn" + (art.id === state.activeArtId ? " active" : "");
+          btn.dataset.art = art.id;
+          btn.title = art.name;
+          btn.setAttribute("aria-label", art.name);
+
+          const img = document.createElement("img");
+          img.src = artCanvas.toDataURL("image/jpeg", 0.75);
+          img.alt = art.name;
+          btn.appendChild(img);
+
+          btn.addEventListener("click", () => selectBuiltInArt(art.id));
+          artThumbsEl.appendChild(btn);
+        }
+      }
+
+      imageUploadInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (!file.type.startsWith("image/")) {
+          showError("กรุณาเลือกไฟล์รูปภาพ (JPG, PNG, WebP หรือ GIF)");
+          return;
+        }
+        clearError();
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            // Normalize uploaded image onto an offscreen canvas (max 1080px, clamped aspect ratio)
+            const maxDim = 1080;
+            let sw = img.naturalWidth;
+            let sh = img.naturalHeight;
+            const scale = Math.min(1, maxDim / Math.max(sw, sh));
+            const cw = Math.max(200, Math.round(sw * scale));
+            const ch = Math.max(200, Math.round(sh * scale));
+
+            const off = document.createElement("canvas");
+            off.width = cw;
+            off.height = ch;
+            const octx = off.getContext("2d");
+            octx.drawImage(img, 0, 0, cw, ch);
+
+            state.activeArtId = "custom";
+            state.sourceCanvas = off;
+            document.querySelectorAll(".art-btn").forEach((b) => b.classList.remove("active"));
+            startNewGame();
+          };
+          img.onerror = () => {
+            showError("ไม่สามารถโหลดรูปภาพนี้ได้ กรุณาลองเลือกไฟล์อื่น");
+          };
+          img.src = reader.result;
+        };
+        reader.onerror = () => {
+          showError("เกิดข้อผิดพลาดในการอ่านไฟล์รูปภาพ");
+        };
+        reader.readAsDataURL(file);
+        e.target.value = "";
+      });
+
+      difficultyGroup.addEventListener("click", (e) => {
+        const btn = e.target.closest(".seg-btn");
+        if (!btn) return;
+        const size = Number(btn.dataset.size);
+        if (!size || size === state.gridSize) return;
+        state.gridSize = size;
+        difficultyGroup.querySelectorAll(".seg-btn").forEach((b) => {
+          b.classList.toggle("active", b === btn);
+        });
+        startNewGame();
+      });
+
+      guideToggleBtn.addEventListener("click", () => {
+        state.showGuide = !state.showGuide;
+        guideToggleBtn.classList.toggle("is-on", state.showGuide);
+        guideToggleBtn.setAttribute("aria-pressed", String(state.showGuide));
+        render();
+      });
+
+      shuffleBtn.addEventListener("click", startNewGame);
+      playAgainBtn.addEventListener("click", startNewGame);
+      viewImageBtn.addEventListener("click", () => {
+        victoryOverlay.classList.remove("visible");
+      });
+
+      /* -----------------------------
+         10. Bootstrap
+         ----------------------------- */
+      initArtThumbnails();
+      state.sourceCanvas = builtInCanvases.get(state.activeArtId);
+      resizeCanvas(true);
+      startNewGame();
+    })();
+  </script>
+</body>
+</html>
