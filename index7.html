@@ -3,32 +3,29 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-  <title>เกมรถถังต่อสู้ในสงคราม 2D</title>
+  <title>Red Command 2D — เกมวางแผนการรบ RTS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #111613;
-      --surface: #1a211c;
-      --surface-elevated: #232c26;
-      --border: #313e35;
-      --border-strong: #46574b;
-      --ink: #eef2ee;
-      --muted: #9aa89e;
-      --brand: #d97706;
-      --brand-hover: #b45309;
-      --brand-ink: #ffffff;
-      --ally: #22c55e;
-      --danger: #ef4444;
-      --radius: 12px;
-      --radius-sm: 8px;
-      --shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
-      --space-1: 4px;
-      --space-2: 8px;
-      --space-3: 12px;
-      --space-4: 16px;
-      --space-6: 24px;
+      --bg: #101418;
+      --surface: #181e24;
+      --surface-2: #212932;
+      --border: #303b47;
+      --border-strong: #465566;
+      --ink: #edf2f7;
+      --muted: #93a3b3;
+      --brand: #dc2626;
+      --brand-hover: #b91c1c;
+      --ally: #38bdf8;
+      --ally-dark: #0284c7;
+      --enemy: #ef4444;
+      --gold: #eab308;
+      --power: #22c55e;
+      --radius: 10px;
+      --radius-sm: 7px;
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
       --font: "Noto Sans Thai", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
@@ -41,136 +38,128 @@
       padding: 0;
       min-height: 100%;
       font-family: var(--font);
-      color: var(--ink);
       background: var(--bg);
-      line-height: 1.45;
+      color: var(--ink);
+      line-height: 1.4;
       -webkit-font-smoothing: antialiased;
     }
 
     .app-shell {
-      max-width: 1120px;
+      max-width: 1360px;
       margin: 0 auto;
-      padding: var(--space-3);
+      padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: var(--space-3);
+      gap: 10px;
     }
 
-    /* Header HUD */
-    .header {
+    /* Top Command Bar */
+    .topbar {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: var(--space-3) var(--space-4);
+      padding: 8px 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: var(--space-3);
+      gap: 10px;
+      box-shadow: var(--shadow);
     }
 
-    .brand-group {
+    .brand {
       display: flex;
       align-items: center;
-      gap: var(--space-3);
+      gap: 10px;
     }
 
-    .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #b45309, #d97706);
-      color: #fff;
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #991b1b, #dc2626);
       display: grid;
       place-items: center;
+      color: #fff;
+      font-weight: 800;
       flex-shrink: 0;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
 
-    .header-title {
+    .brand-title {
       margin: 0;
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       font-weight: 800;
       letter-spacing: -0.01em;
     }
 
-    .header-subtitle {
-      margin: 1px 0 0;
-      font-size: 0.8rem;
+    .brand-sub {
+      margin: 0;
+      font-size: 0.76rem;
       color: var(--muted);
     }
 
-    .hud-group {
+    .hud-row {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: var(--space-2);
+      gap: 8px;
     }
 
-    .hud-pill {
+    .pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      background: var(--surface-elevated);
+      gap: 6px;
+      background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 6px 13px;
-      font-size: 0.86rem;
+      padding: 5px 12px;
+      font-size: 0.84rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
-    .hud-pill .label {
+    .pill .lbl {
       color: var(--muted);
       font-weight: 500;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
 
-    .hp-bar-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 13px;
-      font-size: 0.82rem;
-      font-weight: 700;
+    .pill.credits {
+      color: #fde047;
+      border-color: rgba(234, 179, 8, 0.35);
     }
 
-    .hp-track {
-      width: 78px;
-      height: 10px;
-      background: #0d120f;
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid var(--border);
+    .pill.power {
+      color: #4ade80;
     }
 
-    .hp-fill {
-      height: 100%;
-      width: 100%;
-      background: var(--ally);
-      border-radius: 999px;
-      transition: width 0.18s ease, background-color 0.2s ease;
+    .pill.power.low {
+      color: #f87171;
+      border-color: rgba(239, 68, 68, 0.5);
     }
 
     .btn {
       font: inherit;
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      padding: 7px 13px;
+      padding: 6px 11px;
       border-radius: var(--radius-sm);
-      border: 1px solid transparent;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
       white-space: nowrap;
-      color: var(--ink);
+    }
+
+    .btn:hover {
+      background: #2b3642;
+      border-color: var(--border-strong);
     }
 
     .btn:active {
@@ -178,104 +167,236 @@
     }
 
     .btn:focus-visible {
-      outline: 2px solid var(--brand);
+      outline: 2px solid var(--ally);
       outline-offset: 2px;
     }
 
     .btn-primary {
       background: var(--brand);
-      color: var(--brand-ink);
+      border-color: var(--brand);
+      color: #fff;
     }
 
     .btn-primary:hover {
       background: var(--brand-hover);
+      border-color: var(--brand-hover);
     }
 
-    .btn-secondary {
-      background: var(--surface-elevated);
-      border-color: var(--border);
+    /* Main Workspace: Battlefield + Right Sidebar */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 268px;
+      gap: 10px;
+      align-items: start;
     }
 
-    .btn-secondary:hover {
-      background: #2c3730;
-      border-color: var(--border-strong);
-    }
-
-    .btn-icon {
-      padding: 7px 10px;
-    }
-
-    /* Stage */
-    .stage-card {
+    .stage-panel {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
+      padding: 8px;
       box-shadow: var(--shadow);
-      padding: var(--space-3);
       display: flex;
       flex-direction: column;
-      gap: var(--space-3);
+      gap: 8px;
     }
 
     .canvas-wrap {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 10;
-      max-height: 74vh;
-      margin: 0 auto;
-      background: #1b221a;
-      border-radius: 10px;
+      aspect-ratio: 1200 / 760;
+      background: #1a2118;
+      border-radius: 7px;
       overflow: hidden;
       border: 1px solid var(--border-strong);
-      touch-action: none;
       user-select: none;
       -webkit-user-select: none;
+      touch-action: none;
     }
 
     #gameCanvas {
       width: 100%;
       height: 100%;
       display: block;
+      cursor: default;
+    }
+
+    #gameCanvas.placing {
       cursor: crosshair;
     }
 
-    /* Wave Banner */
-    .wave-banner {
-      position: absolute;
-      top: 18px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-12px);
-      background: rgba(17, 22, 19, 0.9);
-      border: 1px solid var(--brand);
-      color: #fde68a;
-      padding: 8px 20px;
-      border-radius: 999px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-      z-index: 5;
-      white-space: nowrap;
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 0 2px;
     }
 
-    .wave-banner.visible {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+    .status-msg {
+      color: #bae6fd;
+      font-weight: 600;
+    }
+
+    /* Right Classic RTS Command Sidebar */
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .radar-box {
+      background: #0d1210;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 6px;
+    }
+
+    .radar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    #minimapCanvas {
+      width: 100%;
+      aspect-ratio: 1200 / 760;
+      display: block;
+      border-radius: 4px;
+      background: #131b14;
+      border: 1px solid #243326;
+    }
+
+    .panel-section-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .build-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .build-card {
+      position: relative;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 7px 6px;
+      color: var(--ink);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: border-color 0.14s ease, background 0.14s ease, transform 0.1s ease;
+      overflow: hidden;
+    }
+
+    .build-card:hover:not(:disabled) {
+      background: #283340;
+      border-color: var(--ally);
+    }
+
+    .build-card:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .build-card.active {
+      border-color: #22c55e;
+      background: rgba(34, 197, 94, 0.14);
+      box-shadow: inset 0 0 0 1px rgba(34, 197, 94, 0.4);
+    }
+
+    .build-card:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .build-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .build-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      color: #fde047;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .build-sub {
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    .build-progress {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--ally);
+      transition: width 0.08s linear;
+    }
+
+    .queue-badge {
+      position: absolute;
+      top: 4px;
+      right: 5px;
+      background: var(--ally-dark);
+      color: #fff;
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+      display: none;
+    }
+
+    .quick-cmds {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
     }
 
     /* Modal Overlays */
     .overlay {
       position: absolute;
       inset: 0;
-      background: rgba(10, 14, 11, 0.72);
+      background: rgba(8, 11, 14, 0.78);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: var(--space-4);
-      z-index: 10;
+      padding: 16px;
+      z-index: 20;
     }
 
     .overlay.visible {
@@ -286,200 +407,58 @@
     .modal {
       background: var(--surface);
       border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-      padding: var(--space-6);
-      max-width: 430px;
+      border-radius: 14px;
+      padding: 22px;
+      max-width: 460px;
       width: 100%;
       text-align: center;
-    }
-
-    .modal-badge {
-      width: 56px;
-      height: 56px;
-      margin: 0 auto var(--space-3);
-      border-radius: 14px;
-      background: rgba(217, 119, 6, 0.16);
-      border: 1px solid rgba(217, 119, 6, 0.4);
-      color: #fbbf24;
-      display: grid;
-      place-items: center;
-    }
-
-    .modal-badge.danger {
-      background: rgba(239, 68, 68, 0.16);
-      border-color: rgba(239, 68, 68, 0.4);
-      color: #f87171;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
     }
 
     .modal-title {
       margin: 0 0 6px;
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 800;
     }
 
     .modal-desc {
-      margin: 0 0 var(--space-4);
-      font-size: 0.9rem;
+      margin: 0 0 14px;
+      font-size: 0.88rem;
       color: var(--muted);
     }
 
-    .controls-list {
+    .guide-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-bottom: var(--space-4);
+      margin-bottom: 16px;
       text-align: left;
     }
 
-    .ctrl-item {
-      background: var(--surface-elevated);
+    .guide-item {
+      background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 8px 10px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
 
-    .ctrl-key {
-      display: inline-block;
-      font-weight: 700;
-      color: #fbbf24;
+    .guide-item strong {
+      display: block;
+      color: var(--ally);
       margin-bottom: 2px;
     }
 
-    .ctrl-desc {
-      display: block;
+    .guide-item span {
       color: var(--muted);
-      font-size: 0.76rem;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: var(--space-4);
-    }
-
-    .stat-box {
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px 6px;
-    }
-
-    .stat-box-label {
-      display: block;
       font-size: 0.74rem;
-      color: var(--muted);
-    }
-
-    .stat-box-val {
-      display: block;
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--ink);
-      font-variant-numeric: tabular-nums;
     }
 
     .modal-btn {
       width: 100%;
-      padding: 11px 18px;
+      padding: 11px 16px;
       font-size: 0.96rem;
       font-weight: 700;
-    }
-
-    /* Footer hint bar */
-    .hint-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-2);
-      font-size: 0.8rem;
-      color: var(--muted);
-      padding: 0 2px;
-    }
-
-    .legend-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .legend-dot {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 3px;
-      display: inline-block;
-    }
-
-    /* Touch Controls (Mobile / Tablet) */
-    .touch-controls {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      padding: var(--space-2) var(--space-3);
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: none;
-    }
-
-    .dpad {
-      display: grid;
-      grid-template-columns: repeat(3, 46px);
-      grid-template-rows: repeat(3, 46px);
-      gap: 4px;
-    }
-
-    .dpad-btn {
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      color: var(--ink);
-      font-size: 1.1rem;
-      font-weight: 700;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      touch-action: none;
-    }
-
-    .dpad-btn:active,
-    .dpad-btn.active {
-      background: var(--brand);
-      border-color: var(--brand);
-      color: #fff;
-    }
-
-    .fire-btn {
-      width: 84px;
-      height: 84px;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #dc2626, #b91c1c);
-      border: 3px solid #fca5a5;
-      color: #fff;
-      font: inherit;
-      font-size: 0.95rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.45);
-      touch-action: none;
-    }
-
-    .fire-btn:active,
-    .fire-btn.active {
-      transform: scale(0.93);
-      background: #991b1b;
     }
 
     @keyframes fadeIn {
@@ -487,31 +466,34 @@
       to { opacity: 1; }
     }
 
-    @media (max-width: 820px), (pointer: coarse) {
-      .touch-controls {
-        display: flex;
+    @media (max-width: 980px) {
+      .workspace {
+        grid-template-columns: 1fr;
       }
 
-      .hint-bar {
-        display: none;
+      .sidebar {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 10px;
+      }
+
+      .sidebar-controls {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
       }
     }
 
     @media (max-width: 640px) {
-      .app-shell {
-        padding: var(--space-2);
-        gap: var(--space-2);
+      .sidebar {
+        grid-template-columns: 1fr;
       }
 
-      .header {
-        padding: var(--space-2) var(--space-3);
-      }
-
-      .header-subtitle {
+      .radar-box {
         display: none;
       }
 
-      .controls-list {
+      .guide-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -519,170 +501,112 @@
 </head>
 <body>
   <div class="app-shell">
-    <header class="header">
-      <div class="brand-group">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="4" y="11" width="14" height="7" rx="2" />
-            <path d="M8 11V8a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3" />
-            <line x1="15" y1="8" x2="22" y2="8" />
-            <circle cx="7" cy="18" r="1.5" />
-            <circle cx="11" cy="18" r="1.5" />
-            <circle cx="15" cy="18" r="1.5" />
-          </svg>
-        </div>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">RC</div>
         <div>
-          <h1 class="header-title">เกมรถถังต่อสู้ในสงคราม 2D</h1>
-          <p class="header-subtitle">บังคับรถถังทำลายกองกำลังข้าศึกในสมรภูมิ</p>
+          <h1 class="brand-title">Red Command 2D — เกมวางแผนการรบ RTS</h1>
+          <p class="brand-sub">สร้างฐาน เก็บแร่ทองคำ ผลิตกองทัพ และทำลายฐานทัพข้าศึก</p>
         </div>
       </div>
 
-      <div class="hud-group">
-        <div class="hp-bar-wrap" aria-label="พลังชีวิต">
-          <span style="color: var(--muted); font-weight: 500;">HP</span>
-          <div class="hp-track">
-            <div class="hp-fill" id="hpFill"></div>
-          </div>
-          <span id="hpText">5/5</span>
+      <div class="hud-row">
+        <div class="pill credits" aria-label="เงินทุน">
+          <span class="lbl">เงินทุน</span>
+          <span id="creditsText">$1,200</span>
         </div>
-
-        <div class="hud-pill">
-          <span class="label">ด่าน</span>
-          <span id="waveText">1</span>
+        <div class="pill power" id="powerPill" aria-label="พลังงานไฟฟ้า">
+          <span class="lbl">ไฟฟ้า</span>
+          <span id="powerText">40 / 40</span>
         </div>
-
-        <div class="hud-pill">
-          <span class="label">ข้าศึก</span>
-          <span id="enemyText">0</span>
+        <div class="pill" aria-label="จำนวนยูนิตที่เลือก">
+          <span class="lbl">เลือกอยู่</span>
+          <span id="selectedText">0</span>
         </div>
-
-        <div class="hud-pill">
-          <span class="label">คะแนน</span>
-          <span id="scoreText">0</span>
-        </div>
-
-        <button type="button" class="btn btn-secondary btn-icon" id="soundBtn" aria-label="เปิดหรือปิดเสียง" title="เปิด/ปิดเสียง">
-          <svg id="soundIconOn" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-          </svg>
-          <svg id="soundIconOff" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-            <line x1="23" y1="9" x2="17" y2="15" />
-            <line x1="17" y1="9" x2="23" y2="15" />
-          </svg>
-        </button>
-
-        <button type="button" class="btn btn-secondary" id="pauseBtn">พักเกม</button>
+        <button type="button" class="btn" id="soundBtn" title="เปิด/ปิดเสียง">เสียง: เปิด</button>
+        <button type="button" class="btn" id="pauseBtn">พักเกม</button>
         <button type="button" class="btn btn-primary" id="restartBtn">เริ่มใหม่</button>
       </div>
     </header>
 
-    <main class="stage-card">
-      <div class="canvas-wrap" id="canvasWrap">
-        <canvas id="gameCanvas" aria-label="สนามรบรถถัง 2D"></canvas>
-        <div class="wave-banner" id="waveBanner" aria-live="polite">ด่านที่ 1 — ข้าศึกกำลังบุก!</div>
+    <main class="workspace">
+      <section class="stage-panel">
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="gameCanvas" aria-label="สนามรบวางแผนการรบ RTS 2D"></canvas>
 
-        <!-- Start Overlay -->
-        <div class="overlay visible" id="startOverlay" role="dialog" aria-modal="true" aria-labelledby="startTitle">
-          <div class="modal">
-            <div class="modal-badge" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9" />
-                <line x1="12" y1="3" x2="12" y2="7" />
-                <line x1="12" y1="17" x2="12" y2="21" />
-                <line x1="3" y1="12" x2="7" y2="12" />
-                <line x1="17" y1="12" x2="21" y2="12" />
-              </svg>
+          <!-- Start Modal -->
+          <div class="overlay visible" id="startOverlay" role="dialog" aria-modal="true" aria-labelledby="startTitle">
+            <div class="modal">
+              <h2 class="modal-title" id="startTitle">พร้อมบัญชาการรบ!</h2>
+              <p class="modal-desc">สไตล์ Red Alert: สร้างฐาน เก็บแร่ทองคำ ผลิตกองกำลัง และบุกทำลายสิ่งก่อสร้างของฝ่ายสีแดงให้หมด</p>
+              <div class="guide-grid">
+                <div class="guide-item">
+                  <strong>ลากกรอบ / คลิกซ้าย</strong>
+                  <span>เลือกทหารหรือรถถัง (สีฟ้า)</span>
+                </div>
+                <div class="guide-item">
+                  <strong>คลิกขวา (บนพื้น/ศัตรู)</strong>
+                  <span>สั่งเคลื่อนที่ หรือสั่งโจมตีเป้าหมาย</span>
+                </div>
+                <div class="guide-item">
+                  <strong>แผงด้านขวา</strong>
+                  <span>สร้างอาคารและผลิตรถถัง/ทหาร</span>
+                </div>
+                <div class="guide-item">
+                  <strong>รถขุดแร่ (Harvester)</strong>
+                  <span>เก็บแร่ทองคำส่งโรงสกัดอัตโนมัติ</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary modal-btn" id="startBtn">เข้าสู่สมรภูมิ</button>
             </div>
-            <h2 class="modal-title" id="startTitle">พร้อมเข้าสู่สมรภูมิ!</h2>
-            <p class="modal-desc">ทำลายรถถังข้าศึกให้หมดทุกด่าน ใช้กำแพงเป็นที่กำบัง และเก็บกล่องซ่อมแซมเพื่อฟื้นพลังชีวิต</p>
-            <div class="controls-list">
-              <div class="ctrl-item">
-                <span class="ctrl-key">W A S D / ลูกศร</span>
-                <span class="ctrl-desc">บังคับรถถังเคลื่อนที่</span>
-              </div>
-              <div class="ctrl-item">
-                <span class="ctrl-key">เมาส์ / คลิก / Space</span>
-                <span class="ctrl-desc">เล็งป้อมปืนและยิงกระสุน</span>
-              </div>
-              <div class="ctrl-item">
-                <span class="ctrl-key">กำแพงอิฐ</span>
-                <span class="ctrl-desc">ยิงทำลายเพื่อเปิดทางได้</span>
-              </div>
-              <div class="ctrl-item">
-                <span class="ctrl-key">กล่องซ่อม (+)</span>
-                <span class="ctrl-desc">ฟื้นพลังชีวิต +1 HP</span>
-              </div>
+          </div>
+
+          <!-- Result Modal -->
+          <div class="overlay" id="resultOverlay" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+            <div class="modal">
+              <h2 class="modal-title" id="resultTitle">ภารกิจสำเร็จ!</h2>
+              <p class="modal-desc" id="resultDesc">คุณทำลายฐานทัพข้าศึกได้ทั้งหมดแล้ว</p>
+              <button type="button" class="btn btn-primary modal-btn" id="playAgainBtn">รบใหม่อีกครั้ง</button>
             </div>
-            <button type="button" class="btn btn-primary modal-btn" id="startBtn">เริ่มการรบ</button>
           </div>
         </div>
 
-        <!-- Pause Overlay -->
-        <div class="overlay" id="pauseOverlay" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
-          <div class="modal">
-            <h2 class="modal-title" id="pauseTitle">พักการรบชั่วคราว</h2>
-            <p class="modal-desc">กดปุ่มด้านล่างหรือกด P เพื่อกลับเข้าสู่สมรภูมิ</p>
-            <button type="button" class="btn btn-primary modal-btn" id="resumeBtn">เล่นต่อ</button>
+        <div class="status-strip">
+          <span class="status-msg" id="statusMsg">คำแนะนำ: ลากกรอบคลิกซ้ายเพื่อเลือกยูนิต แล้วคลิกขวาเพื่อสั่งเคลื่อนที่หรือโจมตี</span>
+          <span>คีย์ลัด: <strong>A</strong> เลือกทัพทั้งหมด &nbsp;|&nbsp; <strong>S</strong> หยุด &nbsp;|&nbsp; <strong>Esc</strong> ยกเลิกวางอาคาร</span>
+        </div>
+      </section>
+
+      <aside class="sidebar" aria-label="แผงบัญชาการ">
+        <div class="radar-box">
+          <div class="radar-header">
+            <span>เรดาร์สนามรบ</span>
+            <span id="unitCountText">ทัพเรา 0 | ศัตรู 0</span>
+          </div>
+          <canvas id="minimapCanvas" width="240" height="152"></canvas>
+        </div>
+
+        <div class="sidebar-controls">
+          <div>
+            <div class="panel-section-title">
+              <span>สิ่งก่อสร้าง (คลิกแล้ววางใกล้ฐาน)</span>
+            </div>
+            <div class="build-grid" id="buildingGrid"></div>
+          </div>
+
+          <div>
+            <div class="panel-section-title">
+              <span>ผลิตกองกำลัง</span>
+            </div>
+            <div class="build-grid" id="unitGrid"></div>
+          </div>
+
+          <div class="quick-cmds">
+            <button type="button" class="btn" id="selectAllBtn">เลือกทัพทั้งหมด (A)</button>
+            <button type="button" class="btn" id="stopUnitsBtn">สั่งหยุด (S)</button>
           </div>
         </div>
-
-        <!-- Game Over Overlay -->
-        <div class="overlay" id="gameOverOverlay" role="dialog" aria-modal="true" aria-labelledby="gameOverTitle">
-          <div class="modal">
-            <div class="modal-badge danger" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-              </svg>
-            </div>
-            <h2 class="modal-title" id="gameOverTitle">รถถังถูกทำลาย!</h2>
-            <p class="modal-desc">ภารกิจสิ้นสุดลงแล้ว สรุปผลการรบของคุณ</p>
-            <div class="stats-grid">
-              <div class="stat-box">
-                <span class="stat-box-label">ถึงด่าน</span>
-                <span class="stat-box-val" id="overWave">1</span>
-              </div>
-              <div class="stat-box">
-                <span class="stat-box-label">ทำลายข้าศึก</span>
-                <span class="stat-box-val" id="overKills">0</span>
-              </div>
-              <div class="stat-box">
-                <span class="stat-box-label">คะแนนรวม</span>
-                <span class="stat-box-val" id="overScore">0</span>
-              </div>
-            </div>
-            <button type="button" class="btn btn-primary modal-btn" id="playAgainBtn">รบอีกครั้ง</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Desktop Legend / Hint -->
-      <div class="hint-bar">
-        <span>บังคับ: <strong>WASD / ลูกศร</strong> &nbsp;|&nbsp; เล็ง: <strong>เมาส์</strong> &nbsp;|&nbsp; ยิง: <strong>คลิกซ้าย / Space</strong> &nbsp;|&nbsp; พักเกม: <strong>P</strong></span>
-        <div class="legend-row">
-          <span class="legend-dot"><i class="dot" style="background:#d9a05b"></i>ลาดตระเวน (1 HP)</span>
-          <span class="legend-dot"><i class="dot" style="background:#dc2626"></i>จู่โจม (2 HP)</span>
-          <span class="legend-dot"><i class="dot" style="background:#64748b"></i>รถถังหนัก (3 HP)</span>
-        </div>
-      </div>
-
-      <!-- Touch Controls -->
-      <div class="touch-controls" id="touchControls" aria-label="ปุ่มบังคับสำหรับหน้าจอสัมผัส">
-        <div class="dpad">
-          <div></div>
-          <button type="button" class="dpad-btn" data-dir="up" aria-label="เดินขึ้น">▲</button>
-          <div></div>
-          <button type="button" class="dpad-btn" data-dir="left" aria-label="เดินซ้าย">◀</button>
-          <div></div>
-          <button type="button" class="dpad-btn" data-dir="right" aria-label="เดินขวา">▶</button>
-          <div></div>
-          <button type="button" class="dpad-btn" data-dir="down" aria-label="เดินลง">▼</button>
-          <div></div>
-        </div>
-        <button type="button" class="fire-btn" id="touchFireBtn">ยิง!</button>
-      </div>
+      </aside>
     </main>
   </div>
 
@@ -691,138 +615,200 @@
       "use strict";
 
       /* -----------------------------
-         1. Constants & Map Layouts
+         1. World & Entity Specs
          ----------------------------- */
-      const WORLD_W = 960;
-      const WORLD_H = 600;
-      const TILE = 60;
-      const COLS = WORLD_W / TILE; // 16
-      const ROWS = WORLD_H / TILE; // 10
+      const WORLD_W = 1200;
+      const WORLD_H = 760;
 
-      // 0 = empty, 1 = brick (2 HP), 2 = steel (indestructible)
-      const MAPS = [
-        [
-          "0000000000000000",
-          "0011000220001100",
-          "0010000000000100",
-          "0000110000110000",
-          "0200100000010020",
-          "0200100000010020",
-          "0000110000110000",
-          "0010000000000100",
-          "0011000220001100",
-          "0000000000000000"
-        ],
-        [
-          "0000000000000000",
-          "0020011001100200",
-          "0000010000100000",
-          "0110000220000110",
-          "0000000000000000",
-          "0000000000000000",
-          "0110000220000110",
-          "0000010000100000",
-          "0020011001100200",
-          "0000000000000000"
-        ],
-        [
-          "0000000000000000",
-          "0010002002000100",
-          "0011000000001100",
-          "0000011001100000",
-          "0220000000000220",
-          "0000011001100000",
-          "0011000000001100",
-          "0010002002000100",
-          "0000000000000000",
-          "0000000000000000"
-        ]
-      ];
-
-      const SPAWN_POINTS = [
-        { x: 60, y: 60 },
-        { x: WORLD_W - 60, y: 60 },
-        { x: 60, y: WORLD_H - 60 },
-        { x: WORLD_W - 60, y: WORLD_H - 60 },
-        { x: WORLD_W / 2, y: 45 },
-        { x: WORLD_W / 2, y: WORLD_H - 45 }
-      ];
-
-      const ENEMY_TYPES = {
-        scout: {
-          name: "ลาดตระเวน",
-          hp: 1,
-          speed: 122,
-          fireCooldown: 1.7,
-          bulletSpeed: 340,
-          radius: 18,
-          bodyColor: "#c28e4c",
-          darkColor: "#8c612b",
-          turretColor: "#dfb06c",
-          score: 100
+      const BUILDING_DEFS = {
+        cy: {
+          key: "cy",
+          name: "ฐานบัญชาการ",
+          cost: 0,
+          power: 20,
+          hp: 900,
+          w: 76,
+          h: 64,
+          buildable: false,
+          sub: "ศูนย์บัญชาการหลัก"
         },
-        assault: {
-          name: "จู่โจม",
-          hp: 2,
-          speed: 96,
-          fireCooldown: 1.4,
-          bulletSpeed: 380,
-          radius: 20,
-          bodyColor: "#b91c1c",
-          darkColor: "#7f1d1d",
-          turretColor: "#dc2626",
-          score: 200
+        power: {
+          key: "power",
+          name: "โรงไฟฟ้า",
+          cost: 300,
+          power: 45,
+          hp: 360,
+          w: 54,
+          h: 50,
+          buildable: true,
+          sub: "+45 ไฟฟ้า"
         },
-        heavy: {
+        refinery: {
+          key: "refinery",
+          name: "โรงสกัดแร่",
+          cost: 600,
+          power: -15,
+          hp: 520,
+          w: 74,
+          h: 56,
+          buildable: true,
+          sub: "+รถขุดแร่ 1 คัน"
+        },
+        barracks: {
+          key: "barracks",
+          name: "ค่ายทหาร",
+          cost: 400,
+          power: -10,
+          hp: 420,
+          w: 60,
+          h: 52,
+          buildable: true,
+          sub: "ผลิตทหารราบ/จรวด"
+        },
+        factory: {
+          key: "factory",
+          name: "โรงงานรถถัง",
+          cost: 800,
+          power: -20,
+          hp: 620,
+          w: 78,
+          h: 60,
+          buildable: true,
+          sub: "ผลิตรถถัง/รถขุด"
+        },
+        turret: {
+          key: "turret",
+          name: "ป้อมปืนใหญ่",
+          cost: 450,
+          power: -15,
+          hp: 380,
+          w: 40,
+          h: 40,
+          buildable: true,
+          range: 215,
+          damage: 24,
+          fireRate: 1.05,
+          sub: "ป้องกันฐานอัตโนมัติ"
+        }
+      };
+
+      const UNIT_DEFS = {
+        rifle: {
+          key: "rifle",
+          name: "ทหารราบ",
+          cost: 100,
+          buildTime: 1.8,
+          req: "barracks",
+          hp: 55,
+          speed: 78,
+          radius: 8,
+          range: 120,
+          damage: 8,
+          fireRate: 0.55,
+          projSpeed: 420,
+          projType: "bullet",
+          sub: "ยิงเร็ว ราคาประหยัด"
+        },
+        rocket: {
+          key: "rocket",
+          name: "ทหารจรวด",
+          cost: 200,
+          buildTime: 2.5,
+          req: "barracks",
+          hp: 65,
+          speed: 68,
+          radius: 9,
+          range: 175,
+          damage: 24,
+          fireRate: 1.45,
+          projSpeed: 290,
+          projType: "rocket",
+          sub: "แรงต่อรถถัง/อาคาร"
+        },
+        lightTank: {
+          key: "lightTank",
+          name: "รถถังเบา",
+          cost: 400,
+          buildTime: 3.2,
+          req: "factory",
+          hp: 170,
+          speed: 92,
+          radius: 14,
+          range: 170,
+          damage: 26,
+          fireRate: 1.25,
+          projSpeed: 380,
+          projType: "shell",
+          sub: "คล่องตัว เกราะกลาง"
+        },
+        heavyTank: {
+          key: "heavyTank",
           name: "รถถังหนัก",
-          hp: 3,
-          speed: 74,
-          fireCooldown: 1.85,
-          bulletSpeed: 320,
-          radius: 22,
-          bodyColor: "#475569",
-          darkColor: "#1e293b",
-          turretColor: "#64748b",
-          score: 350
+          cost: 700,
+          buildTime: 4.6,
+          req: "factory",
+          hp: 340,
+          speed: 64,
+          radius: 18,
+          range: 195,
+          damage: 48,
+          fireRate: 1.55,
+          projSpeed: 360,
+          projType: "heavyShell",
+          sub: "ปืนคู่ เกราะหนา"
+        },
+        harvester: {
+          key: "harvester",
+          name: "รถขุดแร่",
+          cost: 500,
+          buildTime: 3.6,
+          req: "factory",
+          hp: 260,
+          speed: 66,
+          radius: 16,
+          range: 0,
+          damage: 0,
+          fireRate: 0,
+          isHarvester: true,
+          sub: "เก็บแร่ +$250/เที่ยว"
         }
       };
 
       /* -----------------------------
-         2. DOM Elements
+         2. DOM References
          ----------------------------- */
       const canvas = document.getElementById("gameCanvas");
       const ctx = canvas.getContext("2d");
-      const hpFill = document.getElementById("hpFill");
-      const hpText = document.getElementById("hpText");
-      const waveText = document.getElementById("waveText");
-      const enemyText = document.getElementById("enemyText");
-      const scoreText = document.getElementById("scoreText");
-      const waveBanner = document.getElementById("waveBanner");
+      const minimapCanvas = document.getElementById("minimapCanvas");
+      const mctx = minimapCanvas.getContext("2d");
+      const creditsText = document.getElementById("creditsText");
+      const powerPill = document.getElementById("powerPill");
+      const powerText = document.getElementById("powerText");
+      const selectedText = document.getElementById("selectedText");
+      const unitCountText = document.getElementById("unitCountText");
+      const statusMsg = document.getElementById("statusMsg");
+      const buildingGrid = document.getElementById("buildingGrid");
+      const unitGrid = document.getElementById("unitGrid");
       const startOverlay = document.getElementById("startOverlay");
-      const pauseOverlay = document.getElementById("pauseOverlay");
-      const gameOverOverlay = document.getElementById("gameOverOverlay");
-      const overWave = document.getElementById("overWave");
-      const overKills = document.getElementById("overKills");
-      const overScore = document.getElementById("overScore");
+      const resultOverlay = document.getElementById("resultOverlay");
+      const resultTitle = document.getElementById("resultTitle");
+      const resultDesc = document.getElementById("resultDesc");
       const startBtn = document.getElementById("startBtn");
-      const resumeBtn = document.getElementById("resumeBtn");
       const playAgainBtn = document.getElementById("playAgainBtn");
       const pauseBtn = document.getElementById("pauseBtn");
       const restartBtn = document.getElementById("restartBtn");
       const soundBtn = document.getElementById("soundBtn");
-      const soundIconOn = document.getElementById("soundIconOn");
-      const soundIconOff = document.getElementById("soundIconOff");
-      const touchControls = document.getElementById("touchControls");
-      const touchFireBtn = document.getElementById("touchFireBtn");
+      const selectAllBtn = document.getElementById("selectAllBtn");
+      const stopUnitsBtn = document.getElementById("stopUnitsBtn");
 
       /* -----------------------------
-         3. Web Audio Synthesizer
+         3. Web Audio Sound Effects
          ----------------------------- */
       let audioCtx = null;
-      let soundEnabled = true;
+      let soundOn = true;
 
       function ensureAudio() {
-        if (!soundEnabled) return null;
+        if (!soundOn) return null;
         try {
           if (!audioCtx) {
             const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -836,898 +822,845 @@
         }
       }
 
-      function playShotSound(isPlayer) {
+      function sfxBeep(freq, dur = 0.08, vol = 0.09, type = "sine") {
         const ac = ensureAudio();
         if (!ac) return;
         try {
           const now = ac.currentTime;
           const osc = ac.createOscillator();
           const gain = ac.createGain();
-          osc.type = isPlayer ? "sawtooth" : "triangle";
-          osc.frequency.setValueAtTime(isPlayer ? 180 : 140, now);
-          osc.frequency.exponentialRampToValueAtTime(42, now + 0.13);
-          gain.gain.setValueAtTime(isPlayer ? 0.15 : 0.09, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(vol, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
           osc.connect(gain);
           gain.connect(ac.destination);
           osc.start(now);
-          osc.stop(now + 0.15);
+          osc.stop(now + dur + 0.01);
         } catch (_) {}
       }
 
-      function playHitSound(isSteel) {
+      function sfxShot(kind) {
         const ac = ensureAudio();
         if (!ac) return;
         try {
           const now = ac.currentTime;
           const osc = ac.createOscillator();
           const gain = ac.createGain();
-          osc.type = isSteel ? "square" : "triangle";
-          osc.frequency.setValueAtTime(isSteel ? 520 : 160, now);
-          osc.frequency.exponentialRampToValueAtTime(isSteel ? 260 : 60, now + 0.08);
-          gain.gain.setValueAtTime(0.1, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-          osc.connect(gain);
-          gain.connect(ac.destination);
-          osc.start(now);
-          osc.stop(now + 0.1);
-        } catch (_) {}
-      }
-
-      function playExplosionSound() {
-        const ac = ensureAudio();
-        if (!ac) return;
-        try {
-          const now = ac.currentTime;
-          const bufferSize = Math.floor(ac.sampleRate * 0.32);
-          const buffer = ac.createBuffer(1, bufferSize, ac.sampleRate);
-          const data = buffer.getChannelData(0);
-          for (let i = 0; i < bufferSize; i++) {
-            data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 1.8);
+          if (kind === "bullet") {
+            osc.type = "square";
+            osc.frequency.setValueAtTime(340, now);
+            osc.frequency.exponentialRampToValueAtTime(110, now + 0.05);
+            gain.gain.setValueAtTime(0.04, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          } else if (kind === "rocket") {
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(220, now);
+            osc.frequency.exponentialRampToValueAtTime(90, now + 0.14);
+            gain.gain.setValueAtTime(0.07, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+          } else {
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(145, now);
+            osc.frequency.exponentialRampToValueAtTime(40, now + 0.13);
+            gain.gain.setValueAtTime(0.11, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
           }
-          const noise = ac.createBufferSource();
-          noise.buffer = buffer;
-
-          const filter = ac.createBiquadFilter();
-          filter.type = "lowpass";
-          filter.frequency.setValueAtTime(520, now);
-          filter.frequency.exponentialRampToValueAtTime(80, now + 0.3);
-
-          const gain = ac.createGain();
-          gain.gain.setValueAtTime(0.28, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
-
-          noise.connect(filter);
-          filter.connect(gain);
+          osc.connect(gain);
           gain.connect(ac.destination);
-          noise.start(now);
+          osc.start(now);
+          osc.stop(now + 0.16);
         } catch (_) {}
       }
 
-      function playPickupSound() {
+      function sfxExplosion() {
         const ac = ensureAudio();
         if (!ac) return;
         try {
           const now = ac.currentTime;
-          [523.25, 659.25, 783.99].forEach((freq, i) => {
-            const osc = ac.createOscillator();
-            const gain = ac.createGain();
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(freq, now + i * 0.06);
-            gain.gain.setValueAtTime(0.12, now + i * 0.06);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.14);
-            osc.connect(gain);
-            gain.connect(ac.destination);
-            osc.start(now + i * 0.06);
-            osc.stop(now + i * 0.06 + 0.15);
-          });
+          const len = Math.floor(ac.sampleRate * 0.25);
+          const buf = ac.createBuffer(1, len, ac.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 1.8);
+          }
+          const src = ac.createBufferSource();
+          src.buffer = buf;
+          const flt = ac.createBiquadFilter();
+          flt.type = "lowpass";
+          flt.frequency.setValueAtTime(460, now);
+          const gain = ac.createGain();
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          src.connect(flt);
+          flt.connect(gain);
+          gain.connect(ac.destination);
+          src.start(now);
         } catch (_) {}
       }
 
       /* -----------------------------
          4. Game State
          ----------------------------- */
-      const input = {
-        up: false,
-        down: false,
-        left: false,
-        right: false,
-        fire: false,
-        mouseX: WORLD_W / 2,
-        mouseY: WORLD_H / 2,
-        usingMouse: false
-      };
-
-      const game = {
-        mode: "start", // start | playing | paused | gameover
-        wave: 1,
-        score: 0,
-        kills: 0,
-        walls: [],
-        player: null,
-        enemies: [],
-        bullets: [],
+      let nextId = 1;
+      const state = {
+        mode: "start", // start | playing | paused | ended
+        credits: { player: 1200, enemy: 1000 },
+        buildings: [],
+        units: [],
+        ores: [],
+        projectiles: [],
         particles: [],
-        tracks: [],
-        pickups: [],
-        spawnQueue: [],
-        spawnTimer: 0,
-        waveClearDelay: 0,
-        shakeTime: 0,
-        shakeMag: 0,
-        bannerTimer: 0,
+        floatTexts: [],
+        craters: [],
+        moveMarkers: [],
+        placingBuilding: null,
+        mouseWorld: { x: WORLD_W / 2, y: WORLD_H / 2 },
+        dragBox: null,
+        unitQueue: { barracks: [], factory: [] },
+        aiTimer: 2.0,
+        aiWaveTimer: 16.0,
         lastTime: 0
       };
 
-      /* -----------------------------
-         5. Initialization & Waves
-         ----------------------------- */
-      function loadMap(mapIndex) {
-        const layout = MAPS[mapIndex % MAPS.length];
-        game.walls = [];
-        for (let r = 0; r < ROWS; r++) {
-          for (let c = 0; c < COLS; c++) {
-            const ch = layout[r][c];
-            if (ch === "1") {
-              game.walls.push({ x: c * TILE, y: r * TILE, w: TILE, h: TILE, type: "brick", hp: 2 });
-            } else if (ch === "2") {
-              game.walls.push({ x: c * TILE, y: r * TILE, w: TILE, h: TILE, type: "steel", hp: 999 });
-            }
-          }
-        }
-      }
+      const uiButtons = { buildings: {}, units: {} };
 
-      function createPlayer() {
-        return {
-          x: WORLD_W / 2,
-          y: WORLD_H / 2,
-          radius: 19,
-          bodyAngle: -Math.PI / 2,
-          turretAngle: -Math.PI / 2,
-          speed: 175,
-          hp: 5,
-          maxHp: 5,
-          fireCooldown: 0,
-          invuln: 1.0,
-          trackTimer: 0
-        };
-      }
-
-      function buildWaveQueue(wave) {
-        const count = Math.min(4 + wave * 2, 16);
-        const queue = [];
-        for (let i = 0; i < count; i++) {
-          if (wave >= 3 && i % 4 === 3) {
-            queue.push("heavy");
-          } else if (wave >= 2 && i % 2 === 1) {
-            queue.push("assault");
-          } else {
-            queue.push("scout");
-          }
-        }
-        return queue;
-      }
-
-      function showWaveBanner(text) {
-        waveBanner.textContent = text;
-        waveBanner.classList.add("visible");
-        game.bannerTimer = 2.4;
-      }
-
-      function startWave(waveNum) {
-        game.wave = waveNum;
-        loadMap(waveNum - 1);
-        game.enemies = [];
-        game.bullets = [];
-        game.pickups = [];
-        game.tracks = [];
-        game.spawnQueue = buildWaveQueue(waveNum);
-        game.spawnTimer = 0.4;
-        game.waveClearDelay = 0;
-
-        // Place player safely at center and grant brief invulnerability
-        game.player.x = WORLD_W / 2;
-        game.player.y = WORLD_H / 2;
-        game.player.invuln = 1.5;
-
-        showWaveBanner(`ด่านที่ ${waveNum} — ข้าศึก ${game.spawnQueue.length} คัน!`);
-        updateHUD();
-      }
-
-      function startNewGame() {
-        ensureAudio();
-        game.score = 0;
-        game.kills = 0;
-        game.particles = [];
-        game.player = createPlayer();
-        game.mode = "playing";
-
-        startOverlay.classList.remove("visible");
-        pauseOverlay.classList.remove("visible");
-        gameOverOverlay.classList.remove("visible");
-        pauseBtn.textContent = "พักเกม";
-
-        startWave(1);
-      }
-
-      function updateHUD() {
-        const p = game.player;
-        if (p) {
-          const pct = Math.max(0, Math.min(100, (p.hp / p.maxHp) * 100));
-          hpFill.style.width = `${pct}%`;
-          hpFill.style.background = pct > 50 ? "#22c55e" : pct > 25 ? "#f59e0b" : "#ef4444";
-          hpText.textContent = `${p.hp}/${p.maxHp}`;
-        }
-        waveText.textContent = String(game.wave);
-        enemyText.textContent = String(game.enemies.length + game.spawnQueue.length);
-        scoreText.textContent = game.score.toLocaleString("th-TH");
+      function setStatus(msg) {
+        statusMsg.textContent = msg;
       }
 
       /* -----------------------------
-         6. Collision Helpers
+         5. Initialization & Map Setup
          ----------------------------- */
-      function circleRectOverlap(cx, cy, r, rect) {
-        const closestX = Math.max(rect.x, Math.min(cx, rect.x + rect.w));
-        const closestY = Math.max(rect.y, Math.min(cy, rect.y + rect.h));
-        const dx = cx - closestX;
-        const dy = cy - closestY;
-        return dx * dx + dy * dy < r * r;
-      }
-
-      function moveTankWithCollisions(tank, dx, dy) {
-        const r = tank.radius;
-
-        // X axis
-        const nextX = Math.max(r + 6, Math.min(WORLD_W - r - 6, tank.x + dx));
-        let blockedX = false;
-        for (const w of game.walls) {
-          if (circleRectOverlap(nextX, tank.y, r, w)) {
-            blockedX = true;
-            break;
-          }
-        }
-        if (!blockedX) tank.x = nextX;
-
-        // Y axis
-        const nextY = Math.max(r + 6, Math.min(WORLD_H - r - 6, tank.y + dy));
-        let blockedY = false;
-        for (const w of game.walls) {
-          if (circleRectOverlap(tank.x, nextY, r, w)) {
-            blockedY = true;
-            break;
-          }
-        }
-        if (!blockedY) tank.y = nextY;
-
-        return blockedX || blockedY;
-      }
-
-      function angleDiff(from, to) {
-        let d = (to - from) % (Math.PI * 2);
-        if (d > Math.PI) d -= Math.PI * 2;
-        if (d < -Math.PI) d += Math.PI * 2;
-        return d;
-      }
-
-      /* -----------------------------
-         7. Spawning & Effects
-         ----------------------------- */
-      function spawnEnemy() {
-        if (game.spawnQueue.length === 0) return;
-        const maxOnField = Math.min(3 + Math.floor(game.wave / 2), 6);
-        if (game.enemies.length >= maxOnField) return;
-
-        // Choose spawn point furthest from player & unoccupied
-        const candidates = SPAWN_POINTS.filter((pt) => {
-          const distPlayer = Math.hypot(pt.x - game.player.x, pt.y - game.player.y);
-          if (distPlayer < 210) return false;
-          for (const e of game.enemies) {
-            if (Math.hypot(pt.x - e.x, pt.y - e.y) < 54) return false;
-          }
-          return true;
-        });
-        if (candidates.length === 0) return;
-
-        const spot = candidates[Math.floor(Math.random() * candidates.length)];
-        const typeKey = game.spawnQueue.shift();
-        const cfg = ENEMY_TYPES[typeKey];
-
-        const angleToPlayer = Math.atan2(game.player.y - spot.y, game.player.x - spot.x);
-        game.enemies.push({
+      function spawnBuilding(team, typeKey, x, y) {
+        const def = BUILDING_DEFS[typeKey];
+        const b = {
+          id: nextId++,
+          team,
           type: typeKey,
-          x: spot.x,
-          y: spot.y,
-          radius: cfg.radius,
-          hp: cfg.hp,
-          maxHp: cfg.hp,
-          speed: cfg.speed,
-          bodyAngle: angleToPlayer,
-          turretAngle: angleToPlayer,
-          fireCooldown: 0.9 + Math.random() * 0.8,
-          fireInterval: cfg.fireCooldown,
-          bulletSpeed: cfg.bulletSpeed,
-          moveDir: angleToPlayer,
-          aiTimer: 0.6 + Math.random() * 1.2,
-          trackTimer: 0,
-          hitFlash: 0,
-          cfg
-        });
+          x,
+          y,
+          w: def.w,
+          h: def.h,
+          hp: def.hp,
+          maxHp: def.hp,
+          turretAngle: team === "player" ? -Math.PI / 4 : (3 * Math.PI) / 4,
+          fireCooldown: 0
+        };
+        state.buildings.push(b);
 
-        spawnParticles(spot.x, spot.y, "#fbbf24", 10, 80);
-        updateHUD();
+        // Refinery spawns a free Harvester
+        if (typeKey === "refinery") {
+          const offsetY = team === "player" ? def.h / 2 + 24 : -(def.h / 2 + 24);
+          spawnUnit(team, "harvester", x, y + offsetY);
+        }
+        return b;
       }
 
-      function spawnParticles(x, y, color, count, speedMax) {
+      function spawnUnit(team, typeKey, x, y) {
+        const def = UNIT_DEFS[typeKey];
+        const u = {
+          id: nextId++,
+          team,
+          type: typeKey,
+          x,
+          y,
+          radius: def.radius,
+          hp: def.hp,
+          maxHp: def.hp,
+          speed: def.speed,
+          angle: team === "player" ? -Math.PI / 4 : (3 * Math.PI) / 4,
+          turretAngle: team === "player" ? -Math.PI / 4 : (3 * Math.PI) / 4,
+          selected: false,
+          moveTarget: null,
+          attackTargetId: null,
+          fireCooldown: 0,
+          // Harvester fields
+          harvestState: def.isHarvester ? "toOre" : null,
+          oreCarried: 0,
+          harvestTimer: 0
+        };
+        state.units.push(u);
+        return u;
+      }
+
+      function createOreCluster(cx, cy, count) {
+        for (let i = 0; i < count; i++) {
+          const ang = (i / count) * Math.PI * 2 + (i % 2) * 0.3;
+          const dist = i === 0 ? 0 : 22 + (i % 3) * 16;
+          state.ores.push({
+            x: cx + Math.cos(ang) * dist,
+            y: cy + Math.sin(ang) * dist,
+            amount: 1200,
+            maxAmount: 1200,
+            r: 13 + (i % 3) * 3
+          });
+        }
+      }
+
+      function resetGame() {
+        nextId = 1;
+        state.credits = { player: 1200, enemy: 1000 };
+        state.buildings = [];
+        state.units = [];
+        state.ores = [];
+        state.projectiles = [];
+        state.particles = [];
+        state.floatTexts = [];
+        state.craters = [];
+        state.moveMarkers = [];
+        state.placingBuilding = null;
+        state.dragBox = null;
+        state.unitQueue = { barracks: [], factory: [] };
+        state.aiTimer = 2.0;
+        state.aiWaveTimer = 18.0;
+        canvas.classList.remove("placing");
+
+        // Gold Ore Fields
+        createOreCluster(160, 420, 8);       // Near player base
+        createOreCluster(1040, 340, 8);      // Near enemy base
+        createOreCluster(600, 380, 10);      // Rich central contested field
+
+        // Player Base (Bottom-Left)
+        spawnBuilding("player", "cy", 130, 650);
+        spawnBuilding("player", "power", 230, 680);
+        spawnBuilding("player", "refinery", 225, 585);
+        spawnBuilding("player", "barracks", 110, 555);
+
+        // Player Starting Forces
+        spawnUnit("player", "lightTank", 320, 560);
+        spawnUnit("player", "lightTank", 355, 610);
+        spawnUnit("player", "rifle", 300, 645);
+        spawnUnit("player", "rifle", 325, 660);
+        spawnUnit("player", "rocket", 350, 650);
+
+        // Enemy AI Base (Top-Right)
+        spawnBuilding("enemy", "cy", 1070, 110);
+        spawnBuilding("enemy", "power", 965, 85);
+        spawnBuilding("enemy", "refinery", 970, 180);
+        spawnBuilding("enemy", "barracks", 1090, 210);
+        spawnBuilding("enemy", "factory", 875, 130);
+        spawnBuilding("enemy", "turret", 845, 225);
+        spawnBuilding("enemy", "turret", 955, 265);
+
+        // Enemy Starting Defense
+        spawnUnit("enemy", "lightTank", 830, 275);
+        spawnUnit("enemy", "rifle", 890, 240);
+        spawnUnit("enemy", "rifle", 915, 255);
+
+        resultOverlay.classList.remove("visible");
+        updateSidebarUI();
+        setStatus("สร้างโรงงานรถถังเพื่อผลิตรถถังหนัก หรือนำทัพบุกฐานสีแดงทางขวาบน!");
+      }
+
+      /* -----------------------------
+         6. Power, Placement & Queues
+         ----------------------------- */
+      function getTeamPower(team) {
+        let produced = 0;
+        let used = 0;
+        for (const b of state.buildings) {
+          if (b.team !== team) continue;
+          const p = BUILDING_DEFS[b.type].power;
+          if (p >= 0) produced += p;
+          else used += -p;
+        }
+        return { produced, used, low: used > produced };
+      }
+
+      function hasBuilding(team, typeKey) {
+        return state.buildings.some((b) => b.team === team && b.type === typeKey);
+      }
+
+      function canPlaceBuilding(team, typeKey, x, y) {
+        const def = BUILDING_DEFS[typeKey];
+        const hw = def.w / 2;
+        const hh = def.h / 2;
+        if (x - hw < 14 || x + hw > WORLD_W - 14 || y - hh < 14 || y + hh > WORLD_H - 14) {
+          return false;
+        }
+
+        // Must be near an existing friendly building
+        let nearBase = false;
+        for (const b of state.buildings) {
+          if (b.team === team && Math.hypot(b.x - x, b.y - y) < 250) {
+            nearBase = true;
+          }
+          // Check overlap with all buildings
+          if (
+            Math.abs(b.x - x) < (b.w + def.w) / 2 + 8 &&
+            Math.abs(b.y - y) < (b.h + def.h) / 2 + 8
+          ) {
+            return false;
+          }
+        }
+        if (!nearBase) return false;
+
+        // Avoid placing directly on ore fields
+        for (const ore of state.ores) {
+          if (ore.amount > 0 && Math.hypot(ore.x - x, ore.y - y) < Math.max(hw, hh) + ore.r) {
+            return false;
+          }
+        }
+        return true;
+      }
+
+      function queueUnit(typeKey) {
+        if (state.mode !== "playing") return;
+        const def = UNIT_DEFS[typeKey];
+        if (!hasBuilding("player", def.req)) {
+          setStatus(`ต้องสร้าง "${BUILDING_DEFS[def.req].name}" ก่อนจึงจะผลิต ${def.name} ได้`);
+          return;
+        }
+        if (state.credits.player < def.cost) {
+          setStatus("เงินทุนไม่เพียงพอ! รอรถขุดแร่ส่งแร่หรือสร้างโรงสกัดแร่เพิ่ม");
+          return;
+        }
+        state.credits.player -= def.cost;
+        state.unitQueue[def.req].push({
+          type: typeKey,
+          progress: 0,
+          total: def.buildTime
+        });
+        sfxBeep(520, 0.06, 0.08, "triangle");
+        setStatus(`กำลังผลิต ${def.name}...`);
+        updateSidebarUI();
+      }
+
+      /* -----------------------------
+         7. Combat & Effects Helpers
+         ----------------------------- */
+      function spawnParticles(x, y, color, count, maxSpd) {
         for (let i = 0; i < count; i++) {
           const ang = Math.random() * Math.PI * 2;
-          const spd = 20 + Math.random() * speedMax;
-          game.particles.push({
+          const spd = 20 + Math.random() * maxSpd;
+          state.particles.push({
             x,
             y,
             vx: Math.cos(ang) * spd,
             vy: Math.sin(ang) * spd,
-            life: 0.28 + Math.random() * 0.35,
-            maxLife: 0.63,
-            size: 2.5 + Math.random() * 4.5,
+            life: 0.25 + Math.random() * 0.35,
+            maxLife: 0.6,
+            size: 2 + Math.random() * 4,
             color
           });
         }
       }
 
-      function spawnExplosion(x, y, big = false) {
-        playExplosionSound();
-        game.shakeTime = big ? 0.3 : 0.16;
-        game.shakeMag = big ? 9 : 4.5;
-        spawnParticles(x, y, "#f97316", big ? 22 : 12, big ? 190 : 120);
-        spawnParticles(x, y, "#fde047", big ? 14 : 7, big ? 140 : 90);
-        spawnParticles(x, y, "#52525b", big ? 12 : 6, big ? 95 : 65);
+      function addFloatText(x, y, text, color) {
+        state.floatTexts.push({ x, y, text, color, life: 1.4 });
       }
 
-      function fireBullet(owner, x, y, angle, speed, isPlayer) {
-        const muzzleDist = owner.radius + 10;
-        const bx = x + Math.cos(angle) * muzzleDist;
-        const by = y + Math.sin(angle) * muzzleDist;
-        game.bullets.push({
-          x: bx,
-          y: by,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          radius: isPlayer ? 5 : 4.5,
-          isPlayer,
-          life: 2.5
+      function fireProjectile(team, x, y, target, damage, speed, type) {
+        const ang = Math.atan2(target.y - y, target.x - x);
+        state.projectiles.push({
+          team,
+          x,
+          y,
+          vx: Math.cos(ang) * speed,
+          vy: Math.sin(ang) * speed,
+          damage,
+          type,
+          targetId: target.id,
+          life: 1.6
         });
-        spawnParticles(bx, by, "#fef08a", 5, 65);
-        playShotSound(isPlayer);
+        sfxShot(type);
+      }
+
+      function findEntityById(id) {
+        return (
+          state.units.find((u) => u.id === id) ||
+          state.buildings.find((b) => b.id === id) ||
+          null
+        );
+      }
+
+      function findNearestEnemy(team, x, y, maxRange) {
+        let best = null;
+        let bestDist = maxRange;
+        for (const u of state.units) {
+          if (u.team === team) continue;
+          const d = Math.hypot(u.x - x, u.y - y);
+          if (d < bestDist) {
+            bestDist = d;
+            best = u;
+          }
+        }
+        if (best) return best;
+        for (const b of state.buildings) {
+          if (b.team === team) continue;
+          const d = Math.hypot(b.x - x, b.y - y);
+          if (d < bestDist) {
+            bestDist = d;
+            best = b;
+          }
+        }
+        return best;
+      }
+
+      function damageEntity(ent, dmg) {
+        ent.hp -= dmg;
+        spawnParticles(ent.x, ent.y, "#fde047", 4, 60);
+        if (ent.hp > 0) return;
+
+        // Destroyed
+        sfxExplosion();
+        const isBuilding = ent.w !== undefined;
+        spawnParticles(ent.x, ent.y, "#f97316", isBuilding ? 26 : 14, isBuilding ? 150 : 100);
+        spawnParticles(ent.x, ent.y, "#52525b", isBuilding ? 16 : 8, 80);
+        state.craters.push({ x: ent.x, y: ent.y, r: isBuilding ? 28 : 13 });
+        if (state.craters.length > 40) state.craters.shift();
+
+        if (isBuilding) {
+          state.buildings = state.buildings.filter((b) => b.id !== ent.id);
+          checkWinLoss();
+        } else {
+          state.units = state.units.filter((u) => u.id !== ent.id);
+        }
+      }
+
+      function checkWinLoss() {
+        const playerBuildings = state.buildings.filter((b) => b.team === "player").length;
+        const enemyBuildings = state.buildings.filter((b) => b.team === "enemy").length;
+        if (enemyBuildings === 0) {
+          state.mode = "ended";
+          resultTitle.textContent = "ภารกิจสำเร็จ! (Victory)";
+          resultDesc.textContent = "คุณทำลายฐานทัพและสิ่งก่อสร้างของฝ่ายศัตรูได้ทั้งหมดแล้ว!";
+          resultOverlay.classList.add("visible");
+          sfxBeep(523, 0.14, 0.14);
+          setTimeout(() => sfxBeep(659, 0.14, 0.14), 130);
+          setTimeout(() => sfxBeep(784, 0.25, 0.16), 260);
+        } else if (playerBuildings === 0) {
+          state.mode = "ended";
+          resultTitle.textContent = "ฐานทัพถูกทำลาย! (Defeat)";
+          resultDesc.textContent = "ฐานทัพของคุณพ่ายแพ้แล้ว กดปุ่มด้านล่างเพื่อวางแผนรบใหม่";
+          resultOverlay.classList.add("visible");
+          sfxBeep(220, 0.25, 0.14, "sawtooth");
+        }
       }
 
       /* -----------------------------
-         8. Update Loop
+         8. Update Simulation
          ----------------------------- */
       function update(dt) {
-        if (game.bannerTimer > 0) {
-          game.bannerTimer -= dt;
-          if (game.bannerTimer <= 0) {
-            waveBanner.classList.remove("visible");
+        // 1. Passive trickle income so neither side hard-locks
+        state.credits.player += dt * 4;
+        state.credits.enemy += dt * 5;
+
+        // 2. Unit production queues (slower if low power!)
+        const pwr = getTeamPower("player");
+        const prodMult = pwr.low ? 0.55 : 1.0;
+
+        for (const facType of ["barracks", "factory"]) {
+          const q = state.unitQueue[facType];
+          if (q.length === 0) continue;
+          const producer = state.buildings.find((b) => b.team === "player" && b.type === facType);
+          if (!producer) {
+            state.unitQueue[facType] = [];
+            continue;
+          }
+          const item = q[0];
+          item.progress += dt * prodMult;
+          if (item.progress >= item.total) {
+            q.shift();
+            const sx = producer.x + (Math.random() - 0.5) * 30;
+            const sy = producer.y - producer.h / 2 - 22;
+            const spawned = spawnUnit("player", item.type, sx, sy);
+            if (!UNIT_DEFS[item.type].isHarvester) {
+              spawned.moveTarget = { x: producer.x + 110 + Math.random() * 60, y: producer.y - 70 + Math.random() * 50 };
+            }
+            sfxBeep(680, 0.08, 0.09, "sine");
           }
         }
 
-        if (game.shakeTime > 0) {
-          game.shakeTime = Math.max(0, game.shakeTime - dt);
-        }
-
-        const p = game.player;
-        if (p.invuln > 0) p.invuln = Math.max(0, p.invuln - dt);
-        if (p.fireCooldown > 0) p.fireCooldown = Math.max(0, p.fireCooldown - dt);
-
-        // Player movement
-        let mx = 0;
-        let my = 0;
-        if (input.up) my -= 1;
-        if (input.down) my += 1;
-        if (input.left) mx -= 1;
-        if (input.right) mx += 1;
-
-        if (mx !== 0 || my !== 0) {
-          const len = Math.hypot(mx, my);
-          mx /= len;
-          my /= len;
-          moveTankWithCollisions(p, mx * p.speed * dt, my * p.speed * dt);
-          const targetBody = Math.atan2(my, mx);
-          p.bodyAngle += angleDiff(p.bodyAngle, targetBody) * Math.min(1, dt * 12);
-
-          p.trackTimer -= dt;
-          if (p.trackTimer <= 0) {
-            p.trackTimer = 0.08;
-            game.tracks.push({ x: p.x, y: p.y, angle: p.bodyAngle, life: 4.5 });
-            if (game.tracks.length > 90) game.tracks.shift();
+        // 3. Defense Turrets
+        for (const b of state.buildings) {
+          if (b.type !== "turret") continue;
+          const def = BUILDING_DEFS.turret;
+          const teamPwr = getTeamPower(b.team);
+          if (teamPwr.low) continue; // Low power disables turrets!
+          if (b.fireCooldown > 0) b.fireCooldown -= dt;
+          const target = findNearestEnemy(b.team, b.x, b.y, def.range);
+          if (target) {
+            b.turretAngle = Math.atan2(target.y - b.y, target.x - b.x);
+            if (b.fireCooldown <= 0) {
+              fireProjectile(b.team, b.x, b.y, target, def.damage, 420, "shell");
+              b.fireCooldown = def.fireRate;
+            }
           }
         }
 
-        // Player turret aim
-        if (input.usingMouse) {
-          const targetTurret = Math.atan2(input.mouseY - p.y, input.mouseX - p.x);
-          p.turretAngle += angleDiff(p.turretAngle, targetTurret) * Math.min(1, dt * 18);
-        } else if (mx !== 0 || my !== 0) {
-          p.turretAngle += angleDiff(p.turretAngle, p.bodyAngle) * Math.min(1, dt * 14);
-        }
+        // 4. Units AI (Harvesters + Combat Units)
+        for (const u of state.units) {
+          const def = UNIT_DEFS[u.type];
+          if (u.fireCooldown > 0) u.fireCooldown -= dt;
 
-        // Player firing
-        if (input.fire && p.fireCooldown <= 0) {
-          fireBullet(p, p.x, p.y, p.turretAngle, 480, true);
-          p.fireCooldown = 0.32;
-        }
-
-        // Enemy spawning
-        if (game.spawnQueue.length > 0) {
-          game.spawnTimer -= dt;
-          if (game.spawnTimer <= 0) {
-            spawnEnemy();
-            game.spawnTimer = Math.max(1.1, 2.2 - game.wave * 0.12);
+          // Harvester logic
+          if (def.isHarvester) {
+            updateHarvester(u, dt);
+            continue;
           }
-        }
 
-        // Enemy AI
-        for (const e of game.enemies) {
-          if (e.hitFlash > 0) e.hitFlash = Math.max(0, e.hitFlash - dt);
-          e.aiTimer -= dt;
-          e.fireCooldown -= dt;
+          // Resolve attack target
+          let target = u.attackTargetId ? findEntityById(u.attackTargetId) : null;
+          if (!target || target.team === u.team) {
+            u.attackTargetId = null;
+            target = null;
+          }
 
-          const toPlayerX = p.x - e.x;
-          const toPlayerY = p.y - e.y;
-          const distToPlayer = Math.hypot(toPlayerX, toPlayerY);
-          const angleToPlayer = Math.atan2(toPlayerY, toPlayerX);
-
-          // Rotate turret toward player
-          e.turretAngle += angleDiff(e.turretAngle, angleToPlayer) * Math.min(1, dt * 4.5);
-
-          // Change movement heading periodically
-          if (e.aiTimer <= 0) {
-            e.aiTimer = 0.9 + Math.random() * 1.4;
-            if (distToPlayer > 220) {
-              // Move generally toward player with slight flanking offset
-              e.moveDir = angleToPlayer + (Math.random() - 0.5) * 1.1;
-            } else {
-              // Strafe around player
-              e.moveDir = angleToPlayer + (Math.random() < 0.5 ? Math.PI / 2 : -Math.PI / 2);
+          // Auto-acquire nearby enemy if idle or moving
+          if (!target) {
+            const scanRange = u.moveTarget ? def.range : def.range + 70;
+            const auto = findNearestEnemy(u.team, u.x, u.y, scanRange);
+            if (auto) {
+              target = auto;
             }
           }
 
-          const vx = Math.cos(e.moveDir) * e.speed * dt;
-          const vy = Math.sin(e.moveDir) * e.speed * dt;
-          const hitWall = moveTankWithCollisions(e, vx, vy);
-          if (hitWall) {
-            e.moveDir += (Math.random() < 0.5 ? 1 : -1) * (Math.PI * 0.65);
-            e.aiTimer = 0.5;
-          }
-          e.bodyAngle += angleDiff(e.bodyAngle, e.moveDir) * Math.min(1, dt * 8);
+          // Combat firing
+          if (target) {
+            const dist = Math.hypot(target.x - u.x, target.y - u.y);
+            const targetPad = target.w ? Math.max(target.w, target.h) * 0.42 : target.radius;
+            u.turretAngle = Math.atan2(target.y - u.y, target.x - u.x);
 
-          // Fire when roughly aimed at player
-          if (e.fireCooldown <= 0 && Math.abs(angleDiff(e.turretAngle, angleToPlayer)) < 0.35) {
-            fireBullet(e, e.x, e.y, e.turretAngle, e.bulletSpeed, false);
-            e.fireCooldown = e.fireInterval + Math.random() * 0.5;
+            if (dist <= def.range + targetPad) {
+              if (u.fireCooldown <= 0) {
+                fireProjectile(u.team, u.x, u.y, target, def.damage, def.projSpeed, def.projType);
+                u.fireCooldown = def.fireRate;
+              }
+              // If explicit attack order, stop moving once in range
+              if (u.attackTargetId) {
+                u.moveTarget = null;
+              }
+            } else if (u.attackTargetId) {
+              // Chase explicit target
+              moveUnitToward(u, target.x, target.y, dt);
+            }
+          }
+
+          // Movement order
+          if (u.moveTarget) {
+            const d = Math.hypot(u.moveTarget.x - u.x, u.moveTarget.y - u.y);
+            if (d < 10) {
+              u.moveTarget = null;
+            } else {
+              moveUnitToward(u, u.moveTarget.x, u.moveTarget.y, dt);
+            }
           }
         }
 
-        // Separate overlapping tanks
-        const allTanks = [p, ...game.enemies];
-        for (let i = 0; i < allTanks.length; i++) {
-          for (let j = i + 1; j < allTanks.length; j++) {
-            const a = allTanks[i];
-            const b = allTanks[j];
+        // 5. Unit separation so squads fan out cleanly
+        for (let i = 0; i < state.units.length; i++) {
+          for (let j = i + 1; j < state.units.length; j++) {
+            const a = state.units[i];
+            const b = state.units[j];
             const dx = b.x - a.x;
             const dy = b.y - a.y;
-            const dist = Math.hypot(dx, dy) || 0.001;
-            const minDist = a.radius + b.radius + 2;
-            if (dist < minDist) {
-              const overlap = (minDist - dist) * 0.5;
-              const nx = dx / dist;
-              const ny = dy / dist;
-              moveTankWithCollisions(a, -nx * overlap, -ny * overlap);
-              moveTankWithCollisions(b, nx * overlap, ny * overlap);
+            const d = Math.hypot(dx, dy) || 0.001;
+            const minD = a.radius + b.radius + 3;
+            if (d < minD) {
+              const push = (minD - d) * 0.35;
+              const nx = dx / d;
+              const ny = dy / d;
+              a.x = Math.max(14, Math.min(WORLD_W - 14, a.x - nx * push));
+              a.y = Math.max(14, Math.min(WORLD_H - 14, a.y - ny * push));
+              b.x = Math.max(14, Math.min(WORLD_W - 14, b.x + nx * push));
+              b.y = Math.max(14, Math.min(WORLD_H - 14, b.y + ny * push));
             }
           }
         }
 
-        // Pickups
-        for (let i = game.pickups.length - 1; i >= 0; i--) {
-          const item = game.pickups[i];
-          item.life -= dt;
-          if (item.life <= 0) {
-            game.pickups.splice(i, 1);
-            continue;
-          }
-          if (Math.hypot(p.x - item.x, p.y - item.y) < p.radius + 15) {
-            if (p.hp < p.maxHp) {
-              p.hp = Math.min(p.maxHp, p.hp + 1);
-            } else {
-              game.score += 50;
-            }
-            playPickupSound();
-            spawnParticles(item.x, item.y, "#4ade80", 12, 95);
-            game.pickups.splice(i, 1);
-            updateHUD();
-          }
-        }
+        // 6. Projectiles
+        for (let i = state.projectiles.length - 1; i >= 0; i--) {
+          const p = state.projectiles[i];
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.life -= dt;
 
-        // Bullets
-        for (let i = game.bullets.length - 1; i >= 0; i--) {
-          const b = game.bullets[i];
-          b.x += b.vx * dt;
-          b.y += b.vy * dt;
-          b.life -= dt;
+          if (p.type === "rocket" && Math.random() < 0.6) {
+            state.particles.push({
+              x: p.x,
+              y: p.y,
+              vx: (Math.random() - 0.5) * 18,
+              vy: (Math.random() - 0.5) * 18,
+              life: 0.22,
+              maxLife: 0.22,
+              size: 2.5,
+              color: "#cbd5e1"
+            });
+          }
 
-          if (
-            b.life <= 0 ||
-            b.x < 4 ||
-            b.x > WORLD_W - 4 ||
-            b.y < 4 ||
-            b.y > WORLD_H - 4
-          ) {
-            spawnParticles(b.x, b.y, "#d4d4d8", 4, 50);
-            game.bullets.splice(i, 1);
+          if (p.life <= 0 || p.x < 0 || p.x > WORLD_W || p.y < 0 || p.y > WORLD_H) {
+            state.projectiles.splice(i, 1);
             continue;
           }
 
-          // Bullet vs walls
-          let hitWall = false;
-          for (let wi = game.walls.length - 1; wi >= 0; wi--) {
-            const w = game.walls[wi];
-            if (circleRectOverlap(b.x, b.y, b.radius, w)) {
-              hitWall = true;
-              if (w.type === "brick") {
-                w.hp -= 1;
-                playHitSound(false);
-                spawnParticles(b.x, b.y, "#c2643a", 8, 95);
-                if (w.hp <= 0) {
-                  spawnParticles(w.x + w.w / 2, w.y + w.h / 2, "#9a4522", 14, 130);
-                  game.walls.splice(wi, 1);
-                }
-              } else {
-                playHitSound(true);
-                spawnParticles(b.x, b.y, "#e2e8f0", 7, 110);
-              }
+          let hit = false;
+          for (const u of state.units) {
+            if (u.team === p.team) continue;
+            if (Math.hypot(u.x - p.x, u.y - p.y) < u.radius + 5) {
+              damageEntity(u, p.damage);
+              hit = true;
               break;
             }
           }
-          if (hitWall) {
-            game.bullets.splice(i, 1);
-            continue;
-          }
-
-          // Bullet vs tanks
-          if (b.isPlayer) {
-            let hitEnemy = false;
-            for (let ei = game.enemies.length - 1; ei >= 0; ei--) {
-              const e = game.enemies[ei];
-              if (Math.hypot(b.x - e.x, b.y - e.y) < b.radius + e.radius) {
-                hitEnemy = true;
-                e.hp -= 1;
-                e.hitFlash = 0.14;
-                if (e.hp <= 0) {
-                  game.score += e.cfg.score;
-                  game.kills += 1;
-                  spawnExplosion(e.x, e.y, true);
-                  // 25% chance to drop repair kit
-                  if (Math.random() < 0.25) {
-                    game.pickups.push({ x: e.x, y: e.y, life: 12 });
-                  }
-                  game.enemies.splice(ei, 1);
-                  updateHUD();
-                } else {
-                  playHitSound(true);
-                  spawnParticles(b.x, b.y, "#fde047", 8, 100);
-                }
+          if (!hit) {
+            for (const b of state.buildings) {
+              if (b.team === p.team) continue;
+              if (Math.abs(b.x - p.x) < b.w / 2 + 4 && Math.abs(b.y - p.y) < b.h / 2 + 4) {
+                damageEntity(b, p.damage);
+                hit = true;
                 break;
               }
             }
-            if (hitEnemy) {
-              game.bullets.splice(i, 1);
-              continue;
-            }
-          } else {
-            if (p.invuln <= 0 && Math.hypot(b.x - p.x, b.y - p.y) < b.radius + p.radius) {
-              game.bullets.splice(i, 1);
-              p.hp -= 1;
-              p.invuln = 0.75;
-              spawnExplosion(p.x, p.y, p.hp <= 0);
-              updateHUD();
-
-              if (p.hp <= 0) {
-                triggerGameOver();
-                return;
-              }
-            }
+          }
+          if (hit) {
+            state.projectiles.splice(i, 1);
           }
         }
 
-        // Particles & tracks decay
-        for (let i = game.particles.length - 1; i >= 0; i--) {
-          const pt = game.particles[i];
+        // 7. Particles, Float Texts & Move Markers
+        for (let i = state.particles.length - 1; i >= 0; i--) {
+          const pt = state.particles[i];
           pt.x += pt.vx * dt;
           pt.y += pt.vy * dt;
-          pt.vx *= 0.94;
-          pt.vy *= 0.94;
+          pt.vx *= 0.92;
+          pt.vy *= 0.92;
           pt.life -= dt;
-          if (pt.life <= 0) game.particles.splice(i, 1);
+          if (pt.life <= 0) state.particles.splice(i, 1);
         }
 
-        for (let i = game.tracks.length - 1; i >= 0; i--) {
-          game.tracks[i].life -= dt;
-          if (game.tracks[i].life <= 0) game.tracks.splice(i, 1);
+        for (let i = state.floatTexts.length - 1; i >= 0; i--) {
+          const ft = state.floatTexts[i];
+          ft.y -= 22 * dt;
+          ft.life -= dt;
+          if (ft.life <= 0) state.floatTexts.splice(i, 1);
         }
 
-        // Wave complete check
-        if (game.spawnQueue.length === 0 && game.enemies.length === 0) {
-          if (game.waveClearDelay === 0) {
-            game.waveClearDelay = 1.8;
-            showWaveBanner(`ผ่านด่านที่ ${game.wave} สำเร็จ! เตรียมพร้อมด่านถัดไป...`);
-            playPickupSound();
-          } else {
-            game.waveClearDelay -= dt;
-            if (game.waveClearDelay <= 0) {
-              startWave(game.wave + 1);
+        for (let i = state.moveMarkers.length - 1; i >= 0; i--) {
+          state.moveMarkers[i].life -= dt;
+          if (state.moveMarkers[i].life <= 0) state.moveMarkers.splice(i, 1);
+        }
+
+        // 8. Enemy AI Commander
+        updateEnemyAI(dt);
+      }
+
+      function moveUnitToward(u, tx, ty, dt) {
+        const dx = tx - u.x;
+        const dy = ty - u.y;
+        const d = Math.hypot(dx, dy);
+        if (d < 1) return;
+        const step = Math.min(d, u.speed * dt);
+        u.x = Math.max(14, Math.min(WORLD_W - 14, u.x + (dx / d) * step));
+        u.y = Math.max(14, Math.min(WORLD_H - 14, u.y + (dy / d) * step));
+        u.angle = Math.atan2(dy, dx);
+        if (!u.attackTargetId) {
+          u.turretAngle = u.angle;
+        }
+      }
+
+      function updateHarvester(u, dt) {
+        const ref = state.buildings.find((b) => b.team === u.team && b.type === "refinery");
+        if (!ref) return;
+
+        if (u.harvestState === "toOre") {
+          let nearestOre = null;
+          let minD = Infinity;
+          for (const ore of state.ores) {
+            if (ore.amount <= 0) continue;
+            const d = Math.hypot(ore.x - u.x, ore.y - u.y);
+            if (d < minD) {
+              minD = d;
+              nearestOre = ore;
             }
+          }
+          if (!nearestOre) return;
+          if (minD < 26) {
+            u.harvestState = "mining";
+            u.harvestTimer = 2.6;
+          } else {
+            moveUnitToward(u, nearestOre.x, nearestOre.y, dt);
+          }
+        } else if (u.harvestState === "mining") {
+          u.harvestTimer -= dt;
+          if (Math.random() < 0.2) {
+            spawnParticles(u.x, u.y, "#facc15", 1, 35);
+          }
+          if (u.harvestTimer <= 0) {
+            // Deduct from nearest ore node
+            const ore = state.ores.find((o) => o.amount > 0 && Math.hypot(o.x - u.x, o.y - u.y) < 42);
+            if (ore) ore.amount = Math.max(0, ore.amount - 250);
+            u.oreCarried = 250;
+            u.harvestState = "toRefinery";
+          }
+        } else if (u.harvestState === "toRefinery") {
+          const d = Math.hypot(ref.x - u.x, ref.y - u.y);
+          if (d < 58) {
+            state.credits[u.team] += u.oreCarried;
+            if (u.team === "player") {
+              addFloatText(ref.x, ref.y - 26, `+$${u.oreCarried}`, "#fde047");
+            }
+            u.oreCarried = 0;
+            u.harvestState = "toOre";
+          } else {
+            moveUnitToward(u, ref.x, ref.y, dt);
           }
         }
       }
 
-      function triggerGameOver() {
-        game.mode = "gameover";
-        overWave.textContent = String(game.wave);
-        overKills.textContent = String(game.kills);
-        overScore.textContent = game.score.toLocaleString("th-TH");
-        gameOverOverlay.classList.add("visible");
+      function updateEnemyAI(dt) {
+        state.aiTimer -= dt;
+        state.aiWaveTimer -= dt;
+
+        // Train enemy units periodically
+        if (state.aiTimer <= 0) {
+          state.aiTimer = 3.8;
+          const enemyUnits = state.units.filter((u) => u.team === "enemy" && !UNIT_DEFS[u.type].isHarvester);
+          if (enemyUnits.length < 14) {
+            const fac = state.buildings.find((b) => b.team === "enemy" && b.type === "factory");
+            const bar = state.buildings.find((b) => b.team === "enemy" && b.type === "barracks");
+
+            if (fac && state.credits.enemy >= 700 && Math.random() < 0.35) {
+              state.credits.enemy -= 700;
+              spawnUnit("enemy", "heavyTank", fac.x - 45, fac.y + 45);
+            } else if (fac && state.credits.enemy >= 400 && Math.random() < 0.55) {
+              state.credits.enemy -= 400;
+              spawnUnit("enemy", "lightTank", fac.x - 45, fac.y + 45);
+            } else if (bar && state.credits.enemy >= 200 && Math.random() < 0.5) {
+              state.credits.enemy -= 200;
+              spawnUnit("enemy", "rocket", bar.x - 35, bar.y + 38);
+            } else if (bar && state.credits.enemy >= 100) {
+              state.credits.enemy -= 100;
+              spawnUnit("enemy", "rifle", bar.x - 35, bar.y + 38);
+            }
+          }
+        }
+
+        // Launch coordinated attack wave
+        if (state.aiWaveTimer <= 0) {
+          state.aiWaveTimer = 17.0;
+          const attackers = state.units.filter((u) => u.team === "enemy" && !UNIT_DEFS[u.type].isHarvester);
+          const playerBase = state.buildings.find((b) => b.team === "player");
+          if (attackers.length >= 3 && playerBase) {
+            for (const u of attackers) {
+              u.attackTargetId = playerBase.id;
+              u.moveTarget = {
+                x: playerBase.x + (Math.random() - 0.5) * 90,
+                y: playerBase.y + (Math.random() - 0.5) * 90
+              };
+            }
+          }
+        }
       }
 
       /* -----------------------------
-         9. Rendering
+         9. Rendering (Battlefield & Minimap)
          ----------------------------- */
-      function drawTank(x, y, radius, bodyAngle, turretAngle, colors, hp, maxHp, flash = false, blink = false) {
-        if (blink && Math.floor(performance.now() / 80) % 2 === 0) return;
-
-        ctx.save();
-        ctx.translate(x, y);
-
-        // Ground shadow
-        ctx.fillStyle = "rgba(0, 0, 0, 0.32)";
-        ctx.beginPath();
-        ctx.ellipse(2, 4, radius + 2, radius * 0.85, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Tank hull
-        ctx.save();
-        ctx.rotate(bodyAngle);
-        const bw = radius * 2.05;
-        const bh = radius * 1.65;
-
-        // Treads
-        ctx.fillStyle = "#181c19";
-        ctx.fillRect(-bw / 2, -bh / 2, bw, 7);
-        ctx.fillRect(-bw / 2, bh / 2 - 7, bw, 7);
-
-        // Tread segments
-        ctx.fillStyle = "#333b35";
-        for (let tx = -bw / 2 + 3; tx < bw / 2 - 3; tx += 7) {
-          ctx.fillRect(tx, -bh / 2 + 1, 3, 5);
-          ctx.fillRect(tx, bh / 2 - 6, 3, 5);
-        }
-
-        // Main armor body
-        ctx.fillStyle = flash ? "#ffffff" : colors.body;
-        ctx.strokeStyle = colors.dark;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.roundRect(-bw / 2 + 2, -bh / 2 + 5, bw - 4, bh - 10, 5);
-        ctx.fill();
-        ctx.stroke();
-
-        // Rear engine vent
-        ctx.fillStyle = colors.dark;
-        ctx.fillRect(-bw / 2 + 5, -bh / 4, 6, bh / 2);
-        ctx.restore();
-
-        // Turret + cannon barrel
-        ctx.save();
-        ctx.rotate(turretAngle);
-        ctx.fillStyle = colors.dark;
-        ctx.fillRect(4, -3.5, radius + 9, 7);
-        ctx.fillStyle = flash ? "#ffffff" : colors.turret;
-        ctx.fillRect(4, -2.5, radius + 7, 5);
-
-        // Turret dome
-        ctx.beginPath();
-        ctx.arc(0, 0, radius * 0.56, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = colors.dark;
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        // Hatch detail
-        ctx.fillStyle = colors.dark;
-        ctx.beginPath();
-        ctx.arc(-3, 0, radius * 0.2, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-
-        // Mini HP bar for multi-HP enemies
-        if (maxHp > 1 && hp < maxHp) {
-          const barW = 34;
-          const barH = 4;
-          ctx.fillStyle = "rgba(0,0,0,0.65)";
-          ctx.fillRect(-barW / 2, -radius - 11, barW, barH);
-          ctx.fillStyle = "#ef4444";
-          ctx.fillRect(-barW / 2, -radius - 11, barW * (hp / maxHp), barH);
-        }
-
-        ctx.restore();
-      }
-
       function render() {
-        ctx.save();
-
-        // Screen shake
-        if (game.shakeTime > 0) {
-          const sx = (Math.random() - 0.5) * 2 * game.shakeMag;
-          const sy = (Math.random() - 0.5) * 2 * game.shakeMag;
-          ctx.translate(sx, sy);
-        }
-
-        // Battlefield terrain base
-        ctx.fillStyle = "#263024";
+        // Terrain base
+        ctx.fillStyle = "#2b3326";
         ctx.fillRect(0, 0, WORLD_W, WORLD_H);
 
-        // Tactical subtle grid
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.045)";
+        // Tactical terrain patches
+        ctx.fillStyle = "rgba(60, 74, 52, 0.45)";
+        ctx.beginPath();
+        ctx.ellipse(320, 220, 170, 95, 0.3, 0, Math.PI * 2);
+        ctx.ellipse(880, 560, 190, 110, -0.25, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Subtle battlefield grid
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.03)";
         ctx.lineWidth = 1;
-        for (let x = TILE; x < WORLD_W; x += TILE) {
+        for (let x = 60; x < WORLD_W; x += 60) {
           ctx.beginPath();
           ctx.moveTo(x, 0);
           ctx.lineTo(x, WORLD_H);
           ctx.stroke();
         }
-        for (let y = TILE; y < WORLD_H; y += TILE) {
+        for (let y = 60; y < WORLD_H; y += 60) {
           ctx.beginPath();
           ctx.moveTo(0, y);
           ctx.lineTo(WORLD_W, y);
           ctx.stroke();
         }
 
-        // Tread tracks
-        for (const tr of game.tracks) {
-          ctx.save();
-          ctx.globalAlpha = Math.min(0.28, tr.life * 0.08);
-          ctx.translate(tr.x, tr.y);
-          ctx.rotate(tr.angle);
-          ctx.fillStyle = "#111612";
-          ctx.fillRect(-4, -14, 8, 5);
-          ctx.fillRect(-4, 9, 8, 5);
-          ctx.restore();
+        // Craters
+        for (const c of state.craters) {
+          ctx.fillStyle = "rgba(18, 20, 16, 0.48)";
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+          ctx.fill();
         }
 
-        // Walls (Bricks & Steel Bunkers)
-        for (const w of game.walls) {
-          if (w.type === "brick") {
-            ctx.fillStyle = w.hp === 2 ? "#9a4a2b" : "#7c371e";
-            ctx.fillRect(w.x + 1, w.y + 1, w.w - 2, w.h - 2);
-
-            // Brick mortar pattern
-            ctx.strokeStyle = "#4d2312";
-            ctx.lineWidth = 2;
-            ctx.strokeRect(w.x + 2, w.y + 2, w.w - 4, w.h - 4);
-            ctx.beginPath();
-            ctx.moveTo(w.x + 2, w.y + w.h / 2);
-            ctx.lineTo(w.x + w.w - 2, w.y + w.h / 2);
-            ctx.moveTo(w.x + w.w / 2, w.y + 2);
-            ctx.lineTo(w.x + w.w / 2, w.y + w.h / 2);
-            ctx.moveTo(w.x + w.w / 4, w.y + w.h / 2);
-            ctx.lineTo(w.x + w.w / 4, w.y + w.h - 2);
-            ctx.moveTo(w.x + (w.w * 3) / 4, w.y + w.h / 2);
-            ctx.lineTo(w.x + (w.w * 3) / 4, w.y + w.h - 2);
-            ctx.stroke();
-
-            // Damage cracks if 1 HP left
-            if (w.hp === 1) {
-              ctx.strokeStyle = "#1f120b";
-              ctx.lineWidth = 2.2;
-              ctx.beginPath();
-              ctx.moveTo(w.x + 10, w.y + 12);
-              ctx.lineTo(w.x + 28, w.y + 30);
-              ctx.lineTo(w.x + 48, w.y + 20);
-              ctx.moveTo(w.x + 28, w.y + 30);
-              ctx.lineTo(w.x + 22, w.y + 50);
-              ctx.stroke();
-            }
-          } else {
-            // Steel bunker
-            ctx.fillStyle = "#525e66";
-            ctx.fillRect(w.x + 2, w.y + 2, w.w - 4, w.h - 4);
-            ctx.fillStyle = "#6c7a84";
-            ctx.fillRect(w.x + 6, w.y + 6, w.w - 12, w.h - 12);
-            ctx.strokeStyle = "#2b3338";
-            ctx.lineWidth = 2.5;
-            ctx.strokeRect(w.x + 2, w.y + 2, w.w - 4, w.h - 4);
-
-            // Rivets
-            ctx.fillStyle = "#2b3338";
-            const pts = [
-              [w.x + 10, w.y + 10],
-              [w.x + w.w - 10, w.y + 10],
-              [w.x + 10, w.y + w.h - 10],
-              [w.x + w.w - 10, w.y + w.h - 10]
-            ];
-            for (const [rx, ry] of pts) {
-              ctx.beginPath();
-              ctx.arc(rx, ry, 2.5, 0, Math.PI * 2);
-              ctx.fill();
-            }
-          }
+        // Gold Ore Fields
+        for (const ore of state.ores) {
+          if (ore.amount <= 0) continue;
+          const ratio = Math.max(0.35, ore.amount / ore.maxAmount);
+          const r = ore.r * ratio;
+          ctx.fillStyle = "#a16207";
+          ctx.beginPath();
+          ctx.arc(ore.x, ore.y, r + 2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#facc15";
+          ctx.beginPath();
+          ctx.arc(ore.x - 2, ore.y - 2, r * 0.72, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#fef08a";
+          ctx.beginPath();
+          ctx.arc(ore.x - 4, ore.y - 4, r * 0.3, 0, Math.PI * 2);
+          ctx.fill();
         }
 
-        // Repair pickups
-        const pulse = 1 + Math.sin(performance.now() / 180) * 0.08;
-        for (const item of game.pickups) {
+        // Move markers
+        for (const m of state.moveMarkers) {
           ctx.save();
-          ctx.translate(item.x, item.y);
-          ctx.scale(pulse, pulse);
-          ctx.fillStyle = "#14532d";
-          ctx.strokeStyle = "#4ade80";
+          ctx.globalAlpha = Math.min(1, m.life * 2);
+          ctx.strokeStyle = m.attack ? "#ef4444" : "#22c55e";
           ctx.lineWidth = 2;
+          const rad = 16 * (1 - m.life * 0.8) + 4;
           ctx.beginPath();
-          ctx.roundRect(-12, -12, 24, 24, 6);
-          ctx.fill();
+          ctx.arc(m.x, m.y, rad, 0, Math.PI * 2);
           ctx.stroke();
-          ctx.fillStyle = "#4ade80";
-          ctx.fillRect(-3, -7, 6, 14);
-          ctx.fillRect(-7, -3, 14, 6);
           ctx.restore();
         }
 
-        // Enemies
-        for (const e of game.enemies) {
-          drawTank(
-            e.x,
-            e.y,
-            e.radius,
-            e.bodyAngle,
-            e.turretAngle,
-            { body: e.cfg.bodyColor, dark: e.cfg.darkColor, turret: e.cfg.turretColor },
-            e.hp,
-            e.maxHp,
-            e.hitFlash > 0,
-            false
-          );
+        // Buildings
+        for (const b of state.buildings) {
+          drawBuilding(b);
         }
 
-        // Player
-        if (game.player && game.player.hp > 0) {
-          drawTank(
-            game.player.x,
-            game.player.y,
-            game.player.radius,
-            game.player.bodyAngle,
-            game.player.turretAngle,
-            { body: "#2f7d32", dark: "#17421a", turret: "#4caf50" },
-            game.player.hp,
-            game.player.maxHp,
-            false,
-            game.player.invuln > 0
-          );
+        // Units
+        for (const u of state.units) {
+          drawUnit(u);
         }
 
-        // Bullets
-        for (const b of game.bullets) {
+        // Projectiles
+        for (const p of state.projectiles) {
           ctx.save();
-          ctx.fillStyle = b.isPlayer ? "#fde047" : "#fb7185";
-          ctx.shadowColor = b.isPlayer ? "#f59e0b" : "#ef4444";
-          ctx.shadowBlur = 10;
-          ctx.beginPath();
-          ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
-          ctx.fill();
+          if (p.type === "bullet") {
+            ctx.fillStyle = "#fef08a";
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (p.type === "rocket") {
+            ctx.fillStyle = "#fb923c";
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillStyle = p.type === "heavyShell" ? "#fde047" : "#fbbf24";
+            ctx.shadowColor = "#f59e0b";
+            ctx.shadowBlur = 8;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.type === "heavyShell" ? 4.5 : 3.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
           ctx.restore();
         }
 
         // Particles
-        for (const pt of game.particles) {
+        for (const pt of state.particles) {
           ctx.save();
           ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
           ctx.fillStyle = pt.color;
@@ -1737,16 +1670,590 @@
           ctx.restore();
         }
 
-        // Battlefield border frame
-        ctx.strokeStyle = "#3f4f44";
-        ctx.lineWidth = 4;
-        ctx.strokeRect(2, 2, WORLD_W - 4, WORLD_H - 4);
+        // Floating income texts
+        for (const ft of state.floatTexts) {
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, ft.life);
+          ctx.font = "700 14px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillStyle = ft.color;
+          ctx.fillText(ft.text, ft.x, ft.y);
+          ctx.restore();
+        }
+
+        // Building placement ghost
+        if (state.placingBuilding) {
+          const def = BUILDING_DEFS[state.placingBuilding];
+          const mx = state.mouseWorld.x;
+          const my = state.mouseWorld.y;
+          const ok = canPlaceBuilding("player", state.placingBuilding, mx, my);
+          ctx.save();
+          ctx.fillStyle = ok ? "rgba(34, 197, 94, 0.35)" : "rgba(239, 68, 68, 0.38)";
+          ctx.strokeStyle = ok ? "#4ade80" : "#f87171";
+          ctx.lineWidth = 2;
+          ctx.fillRect(mx - def.w / 2, my - def.h / 2, def.w, def.h);
+          ctx.strokeRect(mx - def.w / 2, my - def.h / 2, def.w, def.h);
+          ctx.restore();
+        }
+
+        // Selection drag box
+        if (state.dragBox) {
+          const { x1, y1, x2, y2 } = state.dragBox;
+          const rx = Math.min(x1, x2);
+          const ry = Math.min(y1, y2);
+          const rw = Math.abs(x2 - x1);
+          const rh = Math.abs(y2 - y1);
+          ctx.save();
+          ctx.fillStyle = "rgba(56, 189, 248, 0.16)";
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 1.5;
+          ctx.fillRect(rx, ry, rw, rh);
+          ctx.strokeRect(rx, ry, rw, rh);
+          ctx.restore();
+        }
+
+        renderMinimap();
+      }
+
+      function drawBuilding(b) {
+        const isAlly = b.team === "player";
+        const teamColor = isAlly ? "#0ea5e9" : "#dc2626";
+        const teamDark = isAlly ? "#0369a1" : "#991b1b";
+        const hw = b.w / 2;
+        const hh = b.h / 2;
+
+        ctx.save();
+        ctx.translate(b.x, b.y);
+
+        // Shadow
+        ctx.fillStyle = "rgba(0, 0, 0, 0.38)";
+        ctx.fillRect(-hw + 4, -hh + 5, b.w, b.h);
+
+        // Base concrete pad
+        ctx.fillStyle = "#3f464d";
+        ctx.strokeStyle = "#1e242a";
+        ctx.lineWidth = 2;
+        ctx.fillRect(-hw, -hh, b.w, b.h);
+        ctx.strokeRect(-hw, -hh, b.w, b.h);
+
+        // Roof structure
+        ctx.fillStyle = "#525c66";
+        ctx.fillRect(-hw + 5, -hh + 5, b.w - 10, b.h - 10);
+
+        // Team accent stripe / roof detail by type
+        ctx.fillStyle = teamColor;
+        if (b.type === "cy") {
+          ctx.fillRect(-hw + 8, -hh + 8, b.w - 16, 12);
+          ctx.fillStyle = "#facc15";
+          ctx.fillRect(-10, -4, 20, 14);
+        } else if (b.type === "power") {
+          ctx.beginPath();
+          ctx.arc(-10, 0, 11, 0, Math.PI * 2);
+          ctx.arc(10, 0, 11, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#fde047";
+          ctx.fillRect(-3, -6, 6, 12);
+        } else if (b.type === "refinery") {
+          ctx.fillRect(-hw + 8, -hh + 8, 22, b.h - 16);
+          ctx.fillStyle = "#eab308";
+          ctx.fillRect(6, -12, 20, 24);
+        } else if (b.type === "barracks") {
+          ctx.fillRect(-hw + 8, -hh + 8, b.w - 16, b.h - 16);
+          ctx.fillStyle = teamDark;
+          ctx.fillRect(-12, -8, 24, 16);
+        } else if (b.type === "factory") {
+          ctx.fillRect(-hw + 8, -hh + 8, b.w - 16, 14);
+          ctx.fillStyle = "#1e242a";
+          ctx.fillRect(-20, 2, 40, 20);
+        } else if (b.type === "turret") {
+          ctx.beginPath();
+          ctx.arc(0, 0, 13, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.save();
+          ctx.rotate(b.turretAngle);
+          ctx.fillStyle = "#cbd5e1";
+          ctx.fillRect(2, -3, 20, 6);
+          ctx.restore();
+        }
+
+        // Building label
+        ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+        ctx.font = "600 10px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(BUILDING_DEFS[b.type].name, 0, hh + 12);
+
+        // Health bar
+        if (b.hp < b.maxHp) {
+          const bw = b.w;
+          ctx.fillStyle = "rgba(0,0,0,0.7)";
+          ctx.fillRect(-bw / 2, -hh - 8, bw, 5);
+          const pct = Math.max(0, b.hp / b.maxHp);
+          ctx.fillStyle = pct > 0.5 ? "#22c55e" : pct > 0.25 ? "#eab308" : "#ef4444";
+          ctx.fillRect(-bw / 2, -hh - 8, bw * pct, 5);
+        }
 
         ctx.restore();
       }
 
+      function drawUnit(u) {
+        const isAlly = u.team === "player";
+        const bodyColor = isAlly ? "#0284c7" : "#b91c1c";
+        const turretColor = isAlly ? "#38bdf8" : "#ef4444";
+        const r = u.radius;
+
+        ctx.save();
+        ctx.translate(u.x, u.y);
+
+        // Selection ring
+        if (u.selected) {
+          ctx.strokeStyle = "#4ade80";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(0, 0, r + 5, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        if (u.type === "rifle" || u.type === "rocket") {
+          ctx.fillStyle = "rgba(0,0,0,0.3)";
+          ctx.beginPath();
+          ctx.arc(1, 2, r, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = bodyColor;
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#0f172a";
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          ctx.rotate(u.turretAngle);
+          ctx.fillStyle = u.type === "rocket" ? "#fbbf24" : "#e2e8f0";
+          ctx.fillRect(2, -2, r + 4, 4);
+        } else if (u.type === "harvester") {
+          ctx.rotate(u.angle);
+          ctx.fillStyle = bodyColor;
+          ctx.fillRect(-r, -r * 0.72, r * 2, r * 1.44);
+          ctx.strokeStyle = "#0f172a";
+          ctx.lineWidth = 1.8;
+          ctx.strokeRect(-r, -r * 0.72, r * 2, r * 1.44);
+          // Ore cargo bed
+          ctx.fillStyle = u.oreCarried > 0 ? "#facc15" : "#334155";
+          ctx.fillRect(-r + 3, -r * 0.48, r * 1.15, r * 0.96);
+          // Front scoop
+          ctx.fillStyle = "#94a3b8";
+          ctx.fillRect(r - 2, -r * 0.65, 5, r * 1.3);
+        } else {
+          // Light or Heavy Tank
+          ctx.save();
+          ctx.rotate(u.angle);
+          ctx.fillStyle = "#11161a";
+          ctx.fillRect(-r, -r * 0.82, r * 2, 5);
+          ctx.fillRect(-r, r * 0.82 - 5, r * 2, 5);
+          ctx.fillStyle = bodyColor;
+          ctx.fillRect(-r + 2, -r * 0.62, r * 2 - 4, r * 1.24);
+          ctx.strokeStyle = "#0f172a";
+          ctx.lineWidth = 1.6;
+          ctx.strokeRect(-r + 2, -r * 0.62, r * 2 - 4, r * 1.24);
+          ctx.restore();
+
+          // Turret
+          ctx.save();
+          ctx.rotate(u.turretAngle);
+          ctx.fillStyle = "#cbd5e1";
+          if (u.type === "heavyTank") {
+            ctx.fillRect(3, -5, r + 6, 3.5);
+            ctx.fillRect(3, 1.5, r + 6, 3.5);
+          } else {
+            ctx.fillRect(3, -2.5, r + 5, 5);
+          }
+          ctx.fillStyle = turretColor;
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.52, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#0f172a";
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // HP bar if damaged or selected
+        if (u.hp < u.maxHp || u.selected) {
+          const bw = r * 2 + 4;
+          ctx.fillStyle = "rgba(0,0,0,0.72)";
+          ctx.fillRect(-bw / 2, -r - 10, bw, 4);
+          const pct = Math.max(0, u.hp / u.maxHp);
+          ctx.fillStyle = pct > 0.5 ? "#22c55e" : pct > 0.25 ? "#eab308" : "#ef4444";
+          ctx.fillRect(-bw / 2, -r - 10, bw * pct, 4);
+        }
+
+        ctx.restore();
+      }
+
+      function renderMinimap() {
+        const mw = minimapCanvas.width;
+        const mh = minimapCanvas.height;
+        const sx = mw / WORLD_W;
+        const sy = mh / WORLD_H;
+
+        mctx.fillStyle = "#141d15";
+        mctx.fillRect(0, 0, mw, mh);
+
+        // Ores
+        mctx.fillStyle = "#eab308";
+        for (const o of state.ores) {
+          if (o.amount <= 0) continue;
+          mctx.fillRect(o.x * sx - 1.5, o.y * sy - 1.5, 3, 3);
+        }
+
+        // Buildings
+        for (const b of state.buildings) {
+          mctx.fillStyle = b.team === "player" ? "#38bdf8" : "#ef4444";
+          mctx.fillRect((b.x - b.w / 2) * sx, (b.y - b.h / 2) * sy, Math.max(4, b.w * sx), Math.max(4, b.h * sy));
+        }
+
+        // Units
+        for (const u of state.units) {
+          mctx.fillStyle = u.selected ? "#4ade80" : u.team === "player" ? "#7dd3fc" : "#fca5a5";
+          mctx.fillRect(u.x * sx - 1.5, u.y * sy - 1.5, 3, 3);
+        }
+      }
+
       /* -----------------------------
-         10. Main Loop & Canvas Sizing
+         10. Sidebar & HUD Sync
+         ----------------------------- */
+      function buildSidebarDOM() {
+        for (const key of ["power", "refinery", "barracks", "factory", "turret"]) {
+          const def = BUILDING_DEFS[key];
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "build-card";
+          btn.innerHTML = `
+            <span class="build-name">${def.name}</span>
+            <span class="build-meta"><span>$${def.cost}</span></span>
+            <span class="build-sub">${def.sub}</span>
+          `;
+          btn.addEventListener("click", () => {
+            if (state.mode !== "playing") return;
+            ensureAudio();
+            if (state.placingBuilding === key) {
+              state.placingBuilding = null;
+              canvas.classList.remove("placing");
+              updateSidebarUI();
+              return;
+            }
+            if (state.credits.player < def.cost) {
+              setStatus(`เงินทุนไม่พอสำหรับ ${def.name} (ต้องการ $${def.cost})`);
+              return;
+            }
+            state.placingBuilding = key;
+            canvas.classList.add("placing");
+            setStatus(`คลิกบนพื้นที่สีเขียวใกล้ฐานของคุณเพื่อวาง "${def.name}" (กด Esc เพื่อยกเลิก)`);
+            updateSidebarUI();
+          });
+          buildingGrid.appendChild(btn);
+          uiButtons.buildings[key] = btn;
+        }
+
+        for (const key of ["rifle", "rocket", "lightTank", "heavyTank", "harvester"]) {
+          const def = UNIT_DEFS[key];
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "build-card";
+          btn.innerHTML = `
+            <span class="queue-badge">0</span>
+            <span class="build-name">${def.name}</span>
+            <span class="build-meta"><span>$${def.cost}</span></span>
+            <span class="build-sub">${def.sub}</span>
+            <div class="build-progress"></div>
+          `;
+          btn.addEventListener("click", () => {
+            ensureAudio();
+            queueUnit(key);
+          });
+          unitGrid.appendChild(btn);
+          uiButtons.units[key] = btn;
+        }
+      }
+
+      function updateSidebarUI() {
+        creditsText.textContent = `$${Math.floor(state.credits.player).toLocaleString("en-US")}`;
+        const pwr = getTeamPower("player");
+        powerText.textContent = `${pwr.produced - pwr.used >= 0 ? "+" : ""}${pwr.produced - pwr.used} (${pwr.used}/${pwr.produced})`;
+        powerPill.classList.toggle("low", pwr.low);
+
+        const selCount = state.units.filter((u) => u.selected).length;
+        selectedText.textContent = String(selCount);
+
+        const allyUnits = state.units.filter((u) => u.team === "player").length;
+        const enemyUnits = state.units.filter((u) => u.team === "enemy").length;
+        unitCountText.textContent = `ทัพเรา ${allyUnits} | ศัตรู ${enemyUnits}`;
+
+        for (const [key, btn] of Object.entries(uiButtons.buildings)) {
+          const def = BUILDING_DEFS[key];
+          btn.disabled = state.credits.player < def.cost;
+          btn.classList.toggle("active", state.placingBuilding === key);
+        }
+
+        for (const [key, btn] of Object.entries(uiButtons.units)) {
+          const def = UNIT_DEFS[key];
+          const unlocked = hasBuilding("player", def.req);
+          btn.disabled = !unlocked || state.credits.player < def.cost;
+
+          const q = state.unitQueue[def.req];
+          const count = q.filter((item) => item.type === key).length;
+          const badge = btn.querySelector(".queue-badge");
+          badge.style.display = count > 0 ? "block" : "none";
+          badge.textContent = String(count);
+
+          const bar = btn.querySelector(".build-progress");
+          if (q.length > 0 && q[0].type === key) {
+            bar.style.width = `${Math.min(100, (q[0].progress / q[0].total) * 100)}%`;
+          } else {
+            bar.style.width = "0%";
+          }
+        }
+      }
+
+      /* -----------------------------
+         11. Mouse / Pointer Controls
+         ----------------------------- */
+      function getWorldPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: (e.clientX - rect.left) * (WORLD_W / rect.width),
+          y: (e.clientY - rect.top) * (WORLD_H / rect.height)
+        };
+      }
+
+      function issueCommandAt(pt) {
+        const selected = state.units.filter((u) => u.selected && u.team === "player");
+        if (selected.length === 0) return false;
+
+        // Check if clicking an enemy unit or building
+        let targetEnemy = state.units.find(
+          (u) => u.team === "enemy" && Math.hypot(u.x - pt.x, u.y - pt.y) < u.radius + 14
+        );
+        if (!targetEnemy) {
+          targetEnemy = state.buildings.find(
+            (b) => b.team === "enemy" && Math.abs(b.x - pt.x) < b.w / 2 + 8 && Math.abs(b.y - pt.y) < b.h / 2 + 8
+          );
+        }
+
+        if (targetEnemy) {
+          for (const u of selected) {
+            if (UNIT_DEFS[u.type].isHarvester) continue;
+            u.attackTargetId = targetEnemy.id;
+            u.moveTarget = null;
+          }
+          state.moveMarkers.push({ x: targetEnemy.x, y: targetEnemy.y, life: 0.45, attack: true });
+          sfxBeep(440, 0.07, 0.08, "sawtooth");
+          return true;
+        }
+
+        // Move formation
+        const cols = Math.ceil(Math.sqrt(selected.length));
+        selected.forEach((u, idx) => {
+          const r = Math.floor(idx / cols);
+          const c = idx % cols;
+          const ox = (c - (cols - 1) / 2) * 32;
+          const oy = (r - (Math.ceil(selected.length / cols) - 1) / 2) * 32;
+          u.attackTargetId = null;
+          u.moveTarget = {
+            x: Math.max(20, Math.min(WORLD_W - 20, pt.x + ox)),
+            y: Math.max(20, Math.min(WORLD_H - 20, pt.y + oy))
+          };
+        });
+        state.moveMarkers.push({ x: pt.x, y: pt.y, life: 0.45, attack: false });
+        sfxBeep(620, 0.06, 0.07, "sine");
+        return true;
+      }
+
+      canvas.addEventListener("contextmenu", (e) => e.preventDefault());
+
+      canvas.addEventListener("pointermove", (e) => {
+        const pt = getWorldPos(e);
+        state.mouseWorld = pt;
+        if (state.dragBox) {
+          state.dragBox.x2 = pt.x;
+          state.dragBox.y2 = pt.y;
+        }
+      });
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (state.mode !== "playing") return;
+        ensureAudio();
+        const pt = getWorldPos(e);
+        state.mouseWorld = pt;
+
+        // Right-click: cancel placement OR issue Move/Attack command
+        if (e.button === 2) {
+          if (state.placingBuilding) {
+            state.placingBuilding = null;
+            canvas.classList.remove("placing");
+            setStatus("ยกเลิกการวางสิ่งก่อสร้างแล้ว");
+            updateSidebarUI();
+            return;
+          }
+          issueCommandAt(pt);
+          return;
+        }
+
+        // Left-click while placing a building
+        if (state.placingBuilding) {
+          const key = state.placingBuilding;
+          const def = BUILDING_DEFS[key];
+          if (canPlaceBuilding("player", key, pt.x, pt.y) && state.credits.player >= def.cost) {
+            state.credits.player -= def.cost;
+            spawnBuilding("player", key, pt.x, pt.y);
+            state.placingBuilding = null;
+            canvas.classList.remove("placing");
+            sfxBeep(320, 0.1, 0.12, "triangle");
+            setStatus(`ก่อสร้าง "${def.name}" สำเร็จ!`);
+            updateSidebarUI();
+          } else {
+            sfxBeep(160, 0.1, 0.1, "sawtooth");
+            setStatus("ไม่สามารถวางตรงนี้ได้! กรุณาวางบนพื้นที่ว่างใกล้ฐานของคุณ");
+          }
+          return;
+        }
+
+        // Left-click on an enemy while units are selected -> Attack directly (touch/trackpad friendly)
+        const hasSelected = state.units.some((u) => u.selected);
+        if (hasSelected) {
+          const clickedEnemy =
+            state.units.find((u) => u.team === "enemy" && Math.hypot(u.x - pt.x, u.y - pt.y) < u.radius + 14) ||
+            state.buildings.find((b) => b.team === "enemy" && Math.abs(b.x - pt.x) < b.w / 2 + 8 && Math.abs(b.y - pt.y) < b.h / 2 + 8);
+          if (clickedEnemy) {
+            issueCommandAt(pt);
+            return;
+          }
+        }
+
+        // Begin selection box or single click select
+        state.dragBox = { x1: pt.x, y1: pt.y, x2: pt.x, y2: pt.y };
+      });
+
+      window.addEventListener("pointerup", (e) => {
+        if (!state.dragBox) return;
+        const box = state.dragBox;
+        state.dragBox = null;
+
+        const w = Math.abs(box.x2 - box.x1);
+        const h = Math.abs(box.y2 - box.y1);
+
+        if (w < 8 && h < 8) {
+          // Single click: check if clicked on a friendly unit
+          const clickedFriendly = state.units.find(
+            (u) => u.team === "player" && Math.hypot(u.x - box.x1, u.y - box.y1) < u.radius + 10
+          );
+          if (clickedFriendly) {
+            for (const u of state.units) u.selected = u.id === clickedFriendly.id;
+            sfxBeep(740, 0.05, 0.07);
+          } else {
+            // If units were already selected and user tapped empty ground on touch, move them
+            if (e.pointerType === "touch" && state.units.some((u) => u.selected)) {
+              issueCommandAt({ x: box.x1, y: box.y1 });
+            } else {
+              for (const u of state.units) u.selected = false;
+            }
+          }
+        } else {
+          // Box select player units
+          const minX = Math.min(box.x1, box.x2);
+          const maxX = Math.max(box.x1, box.x2);
+          const minY = Math.min(box.y1, box.y2);
+          const maxY = Math.max(box.y1, box.y2);
+          let count = 0;
+          for (const u of state.units) {
+            const inside = u.team === "player" && u.x >= minX && u.x <= maxX && u.y >= minY && u.y <= maxY;
+            u.selected = inside;
+            if (inside) count++;
+          }
+          if (count > 0) sfxBeep(740, 0.06, 0.08);
+        }
+        updateSidebarUI();
+      });
+
+      /* -----------------------------
+         12. Buttons & Keyboard Shortcuts
+         ----------------------------- */
+      function selectAllCombatUnits() {
+        let count = 0;
+        for (const u of state.units) {
+          const ok = u.team === "player" && !UNIT_DEFS[u.type].isHarvester;
+          u.selected = ok;
+          if (ok) count++;
+        }
+        if (count > 0) sfxBeep(780, 0.06, 0.08);
+        updateSidebarUI();
+      }
+
+      function stopSelectedUnits() {
+        for (const u of state.units) {
+          if (u.selected) {
+            u.moveTarget = null;
+            u.attackTargetId = null;
+          }
+        }
+      }
+
+      window.addEventListener("keydown", (e) => {
+        const k = e.key.toLowerCase();
+        if (k === "escape" && state.placingBuilding) {
+          state.placingBuilding = null;
+          canvas.classList.remove("placing");
+          updateSidebarUI();
+        } else if (k === "a" && state.mode === "playing") {
+          selectAllCombatUnits();
+        } else if (k === "s" && state.mode === "playing") {
+          stopSelectedUnits();
+        }
+      });
+
+      selectAllBtn.addEventListener("click", selectAllCombatUnits);
+      stopUnitsBtn.addEventListener("click", stopSelectedUnits);
+
+      startBtn.addEventListener("click", () => {
+        ensureAudio();
+        startOverlay.classList.remove("visible");
+        state.mode = "playing";
+      });
+
+      playAgainBtn.addEventListener("click", () => {
+        ensureAudio();
+        resetGame();
+        state.mode = "playing";
+      });
+
+      restartBtn.addEventListener("click", () => {
+        ensureAudio();
+        startOverlay.classList.remove("visible");
+        resetGame();
+        state.mode = "playing";
+        pauseBtn.textContent = "พักเกม";
+      });
+
+      pauseBtn.addEventListener("click", () => {
+        if (state.mode === "playing") {
+          state.mode = "paused";
+          pauseBtn.textContent = "เล่นต่อ";
+          setStatus("พักเกมชั่วคราว");
+        } else if (state.mode === "paused") {
+          state.mode = "playing";
+          pauseBtn.textContent = "พักเกม";
+          setStatus("กลับเข้าสู่สมรภูมิแล้ว");
+        }
+      });
+
+      soundBtn.addEventListener("click", () => {
+        soundOn = !soundOn;
+        soundBtn.textContent = soundOn ? "เสียง: เปิด" : "เสียง: ปิด";
+        if (soundOn) ensureAudio();
+      });
+
+      /* -----------------------------
+         13. Main Loop & Bootstrap
          ----------------------------- */
       function setupCanvas() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1755,140 +2262,28 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
-      function loop(timestamp) {
-        const dt = Math.min(0.05, (timestamp - game.lastTime) / 1000 || 0.016);
-        game.lastTime = timestamp;
+      let uiTick = 0;
+      function loop(ts) {
+        const dt = Math.min(0.05, (ts - state.lastTime) / 1000 || 0.016);
+        state.lastTime = ts;
 
-        if (game.mode === "playing") {
+        if (state.mode === "playing") {
           update(dt);
+          uiTick += dt;
+          if (uiTick >= 0.12) {
+            uiTick = 0;
+            updateSidebarUI();
+          }
         }
         render();
         requestAnimationFrame(loop);
       }
 
-      /* -----------------------------
-         11. Input & UI Wiring
-         ----------------------------- */
-      function togglePause() {
-        if (game.mode === "playing") {
-          game.mode = "paused";
-          pauseOverlay.classList.add("visible");
-          pauseBtn.textContent = "เล่นต่อ";
-        } else if (game.mode === "paused") {
-          game.mode = "playing";
-          pauseOverlay.classList.remove("visible");
-          pauseBtn.textContent = "พักเกม";
-        }
-      }
-
-      window.addEventListener("keydown", (e) => {
-        const k = e.key.toLowerCase();
-        if (["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(k)) {
-          e.preventDefault();
-        }
-        if (k === "w" || k === "arrowup") input.up = true;
-        if (k === "s" || k === "arrowdown") input.down = true;
-        if (k === "a" || k === "arrowleft") input.left = true;
-        if (k === "d" || k === "arrowright") input.right = true;
-        if (k === " ") {
-          ensureAudio();
-          input.fire = true;
-        }
-        if (k === "p" || k === "escape") {
-          if (game.mode === "playing" || game.mode === "paused") togglePause();
-        }
-      });
-
-      window.addEventListener("keyup", (e) => {
-        const k = e.key.toLowerCase();
-        if (k === "w" || k === "arrowup") input.up = false;
-        if (k === "s" || k === "arrowdown") input.down = false;
-        if (k === "a" || k === "arrowleft") input.left = false;
-        if (k === "d" || k === "arrowright") input.right = false;
-        if (k === " ") input.fire = false;
-      });
-
-      function updateMousePos(e) {
-        const rect = canvas.getBoundingClientRect();
-        input.mouseX = (e.clientX - rect.left) * (WORLD_W / rect.width);
-        input.mouseY = (e.clientY - rect.top) * (WORLD_H / rect.height);
-        input.usingMouse = true;
-      }
-
-      canvas.addEventListener("pointermove", (e) => {
-        if (e.pointerType === "mouse") updateMousePos(e);
-      });
-
-      canvas.addEventListener("pointerdown", (e) => {
-        if (game.mode !== "playing") return;
-        ensureAudio();
-        updateMousePos(e);
-        input.fire = true;
-      });
-
-      window.addEventListener("pointerup", () => {
-        input.fire = false;
-      });
-
-      // Touch D-Pad & Fire button
-      touchControls.querySelectorAll(".dpad-btn").forEach((btn) => {
-        const dir = btn.dataset.dir;
-        const press = (e) => {
-          e.preventDefault();
-          ensureAudio();
-          input.usingMouse = false;
-          input[dir] = true;
-          btn.classList.add("active");
-        };
-        const release = (e) => {
-          e.preventDefault();
-          input[dir] = false;
-          btn.classList.remove("active");
-        };
-        btn.addEventListener("pointerdown", press);
-        btn.addEventListener("pointerup", release);
-        btn.addEventListener("pointerleave", release);
-        btn.addEventListener("pointercancel", release);
-      });
-
-      const firePress = (e) => {
-        e.preventDefault();
-        ensureAudio();
-        input.fire = true;
-        touchFireBtn.classList.add("active");
-      };
-      const fireRelease = (e) => {
-        e.preventDefault();
-        input.fire = false;
-        touchFireBtn.classList.remove("active");
-      };
-      touchFireBtn.addEventListener("pointerdown", firePress);
-      touchFireBtn.addEventListener("pointerup", fireRelease);
-      touchFireBtn.addEventListener("pointerleave", fireRelease);
-      touchFireBtn.addEventListener("pointercancel", fireRelease);
-
-      startBtn.addEventListener("click", startNewGame);
-      playAgainBtn.addEventListener("click", startNewGame);
-      restartBtn.addEventListener("click", startNewGame);
-      pauseBtn.addEventListener("click", togglePause);
-      resumeBtn.addEventListener("click", togglePause);
-
-      soundBtn.addEventListener("click", () => {
-        soundEnabled = !soundEnabled;
-        soundIconOn.style.display = soundEnabled ? "block" : "none";
-        soundIconOff.style.display = soundEnabled ? "none" : "block";
-        if (soundEnabled) ensureAudio();
-      });
-
-      /* -----------------------------
-         12. Bootstrap
-         ----------------------------- */
       setupCanvas();
-      loadMap(0);
-      game.player = createPlayer();
-      updateHUD();
+      buildSidebarDOM();
+      resetGame();
       requestAnimationFrame((t) => {
-        game.lastTime = t;
+        state.lastTime = t;
         loop(t);
       });
     })();
