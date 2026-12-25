@@ -1,2006 +1,532 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>เตรียมสอบเข้า ป.1 วิชาคณิตศาสตร์</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #f3f8f7;
-      --surface: #ffffff;
-      --surface-soft: #f8fbfa;
-      --border: #dce7e5;
-      --ink: #17252a;
-      --muted: #5c7075;
-      --brand: #0d9488;
-      --brand-hover: #0f766e;
-      --brand-soft: #f0fdfa;
-      --brand-ink: #ffffff;
-      --accent: #f59e0b;
-      --accent-soft: #fffbeb;
-      --accent-ink: #92400e;
-      --success: #10b981;
-      --success-soft: #ecfdf5;
-      --success-ink: #065f46;
-      --danger: #ef4444;
-      --danger-soft: #fef2f2;
-      --danger-ink: #991b1b;
-      --radius-sm: 10px;
-      --radius: 16px;
-      --radius-lg: 22px;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
-      --space-1: 4px;
-      --space-2: 8px;
-      --space-3: 12px;
-      --space-4: 16px;
-      --space-5: 20px;
-      --space-6: 24px;
-      --space-8: 32px;
-      --font: "Noto Sans Thai", "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: var(--font);
-      color: var(--ink);
-      background: var(--bg);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    button {
-      font: inherit;
-    }
-
-    /* Header */
-    .app-header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-
-    .header-inner {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: var(--space-4);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-3);
-    }
-
-    .brand-block {
-      display: flex;
-      align-items: center;
-      gap: var(--space-3);
-    }
-
-    .brand-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      background: var(--brand);
-      color: var(--brand-ink);
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      margin: 0;
-      font-size: 1.2rem;
-      font-weight: 800;
-      line-height: 1.25;
-      color: var(--ink);
-    }
-
-    .brand-sub {
-      margin: 2px 0 0;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .audio-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--ink);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .audio-toggle:hover {
-      background: var(--brand-soft);
-      border-color: #99f6e4;
-    }
-
-    .audio-toggle:focus-visible {
-      outline: 2px solid var(--brand);
-      outline-offset: 2px;
-    }
-
-    .audio-toggle[aria-pressed="false"] {
-      color: var(--muted);
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: var(--space-5) var(--space-4) var(--space-8);
-    }
-
-    /* 6-Topic Navigation */
-    .topic-nav {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: var(--space-3);
-      margin-bottom: var(--space-6);
-    }
-
-    .topic-btn {
-      display: flex;
-      align-items: center;
-      gap: var(--space-3);
-      text-align: left;
-      padding: 12px 14px;
-      border-radius: var(--radius);
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .topic-btn:hover {
-      border-color: #5eead4;
-      transform: translateY(-1px);
-      box-shadow: var(--shadow);
-    }
-
-    .topic-btn:focus-visible {
-      outline: 2px solid var(--brand);
-      outline-offset: 2px;
-    }
-
-    .topic-btn.active {
-      background: var(--brand);
-      border-color: var(--brand);
-      color: var(--brand-ink);
-      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.22);
-    }
-
-    .topic-emoji {
-      font-size: 1.5rem;
-      line-height: 1;
-      flex-shrink: 0;
-    }
-
-    .topic-label {
-      display: block;
-      font-weight: 700;
-      font-size: 0.93rem;
-      line-height: 1.25;
-    }
-
-    .topic-desc {
-      display: block;
-      font-size: 0.76rem;
-      opacity: 0.85;
-      margin-top: 2px;
-    }
-
-    /* Workspace Panel */
-    .workspace {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow);
-      padding: var(--space-5);
-    }
-
-    .workspace-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-4);
-      padding-bottom: var(--space-4);
-      border-bottom: 1px solid var(--border);
-      margin-bottom: var(--space-5);
-    }
-
-    .workspace-heading h2 {
-      margin: 0;
-      font-size: 1.32rem;
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    .workspace-heading p {
-      margin: 4px 0 0;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    /* Mode Switcher */
-    .mode-switch {
-      display: inline-flex;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 4px;
-      gap: 4px;
-    }
-
-    .mode-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 8px 16px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .mode-btn:hover {
-      color: var(--ink);
-    }
-
-    .mode-btn:focus-visible {
-      outline: 2px solid var(--brand);
-      outline-offset: 2px;
-    }
-
-    .mode-btn.active {
-      background: var(--surface);
-      color: var(--brand);
-      box-shadow: var(--shadow-sm);
-    }
-
-    /* Sub-category Filter Pills */
-    .subcat-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-2);
-      margin-bottom: var(--space-5);
-    }
-
-    .subcat-pill {
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--ink);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .subcat-pill:hover {
-      border-color: #5eead4;
-      background: var(--brand-soft);
-    }
-
-    .subcat-pill:focus-visible {
-      outline: 2px solid var(--brand);
-      outline-offset: 2px;
-    }
-
-    .subcat-pill.active {
-      background: var(--brand-soft);
-      border-color: var(--brand);
-      color: var(--brand);
-    }
-
-    /* Learn Mode Cards Grid */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: var(--space-4);
-    }
-
-    .cards-grid.wide {
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-    }
-
-    .learn-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: var(--space-5) var(--space-4);
-      border-radius: var(--radius);
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
-    }
-
-    .learn-card:hover {
-      border-color: #2dd4bf;
-      transform: translateY(-2px);
-      box-shadow: var(--shadow);
-    }
-
-    .learn-card:active {
-      transform: translateY(0);
-    }
-
-    .learn-card:focus-visible {
-      outline: 2px solid var(--brand);
-      outline-offset: 2px;
-    }
-
-    .learn-card.speaking {
-      border-color: var(--brand);
-      background: var(--brand-soft);
-    }
-
-    .card-sound-icon {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      display: grid;
-      place-items: center;
-      font-size: 0.85rem;
-      color: var(--brand);
-    }
-
-    .card-visual {
-      min-height: 82px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.5rem;
-      line-height: 1.15;
-      margin-bottom: var(--space-3);
-      max-width: 100%;
-    }
-
-    .card-visual svg {
-      max-width: 100%;
-      height: auto;
-    }
-
-    .card-title {
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
-
-    .card-desc {
-      font-size: 0.88rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .card-tip {
-      margin-top: 10px;
-      font-size: 0.8rem;
-      color: var(--accent-ink);
-      background: var(--accent-soft);
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-weight: 600;
-    }
-
-    /* Keyword highlight */
-    .kw {
-      background: #fef3c7;
-      color: #92400e;
-      padding: 1px 6px;
-      border-radius: 6px;
-      font-weight: 800;
-    }
-
-    /* Quiz Mode */
-    .quiz-shell {
-      max-width: 740px;
-      margin: 0 auto;
-    }
-
-    .quiz-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-3);
-      margin-bottom: var(--space-3);
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 10px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: var(--space-5);
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--brand);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
-    .question-box {
-      background: var(--surface-soft);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: var(--space-5);
-      text-align: center;
-      margin-bottom: var(--space-5);
-    }
-
-    .question-tag {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: var(--brand-soft);
-      color: var(--brand);
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: var(--space-3);
-    }
-
-    .question-visual {
-      font-size: 2.6rem;
-      line-height: 1.25;
-      margin: var(--space-2) 0 var(--space-4);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .question-visual svg {
-      max-width: 100%;
-      height: auto;
-    }
-
-    .question-text {
-      margin: 0 0 var(--space-2);
-      font-size: 1.18rem;
-      font-weight: 800;
-      color: var(--ink);
-      line-height: 1.45;
-    }
-
-    .question-sub {
-      margin: 0 0 var(--space-4);
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
-    .btn-listen {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 18px;
-      border-radius: 999px;
-      border: 1.5px solid #99f6e4;
-      background: var(--surface);
-      color: var(--brand);
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: background 0.15s ease, transform 0.12s ease;
-    }
-
-    .btn-listen:hover {
-      background: var(--brand-soft);
-      transform: translateY(-1px);
-    }
-
-    .btn-listen:focus-visible {
-      outline: 2px solid var(--brand);
-      outline-offset: 2px;
-    }
-
-    /* Options Grid */
-    .options-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: var(--space-3);
-      margin-bottom: var(--space-5);
-    }
-
-    .option-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-3);
-      min-height: 70px;
-      padding: 12px 16px;
-      border-radius: var(--radius);
-      border: 2px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 1.04rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
-    }
-
-    .option-btn:hover:not(:disabled) {
-      border-color: var(--brand);
-      background: var(--brand-soft);
-      transform: translateY(-1px);
-    }
-
-    .option-btn:focus-visible {
-      outline: 2px solid var(--brand);
-      outline-offset: 2px;
-    }
-
-    .option-btn:disabled {
-      cursor: default;
-    }
-
-    .option-btn.correct {
-      border-color: var(--success);
-      background: var(--success-soft);
-      color: var(--success-ink);
-    }
-
-    .option-btn.wrong {
-      border-color: var(--danger);
-      background: var(--danger-soft);
-      color: var(--danger-ink);
-    }
-
-    .option-visual {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.55rem;
-      line-height: 1;
-    }
-
-    /* Feedback Box */
-    .feedback-box {
-      border-radius: var(--radius);
-      padding: var(--space-4) var(--space-5);
-      margin-bottom: var(--space-4);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-3);
-    }
-
-    .feedback-box.correct {
-      background: var(--success-soft);
-      border: 1.5px solid #a7f3d0;
-      color: var(--success-ink);
-    }
-
-    .feedback-box.wrong {
-      background: var(--danger-soft);
-      border: 1.5px solid #fecaca;
-      color: var(--danger-ink);
-    }
-
-    .feedback-title {
-      font-weight: 800;
-      font-size: 1rem;
-      margin: 0 0 4px;
-    }
-
-    .feedback-detail {
-      margin: 0;
-      font-size: 0.92rem;
-    }
-
-    .feedback-why {
-      margin: 6px 0 0;
-      font-size: 0.85rem;
-      opacity: 0.9;
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 20px;
-      border-radius: 12px;
-      border: 1.5px solid transparent;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .btn:focus-visible {
-      outline: 2px solid var(--brand);
-      outline-offset: 2px;
-    }
-
-    .btn-primary {
-      background: var(--brand);
-      color: var(--brand-ink);
-    }
-
-    .btn-primary:hover {
-      background: var(--brand-hover);
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--ink);
-      border-color: var(--border);
-    }
-
-    .btn-secondary:hover {
-      background: var(--surface-soft);
-      border-color: #cbd5e1;
-    }
-
-    /* Result Summary */
-    .result-card {
-      text-align: center;
-      padding: var(--space-6) var(--space-4);
-    }
-
-    .result-emoji {
-      font-size: 3.6rem;
-      margin-bottom: var(--space-3);
-    }
-
-    .result-title {
-      margin: 0 0 var(--space-2);
-      font-size: 1.48rem;
-      font-weight: 800;
-    }
-
-    .result-score {
-      font-size: 2.2rem;
-      font-weight: 800;
-      color: var(--brand);
-      margin: var(--space-2) 0 var(--space-3);
-    }
-
-    .result-msg {
-      margin: 0 auto var(--space-6);
-      max-width: 480px;
-      color: var(--muted);
-      font-size: 0.96rem;
-    }
-
-    .result-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: var(--space-3);
-    }
-
-    .hint-note {
-      margin-top: var(--space-5);
-      font-size: 0.85rem;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    @media (min-width: 768px) {
-      .header-inner {
-        padding: var(--space-4) var(--space-6);
-      }
-      .container {
-        padding: var(--space-6) var(--space-6) var(--space-8);
-      }
-      .workspace {
-        padding: var(--space-6);
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เกมคณิตศาสตร์ ตะลุยสอบเข้า ป.1</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{font-family:'Mali',sans-serif;margin:0;color:#333;min-height:100vh;
+       background:linear-gradient(160deg,#fff6d6 0%,#ffe1ec 50%,#dff3ff 100%)}
+  .screen{display:none;max-width:820px;margin:auto;padding:16px}
+  .screen.active{display:block;animation:pop .35s}
+  @keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+  h1{text-align:center;font-size:2.1rem;margin:10px 0 4px;color:#ff6b6b}
+  h2{margin:6px 0 12px;color:#5a4fcf}
+  .sub{text-align:center;font-size:1.15rem;margin-bottom:12px}
+  .card{background:#fff;border-radius:24px;padding:20px;box-shadow:0 6px 0 rgba(0,0,0,.08);margin-bottom:16px}
+  .stage{display:flex;align-items:center;gap:16px;cursor:pointer;border:4px solid transparent;transition:.2s}
+  .stage:hover{transform:translateY(-3px);border-color:#ffd166}
+  .stage .ico{font-size:3.2rem;width:80px;height:80px;border-radius:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .stage h3{margin:0;font-size:1.4rem}
+  .stage p{margin:4px 0 0;color:#666}
+  .stars{font-size:1.4rem;margin-left:auto;white-space:nowrap}
+  .btn{font:inherit;font-size:1.2rem;font-weight:700;border:none;border-radius:16px;padding:12px 22px;cursor:pointer;
+       color:#fff;background:#ff7a59;box-shadow:0 5px 0 #d4553a;transition:.1s}
+  .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #d4553a}
+  .btn.blue{background:#4d96ff;box-shadow:0 5px 0 #2d6fd1}
+  .btn.green{background:#2ecc71;box-shadow:0 5px 0 #1e9d55}
+  .btn.gray{background:#aaa;box-shadow:0 5px 0 #888}
+  .row{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap}
+  .pill{background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+  .lesson{font-size:1.2rem;line-height:1.8}
+  .ex{background:#f1f7ff;border-radius:14px;padding:10px 14px;margin:8px 0;font-size:1.3rem}
+  .tip{background:#fff8e1;border-left:6px solid #ffb703;border-radius:10px;padding:10px 14px;margin:8px 0}
+  .big{font-size:2.2rem;letter-spacing:3px;text-align:center;margin:8px 0}
+  .numgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px;margin:10px 0}
+  .nb{background:#fff8e1;border-radius:14px;text-align:center;padding:8px;cursor:pointer;transition:.15s}
+  .nb:hover{transform:scale(1.07)}
+  .nb b{display:block;font-size:1.8rem;color:#e67e22}
+  .nb span{font-size:1.8rem;color:#2980b9}
+  .nline{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+  .nline span{width:44px;height:44px;border-radius:50%;background:#eee;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700}
+  .nline span.hl{background:#ffd166;transform:scale(1.15)}
+  .nline span.ed{background:#a0c4ff}
+  .progress{height:14px;background:#eee;border-radius:10px;overflow:hidden;margin-bottom:14px}
+  .progress div{height:100%;background:linear-gradient(90deg,#2ecc71,#7bed9f);transition:.4s}
+  .question{font-size:1.5rem;font-weight:700;display:flex;gap:10px;align-items:flex-start}
+  .speak{font-size:1.4rem;background:#ffe066;border:none;border-radius:50%;width:48px;height:48px;cursor:pointer;flex-shrink:0;box-shadow:0 3px 0 #e0b800}
+  .visual{font-size:2.6rem;text-align:center;letter-spacing:4px;margin:14px 0;word-break:break-all;border-radius:14px}
+  .choice{display:block;width:100%;margin:10px 0;background:#fff;color:#333;border:3px solid #ddd;font:inherit;
+          font-size:1.6rem;font-weight:700;border-radius:18px;padding:14px;cursor:pointer;transition:.15s}
+  .choice:hover:not(:disabled){border-color:#4d96ff;background:#f1f7ff}
+  .choice .lb{display:inline-block;width:40px;height:40px;line-height:40px;border-radius:50%;background:#eee;margin-right:10px;font-size:1.2rem}
+  .choice.right{background:#d4f8d4;border-color:#2ecc71}
+  .choice.wrong{background:#ffd6d6;border-color:#e74c3c}
+  .choice:disabled{cursor:default}
+  .fb{margin-top:14px;border-radius:18px;padding:16px;font-size:1.2rem;line-height:1.7;display:none}
+  .fb.ok{background:#e9fbe7;border:3px dashed #2ecc71;display:block}
+  .fb.no{background:#fff3e0;border:3px dashed #ff9800;display:block}
+  .fb h3{margin:0 0 6px;font-size:1.6rem;display:flex;align-items:center;gap:8px}
+  .shake{animation:shake .4s}
+  @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  .confetti{position:fixed;top:-50px;font-size:2rem;animation:fall 1.8s linear forwards;pointer-events:none;z-index:99}
+  @keyframes fall{to{transform:translateY(110vh) rotate(400deg)}}
+  .result{text-align:center}
+  .result .trophy{font-size:5rem}
+  .result .score{font-size:2rem;font-weight:700;color:#5a4fcf}
+  .result .stars{font-size:3rem;margin:10px 0}
+  a.home{text-decoration:none}
+
+  /* ===== ปุ่มเสียงอ่าน ===== */
+  .say{font-size:1rem;width:36px;height:36px;border:none;border-radius:50%;background:#ffe066;cursor:pointer;
+       margin-right:8px;vertical-align:middle;box-shadow:0 2px 0 #e0b800;flex-shrink:0;transition:.1s}
+  .say:hover{transform:scale(1.1)}
+  .say:active{transform:translateY(2px);box-shadow:none}
+  .sayall{width:auto;height:auto;padding:8px 16px;border-radius:999px;font:inherit;font-weight:700;font-size:1rem;margin:0}
+  .sayall.stop{background:#ffd6d6;box-shadow:0 2px 0 #e0a0a0}
+  .reading{background:#fff3b0 !important;box-shadow:0 0 0 4px #ffd166 !important;border-radius:14px}
+</style>
 </head>
 <body>
-  <header class="app-header">
-    <div class="header-inner">
-      <div class="brand-block">
-        <div class="brand-icon" aria-hidden="true">123</div>
-        <div>
-          <h1 class="brand-title">เตรียมสอบเข้า ป.1 วิชาคณิตศาสตร์</h1>
-          <p class="brand-sub">เน้นความเข้าใจพื้นฐาน การสังเกต เชาวน์ปัญญา และการฟังจับใจความ</p>
-        </div>
+
+<!-- ===== เมนูหลัก ===== -->
+<div id="menu" class="screen active">
+  <h1>🧮 ตะลุยคณิต สอบเข้า ป.1</h1>
+  <div class="sub">เลือกด่านที่อยากเล่นได้เลย! อ่านความรู้ก่อน แล้วไปตอบคำถามกันนะ ✨</div>
+  <div style="text-align:center;margin-bottom:14px">
+    <button class="say sayall" onclick="sayMenu()">🔊 ฟังเมนู</button>
+  </div>
+  <div id="stageList"></div>
+  <div style="text-align:center;margin-top:10px">
+    <a class="home" href="menu.html"><button class="btn gray">🏠 กลับเมนูรวม</button></a>
+    <button class="btn gray" onclick="resetStars()">🔄 ล้างดาว</button>
+  </div>
+</div>
+
+<!-- ===== หน้าความรู้ ===== -->
+<div id="learn" class="screen">
+  <div class="topbar">
+    <button class="btn gray" onclick="goMenu()">⬅ เมนู</button>
+    <span class="pill" id="learnPage"></span>
+  </div>
+  <div class="card lesson">
+    <div class="row" style="margin-bottom:6px">
+      <h2 id="learnTitle"></h2>
+      <div>
+        <button class="say sayall" onclick="sayLesson()">🔊 ฟังทั้งหน้า</button>
+        <button class="say sayall stop" onclick="stopSpeak()">⏹ หยุด</button>
       </div>
-      <button type="button" id="audioToggle" class="audio-toggle" aria-pressed="true">
-        <span id="audioToggleIcon" aria-hidden="true">🔊</span>
-        <span id="audioToggleText">เปิดเสียงอ่านโจทย์</span>
-      </button>
     </div>
-  </header>
+    <div id="learnBody"></div>
+  </div>
+  <div class="row">
+    <button class="btn blue" id="prevBtn" onclick="prevLesson()">⬅ ก่อนหน้า</button>
+    <button class="btn green" id="nextBtn" onclick="nextLesson()">ถัดไป ➡</button>
+  </div>
+</div>
 
-  <main class="container">
-    <nav class="topic-nav" id="topicNav" aria-label="หมวดหมู่คณิตศาสตร์ ป.1"></nav>
+<!-- ===== หน้าข้อสอบ ===== -->
+<div id="quiz" class="screen">
+  <div class="topbar">
+    <button class="btn gray" onclick="goMenu()">⬅ เมนู</button>
+    <span class="pill" id="qCount"></span>
+    <span class="pill" id="qScore"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div class="card" id="qCard">
+    <div class="question">
+      <button class="speak" onclick="speakQuestion()" title="ฟังโจทย์">🔊</button>
+      <div id="qText"></div>
+    </div>
+    <div class="visual" id="qVisual"></div>
+    <div id="choices"></div>
+    <div class="fb" id="feedback"></div>
+    <div style="text-align:right;margin-top:12px">
+      <button class="btn green" id="nextQ" style="display:none" onclick="nextQuestion()">ข้อต่อไป ➡</button>
+    </div>
+  </div>
+</div>
 
-    <section class="workspace" aria-live="polite">
-      <div class="workspace-top">
-        <div class="workspace-heading">
-          <h2 id="topicTitle"></h2>
-          <p id="topicSubtitle"></p>
-        </div>
-        <div class="mode-switch" role="tablist" aria-label="เลือกโหมดการฝึก">
-          <button type="button" id="modeLearn" class="mode-btn active" role="tab" aria-selected="true">เรียนรู้ผ่านภาพ</button>
-          <button type="button" id="modeQuiz" class="mode-btn" role="tab" aria-selected="false">ฝึกทำข้อสอบ</button>
-        </div>
-      </div>
+<!-- ===== หน้าผลคะแนน ===== -->
+<div id="result" class="screen">
+  <div class="card result">
+    <div class="trophy" id="rTrophy">🏆</div>
+    <h2 id="rTitle"></h2>
+    <div class="score" id="rScore"></div>
+    <div class="stars" id="rStars"></div>
+    <p id="rMsg" style="font-size:1.2rem"></p>
+    <p><button class="say sayall" onclick="sayResult()">🔊 ฟังผลคะแนน</button></p>
+    <div class="row" style="justify-content:center">
+      <button class="btn blue" onclick="startQuiz()">🔁 เล่นอีกครั้ง</button>
+      <button class="btn" onclick="startStage(curIndex)">📖 ทบทวนความรู้</button>
+      <button class="btn green" onclick="goMenu()">🏠 เลือกด่านอื่น</button>
+    </div>
+  </div>
+</div>
 
-      <div id="workspaceBody"></div>
-    </section>
-  </main>
+<script>
+/* ---------- ตัวช่วย ---------- */
+const thaiDigits = ['๐','๑','๒','๓','๔','๕','๖','๗','๘','๙'];
+const thaiWords  = ['ศูนย์','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า','สิบ'];
+const toThai = n => String(n).split('').map(d => thaiDigits[d]).join('');
+const numGrid = [...Array(11).keys()].map(n =>
+  `<div class="nb" data-say="${thaiWords[n]}" onclick="sayEl(this)" title="แตะเพื่อฟัง"><b>${n}</b><span>${toThai(n)}</span></div>`).join('');
+const nline = (from, to, hl = [], ed = []) =>
+  `<div class="nline">${Array.from({length: to - from + 1}, (_, i) => {
+    const n = from + i; const c = hl.includes(n) ? 'hl' : ed.includes(n) ? 'ed' : '';
+    return `<span class="${c}">${n}</span>`;}).join('')}</div>`;
 
-  <script>
-    // ---------- Crisp Inline SVG Helpers ----------
+/* ---------- ข้อมูลด่าน ----------
+   c: [คำตอบที่ถูก, ตัวเลือกผิด, ตัวเลือกผิด]  (ระบบจะสลับตำแหน่งเอง)
+   why: เหตุผลเมื่อตอบถูก | how: วิธีคิดเมื่อตอบผิด
+   s: (ถ้ามี) คำที่ให้อ่านออกเสียงแทนชื่อบทเรียน                */
+const stages = [
+{
+  title:'ด่าน 1 จำนวนและตัวเลข', icon:'🔢', color:'#ffe0b2',
+  desc:'เลขไทย–อารบิก มากกว่า น้อยกว่า อยู่ระหว่าง',
+  lessons:[
+    {t:'เลขอารบิก 🤝 เลขไทย', s:'เลขอารบิก และ เลขไทย', h:`<p>ตัวเลขมี 2 แบบ คือ <b style="color:#e67e22">เลขอารบิก</b> (สีส้ม) และ <b style="color:#2980b9">เลขไทย</b> (สีฟ้า) ทั้งสองแบบมีค่าเท่ากัน แค่หน้าตาต่างกัน</p>
+      <div class="numgrid">${numGrid}</div>
+      <div class="tip">💡 แตะที่ตัวเลขเพื่อฟังเสียง แล้วลองอ่านออกเสียงตามทีละคู่ จะจำได้เร็วขึ้น</div>`},
+    {t:'นับจำนวน และกลุ่มที่เท่ากัน', h:`<p>นับของทีละชิ้น แตะทีละอันแล้วนับออกเสียง</p>
+      <div class="big">🍎🍎🍎🍎🍎</div><div class="ex">นับได้ 1, 2, 3, 4, 5 → มี <b>5</b> ผล</div>
+      <p>ถ้า 2 กลุ่มนับได้เท่ากัน เรียกว่า <b>จำนวนเท่ากัน</b></p>
+      <div class="big">🐶🐶🐶 &nbsp;=&nbsp; 🐱🐱🐱</div>
+      <div class="tip">💡 วิธีเช็กง่าย ๆ: จับคู่ทีละตัว ถ้าไม่มีตัวไหนเหลือ แปลว่าเท่ากัน</div>`},
+    {t:'มากกว่า > น้อยกว่า < เท่ากับ =', s:'มากกว่า น้อยกว่า และ เท่ากับ', h:`<p>🐊 เครื่องหมาย &gt; และ &lt; เหมือน <b>ปากจระเข้</b> จระเข้หิวมาก ชอบอ้าปากหันไปหาจำนวนที่ <b>มากกว่า</b> เสมอ</p>
+      <div class="ex">8 &gt; 5 อ่านว่า "แปด มากกว่า ห้า"</div>
+      <div class="ex">3 &lt; 6 อ่านว่า "สาม น้อยกว่า หก"</div>
+      <div class="ex">๗ = 7 อ่านว่า "เจ็ด เท่ากับ เจ็ด"</div>
+      <div class="tip">💡 เลขไทยกับเลขอารบิกที่เป็นเลขเดียวกัน จะ "เท่ากัน" เสมอ</div>`},
+    {t:'อยู่ระหว่าง และการเรียงลำดับ', h:`<p>ดูเส้นจำนวน ยิ่งไปทางขวา ตัวเลขยิ่งมาก</p>
+      ${nline(1,10,[5],[4,6])}
+      <div class="ex">จำนวนที่อยู่ <b>ระหว่าง</b> 4 กับ 6 คือ <b>5</b></div>
+      ${nline(1,10,[3,4],[2,5])}
+      <div class="ex">จำนวนที่อยู่ระหว่าง 2 กับ 5 คือ <b>3 และ 4</b></div>
+      <div class="tip">💡 เรียง "น้อยไปมาก" คือเริ่มจากตัวที่เล็กที่สุดก่อน เหมือนขึ้นบันได</div>`}
+  ],
+  questions:[
+    {q:'เลข 7 เขียนเป็นเลขไทยได้อย่างไร', v:'7', c:['๗','๖','๙'],
+     why:'7 อ่านว่า "เจ็ด" และเลขไทยของเจ็ดคือ ๗', how:'ไล่นับเลขไทยไปพร้อมกัน ๑ ๒ ๓ ๔ ๕ ๖ <b>๗</b> ตัวที่ 7 คือ ๗'},
+    {q:'เลขไทย ๕ ตรงกับเลขอารบิกตัวไหน', v:'๕', c:['5','4','8'],
+     why:'๕ อ่านว่า "ห้า" ตรงกับเลข 5', how:'อ่านออกเสียง ๕ ว่า "ห้า" แล้วหาเลขอารบิกที่อ่านว่าห้า คือ 5'},
+    {q:'นับแอปเปิลแล้วได้กี่ผล', v:'🍎🍎🍎🍎🍎🍎', c:['6','5','7'],
+     why:'แตะนับทีละผล 1 2 3 4 5 6 ได้ 6 ผล', how:'แตะแอปเปิลทีละผลแล้วนับออกเสียง 1, 2, 3, 4, 5, 6 ไม่ข้ามและไม่นับซ้ำ จะได้ 6 ผล'},
+    {q:'กลุ่มไหนมีจำนวนเท่ากับสุนัข', v:'🐶🐶🐶🐶', c:['🐰🐰🐰🐰','🐱🐱🐱','🐤🐤🐤🐤🐤'],
+     why:'สุนัขมี 4 ตัว และกระต่ายก็มี 4 ตัว จึงเท่ากัน', how:'นับสุนัขได้ 4 ตัว แล้วนับแต่ละกลุ่ม แมว 3 ตัว กระต่าย 4 ตัว ลูกเจี๊ยบ 5 ตัว กลุ่มที่ได้ 4 เหมือนกันคือกระต่าย'},
+    {q:'ช่องว่างควรเติมเครื่องหมายอะไร', v:'8 ⬜ 5', c:['>','<','='],
+     why:'8 มากกว่า 5 ปากจระเข้จึงหันไปทางเลข 8', how:'8 อยู่หลัง 5 ในการนับ จึงมากกว่า ปากจระเข้ต้องอ้าไปทางเลข 8 จึงเป็น 8 > 5'},
+    {q:'ช่องว่างควรเติมเครื่องหมายอะไร', v:'๗ ⬜ 7', c:['=','>','<'],
+     why:'๗ กับ 7 คือเลขเจ็ดเหมือนกัน แค่เขียนต่างแบบ จึงเท่ากัน', how:'๗ เป็นเลขไทยที่อ่านว่า "เจ็ด" ส่วน 7 ก็อ่านว่า "เจ็ด" ค่าเท่ากัน ต้องใช้เครื่องหมาย ='},
+    {q:'จำนวนใดอยู่ระหว่าง 4 กับ 6', v:'4, ❓, 6', c:['5','3','7'],
+     why:'นับ 4 แล้วต่อด้วย 5 แล้วจึงเป็น 6 ดังนั้น 5 อยู่ตรงกลาง', how:'นับต่อจาก 4 คือ "สี่ → <b>ห้า</b> → หก" ตัวที่อยู่ตรงกลางคือ 5'},
+    {q:'จำนวนใดมากที่สุด', v:'9   2   7', c:['9','7','2'],
+     why:'นับ 1 ถึง 10 แล้วเลข 9 มาหลังสุดในสามตัวนี้ จึงมากที่สุด', how:'นับ 1, 2 ... 7 ... 9 ตัวที่นับถึงทีหลังสุดคือตัวที่มากที่สุด คือ 9'},
+    {q:'เรียงจำนวนจากน้อยไปมาก ข้อใดถูก', v:'7, 2, 9, 4', c:['2, 4, 7, 9','9, 7, 4, 2','4, 2, 7, 9'],
+     why:'เริ่มจากตัวเล็กสุดคือ 2 แล้วตามด้วย 4, 7, 9 ถูกต้อง', how:'หาตัวที่เล็กที่สุดก่อน คือ 2 ตามด้วย 4, 7 และตัวที่ใหญ่ที่สุดคือ 9 จึงได้ 2, 4, 7, 9'}
+  ]
+},
+{
+  title:'ด่าน 2 บวก–ลบ', icon:'➕', color:'#c8f7c5',
+  desc:'บวก ลบ ผลลัพธ์เท่ากัน โจทย์ปัญหา ขาสัตว์',
+  lessons:[
+    {t:'การบวก ➕ = รวมกัน', s:'การบวก คือ การรวมกัน', h:`<p>การบวก คือการเอาของมา <b>รวมกัน</b> ทำให้มี <b>มากขึ้น</b></p>
+      <div class="big">🍬🍬🍬 ➕ 🍬🍬</div><div class="ex">3 + 2 = <b>5</b> (นับรวมทั้งหมดได้ 5 เม็ด)</div>
+      <div class="tip">💡 คำในโจทย์ที่บอกว่าต้อง <b>บวก</b>: ให้เพิ่ม, ซื้อมาอีก, รวมกัน, ทั้งหมด</div>
+      <div class="tip">💡 เทคนิค: จำตัวเลขที่มากกว่าไว้ แล้วนับต่อ เช่น 4 + 3 จำ 4 แล้วนับต่อ "5, 6, 7" ได้ 7</div>`},
+    {t:'การลบ ➖ = เอาออก', s:'การลบ คือ การเอาออก', h:`<p>การลบ คือการ <b>เอาออก</b> ทำให้ <b>เหลือน้อยลง</b></p>
+      <div class="big">🐦🐦🐦🐦🐦 ➖ 🐦🐦</div><div class="ex">5 − 2 = <b>3</b> (นกบินไป 2 ตัว เหลือ 3 ตัว)</div>
+      <div class="tip">💡 คำในโจทย์ที่บอกว่าต้อง <b>ลบ</b>: บินไป, กินไป, ให้เพื่อน, หายไป, เหลือ</div>
+      <div class="ex">ลบด้วยตัวเอง ได้ <b>0</b> เสมอ เช่น 7 − 7 = 0 (เอาออกหมด ไม่เหลือเลย)</div>`},
+    {t:'ผลลัพธ์ที่เท่ากัน', h:`<p>ต่างวิธีกัน แต่ได้คำตอบเหมือนกันก็ได้!</p>
+      <div class="ex">4 + 2 = <b>6</b></div><div class="ex">3 + 3 = <b>6</b></div><div class="ex">8 − 2 = <b>6</b></div>
+      <div class="tip">💡 ให้คิดคำตอบของแต่ละข้อก่อน แล้วค่อยดูว่าข้อไหนได้เลขเดียวกัน</div>`},
+    {t:'นับขาสัตว์ 🐾', h:`<div class="ex">🐔 ไก่ 🦆 เป็ด 🐦 นก มี <b>2 ขา</b></div>
+      <div class="ex">🐶 สุนัข 🐱 แมว 🐮 วัว 🐷 หมู มี <b>4 ขา</b></div>
+      <p>วิธีนับ: นับต่อกันไปทีละตัว</p>
+      <div class="ex">🐶🐶 สุนัข 2 ตัว ตัวแรก 1 2 3 4 ตัวที่สอง 5 6 7 8 รวม <b>8 ขา</b></div>
+      <div class="ex">🐔🐱 ไก่ 2 ขา + แมว 4 ขา = <b>6 ขา</b></div>`}
+  ],
+  questions:[
+    {q:'3 บวก 4 ได้เท่าไร', v:'3 + 4 = ❓', c:['7','6','8'],
+     why:'จำ 4 ไว้แล้วนับต่ออีก 3 คือ 5, 6, 7 ได้ 7', how:'จำเลข 4 ไว้ในใจ แล้วชูนิ้ว 3 นิ้ว นับต่อ "5, 6, 7" ได้คำตอบ 7'},
+    {q:'9 ลบ 3 ได้เท่าไร', v:'9 − 3 = ❓', c:['6','5','7'],
+     why:'จาก 9 นับถอยหลัง 3 ครั้ง ได้ 8, 7, 6 จึงเหลือ 6', how:'ชูนิ้ว 9 นิ้ว แล้วพับลง 3 นิ้ว นับนิ้วที่เหลือได้ 6 นิ้ว'},
+    {q:'7 ลบ 7 ได้เท่าไร', v:'7 − 7 = ❓', c:['0','1','7'],
+     why:'มี 7 แล้วเอาออก 7 ก็เอาออกหมด เหลือ 0', how:'ถ้ามีขนม 7 ชิ้นแล้วกินหมดทั้ง 7 ชิ้น จะไม่เหลือเลย คือ 0'},
+    {q:'ข้อใดมีผลลัพธ์เท่ากับ 6', v:'❓ = 6', c:['4 + 2','2 + 3','8 − 1'],
+     why:'4 + 2 = 6 พอดี', how:'คิดทีละข้อ 2 + 3 = 5, 8 − 1 = 7 และ 4 + 2 = 6 ข้อที่ได้ 6 จึงเป็น 4 + 2'},
+    {q:'1 + 4 มีผลลัพธ์เท่ากับข้อใด', v:'1 + 4 = ❓', c:['6 − 1','10 − 3','4 + 4'],
+     why:'1 + 4 = 5 และ 6 − 1 = 5 เท่ากัน', how:'หาคำตอบ 1 + 4 ได้ 5 ก่อน แล้วคิดตัวเลือก 6 − 1 = 5, 10 − 3 = 7, 4 + 4 = 8 ข้อที่ได้ 5 คือ 6 − 1'},
+    {q:'น้องมีลูกอม 4 เม็ด แม่ให้เพิ่มอีก 3 เม็ด น้องมีลูกอมทั้งหมดกี่เม็ด', v:'🍬🍬🍬🍬 ➕ 🍬🍬🍬', c:['7','6','1'],
+     why:'"ให้เพิ่ม" แปลว่าบวก 4 + 3 = 7 เม็ด', how:'คำว่า "ให้เพิ่ม" และ "ทั้งหมด" บอกว่าต้องบวก นับลูกอมทุกเม็ดรวมกันได้ 4 + 3 = 7 เม็ด'},
+    {q:'มีนก 8 ตัวเกาะบนต้นไม้ แล้วบินไป 5 ตัว เหลือนกกี่ตัว', v:'🐦🐦🐦🐦🐦🐦🐦🐦', c:['3','4','13'],
+     why:'"บินไป" แปลว่าลบ 8 − 5 = 3 ตัว', how:'คำว่า "บินไป" แปลว่าต้องลบ ชูนิ้ว 8 นิ้วแล้วพับ 5 นิ้ว เหลือ 3 นิ้ว คือเหลือนก 3 ตัว'},
+    {q:'สุนัข 2 ตัว มีขารวมกันกี่ขา', v:'🐶🐶', c:['8','4','6'],
+     why:'สุนัขมีตัวละ 4 ขา 2 ตัวจึงเป็น 4 + 4 = 8 ขา', how:'สุนัข 1 ตัวมี 4 ขา นับตัวแรก 1 2 3 4 แล้วนับตัวที่สองต่อ 5 6 7 8 รวม 8 ขา'},
+    {q:'ไก่ 1 ตัว กับแมว 1 ตัว มีขารวมกันกี่ขา', v:'🐔 ➕ 🐱', c:['6','4','8'],
+     why:'ไก่มี 2 ขา แมวมี 4 ขา 2 + 4 = 6 ขา', how:'ไก่มี 2 ขา (ขาเหมือนนก) และแมวมี 4 ขา นำมารวมกัน 2 + 4 = 6 ขา'}
+  ]
+},
+{
+  title:'ด่าน 3 เชาวน์ปัญญา', icon:'🧩', color:'#d6ccff',
+  desc:'แบบรูป ไม่เข้าพวก จัดหมวดหมู่ ตำแหน่ง',
+  lessons:[
+    {t:'แบบรูป (รูปที่ซ้ำกัน)', h:`<p>หา <b>ชุดที่ซ้ำกัน</b> ก่อน แล้วจะรู้ว่าต่อไปเป็นอะไร</p>
+      <div class="big">🔴🔵 | 🔴🔵 | 🔴🔵</div><div class="ex">🔴🔵 ชุดที่ซ้ำคือ สีแดง สีฟ้า สลับกันไปเรื่อย ๆ</div>
+      <div class="big">⭐⭐🌙 | ⭐⭐🌙</div><div class="ex">⭐⭐🌙 ชุดที่ซ้ำคือ ดาว 2 ดวง ตามด้วยพระจันทร์</div>
+      <div class="ex">ตัวเลข 2, 4, 6, 8 เพิ่มขึ้นทีละ 2 ตัวต่อไปคือ <b>10</b></div>`},
+    {t:'ไม่เข้าพวก และจัดหมวดหมู่', h:`<p>ถามตัวเองว่า <b>"ส่วนใหญ่เหมือนกันตรงไหน?"</b> ตัวที่ไม่เหมือนคือตัวไม่เข้าพวก</p>
+      <div class="big">🍎 🍌 🍇 🚗</div><div class="ex">แอปเปิล กล้วย องุ่น เป็น <b>ผลไม้</b> แต่ 🚗 เป็นรถ จึงไม่เข้าพวก</div>
+      <div class="ex">จัดหมวดหมู่ <b>ของใช้กินข้าว</b> 🥄 ช้อน ส้อม 🍽️ จาน และ <b>ผลไม้</b> 🍊 ส้ม 🥭 มะม่วง 🍌 กล้วย</div>
+      <div class="tip">💡 ดูได้หลายแบบ เช่น ชนิด สี รูปร่าง ที่อยู่ (บนบกหรือในน้ำ)</div>`},
+    {t:'ตำแหน่ง ซ้าย ขวา ระหว่าง', h:`<div class="big">🐶 🐱 🐰</div>
+      <div class="ex">⬅ <b>ซ้ายสุด</b> คือ 🐶 สุนัข</div>
+      <div class="ex">➡ <b>ขวาสุด</b> คือ 🐰 กระต่าย</div>
+      <div class="ex">🐱 แมวอยู่ <b>ระหว่าง</b> สุนัขกับกระต่าย (อยู่ตรงกลาง)</div>
+      <div class="tip">💡 มือที่ใช้จับดินสอส่วนใหญ่คือมือขวา อีกข้างคือมือซ้าย</div>`}
+  ],
+  questions:[
+    {q:'ช่องว่างต้องเป็นรูปอะไร', v:'🔴🔵🔴🔵🔴❓', c:['🔵','🔴','🟢'],
+     why:'แบบรูปเป็นสีแดงกับสีฟ้าสลับกัน หลังสีแดงจึงต้องเป็นสีฟ้า', how:'ชุดที่ซ้ำคือ 🔴🔵 สีแดงแล้วตามด้วยสีฟ้า ตัวสุดท้ายเป็นสีแดง ตัวต่อไปจึงต้องเป็นสีฟ้า 🔵'},
+    {q:'ช่องว่างต้องเป็นรูปอะไร', v:'⭐⭐🌙⭐⭐🌙⭐❓', c:['⭐','🌙','☀️'],
+     why:'ชุดที่ซ้ำคือ ดาว ดาว พระจันทร์ ตอนนี้มีดาว 1 ดวง จึงต้องเป็นดาวดวงที่ 2', how:'แบ่งเป็นชุด ดาว ดาว พระจันทร์ ชุดสุดท้ายเพิ่งมีดาว 1 ดวง ต้องมีดาวอีกดวงก่อนพระจันทร์ คำตอบคือ ดาว ⭐'},
+    {q:'ตัวเลขต่อไปคืออะไร', v:'1, 2, 3, 1, 2, 3, 1, ❓', c:['2','1','4'],
+     why:'ชุดที่ซ้ำคือ 1, 2, 3 หลัง 1 จึงเป็น 2', how:'ดูชุดที่ซ้ำ 1 2 3 แล้ว 1 2 3 แล้ว 1 หลังเลข 1 ต้องตามด้วย 2'},
+    {q:'ตัวเลขต่อไปคืออะไร', v:'2, 4, 6, 8, ❓', c:['10','9','12'],
+     why:'เพิ่มขึ้นทีละ 2 ดังนั้น 8 + 2 = 10', how:'ดูว่าแต่ละตัวห่างกันเท่าไร 2 ไป 4 เพิ่ม 2, 4 ไป 6 เพิ่ม 2 ดังนั้น 8 เพิ่ม 2 ได้ 10'},
+    {q:'อะไรไม่เข้าพวก', v:'🍎 🍌 🍇 🚗', c:['🚗 รถ','🍎 แอปเปิล','🍇 องุ่น'],
+     why:'แอปเปิล กล้วย องุ่น เป็นผลไม้ แต่รถไม่ใช่ผลไม้', how:'ถามว่าส่วนใหญ่เป็นอะไร แอปเปิล กล้วย องุ่น กินได้และเป็นผลไม้ แต่รถไม่ใช่ จึงไม่เข้าพวก'},
+    {q:'สัตว์ตัวไหนไม่เข้าพวก', v:'🐶 🐱 🐟 🐰', c:['🐟 ปลา','🐶 สุนัข','🐰 กระต่าย'],
+     why:'ปลาอาศัยอยู่ในน้ำ ส่วนตัวอื่นอยู่บนบก', how:'ดูว่าสัตว์อยู่ที่ไหน สุนัข แมว กระต่ายอยู่บนบกและมีขา แต่ปลาอยู่ในน้ำและไม่มีขา'},
+    {q:'ข้อใดอยู่กลุ่มเดียวกับ ช้อน และ ส้อม', v:'🥄 🍴 ❓', c:['🍽️ จาน','🍊 ส้ม','🍌 กล้วย'],
+     why:'ช้อน ส้อม จาน เป็นของใช้ตอนกินข้าวเหมือนกัน', how:'ช้อนกับส้อมเป็น "ของใช้" ไม่ใช่ของกิน ส้มกับกล้วยเป็นผลไม้ ส่วนจานเป็นของใช้ จึงเข้ากลุ่มเดียวกัน'},
+    {q:'มีรูปสามเหลี่ยมกี่รูป', v:'🔺🟦🔺⚪🔺🟦', c:['3','2','4'],
+     why:'แตะนับเฉพาะรูปสามเหลี่ยม ได้ 1, 2, 3 รูป', how:'มองหาเฉพาะรูปที่มี 3 มุม แล้วแตะนับทีละรูป ไม่นับสี่เหลี่ยมและวงกลม ได้ 3 รูป'},
+    {q:'แมวอยู่ระหว่างสัตว์อะไร', v:'🐶 🐱 🐰', c:['สุนัขกับกระต่าย','สุนัขกับปลา','กระต่ายกับไก่'],
+     why:'แมวอยู่ตรงกลาง ข้างซ้ายเป็นสุนัข ข้างขวาเป็นกระต่าย', how:'หาแมวก่อน แล้วดูข้างซ้ายเป็นสุนัข ข้างขวาเป็นกระต่าย แมวจึงอยู่ระหว่างสุนัขกับกระต่าย'},
+    {q:'สัตว์ตัวไหนอยู่ซ้ายสุด', v:'🐶 🐱 🐰', c:['🐶 สุนัข','🐱 แมว','🐰 กระต่าย'],
+     why:'เริ่มอ่านจากทางซ้าย ตัวแรกคือสุนัข', how:'ซ้ายสุดคือตัวแรกที่เราเริ่มอ่าน เหมือนเริ่มอ่านหนังสือ ตัวแรกคือสุนัข'}
+  ]
+}
+];
 
-    // 1. Scattered / overlapping dots for counting practice
-    function svgScatteredStars() {
-      var pts = [
-        { x: 34, y: 26, c: "#f59e0b" },
-        { x: 78, y: 42, c: "#ef4444" },
-        { x: 118, y: 22, c: "#3b82f6" },
-        { x: 56, y: 66, c: "#10b981" },
-        { x: 96, y: 64, c: "#f59e0b" },
-        { x: 148, y: 52, c: "#8b5cf6" },
-        { x: 184, y: 28, c: "#ef4444" },
-        { x: 174, y: 74, c: "#0d9488" },
-        { x: 132, y: 80, c: "#ec4899" }
-      ];
-      var out = '<svg width="220" height="104" viewBox="0 0 220 104" aria-hidden="true">' +
-        '<rect x="2" y="2" width="216" height="100" rx="14" fill="#ffffff" stroke="#dce7e5" stroke-width="2"/>';
-      pts.forEach(function (p) {
-        out += '<circle cx="' + p.x + '" cy="' + p.y + '" r="13" fill="' + p.c + '" fill-opacity="0.88" stroke="#ffffff" stroke-width="2"/>';
-      });
-      out += '</svg>';
-      return out;
-    }
+const praises = ['เก่งมาก!','สุดยอดไปเลย!','ถูกต้องนะคร้าบ!','เยี่ยมมาก!','ฉลาดสุด ๆ!','ปรบมือให้เลย!'];
+const praiseIcons = ['🎉','🌟','👏','🥳','💯','🏅'];
+const cheers = ['ไม่เป็นไรนะ ลองดูวิธีคิดกัน','เกือบแล้ว! มาดูวิธีทำกัน','ไม่เป็นไร ข้อต่อไปสู้ ๆ นะ'];
+const labels = ['ก','ข','ค'];
 
-    // Overlapping triangles counting (5 triangles)
-    function svgOverlappingShapes() {
-      return '<svg width="210" height="100" viewBox="0 0 210 100" aria-hidden="true">' +
-        '<rect x="2" y="2" width="206" height="96" rx="14" fill="#ffffff" stroke="#dce7e5" stroke-width="2"/>' +
-        '<polygon points="36,20 62,76 10,76" fill="#3b82f6" fill-opacity="0.72" stroke="#1d4ed8" stroke-width="2"/>' +
-        '<polygon points="62,24 88,80 36,80" fill="#f59e0b" fill-opacity="0.72" stroke="#b45309" stroke-width="2"/>' +
-        '<polygon points="106,18 132,74 80,74" fill="#10b981" fill-opacity="0.72" stroke="#047857" stroke-width="2"/>' +
-        '<polygon points="146,24 172,80 120,80" fill="#ec4899" fill-opacity="0.72" stroke="#be185d" stroke-width="2"/>' +
-        '<polygon points="172,18 198,74 146,74" fill="#8b5cf6" fill-opacity="0.72" stroke="#6d28d9" stroke-width="2"/>' +
-        '</svg>';
-    }
+/* ---------- สถานะ ---------- */
+let curIndex = 0, cur = null, lessonIdx = 0, qIdx = 0, score = 0, order = [], answered = false, currentQ = null, lastFb = [];
 
-    // Even / Odd pair visual
-    function svgPairsVisual(count, color) {
-      var c = color || "#0d9488";
-      var cols = Math.ceil(count / 2);
-      var w = Math.max(120, cols * 38 + 20);
-      var out = '<svg width="' + w + '" height="74" viewBox="0 0 ' + w + ' 74" aria-hidden="true">';
-      for (var i = 0; i < count; i++) {
-        var col = Math.floor(i / 2);
-        var row = i % 2;
-        var cx = 24 + col * 38;
-        var cy = row === 0 ? 22 : 52;
-        if (row === 1) {
-          out += '<line x1="' + cx + '" y1="22" x2="' + cx + '" y2="52" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="3 2"/>';
-        }
-        out += '<circle cx="' + cx + '" cy="' + cy + '" r="10" fill="' + c + '"/>';
-      }
-      out += '</svg>';
-      return out;
-    }
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const getStars = i => +(localStorage.getItem('mathp1_star_' + i) || 0);
 
-    // 2. Comparison SVGs: Tall-Short, Long-Short, Balance Scale
-    function svgHeightCompare() {
-      return '<svg width="210" height="106" viewBox="0 0 210 106" aria-hidden="true">' +
-        '<line x1="16" y1="92" x2="194" y2="92" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>' +
-        '<rect x="30" y="42" width="30" height="50" rx="6" fill="#60a5fa"/><text x="45" y="34" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">A</text>' +
-        '<rect x="90" y="16" width="30" height="76" rx="6" fill="#0d9488"/><text x="105" y="11" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">B</text>' +
-        '<rect x="150" y="58" width="30" height="34" rx="6" fill="#f59e0b"/><text x="165" y="50" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">C</text>' +
-        '</svg>';
-    }
+function show(id){ stopSpeak(); document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); $(id).classList.add('active'); window.scrollTo(0,0); }
 
-    function svgLengthCompare() {
-      return '<svg width="220" height="96" viewBox="0 0 220 96" aria-hidden="true">' +
-        '<text x="14" y="26" font-size="13" font-weight="800" fill="#1e293b">A</text><rect x="34" y="14" width="110" height="14" rx="7" fill="#3b82f6"/>' +
-        '<text x="14" y="54" font-size="13" font-weight="800" fill="#1e293b">B</text><rect x="34" y="42" width="64" height="14" rx="7" fill="#f59e0b"/>' +
-        '<text x="14" y="82" font-size="13" font-weight="800" fill="#1e293b">C</text><rect x="34" y="70" width="166" height="14" rx="7" fill="#10b981"/>' +
-        '</svg>';
-    }
+/* ================= ระบบเสียงอ่าน ================= */
+const canSpeak = 'speechSynthesis' in window;
+let thVoice = null;
+function loadVoice(){
+  const vs = speechSynthesis.getVoices();
+  thVoice = vs.find(v => (v.lang || '').toLowerCase().replace('_','-').startsWith('th')) || null;
+}
+if(canSpeak){ loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
 
-    function svgBalanceScale(leftEmoji, rightEmoji, heavySide) {
-      var tilt = heavySide === "left" ? -12 : heavySide === "right" ? 12 : 0;
-      var ly = heavySide === "left" ? 66 : heavySide === "right" ? 40 : 53;
-      var ry = heavySide === "left" ? 40 : heavySide === "right" ? 66 : 53;
-      return '<svg width="220" height="110" viewBox="0 0 220 110" aria-hidden="true">' +
-        '<polygon points="110,56 96,98 124,98" fill="#64748b"/>' +
-        '<rect x="76" y="96" width="68" height="8" rx="4" fill="#475569"/>' +
-        '<g transform="rotate(' + tilt + ' 110 56)">' +
-          '<line x1="42" y1="56" x2="178" y2="56" stroke="#0d9488" stroke-width="5" stroke-linecap="round"/>' +
-          '<circle cx="110" cy="56" r="5" fill="#1e293b"/>' +
-        '</g>' +
-        '<rect x="26" y="' + (ly + 10) + '" width="44" height="6" rx="3" fill="#94a3b8"/>' +
-        '<text x="48" y="' + (ly + 5) + '" text-anchor="middle" font-size="26">' + leftEmoji + '</text>' +
-        '<rect x="150" y="' + (ry + 10) + '" width="44" height="6" rx="3" fill="#94a3b8"/>' +
-        '<text x="172" y="' + (ry + 5) + '" text-anchor="middle" font-size="26">' + rightEmoji + '</text>' +
-        '</svg>';
-    }
+/* แปลงข้อความให้อ่านออกเสียงได้: เครื่องหมายเป็นคำไทย และตัดอีโมจิ/รูปภาพทิ้ง */
+function clean(t){
+  return String(t || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/ป\.1/g, 'ประถมหนึ่ง')
+    .replace(/>/g, ' มากกว่า ').replace(/</g, ' น้อยกว่า ').replace(/=/g, ' เท่ากับ ')
+    .replace(/[+➕]/g, ' บวก ').replace(/[−➖]/g, ' ลบ ')
+    .replace(/❓/g, ' อะไร ').replace(/⬜/g, ' ช่องว่าง ')
+    .replace(/[→➡⬅|–\-☆]/g, ' ')
+    .replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D\u20E3]/gu, '')
+    .replace(/\s+/g, ' ').trim();
+}
+function unmark(){ document.querySelectorAll('.reading').forEach(e => e.classList.remove('reading')); }
+function stopSpeak(){ if(canSpeak) speechSynthesis.cancel(); unmark(); }
 
-    // 3. Shapes & Spatial SVGs
-    function svgBasicShape(kind, fill, size) {
-      var s = size || 62;
-      var f = fill || "#0d9488";
-      if (kind === "circle") return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="' + f + '"/></svg>';
-      if (kind === "oval") return '<svg width="' + (s + 14) + '" height="' + s + '" viewBox="0 0 80 64" aria-hidden="true"><ellipse cx="40" cy="32" rx="33" ry="20" fill="' + f + '"/></svg>';
-      if (kind === "triangle") return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,8 56,54 8,54" fill="' + f + '"/></svg>';
-      if (kind === "square") return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="10" width="44" height="44" rx="4" fill="' + f + '"/></svg>';
-      if (kind === "rectangle") return '<svg width="' + (s + 14) + '" height="' + s + '" viewBox="0 0 80 64" aria-hidden="true"><rect x="6" y="14" width="68" height="36" rx="4" fill="' + f + '"/></svg>';
-      return "";
-    }
+/* items: [{text, el}] อ่านต่อกันทีละท่อน และไฮไลต์ส่วนที่กำลังอ่าน */
+function speakList(items){
+  if(!canSpeak){ alert('อุปกรณ์นี้ไม่รองรับเสียงอ่าน ลองเปิดด้วย Chrome หรือ Safari นะครับ'); return; }
+  stopSpeak();
+  items.map(i => typeof i === 'string' ? {text:i} : i)
+       .map(i => ({...i, text: clean(i.text)}))
+       .filter(i => i.text)
+       .forEach(it => {
+         const u = new SpeechSynthesisUtterance(it.text);
+         u.lang = 'th-TH'; u.rate = .85; if(thVoice) u.voice = thVoice;
+         if(it.el){
+           u.onstart = () => { unmark(); it.el.classList.add('reading'); };
+           u.onend   = () => it.el.classList.remove('reading');
+         }
+         speechSynthesis.speak(u);
+       });
+  speechSynthesis.resume();
+}
+const sayEl = el => speakList([{text: el.dataset.say || el.textContent, el}]);
 
-    // L-shape rotated by degrees (for spatial rotation)
-    function svgLShape(deg, color, size) {
-      var s = size || 58;
-      var c = color || "#4f46e5";
-      return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 64 64" aria-hidden="true">' +
-        '<g transform="rotate(' + deg + ' 32 32)">' +
-          '<path d="M16 10 H32 V38 H50 V54 H16 Z" fill="' + c + '" rx="3"/>' +
-          '<circle cx="24" cy="18" r="3.5" fill="#fbbf24"/>' +
-        '</g></svg>';
-    }
+/* ---------- เสียงเอฟเฟกต์ ---------- */
+let actx;
+function tone(freq, start, dur){
+  actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.frequency.value = freq; o.type = 'triangle';
+  g.gain.setValueAtTime(.2, actx.currentTime + start);
+  g.gain.exponentialRampToValueAtTime(.001, actx.currentTime + start + dur);
+  o.connect(g); g.connect(actx.destination);
+  o.start(actx.currentTime + start); o.stop(actx.currentTime + start + dur);
+}
+function sound(ok){ try{ ok ? [523,659,784].forEach((f,i)=>tone(f,i*.12,.25)) : [300,220].forEach((f,i)=>tone(f,i*.18,.3)); }catch(e){} }
+function confetti(){
+  const e = ['🎉','⭐','🌟','🎈','✨','💖'];
+  for(let i=0;i<22;i++){
+    const s = document.createElement('div'); s.className = 'confetti';
+    s.textContent = e[Math.floor(Math.random()*e.length)];
+    s.style.left = Math.random()*100 + 'vw'; s.style.animationDelay = Math.random()*.5 + 's';
+    document.body.appendChild(s); setTimeout(() => s.remove(), 2500);
+  }
+}
 
-    // 2x2 puzzle grid with missing bottom-right corner
-    function svgPuzzleGrid() {
-      return '<svg width="108" height="108" viewBox="0 0 108 108" aria-hidden="true">' +
-        '<rect x="6" y="6" width="46" height="46" rx="6" fill="#0d9488"/>' +
-        '<circle cx="29" cy="29" r="10" fill="#ffffff"/>' +
-        '<rect x="56" y="6" width="46" height="46" rx="6" fill="#f59e0b"/>' +
-        '<polygon points="79,17 91,40 67,40" fill="#ffffff"/>' +
-        '<rect x="6" y="56" width="46" height="46" rx="6" fill="#f59e0b"/>' +
-        '<polygon points="29,67 41,90 17,90" fill="#ffffff"/>' +
-        '<rect x="56" y="56" width="46" height="46" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="5 4"/>' +
-        '<text x="79" y="86" text-anchor="middle" font-size="22" font-weight="800" fill="#64748b">?</text>' +
-        '</svg>';
-    }
+/* ---------- เมนู ---------- */
+function renderMenu(){
+  $('stageList').innerHTML = stages.map((s,i) => {
+    const st = getStars(i);
+    return `<div class="card stage" id="stage${i}" onclick="startStage(${i})">
+      <div class="ico" style="background:${s.color}">${s.icon}</div>
+      <div><h3>${s.title}</h3><p>${s.desc}</p></div>
+      <div class="stars">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</div>
+      <button class="say" title="ฟัง" onclick="event.stopPropagation();sayStage(${i})">🔊</button></div>`;
+  }).join('');
+}
+function sayStage(i){ speakList([{text: stages[i].title + ' ' + stages[i].desc, el: $('stage'+i)}]); }
+function sayMenu(){
+  speakList([
+    {text:'ตะลุยคณิต สอบเข้า ป.1', el: document.querySelector('#menu h1')},
+    {text: document.querySelector('#menu .sub').textContent, el: document.querySelector('#menu .sub')},
+    ...stages.map((s,i) => ({text: s.title + ' ' + s.desc, el: $('stage'+i)}))
+  ]);
+}
+function goMenu(){ renderMenu(); show('menu'); }
+function resetStars(){ if(confirm('ต้องการล้างดาวทั้งหมดใช่ไหม?')){ stages.forEach((_,i)=>localStorage.removeItem('mathp1_star_'+i)); renderMenu(); } }
 
-    function svgPuzzlePiece(bg, shape) {
-      var inner = shape === "circle"
-        ? '<circle cx="24" cy="24" r="9" fill="#ffffff"/>'
-        : shape === "triangle"
-          ? '<polygon points="24,13 35,34 13,34" fill="#ffffff"/>'
-          : '<rect x="15" y="15" width="18" height="18" fill="#ffffff"/>';
-      return '<svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">' +
-        '<rect x="2" y="2" width="44" height="44" rx="6" fill="' + bg + '"/>' + inner + '</svg>';
-    }
+/* ---------- บทเรียน ---------- */
+function startStage(i){ curIndex = i; cur = stages[i]; lessonIdx = 0; show('learn'); renderLesson(); }
+function renderLesson(){
+  stopSpeak();
+  const L = cur.lessons[lessonIdx];
+  $('learnTitle').textContent = '📖 ' + L.t;
+  $('learnTitle').dataset.say = L.s || L.t;
+  $('learnBody').innerHTML = L.h;
+  // ใส่ปุ่ม 🔊 ให้ทุกย่อหน้า ตัวอย่าง และเคล็ดลับ (ไม่ใส่ให้แถวรูปภาพ)
+  $('learnBody').querySelectorAll('p, .ex, .tip').forEach(el => {
+    const b = document.createElement('button');
+    b.className = 'say'; b.textContent = '🔊'; b.title = 'ฟัง';
+    b.onclick = e => { e.stopPropagation(); sayEl(el); };
+    el.prepend(b);
+  });
+  $('learnPage').textContent = `ความรู้ ${lessonIdx+1} / ${cur.lessons.length}`;
+  $('prevBtn').style.visibility = lessonIdx === 0 ? 'hidden' : 'visible';
+  $('nextBtn').textContent = lessonIdx === cur.lessons.length - 1 ? 'เริ่มทำข้อสอบ ✏️' : 'ถัดไป ➡';
+}
+function sayLesson(){
+  const items = [{text: $('learnTitle').dataset.say, el: $('learnTitle')}];
+  $('learnBody').querySelectorAll('p, .ex, .tip, .nb').forEach(el =>
+    items.push({text: el.dataset.say || el.textContent, el}));
+  speakList(items);
+}
+function nextLesson(){ if(lessonIdx < cur.lessons.length - 1){ lessonIdx++; renderLesson(); window.scrollTo(0,0); } else startQuiz(); }
+function prevLesson(){ if(lessonIdx > 0){ lessonIdx--; renderLesson(); } }
 
-    // Cone / Party hat side view for top-view spatial reasoning
-    function svgConeSide() {
-      return '<svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">' +
-        '<polygon points="48,12 82,78 14,78" fill="#ec4899"/>' +
-        '<ellipse cx="48" cy="78" rx="34" ry="8" fill="#be185d"/>' +
-        '<circle cx="48" cy="12" r="5" fill="#fbbf24"/>' +
-        '</svg>';
-    }
+/* ---------- ข้อสอบ ---------- */
+function startQuiz(){ qIdx = 0; score = 0; order = shuffle(cur.questions.map((_,i)=>i)); show('quiz'); renderQ(); }
+function renderQ(){
+  stopSpeak();
+  answered = false;
+  currentQ = cur.questions[order[qIdx]];
+  const total = cur.questions.length;
+  $('qCount').textContent = `ข้อ ${qIdx+1} / ${total}`;
+  $('qScore').textContent = `⭐ ${score}`;
+  $('bar').style.width = (qIdx/total*100) + '%';
+  $('qText').textContent = currentQ.q;
+  $('qVisual').textContent = currentQ.v || '';
+  const opts = shuffle(currentQ.c.map((t,i)=>({t, ok:i===0})));
+  $('choices').innerHTML = opts.map((o,i) =>
+    `<button class="choice" data-ok="${o.ok}" onclick="answer(this)"><span class="lb">${labels[i]}</span><span class="ct">${o.t}</span></button>`).join('');
+  $('feedback').className = 'fb'; $('feedback').innerHTML = '';
+  $('nextQ').style.display = 'none';
+}
 
-    // 4. Pattern SVGs
-    function svgColorPattern() {
-      var colors = ["#ef4444", "#3b82f6", "#ef4444", "#3b82f6", "#ef4444"];
-      var out = '<svg width="260" height="54" viewBox="0 0 260 54" aria-hidden="true">';
-      colors.forEach(function (c, i) {
-        out += '<circle cx="' + (24 + i * 42) + '" cy="27" r="16" fill="' + c + '"/>';
-      });
-      out += '<circle cx="234" cy="27" r="16" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5" stroke-dasharray="4 3"/>' +
-        '<text x="234" y="33" text-anchor="middle" font-size="18" font-weight="800" fill="#475569">?</text></svg>';
-      return out;
-    }
+/* อ่านโจทย์ + ตัวเลข + ตัวเลือก (ข้ามส่วนที่เป็นรูปภาพ) */
+function speakQuestion(){
+  const items = [{text: currentQ.q, el: $('qText')}];
+  const v = clean(currentQ.v);
+  if(/[0-9๐-๙]/.test(v)) items.push({text: v, el: $('qVisual')});
+  const btns = [...document.querySelectorAll('.choice')];
+  const txt = btns.map(b => clean(b.querySelector('.ct').textContent));
+  if(txt.every(t => t)) btns.forEach((b,i) => items.push({text: `ข้อ ${labels[i]} ${txt[i]}`, el: b}));
+  speakList(items);
+}
 
-    function svgSizePattern() {
-      var sizes = [18, 10, 18, 10, 18];
-      var out = '<svg width="260" height="54" viewBox="0 0 260 54" aria-hidden="true">';
-      sizes.forEach(function (r, i) {
-        out += '<circle cx="' + (24 + i * 42) + '" cy="27" r="' + r + '" fill="#0d9488"/>';
-      });
-      out += '<rect x="218" y="11" width="32" height="32" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/>' +
-        '<text x="234" y="33" text-anchor="middle" font-size="18" font-weight="800" fill="#475569">?</text></svg>';
-      return out;
-    }
+function answer(btn){
+  if(answered) return; answered = true;
+  const ok = btn.dataset.ok === 'true';
+  const btns = [...document.querySelectorAll('.choice')];
+  btns.forEach(b => { b.disabled = true; if(b.dataset.ok === 'true') b.classList.add('right'); });
+  const cIdx = btns.findIndex(b => b.dataset.ok === 'true');
+  const correctText = btns[cIdx].querySelector('.ct').textContent;
+  const fb = $('feedback');
+  const replay = `<button class="say" title="ฟังอีกครั้ง" onclick="speakList(lastFb)">🔊</button>`;
 
-    function svgShapePattern() {
-      return '<svg width="272" height="54" viewBox="0 0 272 54" aria-hidden="true">' +
-        '<circle cx="22" cy="27" r="15" fill="#f59e0b"/>' +
-        '<polygon points="66,12 81,42 51,42" fill="#3b82f6"/>' +
-        '<rect x="96" y="13" width="28" height="28" rx="3" fill="#10b981"/>' +
-        '<circle cx="154" cy="27" r="15" fill="#f59e0b"/>' +
-        '<polygon points="198,12 213,42 183,42" fill="#3b82f6"/>' +
-        '<rect x="228" y="12" width="30" height="30" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/>' +
-        '<text x="243" y="33" text-anchor="middle" font-size="18" font-weight="800" fill="#475569">?</text></svg>';
-    }
-
-    // 5. Clock & Thai Coin SVGs
-    function svgClock(hour, minute, size) {
-      var s = size || 84;
-      var hAngle = ((hour % 12) + minute / 60) * 30;
-      var mAngle = minute * 6;
-      return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 100 100" aria-hidden="true">' +
-        '<circle cx="50" cy="50" r="45" fill="#ffffff" stroke="#0d9488" stroke-width="4"/>' +
-        '<text x="50" y="19" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">12</text>' +
-        '<text x="85" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">3</text>' +
-        '<text x="50" y="90" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">6</text>' +
-        '<text x="15" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">9</text>' +
-        '<line x1="50" y1="50" x2="50" y2="27" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round" transform="rotate(' + hAngle + ' 50 50)"/>' +
-        '<line x1="50" y1="50" x2="50" y2="18" stroke="#1e293b" stroke-width="3" stroke-linecap="round" transform="rotate(' + mAngle + ' 50 50)"/>' +
-        '<circle cx="50" cy="50" r="4" fill="#0d9488"/>' +
-        '</svg>';
-    }
-
-    function svgThaiCoin(val, size) {
-      var s = size || 62;
-      if (val === 10) {
-        return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 64 64" aria-hidden="true">' +
-          '<circle cx="32" cy="32" r="29" fill="#cbd5e1" stroke="#64748b" stroke-width="2.5"/>' +
-          '<circle cx="32" cy="32" r="20" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>' +
-          '<text x="32" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#78350f">10</text>' +
-          '</svg>';
-      }
-      if (val === 5) {
-        return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 64 64" aria-hidden="true">' +
-          '<circle cx="32" cy="32" r="27" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/>' +
-          '<text x="32" y="39" text-anchor="middle" font-size="21" font-weight="800" fill="#1e293b">5</text>' +
-          '</svg>';
-      }
-      if (val === 2) {
-        return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 64 64" aria-hidden="true">' +
-          '<circle cx="32" cy="32" r="24" fill="#fde047" stroke="#ca8a04" stroke-width="2.5"/>' +
-          '<text x="32" y="39" text-anchor="middle" font-size="20" font-weight="800" fill="#713f12">2</text>' +
-          '</svg>';
-      }
-      return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 64 64" aria-hidden="true">' +
-        '<circle cx="32" cy="32" r="21" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.5"/>' +
-        '<text x="32" y="38" text-anchor="middle" font-size="19" font-weight="800" fill="#334155">1</text>' +
-        '</svg>';
-    }
-
-    // ---------- Complete 6-Topic Math Curriculum ----------
-    var TOPICS = [
-      {
-        id: "counting",
-        emoji: "🔢",
-        shortTitle: "การนับ & จำนวน",
-        shortDesc: "นับภาพซ้อน จับคู่ 1:1 คู่–คี่",
-        title: "การนับและค่าจำนวน (Counting & Number Sense)",
-        subtitle: "ฝึกสังเกตนับจำนวนจากภาพที่เรียงไม่เป็นระเบียบ การจับคู่ 1 ต่อ 1 และแยกเลขคู่–เลขคี่",
-        subcategories: [
-          {
-            id: "count_basics",
-            label: "นับภาพ & จับคู่ 1 ต่อ 1",
-            wide: true,
-            items: [
-              {
-                svg: svgScatteredStars(),
-                title: "การนับภาพที่เรียงไม่เป็นระเบียบ",
-                desc: "ค่อยๆ ใช้นิ้วชี้ไล่นับจากซ้ายไปขวา หรือทีละแถว เพื่อไม่ให้นับซ้ำ (ภาพนี้มี 9 วง)",
-                tip: "เทคนิค: นับแล้วจำจุดเริ่มต้นไว้",
-                speak: "การนับภาพที่เรียงไม่เป็นระเบียบ ให้ค่อยๆ ไล่นับจากซ้ายไปขวา ภาพนี้มีวงกลมทั้งหมด 9 วง"
-              },
-              {
-                svg: svgOverlappingShapes(),
-                title: "การนับภาพซ้อนทับกัน",
-                desc: "มองแยกทีละรูปตามเส้นขอบหรือสี จะเห็นว่ามีรูปสามเหลี่ยมซ้อนกันอยู่ 5 รูป",
-                tip: "เทคนิค: นับทีละยอดแหลมของสามเหลี่ยม",
-                speak: "การนับภาพซ้อนทับกัน ให้สังเกตเส้นขอบหรือยอดแหลม ภาพนี้มีสามเหลี่ยม 5 รูป"
-              },
-              {
-                visual: "🐶 🐶 🐶<br>🦴 🦴 🦴",
-                title: "การจับคู่ 1 ต่อ 1",
-                desc: "สุนัข 3 ตัว คู่กับกระดูก 3 ชิ้น พอดีกัน แสดงว่ามีจำนวน \"เท่ากัน\"",
-                tip: "ถ้ามีของเหลือ แสดงว่าฝั่งนั้นมากกว่า",
-                speak: "การจับคู่ 1 ต่อ 1 สุนัข 3 ตัว คู่กับกระดูก 3 ชิ้น พอดีกัน แสดงว่ามีจำนวนเท่ากัน"
-              }
-            ]
-          },
-          {
-            id: "even_odd",
-            label: "เลขคู่ – เลขคี่",
-            wide: true,
-            items: [
-              {
-                svg: svgPairsVisual(6, "#0d9488"),
-                title: "เลขคู่ (จับคู่ได้ลงตัว)",
-                desc: "เช่น 2, 4, 6, 8, 10 เมื่อนำมาจับคู่ทีละ 2 จะไม่มีเศษเหลือเลย",
-                tip: "จำง่ายๆ: คู่ = มีเพื่อนครบทุกตัว",
-                speak: "เลขคู่ เช่น 2 4 6 8 10 เมื่อนำมาจับคู่ทีละ 2 จะลงตัวพอดี ไม่มีเศษเหลือ"
-              },
-              {
-                svg: svgPairsVisual(5, "#f59e0b"),
-                title: "เลขคี่ (จับคู่แล้วเหลือเศษ 1)",
-                desc: "เช่น 1, 3, 5, 7, 9 เมื่อนำมาจับคู่ทีละ 2 จะมี 1 ตัวที่ไม่มีคู่",
-                tip: "จำง่ายๆ: คี่ = เหลือเศษ 1 ตัว",
-                speak: "เลขคี่ เช่น 1 3 5 7 9 เมื่อนำมาจับคู่ทีละ 2 จะเหลือเศษ 1 ตัวที่ไม่มีคู่"
-              }
-            ]
-          }
-        ],
-        quiz: [
-          {
-            tag: "นับจำนวนจากภาพไม่เป็นระเบียบ",
-            svg: svgScatteredStars(),
-            prompt: "ในกรอบนี้มีวงกลมสีทั้งหมดกี่วง?",
-            sub: "ลองใช้นิ้วชี้ไล่นับทีละวงให้ครบนะ",
-            speak: "ในกรอบนี้มีวงกลมสีทั้งหมดกี่วง",
-            options: [{ label: "7 วง" }, { label: "8 วง" }, { label: "9 วง" }, { label: "10 วง" }],
-            answer: 2,
-            explain: "มีวงกลมทั้งหมด 9 วง",
-            why: "ชวนลูกชี้ทีละวงจากซ้ายไปขวา เพื่อฝึกไม่ให้นับซ้ำ"
-          },
-          {
-            tag: "นับจำนวนจากภาพซ้อน",
-            svg: svgOverlappingShapes(),
-            prompt: "ในภาพนี้มีรูปสามเหลี่ยมซ้อนกันอยู่ทั้งหมดกี่รูป?",
-            sub: "ลองนับทีละยอดแหลมด้านบน",
-            speak: "ในภาพนี้มีรูปสามเหลี่ยมซ้อนกันอยู่ทั้งหมดกี่รูป",
-            options: [{ label: "3 รูป" }, { label: "4 รูป" }, { label: "5 รูป" }, { label: "6 รูป" }],
-            answer: 2,
-            explain: "มีสามเหลี่ยมทั้งหมด 5 รูป (น้ำเงิน ส้ม เขียว ชมพู ม่วง)",
-            why: "ถามลูกว่าสังเกตจากอะไรถึงรู้ว่ามี 5 รูป (สี หรือ ยอดแหลม)"
-          },
-          {
-            tag: "จับคู่ 1 ต่อ 1",
-            visual: "👧 👦 👧 👦 👧<br>🍎 🍎 🍎",
-            prompt: "มีเด็ก 5 คน แต่มีแอปเปิล 3 ผล ต้องหาแอปเปิลเพิ่มอีกกี่ผลจึงจะครบทุกคน?",
-            sub: "ลองจับคู่เด็ก 1 คน กับแอปเปิล 1 ผล",
-            speak: "มีเด็ก 5 คน แต่มีแอปเปิล 3 ผล ต้องหาแอปเปิลเพิ่มอีกกี่ผลจึงจะครบทุกคน",
-            options: [{ label: "1 ผล" }, { label: "2 ผล" }, { label: "3 ผล" }, { label: "4 ผล" }],
-            answer: 1,
-            explain: "จับคู่ได้ 3 คน ยังเหลือเด็กอีก 2 คนที่ยังไม่ได้ จึงต้องเพิ่มอีก 2 ผล",
-            why: "ให้ลูกลองนับเด็กที่ยังไม่ได้จับคู่กับแอปเปิล"
-          },
-          {
-            tag: "เลขคู่ – เลขคี่",
-            svg: svgPairsVisual(7, "#6366f1"),
-            prompt: "เลข 7 เป็นเลขคู่หรือเลขคี่?",
-            sub: "สังเกตจากการจับคู่ในภาพว่ามีเศษเหลือหรือไม่",
-            speak: "เลข 7 เป็นเลขคู่หรือเลขคี่",
-            options: [{ label: "เลขคู่ (จับคู่ลงตัว)" }, { label: "เลขคี่ (เหลือเศษ 1)" }],
-            answer: 1,
-            explain: "7 จับคู่ได้ 3 คู่ แล้วเหลือเศษ 1 จึงเป็น \"เลขคี่\"",
-            why: "ให้ลูกชี้จุดที่ไม่มีคู่ในภาพ"
-          },
-          {
-            tag: "เลขคู่ – เลขคี่",
-            visual: "3 , 5 , 8 , 9",
-            prompt: "ตัวเลขใดต่อไปนี้เป็น \"เลขคู่\"?",
-            sub: "ลองนึกว่าเลขไหนแบ่งเป็น 2 กลุ่มเท่าๆ กันได้พอดี",
-            speak: "ตัวเลข 3 5 8 9 ตัวเลขใดเป็นเลขคู่",
-            options: [{ label: "3" }, { label: "5" }, { label: "8" }, { label: "9" }],
-            answer: 2,
-            explain: "8 เป็นเลขคู่ เพราะจับคู่ได้ 4 คู่พอดี ไม่มีเศษ",
-            why: "ชวนลูกลองชูนิ้ว 8 นิ้วแล้วจับคู่ทีละ 2 นิ้ว"
-          }
-        ]
-      },
-      {
-        id: "compare",
-        emoji: "⚖️",
-        shortTitle: "เปรียบเทียบ & เรียงลำดับ",
-        shortDesc: "สูง–ต่ำ ยาว–สั้น หนัก–เบา",
-        title: "การเปรียบเทียบและเรียงลำดับ (Comparison & Ordering)",
-        subtitle: "ฝึกสังเกตความแตกต่างของจำนวน ความสูง ความยาว น้ำหนัก และการเรียงลำดับ",
-        subcategories: [
-          {
-            id: "comp_all",
-            label: "แนวคิดการเปรียบเทียบ",
-            wide: true,
-            items: [
-              {
-                svg: svgHeightCompare(),
-                title: "สูงกว่า – เตี้ยกว่า (สูง–ต่ำ)",
-                desc: "แท่ง B สูงที่สุด และแท่ง C เตี้ยที่สุด ต้องวางฐานให้อยู่ระดับเดียวกันก่อนเทียบ",
-                tip: "สังเกตเส้นฐานด้านล่างเสมอ",
-                speak: "การเปรียบเทียบสูงและต่ำ ต้องวางฐานให้อยู่ระดับเดียวกันก่อน ภาพนี้แท่ง B สูงที่สุด และแท่ง C เตี้ยที่สุด"
-              },
-              {
-                svg: svgLengthCompare(),
-                title: "ยาวกว่า – สั้นกว่า",
-                desc: "เส้น C ยาวที่สุด และเส้น B สั้นที่สุด เมื่อเริ่มจุดเริ่มต้นตรงกันด้านซ้าย",
-                tip: "ดูจุดเริ่มต้นและจุดปลายสุด",
-                speak: "การเปรียบเทียบยาวและสั้น เมื่อเริ่มตรงกันด้านซ้าย เส้น C ยาวที่สุด และเส้น B สั้นที่สุด"
-              },
-              {
-                svg: svgBalanceScale("🍉", "🍎", "left"),
-                title: "หนักกว่า – เบากว่า (ตาชั่งสองแขน)",
-                desc: "ฝั่งที่ \"ต่ำลง\" คือฝั่งที่หนักกว่า (แตงโมหนักกว่าแอปเปิล) ฝั่งที่ลอยสูงคือฝั่งที่เบากว่า",
-                tip: "จำง่ายๆ: หนัก = กดลงต่ำ",
-                speak: "ตาชั่งสองแขน ฝั่งที่กดลงต่ำคือฝั่งที่หนักกว่า ในภาพแตงโมหนักกว่าแอปเปิล"
-              },
-              {
-                visual: "2 &lt; 5 &lt; 9",
-                title: "เรียงลำดับ น้อยไปมาก / มากไปน้อย",
-                desc: "น้อยไปมาก: 2, 5, 9 | มากไปน้อย: 9, 5, 2",
-                tip: "ฟังโจทย์ให้ชัดว่าถาม \"น้อยไปมาก\" หรือ \"มากไปน้อย\"",
-                speak: "การเรียงลำดับจากน้อยไปมาก คือ 2 5 9 และจากมากไปน้อย คือ 9 5 2"
-              }
-            ]
-          }
-        ],
-        quiz: [
-          {
-            tag: "สูง – ต่ำ",
-            svg: svgHeightCompare(),
-            prompt: "แท่งใด \"เตี้ยที่สุด\"?",
-            sub: "สังเกตความสูงของแท่ง A, B และ C",
-            speak: "จากภาพ แท่งใดเตี้ยที่สุด",
-            options: [{ label: "แท่ง A" }, { label: "แท่ง B" }, { label: "แท่ง C" }, { label: "สูงเท่ากันหมด" }],
-            answer: 2,
-            explain: "แท่ง C เตี้ยที่สุด ส่วนแท่ง B สูงที่สุด",
-            why: "ถามลูกว่าถ้าเรียงจากสูงที่สุดไปเตี้ยที่สุดจะเป็นลำดับไหน (B → A → C)"
-          },
-          {
-            tag: "ยาว – สั้น",
-            svg: svgLengthCompare(),
-            prompt: "แท่งใด \"ยาวที่สุด\"?",
-            sub: "สังเกตปลายด้านขวาของแท่ง A, B และ C",
-            speak: "จากภาพ แท่งใดยาวที่สุด",
-            options: [{ label: "แท่ง A" }, { label: "แท่ง B" }, { label: "แท่ง C" }],
-            answer: 2,
-            explain: "แท่ง C ยาวที่สุด เพราะยื่นออกไปทางขวามากที่สุด",
-            why: "ชวนลูกดูว่าแท่ง B สั้นกว่าแท่ง A และ C อย่างไร"
-          },
-          {
-            tag: "หนัก – เบา",
-            svg: svgBalanceScale("🍌", "🍍", "right"),
-            prompt: "จากตาชั่ง ผลไม้ชนิดใด \"หนักกว่า\"?",
-            sub: "สังเกตว่าฝั่งไหนของตาชั่งเอียงลงต่ำกว่า",
-            speak: "จากตาชั่ง ผลไม้ชนิดใดหนักกว่า ระหว่างกล้วยกับสับปะรด",
-            options: [{ label: "กล้วย 🍌" }, { label: "สับปะรด 🍍" }, { label: "หนักเท่ากัน" }],
-            answer: 1,
-            explain: "สับปะรดหนักกว่า เพราะฝั่งสับปะรดกดตาชั่งลงต่ำกว่า",
-            why: "ให้ลูกอธิบายว่าทำไมฝั่งที่หนักถึงอยู่ด้านล่าง (แรงดึงลง)"
-          },
-          {
-            tag: "เรียงลำดับจากน้อยไปมาก",
-            visual: "7 , 3 , 9 , 5",
-            prompt: "ข้อใดเรียงตัวเลขจาก \"น้อยไปมาก\" ได้ถูกต้อง?",
-            sub: "หาตัวที่น้อยที่สุดไว้ตัวแรก แล้วค่อยๆ เพิ่มขึ้น",
-            speak: "ข้อใดเรียงตัวเลข 7 3 9 5 จากน้อยไปมากได้ถูกต้อง",
-            options: [
-              { label: "3, 5, 7, 9" },
-              { label: "9, 7, 5, 3" },
-              { label: "3, 7, 5, 9" },
-              { label: "5, 3, 7, 9" }
-            ],
-            answer: 0,
-            explain: "เรียงจากน้อยไปมากคือ 3 → 5 → 7 → 9",
-            why: "ถามลูกว่าเลขไหนน้อยที่สุด และเลขไหนมากที่สุด"
-          },
-          {
-            tag: "เรียงลำดับจากมากไปน้อย",
-            visual: "4 , 12 , 8 , 15",
-            prompt: "ข้อใดเรียงตัวเลขจาก \"มากไปน้อย\" ได้ถูกต้อง?",
-            sub: "ระวังคำสั่งนะ ข้อนี้ให้เริ่มจากตัวที่ \"มากที่สุด\"",
-            speak: "ข้อใดเรียงตัวเลข 4 12 8 15 จากมากไปน้อยได้ถูกต้อง",
-            options: [
-              { label: "4, 8, 12, 15" },
-              { label: "15, 12, 8, 4" },
-              { label: "15, 8, 12, 4" },
-              { label: "12, 15, 8, 4" }
-            ],
-            answer: 1,
-            explain: "เรียงจากมากไปน้อยคือ 15 → 12 → 8 → 4",
-            why: "เน้นให้ลูกฟังคำสำคัญว่า \"มากไปน้อย\" ต่างจาก \"น้อยไปมาก\""
-          }
-        ]
-      },
-      {
-        id: "addsub",
-        emoji: "➕",
-        shortTitle: "บวก–ลบ & โจทย์สั้น",
-        shortDesc: "คำสำคัญ รวมกัน เหลือ ต่างกัน",
-        title: "การบวก–ลบเบื้องต้น และโจทย์ปัญหาสั้นๆ",
-        subtitle: "เริ่มจากภาพและจำนวนไม่เกิน 20 พร้อมฝึกจับคำสำคัญเวลาฟังโจทย์",
-        subcategories: [
-          {
-            id: "keywords",
-            label: "คำสำคัญที่ต้องฟังให้ชัด",
-            wide: true,
-            items: [
-              {
-                visual: "🍎🍎🍎 + 🍎🍎 = 5",
-                title: "การบวก (+) : นำมารวมกัน",
-                desc: "คำสำคัญที่พบบ่อย: \"รวมกัน\", \"ทั้งหมด\", \"ได้เพิ่มมา\", \"ซื้อเพิ่ม\"",
-                tip: "บวก = จำนวนจะมากขึ้น",
-                speak: "การบวก คือนำมารวมกัน คำสำคัญคือ รวมกัน ทั้งหมด และได้เพิ่มมา เช่น 3 บวก 2 เท่ากับ 5"
-              },
-              {
-                visual: "🍪🍪🍪🍪🍪 − 🍪🍪 = 3",
-                title: "การลบ (−) : หักออก / เหลือเท่าไร",
-                desc: "คำสำคัญที่พบบ่อย: \"เหลือ\", \"กินไป\", \"ให้เพื่อนไป\", \"หายไป\"",
-                tip: "ลบ = จำนวนจะน้อยลง",
-                speak: "การลบ คือการหักออก คำสำคัญคือ เหลือ กินไป หรือให้เพื่อนไป เช่น 5 ลบ 2 เหลือ 3"
-              },
-              {
-                visual: "🎈🎈🎈🎈🎈 (5)<br>🎈🎈 (2) → ต่างกัน 3",
-                title: "คำว่า \"ต่างกัน\" / \"มากกว่าอยู่เท่าไร\"",
-                desc: "เป็นการเปรียบเทียบสองฝั่ง ให้เอาตัวมาก ลบ ตัวน้อย (5 − 2 = 3)",
-                tip: "ต่างกัน = เอาตัวมากลบตัวน้อย",
-                speak: "คำว่าต่างกัน หรือมากกว่าอยู่เท่าไร ใช้วิธีลบ โดยเอาจำนวนที่มากกว่าลบจำนวนที่น้อยกว่า"
-              }
-            ]
-          }
-        ],
-        quiz: [
-          {
-            tag: "การบวกจากภาพ",
-            visual: "🍓🍓🍓🍓 + 🍓🍓🍓 = ?",
-            prompt: "มีสตรอว์เบอร์รี 4 ลูก ซื้อเพิ่มอีก 3 ลูก มี<span class=\"kw\">รวมกัน</span>กี่ลูก?",
-            sub: "ลองนับต่อจาก 4 ไปอีก 3 (5, 6, 7)",
-            speak: "มีสตรอว์เบอร์รี 4 ลูก ซื้อเพิ่มอีก 3 ลูก มีรวมกันกี่ลูก",
-            options: [{ label: "6 ลูก" }, { label: "7 ลูก" }, { label: "8 ลูก" }, { label: "5 ลูก" }],
-            answer: 1,
-            explain: "4 + 3 = 7 ลูก (คำว่า \"รวมกัน\" ใช้การบวก)",
-            why: "ฝึกเทคนิค \"เอาเลขมากไว้ในใจ แล้วชูนิ้วนับต่อ\""
-          },
-          {
-            tag: "การลบจากภาพ",
-            visual: "🐥🐥🐥🐥🐥🐥🐥🐥 (8) → บินไป 3 ตัว",
-            prompt: "มีลูกเจี๊ยบ 8 ตัว เดินหนีไป 3 ตัว จะ<span class=\"kw\">เหลือ</span>ลูกเจี๊ยบกี่ตัว?",
-            sub: "คำว่า \"เหลือ\" ใช้วิธีบวกหรือลบนะ?",
-            speak: "มีลูกเจี๊ยบ 8 ตัว เดินหนีไป 3 ตัว จะเหลือลูกเจี๊ยบกี่ตัว",
-            options: [{ label: "4 ตัว" }, { label: "5 ตัว" }, { label: "6 ตัว" }, { label: "11 ตัว" }],
-            answer: 1,
-            explain: "8 − 3 = 5 ตัว (คำว่า \"เหลือ\" ใช้การลบ)",
-            why: "ถามลูกว่าทำไมคำตอบต้องน้อยกว่า 8"
-          },
-          {
-            tag: "โจทย์ปัญหาสั้นๆ (ไม่เกิน 20)",
-            visual: "🚗 9 คัน + 🚗 5 คัน",
-            prompt: "น้องต้นมีรถของเล่น 9 คัน คุณพ่อซื้อให้เพิ่มอีก 5 คัน น้องต้นมีรถ<span class=\"kw\">ทั้งหมด</span>กี่คัน?",
-            sub: "เอา 9 ไว้ในใจ แล้วนับต่อไปอีก 5",
-            speak: "น้องต้นมีรถของเล่น 9 คัน คุณพ่อซื้อให้เพิ่มอีก 5 คัน น้องต้นมีรถทั้งหมดกี่คัน",
-            options: [{ label: "13 คัน" }, { label: "14 คัน" }, { label: "15 คัน" }, { label: "4 คัน" }],
-            answer: 1,
-            explain: "9 + 5 = 14 คัน",
-            why: "ให้ลูกลองนับต่อจาก 9: 10, 11, 12, 13, 14"
-          },
-          {
-            tag: "โจทย์ปัญหาสั้นๆ (คำว่า ต่างกัน)",
-            visual: "พี่มีดินสอ 10 แท่ง ✏️<br>น้องมีดินสอ 6 แท่ง ✏️",
-            prompt: "พี่มีดินสอ 10 แท่ง น้องมี 6 แท่ง พี่กับน้องมีดินสอ<span class=\"kw\">ต่างกัน</span>กี่แท่ง?",
-            sub: "สังเกตคำว่า \"ต่างกัน\" ให้เปรียบเทียบสองจำนวน",
-            speak: "พี่มีดินสอ 10 แท่ง น้องมี 6 แท่ง พี่กับน้องมีดินสอต่างกันกี่แท่ง",
-            options: [{ label: "3 แท่ง" }, { label: "4 แท่ง" }, { label: "5 แท่ง" }, { label: "16 แท่ง" }],
-            answer: 1,
-            explain: "10 − 6 = 4 แท่ง (พี่มีมากกว่าน้อง 4 แท่ง)",
-            why: "ถามลูกว่าทำไมข้อนี้ไม่เอา 10 + 6"
-          },
-          {
-            tag: "โจทย์ปัญหาสั้นๆ (2 ขั้นตอนง่ายๆ)",
-            visual: "🍬 12 เม็ด → กินไป 4 เม็ด",
-            prompt: "มีลูกอม 12 เม็ด กินไป 4 เม็ด จะ<span class=\"kw\">เหลือ</span>ลูกอมกี่เม็ด?",
-            sub: "ลองนับถอยหลังจาก 12 ลงไป 4 ครั้ง",
-            speak: "มีลูกอม 12 เม็ด กินไป 4 เม็ด จะเหลือลูกอมกี่เม็ด",
-            options: [{ label: "7 เม็ด" }, { label: "8 เม็ด" }, { label: "9 เม็ด" }, { label: "16 เม็ด" }],
-            answer: 1,
-            explain: "12 − 4 = 8 เม็ด",
-            why: "ลองให้ลูกตรวจคำตอบกลับว่า 8 + 4 ได้ 12 จริงไหม"
-          }
-        ]
-      },
-      {
-        id: "spatial",
-        emoji: "🧩",
-        shortTitle: "รูปทรง & มิติสัมพันธ์",
-        shortDesc: "รูปทรง หมุนรูป จิ๊กซอว์ มุมมอง",
-        title: "รูปทรงและมิติสัมพันธ์ (Shapes & Spatial Reasoning)",
-        subtitle: "จำแนกรูปทรงพื้นฐาน ฝึกลองหมุนภาพในใจ ต่อชิ้นส่วนจิ๊กซอว์ และมองจากมุมอื่น",
-        subcategories: [
-          {
-            id: "shapes_list",
-            label: "รูปทรงพื้นฐาน",
-            items: [
-              { svg: svgBasicShape("circle", "#3b82f6"), title: "วงกลม", desc: "เส้นโค้งกลม ไม่มีเหลี่ยม ไม่มีมุม", speak: "วงกลม ไม่มีเหลี่ยม ไม่มีมุม" },
-              { svg: svgBasicShape("oval", "#8b5cf6"), title: "วงรี", desc: "คล้ายไข่ไก่ โค้งยาวกว่าวงกลม ไม่มีมุม", speak: "วงรี รูปร่างคล้ายไข่ไก่ ไม่มีมุม" },
-              { svg: svgBasicShape("triangle", "#f59e0b"), title: "สามเหลี่ยม", desc: "มี 3 ด้าน และมี 3 มุมแหลม", speak: "สามเหลี่ยม มี 3 ด้าน และ 3 มุม" },
-              { svg: svgBasicShape("square", "#10b981"), title: "สี่เหลี่ยมจัตุรัส", desc: "มี 4 ด้านเท่ากันทุกด้าน และมี 4 มุม", speak: "สี่เหลี่ยมจัตุรัส มี 4 ด้านยาวเท่ากันทุกด้าน" },
-              { svg: svgBasicShape("rectangle", "#0d9488"), title: "สี่เหลี่ยมผืนผ้า", desc: "มี 4 ด้าน ด้านตรงข้ามยาวเท่ากัน", speak: "สี่เหลี่ยมผืนผ้า มี 4 ด้าน ด้านตรงข้ามยาวเท่ากัน" }
-            ]
-          },
-          {
-            id: "spatial_skills",
-            label: "มิติสัมพันธ์ (หมุนรูป / จิ๊กซอว์ / มุมมอง)",
-            wide: true,
-            items: [
-              {
-                svg: svgLShape(0, "#4f46e5", 52) + '<span style="font-size:1.3rem;margin:0 8px;">↻</span>' + svgLShape(90, "#4f46e5", 52),
-                title: "การหมุนรูปทรง",
-                desc: "เมื่อหมุนรูป จุดสีเหลืองและขาตัว L จะหมุนตามไปด้วย แต่รูปร่างยังคงเหมือนเดิม",
-                tip: "มองหา \"จุดสังเกต\" เช่น จุดสีเหลือง",
-                speak: "การหมุนรูปทรง รูปร่างยังคงเหมือนเดิม แต่ทิศทางจะหมุนเปลี่ยนไป ให้สังเกตจุดเด่นบนรูป"
-              },
-              {
-                svg: svgPuzzleGrid(),
-                title: "การต่อชิ้นส่วนจิ๊กซอว์",
-                desc: "สังเกตสีและลวดลายของชิ้นส่วนรอบๆ เพื่อหาชิ้นที่หายไปให้ครบคู่",
-                tip: "ดูแนวทแยงและแถวที่เหมือนกัน",
-                speak: "การต่อชิ้นส่วนจิ๊กซอว์ ให้สังเกตสีและลวดลายรอบข้างเพื่อหาชิ้นที่เข้ากัน"
-              },
-              {
-                svg: svgConeSide(),
-                title: "การมองจากมุมอื่น (Top View)",
-                desc: "หมวกปาร์ตี้ทรงกรวย มองด้านข้างเป็นสามเหลี่ยม แต่ถ้ามองตรงลงมาจากด้านบนจะเห็นเป็น \"วงกลม\"",
-                tip: "ลองหยิบแก้วน้ำหรือกรวยจริงมามองจากด้านบน",
-                speak: "การมองจากมุมอื่น หมวกทรงกรวยมองด้านข้างเป็นสามเหลี่ยม แต่ถ้ามองจากด้านบนจะเห็นเป็นวงกลม"
-              }
-            ]
-          }
-        ],
-        quiz: [
-          {
-            tag: "จำแนกรูปทรง",
-            svg: svgBasicShape("oval", "#8b5cf6", 74),
-            prompt: "รูปทรงนี้เรียกว่าอะไร?",
-            sub: "สังเกตว่ารูปร่างคล้ายลูกบอลกลมๆ หรือคล้ายไข่ไก่",
-            speak: "รูปทรงในภาพนี้เรียกว่าอะไร",
-            options: [{ label: "วงกลม" }, { label: "วงรี" }, { label: "สามเหลี่ยม" }, { label: "สี่เหลี่ยม" }],
-            answer: 1,
-            explain: "คือ \"วงรี\" เพราะมีลักษณะเรียวยาวคล้ายไข่ไก่",
-            why: "ชวนลูกเปรียบเทียบว่าวงรีต่างจากวงกลมอย่างไร"
-          },
-          {
-            tag: "หมุนรูปทรง",
-            svg: svgLShape(0, "#4f46e5", 72),
-            prompt: "ถ้านำรูปตัว L นี้ \"หมุนตามเข็มนาฬิกา 1 ครั้ง\" (เอียงขวา) จะได้รูปใด?",
-            sub: "สังเกตตำแหน่งของจุดสีเหลืองว่าจะย้ายไปทางขวา",
-            speak: "ถ้านำรูปตัวแอลนี้หมุนตามเข็มนาฬิกา 1 ครั้ง จะได้รูปใด",
-            options: [
-              { label: "ข้อ A", svg: svgLShape(90, "#4f46e5", 50) },
-              { label: "ข้อ B", svg: svgLShape(180, "#4f46e5", 50) },
-              { label: "ข้อ C", svg: svgLShape(270, "#4f46e5", 50) },
-              { label: "ข้อ D", svg: svgLShape(0, "#4f46e5", 50) }
-            ],
-            answer: 0,
-            explain: "เมื่อหมุนตามเข็มนาฬิกา 90 องศา จุดสีเหลืองจากด้านบนจะย้ายไปอยู่ด้านขวา (ข้อ A)",
-            why: "ลองให้ลูกเอียงหัวตามภาพ หรือใช้มือทำรูปตัว L แล้วหมุนตาม"
-          },
-          {
-            tag: "ต่อชิ้นส่วนจิ๊กซอว์",
-            svg: svgPuzzleGrid(),
-            prompt: "ชิ้นส่วนใดที่ควรนำมาวางในช่องเครื่องหมาย \"?\" เพื่อให้ลายสมมาตรกัน?",
-            sub: "สังเกตแนวทแยง: มุมบนซ้ายเป็นสีเขียววงกลม มุมล่างซ้ายและบนขวาเป็นสีส้มสามเหลี่ยม",
-            speak: "ชิ้นส่วนใดควรนำมาวางในช่องเครื่องหมายคำถามเพื่อให้ลายเข้าคู่กัน",
-            options: [
-              { label: "สีส้ม-สามเหลี่ยม", svg: svgPuzzlePiece("#f59e0b", "triangle") },
-              { label: "สีเขียว-วงกลม", svg: svgPuzzlePiece("#0d9488", "circle") },
-              { label: "สีเขียว-สี่เหลี่ยม", svg: svgPuzzlePiece("#0d9488", "square") },
-              { label: "สีส้ม-วงกลม", svg: svgPuzzlePiece("#f59e0b", "circle") }
-            ],
-            answer: 1,
-            explain: "ต้องเป็น \"สีเขียว-วงกลม\" เพื่อให้สลับลายกันเป็นตารางหมากรุก",
-            why: "ชวนลูกดูว่าแต่ละแถวมีสีเขียว 1 ช่อง และสีส้ม 1 ช่อง"
-          },
-          {
-            tag: "มองจากมุมอื่น (Top View)",
-            svg: svgConeSide(),
-            prompt: "ถ้าเรามองหมวกปาร์ตี้ทรงกรวยนี้ \"จากด้านบนตรงลงมา\" จะเห็นเป็นรูปทรงใด?",
-            sub: "ลองนึกภาพว่าเรากำลังเป็นนกบินอยู่เหนือหมวกแล้วมองลงมา",
-            speak: "ถ้าเรามองหมวกปาร์ตี้ทรงกรวยนี้จากด้านบนตรงลงมา จะเห็นเป็นรูปทรงใด",
-            options: [
-              { label: "สามเหลี่ยม", svg: svgBasicShape("triangle", "#ec4899", 40) },
-              { label: "สี่เหลี่ยม", svg: svgBasicShape("square", "#ec4899", 40) },
-              { label: "วงกลม", svg: svgBasicShape("circle", "#ec4899", 40) },
-              { label: "วงรี", svg: svgBasicShape("oval", "#ec4899", 40) }
-            ],
-            answer: 2,
-            explain: "ฐานของทรงกรวยเป็นวงกลม เมื่อมองจากด้านบนตรงๆ จะเห็นเป็น \"วงกลม\" ที่มีจุดยอดอยู่ตรงกลาง",
-            why: "ลองหากรวยกระดาษหรือแก้วน้ำที่บ้านให้ลูกมองจากด้านบนเทียบดูจริง"
-          }
-        ]
-      },
-      {
-        id: "patterns",
-        emoji: "🔁",
-        shortTitle: "แบบรูป (Patterns)",
-        shortDesc: "ต่อชุดตัวเลข สี ขนาด รูปทรง",
-        title: "แบบรูปและความสัมพันธ์ (Patterns)",
-        subtitle: "ฝึกสังเกตลำดับที่ซ้ำกันหรือเพิ่มขึ้นอย่างเป็นระบบ ทั้งสี ขนาด รูปทรง และตัวเลข",
-        subcategories: [
-          {
-            id: "pat_learn",
-            label: "ตัวอย่างแบบรูป 4 แบบ",
-            wide: true,
-            items: [
-              {
-                svg: svgColorPattern(),
-                title: "แบบรูปของสี (ABAB)",
-                desc: "แดง → น้ำเงิน → แดง → น้ำเงิน → แดง → ต่อไปคือ \"สีน้ำเงิน\"",
-                tip: "ออกเสียงเป็นจังหวะช่วยจำง่ายขึ้น",
-                speak: "แบบรูปของสี แดง น้ำเงิน แดง น้ำเงิน แดง ตัวต่อไปคือสีน้ำเงิน"
-              },
-              {
-                svg: svgSizePattern(),
-                title: "แบบรูปของขนาด",
-                desc: "ใหญ่ → เล็ก → ใหญ่ → เล็ก → ใหญ่ → ต่อไปคือ \"วงกลมเล็ก\"",
-                tip: "สลับใหญ่–เล็กเป็นคู่ๆ",
-                speak: "แบบรูปของขนาด ใหญ่ เล็ก ใหญ่ เล็ก ใหญ่ ตัวต่อไปคือวงกลมเล็ก"
-              },
-              {
-                svg: svgShapePattern(),
-                title: "แบบรูปของรูปทรง (ABC)",
-                desc: "วงกลม → สามเหลี่ยม → สี่เหลี่ยม ซ้ำเป็นชุดละ 3 รูป ต่อไปคือ \"สี่เหลี่ยม\"",
-                tip: "ขีดเส้นแบ่งเป็นชุดๆ ทีละ 3 รูป",
-                speak: "แบบรูปของรูปทรง วงกลม สามเหลี่ยม สี่เหลี่ยม ซ้ำทีละ 3 รูป ตัวต่อไปคือสี่เหลี่ยม"
-              },
-              {
-                visual: "2 , 4 , 6 , 8 , ?",
-                title: "แบบรูปของตัวเลข",
-                desc: "สังเกตว่าเพิ่มขึ้นทีละ 2 (2 → 4 → 6 → 8) ตัวถัดไปคือ 10",
-                tip: "หาว่าแต่ละขั้นเพิ่มหรือลดทีละเท่าไร",
-                speak: "แบบรูปของตัวเลข 2 4 6 8 เพิ่มขึ้นทีละ 2 ตัวถัดไปคือ 10"
-              }
-            ]
-          }
-        ],
-        quiz: [
-          {
-            tag: "แบบรูปของสี",
-            svg: svgColorPattern(),
-            prompt: "วงกลมสีใดที่ควรอยู่ในช่อง \"?\"",
-            sub: "ลองออกเสียงตามลำดับสี: แดง น้ำเงิน แดง น้ำเงิน แดง ...",
-            speak: "จากแบบรูปของสี วงกลมสีใดควรอยู่ในช่องเครื่องหมายคำถาม",
-            options: [
-              { label: "สีแดง", svg: svgBasicShape("circle", "#ef4444", 34) },
-              { label: "สีน้ำเงิน", svg: svgBasicShape("circle", "#3b82f6", 34) },
-              { label: "สีเขียว", svg: svgBasicShape("circle", "#10b981", 34) },
-              { label: "สีเหลือง", svg: svgBasicShape("circle", "#f59e0b", 34) }
-            ],
-            answer: 1,
-            explain: "สีสลับกันทีละ 2 สี (แดง–น้ำเงิน) หลังสีแดงจึงเป็น \"สีน้ำเงิน\"",
-            why: "ให้ลูกลองบอกว่าถ้ามีช่องต่อไปอีก 1 ช่องจะเป็นสีอะไร"
-          },
-          {
-            tag: "แบบรูปของขนาด",
-            svg: svgSizePattern(),
-            prompt: "รูปถัดไปในช่อง \"?\" ควรมีขนาดใด?",
-            sub: "สังเกตจังหวะ: ใหญ่ เล็ก ใหญ่ เล็ก ใหญ่ ...",
-            speak: "จากแบบรูปของขนาด รูปถัดไปควรเป็นวงกลมใหญ่หรือวงกลมเล็ก",
-            options: [
-              { label: "วงกลมใหญ่", svg: '<svg width="42" height="42" viewBox="0 0 42 42"><circle cx="21" cy="21" r="17" fill="#0d9488"/></svg>' },
-              { label: "วงกลมเล็ก", svg: '<svg width="42" height="42" viewBox="0 0 42 42"><circle cx="21" cy="21" r="9" fill="#0d9488"/></svg>' }
-            ],
-            answer: 1,
-            explain: "สลับใหญ่–เล็ก หลังวงกลมใหญ่จึงต้องเป็น \"วงกลมเล็ก\"",
-            why: "ชวนลูกปรบมือเสียงดัง (ใหญ่) สลับเสียงเบา (เล็ก) ตามแบบรูป"
-          },
-          {
-            tag: "แบบรูปของรูปทรง",
-            svg: svgShapePattern(),
-            prompt: "รูปทรงใดที่หายไปในช่อง \"?\"?",
-            sub: "แบ่งเป็นชุดละ 3 รูป: วงกลม → สามเหลี่ยม → สี่เหลี่ยม",
-            speak: "จากแบบรูปของรูปทรง รูปทรงใดที่หายไปในช่องเครื่องหมายคำถาม",
-            options: [
-              { label: "วงกลม", svg: svgBasicShape("circle", "#f59e0b", 36) },
-              { label: "สามเหลี่ยม", svg: svgBasicShape("triangle", "#3b82f6", 36) },
-              { label: "สี่เหลี่ยม", svg: svgBasicShape("square", "#10b981", 36) }
-            ],
-            answer: 2,
-            explain: "ชุดที่ 1: วงกลม–สามเหลี่ยม–สี่เหลี่ยม ชุดที่ 2: วงกลม–สามเหลี่ยม–สี่เหลี่ยม",
-            why: "ให้ลูกชี้ว่าชุดแรกจบที่รูปไหน และชุดที่สองเริ่มที่รูปไหน"
-          },
-          {
-            tag: "แบบรูปของตัวเลข",
-            visual: "2 , 4 , 6 , 8 , ?",
-            prompt: "ตัวเลขที่หายไปในช่อง \"?\" คือเลขใด?",
-            sub: "สังเกตว่าเลขเพิ่มขึ้นทีละเท่าไร",
-            speak: "2 4 6 8 ตัวเลขถัดไปคือเลขใด",
-            options: [{ label: "9" }, { label: "10" }, { label: "11" }, { label: "12" }],
-            answer: 1,
-            explain: "เพิ่มขึ้นทีละ 2 (2+2=4, 4+2=6, 6+2=8, 8+2=10)",
-            why: "ชวนลูกนับข้ามทีละ 2 ไปด้วยกัน"
-          },
-          {
-            tag: "แบบรูปของตัวเลข (ลดลง)",
-            visual: "10 , 9 , 8 , 7 , ?",
-            prompt: "ตัวเลขที่อยู่ถัดจาก 7 คือเลขใด?",
-            sub: "ข้อนี้ตัวเลขกำลังนับถอยหลังนะ",
-            speak: "10 9 8 7 ตัวเลขถัดไปคือเลขใด",
-            options: [{ label: "5" }, { label: "6" }, { label: "8" }, { label: "4" }],
-            answer: 1,
-            explain: "ตัวเลขลดลงทีละ 1 (10 → 9 → 8 → 7 → 6)",
-            why: "ฝึกสังเกตก่อนว่าชุดตัวเลขกำลัง \"เพิ่มขึ้น\" หรือ \"ลดลง\""
-          }
-        ]
-      },
-      {
-        id: "measure",
-        emoji: "🪙",
-        shortTitle: "จัดหมวดหมู่ & การวัด",
-        shortDesc: "แยกประเภท เวลา และเงินเหรียญ",
-        title: "การจัดหมวดหมู่ เวลา และเงินเหรียญพื้นฐาน",
-        subtitle: "ฝึกแยกของที่เข้าพวก–ไม่เข้าพวก อ่านนาฬิกาเบื้องต้น และรู้จักค่าเงินเหรียญไทย",
-        subcategories: [
-          {
-            id: "classify",
-            label: "🗂️ การจัดหมวดหมู่",
-            wide: true,
-            items: [
-              {
-                visual: "🍎 🍌 🍊 | 🚗",
-                title: "แยกของตามประเภท (หาสิ่งที่ไม่เข้าพวก)",
-                desc: "แอปเปิล กล้วย ส้ม เป็น \"ผลไม้\" แต่รถยนต์เป็น \"ยานพาหนะ\" จึงไม่เข้าพวก",
-                tip: "ถามลูกเสมอว่า \"อีก 3 อย่างเป็นกลุ่มอะไร?\"",
-                speak: "การจัดหมวดหมู่ แอปเปิล กล้วย ส้ม เป็นผลไม้ แต่รถยนต์เป็นยานพาหนะ จึงไม่เข้าพวก"
-              },
-              {
-                visual: "☀️ เช้า–กลางวัน | 🌙 กลางคืน",
-                title: "ช่วงเวลาในหนึ่งวัน",
-                desc: "เช้าไปโรงเรียน กลางวันกินข้าวเที่ยง เย็นกลับบ้าน และกลางคืนเข้านอน",
-                tip: "เชื่อมโยงกับกิจวัตรประจำวันของลูก",
-                speak: "ช่วงเวลาในหนึ่งวัน ตอนเช้าไปโรงเรียน ตอนกลางวันกินข้าวเที่ยง และตอนกลางคืนเข้านอน"
-              }
-            ]
-          },
-          {
-            id: "time_coins",
-            label: "⏰ นาฬิกา & 🪙 เงินเหรียญไทย",
-            items: [
-              {
-                svg: svgClock(8, 0, 76),
-                title: "8 นาฬิกาตรง (8:00)",
-                desc: "เข็มสั้นสีแดงชี้เลข 8 เข็มยาวสีดำชี้เลข 12",
-                tip: "เข็มยาวชี้ 12 = โมงตรง",
-                speak: "8 นาฬิกาตรง เข็มสั้นชี้เลข 8 เข็มยาวชี้เลข 12"
-              },
-              {
-                svg: svgThaiCoin(1, 64),
-                title: "เหรียญ 1 บาท",
-                desc: "เหรียญสีเงิน ขนาดเล็กที่สุด มีค่า 1 บาท",
-                speak: "เหรียญ 1 บาท สีเงิน ขนาดเล็กที่สุด"
-              },
-              {
-                svg: svgThaiCoin(2, 64),
-                title: "เหรียญ 2 บาท",
-                desc: "เหรียญสีทอง ขนาดใหญ่กว่าเหรียญ 1 บาทเล็กน้อย",
-                speak: "เหรียญ 2 บาท สีทอง มีค่าเท่ากับเหรียญ 1 บาท 2 เหรียญ"
-              },
-              {
-                svg: svgThaiCoin(5, 64),
-                title: "เหรียญ 5 บาท",
-                desc: "เหรียญสีเงิน ขนาดใหญ่กว่าเหรียญ 1 บาท มีค่า 5 บาท",
-                speak: "เหรียญ 5 บาท สีเงินขนาดใหญ่ มีค่า 5 บาท"
-              },
-              {
-                svg: svgThaiCoin(10, 64),
-                title: "เหรียญ 10 บาท",
-                desc: "เหรียญสองสี ขอบสีเงิน ตรงกลางสีทอง มีค่ามากที่สุดในกลุ่มเหรียญ",
-                speak: "เหรียญ 10 บาท เป็นเหรียญสองสี ขอบเงิน ตรงกลางสีทอง"
-              }
-            ]
-          }
-        ],
-        quiz: [
-          {
-            tag: "จัดหมวดหมู่ (ไม่เข้าพวก)",
-            visual: "🐶 &nbsp; 🐱 &nbsp; 🐰 &nbsp; 🪑",
-            prompt: "สิ่งใด \"ไม่เข้าพวก\" กับข้ออื่น?",
-            sub: "ลองดูว่า 3 อย่างที่เหมือนกันอยู่ในกลุ่มอะไร",
-            speak: "สุนัข แมว กระต่าย และเก้าอี้ สิ่งใดไม่เข้าพวก",
-            options: [
-              { label: "สุนัข 🐶" },
-              { label: "แมว 🐱" },
-              { label: "กระต่าย 🐰" },
-              { label: "เก้าอี้ 🪑" }
-            ],
-            answer: 3,
-            explain: "เก้าอี้ไม่เข้าพวก เพราะอีก 3 อย่างเป็น \"สัตว์\" แต่เก้าอี้เป็น \"สิ่งของ\"",
-            why: "ให้ลูกอธิบายเหตุผลด้วยตัวเองว่าทำไมถึงเลือกเก้าอี้"
-          },
-          {
-            tag: "อ่านนาฬิกาเบื้องต้น",
-            svg: svgClock(3, 0, 96),
-            prompt: "นาฬิกาเรือนนี้บอกเวลา \"กี่นาฬิกา\"?",
-            sub: "ดูที่เข็มสั้นสีแดง (บอกชั่วโมง) และเข็มยาวชี้เลข 12",
-            speak: "นาฬิกาเรือนนี้บอกเวลากี่นาฬิกา",
-            options: [{ label: "12 นาฬิกา" }, { label: "3 นาฬิกา" }, { label: "6 นาฬิกา" }, { label: "9 นาฬิกา" }],
-            answer: 1,
-            explain: "เข็มสั้นชี้เลข 3 และเข็มยาวชี้เลข 12 คือ \"3 นาฬิกา\" (บ่าย 3 โมง)",
-            why: "ย้ำให้ลูกแยกเข็มสั้น (ชั่วโมง) กับเข็มยาว (นาที)"
-          },
-          {
-            tag: "เงินเหรียญพื้นฐาน",
-            svg: svgThaiCoin(5, 58) + '<span style="font-size:1.6rem;font-weight:800;">+</span>' + svgThaiCoin(2, 54) + '<span style="font-size:1.6rem;font-weight:800;">+</span>' + svgThaiCoin(1, 50),
-            prompt: "ในภาพมีเงินรวมกันทั้งหมดกี่บาท?",
-            sub: "ค่อยๆ บวกค่าของเหรียญ 5 บาท + 2 บาท + 1 บาท",
-            speak: "เหรียญ 5 บาท รวมกับเหรียญ 2 บาท และเหรียญ 1 บาท มีเงินทั้งหมดกี่บาท",
-            options: [{ label: "6 บาท" }, { label: "7 บาท" }, { label: "8 บาท" }, { label: "9 บาท" }],
-            answer: 2,
-            explain: "5 + 2 + 1 = 8 บาท",
-            why: "ชวนลูกหยิบเหรียญจริงที่บ้านมานับรวมกันเป็นเกมขายของ"
-          },
-          {
-            tag: "เปรียบเทียบค่าเงินเหรียญ",
-            svg: svgThaiCoin(10, 68),
-            prompt: "เหรียญ 10 บาท 1 เหรียญ มีค่าเท่ากับเหรียญ 5 บาท กี่เหรียญ?",
-            sub: "ลองคิดดูว่า 5 บวกกับอะไรได้ 10",
-            speak: "เหรียญ 10 บาท 1 เหรียญ มีค่าเท่ากับเหรียญ 5 บาทกี่เหรียญ",
-            options: [{ label: "1 เหรียญ" }, { label: "2 เหรียญ" }, { label: "3 เหรียญ" }, { label: "5 เหรียญ" }],
-            answer: 1,
-            explain: "5 + 5 = 10 ดังนั้นเหรียญ 10 บาท 1 เหรียญ เท่ากับเหรียญ 5 บาท 2 เหรียญ",
-            why: "ฝึกแลกเหรียญจริง (10 บาท แลก 5 บาทได้กี่เหรียญ)"
-          }
-        ]
-      }
+  if(ok){
+    score++;
+    const k = Math.floor(Math.random()*praises.length);
+    fb.className = 'fb ok';
+    fb.innerHTML = `<h3>${replay}${praiseIcons[k]} ${praises[k]}</h3><b>✅ ทำไมถึงถูก:</b> ${currentQ.why}`;
+    lastFb = [{text: praises[k], el: fb}, {text: 'ทำไมถึงถูก ' + currentQ.why, el: fb}];
+    sound(true); confetti();
+    $('qScore').textContent = `⭐ ${score}`;
+  } else {
+    btn.classList.add('wrong'); $('qCard').classList.add('shake');
+    setTimeout(()=>$('qCard').classList.remove('shake'), 450);
+    const c = cheers[Math.floor(Math.random()*cheers.length)];
+    fb.className = 'fb no';
+    fb.innerHTML = `<h3>${replay}💪 ${c}</h3><b>คำตอบที่ถูกคือ:</b> ข้อ ${labels[cIdx]} ${correctText}<br><b>🧠 วิธีคิด:</b> ${currentQ.how}`;
+    lastFb = [
+      {text: c, el: fb},
+      {text: `คำตอบที่ถูกคือ ข้อ ${labels[cIdx]} ${correctText}`, el: fb},
+      {text: 'วิธีคิด ' + currentQ.how, el: fb}
     ];
+    sound(false);
+  }
+  speakList(lastFb);   // อ่านเฉลยอัตโนมัติ ทั้งตอบถูกและตอบผิด
+  $('nextQ').textContent = qIdx === cur.questions.length - 1 ? 'ดูคะแนน 🏆' : 'ข้อต่อไป ➡';
+  $('nextQ').style.display = 'inline-block';
+  fb.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+function nextQuestion(){ qIdx++; qIdx < cur.questions.length ? renderQ() : showResult(); }
 
-    // ---------- App State ----------
-    var state = {
-      topicIndex: 0,
-      mode: "learn", // "learn" | "quiz"
-      subcatIndex: 0,
-      audioEnabled: true,
-      quizIndex: 0,
-      quizScore: 0,
-      answered: false,
-      selectedOption: -1,
-      quizFinished: false
-    };
+/* ---------- ผลคะแนน ---------- */
+function showResult(){
+  const total = cur.questions.length, pct = score / total;
+  const st = pct >= .9 ? 3 : pct >= .6 ? 2 : 1;
+  if(st > getStars(curIndex)) localStorage.setItem('mathp1_star_' + curIndex, st);
+  $('rTrophy').textContent = st === 3 ? '🏆' : st === 2 ? '🥈' : '🌱';
+  $('rTitle').textContent = cur.title;
+  $('rScore').textContent = `ได้ ${score} จาก ${total} คะแนน`;
+  $('rStars').textContent = '⭐'.repeat(st) + '☆'.repeat(3-st);
+  $('rMsg').textContent = st === 3 ? 'เก่งที่สุดเลย! พร้อมสอบเข้า ป.1 แล้ว 🎉'
+                        : st === 2 ? 'เก่งมาก! ฝึกอีกนิดจะได้ 3 ดาวแน่นอน 💪'
+                        : 'เริ่มต้นได้ดีแล้ว! ลองทบทวนความรู้แล้วเล่นใหม่นะ 😊';
+  show('result');
+  if(st === 3) confetti();
+  sayResult();
+}
+function sayResult(){
+  speakList([
+    {text: $('rTitle').textContent, el: $('rTitle')},
+    {text: $('rScore').textContent + ' ได้ ' + ($('rStars').textContent.match(/⭐/g) || []).length + ' ดาว', el: $('rScore')},
+    {text: $('rMsg').textContent, el: $('rMsg')}
+  ]);
+}
 
-    // Thai Speech Synthesis helper (graceful fallback)
-    function speakThai(text, cardEl) {
-      if (!state.audioEnabled || !text) return;
-      if (cardEl) {
-        cardEl.classList.add("speaking");
-        setTimeout(function () {
-          cardEl.classList.remove("speaking");
-        }, 700);
-      }
-      if (!("speechSynthesis" in window)) return;
-      try {
-        window.speechSynthesis.cancel();
-        var utter = new SpeechSynthesisUtterance(text);
-        utter.lang = "th-TH";
-        utter.rate = 0.95;
-        window.speechSynthesis.speak(utter);
-      } catch (e) {
-        // Ignore if speech synthesis is unavailable
-      }
-    }
-
-    // DOM Elements
-    var topicNavEl = document.getElementById("topicNav");
-    var topicTitleEl = document.getElementById("topicTitle");
-    var topicSubtitleEl = document.getElementById("topicSubtitle");
-    var workspaceBodyEl = document.getElementById("workspaceBody");
-    var modeLearnBtn = document.getElementById("modeLearn");
-    var modeQuizBtn = document.getElementById("modeQuiz");
-    var audioToggleBtn = document.getElementById("audioToggle");
-    var audioToggleIcon = document.getElementById("audioToggleIcon");
-    var audioToggleText = document.getElementById("audioToggleText");
-
-    audioToggleBtn.addEventListener("click", function () {
-      state.audioEnabled = !state.audioEnabled;
-      audioToggleBtn.setAttribute("aria-pressed", String(state.audioEnabled));
-      audioToggleIcon.textContent = state.audioEnabled ? "🔊" : "🔇";
-      audioToggleText.textContent = state.audioEnabled ? "เปิดเสียงอ่านโจทย์" : "ปิดเสียงอ่านโจทย์";
-      if (!state.audioEnabled && "speechSynthesis" in window) {
-        try { window.speechSynthesis.cancel(); } catch (e) {}
-      }
-    });
-
-    modeLearnBtn.addEventListener("click", function () {
-      if (state.mode === "learn") return;
-      state.mode = "learn";
-      renderAll();
-    });
-
-    modeQuizBtn.addEventListener("click", function () {
-      if (state.mode === "quiz") return;
-      state.mode = "quiz";
-      resetQuiz();
-      renderAll();
-    });
-
-    function resetQuiz() {
-      state.quizIndex = 0;
-      state.quizScore = 0;
-      state.answered = false;
-      state.selectedOption = -1;
-      state.quizFinished = false;
-    }
-
-    function renderTopicNav() {
-      topicNavEl.innerHTML = "";
-      TOPICS.forEach(function (topic, idx) {
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "topic-btn" + (idx === state.topicIndex ? " active" : "");
-        btn.innerHTML =
-          '<span class="topic-emoji" aria-hidden="true">' + topic.emoji + '</span>' +
-          '<span>' +
-            '<span class="topic-label">' + topic.shortTitle + '</span>' +
-            '<span class="topic-desc">' + topic.shortDesc + '</span>' +
-          '</span>';
-        btn.addEventListener("click", function () {
-          state.topicIndex = idx;
-          state.subcatIndex = 0;
-          resetQuiz();
-          renderAll();
-        });
-        topicNavEl.appendChild(btn);
-      });
-    }
-
-    function renderHeader() {
-      var topic = TOPICS[state.topicIndex];
-      topicTitleEl.textContent = topic.title;
-      topicSubtitleEl.textContent = topic.subtitle;
-
-      modeLearnBtn.classList.toggle("active", state.mode === "learn");
-      modeLearnBtn.setAttribute("aria-selected", String(state.mode === "learn"));
-      modeQuizBtn.classList.toggle("active", state.mode === "quiz");
-      modeQuizBtn.setAttribute("aria-selected", String(state.mode === "quiz"));
-    }
-
-    function renderLearnMode(topic) {
-      workspaceBodyEl.innerHTML = "";
-
-      if (topic.subcategories.length > 1) {
-        var bar = document.createElement("div");
-        bar.className = "subcat-bar";
-        topic.subcategories.forEach(function (sub, idx) {
-          var pill = document.createElement("button");
-          pill.type = "button";
-          pill.className = "subcat-pill" + (idx === state.subcatIndex ? " active" : "");
-          pill.textContent = sub.label;
-          pill.addEventListener("click", function () {
-            state.subcatIndex = idx;
-            renderLearnMode(topic);
-          });
-          bar.appendChild(pill);
-        });
-        workspaceBodyEl.appendChild(bar);
-      }
-
-      var subcat = topic.subcategories[state.subcatIndex] || topic.subcategories[0];
-      var grid = document.createElement("div");
-      grid.className = "cards-grid" + (subcat.wide ? " wide" : "");
-
-      subcat.items.forEach(function (item) {
-        var card = document.createElement("button");
-        card.type = "button";
-        card.className = "learn-card";
-        card.setAttribute("aria-label", item.title + " กดเพื่อฟังคำอธิบาย");
-
-        var html = '<span class="card-sound-icon" aria-hidden="true">🔊</span>';
-        if (item.svg) {
-          html += '<div class="card-visual">' + item.svg + '</div>';
-        } else if (item.visual) {
-          html += '<div class="card-visual">' + item.visual + '</div>';
-        }
-        html += '<div class="card-title">' + item.title + '</div>';
-        html += '<div class="card-desc">' + item.desc + '</div>';
-        if (item.tip) {
-          html += '<div class="card-tip">💡 ' + item.tip + '</div>';
-        }
-
-        card.innerHTML = html;
-        card.addEventListener("click", function () {
-          speakThai(item.speak || (item.title + " " + item.desc), card);
-        });
-        grid.appendChild(card);
-      });
-
-      workspaceBodyEl.appendChild(grid);
-
-      var note = document.createElement("p");
-      note.className = "hint-note";
-      note.textContent = "วิธีฝึกแบบไม่เครียด: แตะการ์ดเพื่อฟังคำอธิบาย แล้วลองเล่นผ่านของจริงรอบตัวก่อนทำข้อสอบ (วันละ 10–15 นาที)";
-      workspaceBodyEl.appendChild(note);
-    }
-
-    function renderQuizMode(topic) {
-      workspaceBodyEl.innerHTML = "";
-      var shell = document.createElement("div");
-      shell.className = "quiz-shell";
-      var questions = topic.quiz;
-
-      if (state.quizFinished) {
-        var total = questions.length;
-        var ratio = state.quizScore / total;
-        var emoji = ratio >= 0.8 ? "🌟" : ratio >= 0.5 ? "👏" : "💪";
-        var title = ratio >= 0.8 ? "ยอดเยี่ยมมาก!" : ratio >= 0.5 ? "เก่งมากเลย!" : "ค่อยๆ ฝึกไปด้วยกันนะ!";
-        var msg = ratio >= 0.8
-          ? "น้องสังเกตและคิดอย่างมีเหตุผลได้ดีมาก พร้อมสำหรับแนวข้อสอบเข้า ป.1 แล้ว"
-          : "ชวนน้องกลับไปดูภาพตัวอย่างในโหมดเรียนรู้ หรือลองอธิบายเหตุผลทีละข้อแล้วฝึกอีกครั้งได้เลย";
-
-        var resultDiv = document.createElement("div");
-        resultDiv.className = "result-card";
-        resultDiv.innerHTML =
-          '<div class="result-emoji" aria-hidden="true">' + emoji + '</div>' +
-          '<h3 class="result-title">' + title + '</h3>' +
-          '<div class="result-score">' + state.quizScore + ' / ' + total + ' คะแนน</div>' +
-          '<p class="result-msg">' + msg + '</p>' +
-          '<div class="result-actions">' +
-            '<button type="button" id="retryQuizBtn" class="btn btn-primary">ฝึกทำข้อสอบอีกครั้ง</button>' +
-            '<button type="button" id="backLearnBtn" class="btn btn-secondary">กลับไปดูภาพตัวอย่าง</button>' +
-          '</div>';
-
-        shell.appendChild(resultDiv);
-        workspaceBodyEl.appendChild(shell);
-
-        document.getElementById("retryQuizBtn").addEventListener("click", function () {
-          resetQuiz();
-          renderQuizMode(topic);
-        });
-        document.getElementById("backLearnBtn").addEventListener("click", function () {
-          state.mode = "learn";
-          renderAll();
-        });
-        return;
-      }
-
-      var q = questions[state.quizIndex];
-      var pct = Math.round(((state.quizIndex + (state.answered ? 1 : 0)) / questions.length) * 100);
-
-      var meta = document.createElement("div");
-      meta.className = "quiz-meta";
-      meta.innerHTML =
-        '<span>ข้อที่ ' + (state.quizIndex + 1) + ' จาก ' + questions.length + '</span>' +
-        '<span>คะแนนสะสม: ' + state.quizScore + '</span>';
-      shell.appendChild(meta);
-
-      var track = document.createElement("div");
-      track.className = "progress-track";
-      track.innerHTML = '<div class="progress-fill" style="width:' + pct + '%"></div>';
-      shell.appendChild(track);
-
-      // Question Box
-      var qBox = document.createElement("div");
-      qBox.className = "question-box";
-
-      var qVisualHtml = "";
-      if (q.svg) {
-        qVisualHtml = '<div class="question-visual">' + q.svg + '</div>';
-      } else if (q.visual) {
-        qVisualHtml = '<div class="question-visual">' + q.visual + '</div>';
-      }
-
-      qBox.innerHTML =
-        '<div class="question-tag">' + q.tag + '</div>' +
-        qVisualHtml +
-        '<h3 class="question-text">' + q.prompt + '</h3>' +
-        '<p class="question-sub">' + q.sub + '</p>' +
-        '<button type="button" id="listenPromptBtn" class="btn-listen">🔊 ฟังโจทย์ (ฝึกจับใจความ)</button>';
-      shell.appendChild(qBox);
-
-      // Options Grid
-      var optGrid = document.createElement("div");
-      optGrid.className = "options-grid";
-
-      q.options.forEach(function (opt, idx) {
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "option-btn";
-        if (state.answered) {
-          btn.disabled = true;
-          if (idx === q.answer) {
-            btn.classList.add("correct");
-          } else if (idx === state.selectedOption) {
-            btn.classList.add("wrong");
-          }
-        }
-
-        var inner = "";
-        if (opt.svg) {
-          inner += '<span class="option-visual">' + opt.svg + '</span>';
-        }
-        inner += '<span>' + opt.label + '</span>';
-        btn.innerHTML = inner;
-
-        btn.addEventListener("click", function () {
-          if (state.answered) return;
-          state.answered = true;
-          state.selectedOption = idx;
-          if (idx === q.answer) {
-            state.quizScore += 1;
-            speakThai("เก่งมากครับ ถูกต้องแล้ว");
-          }
-          renderQuizMode(topic);
-        });
-
-        optGrid.appendChild(btn);
-      });
-      shell.appendChild(optGrid);
-
-      // Feedback & "Why?" Prompt
-      if (state.answered) {
-        var isRight = state.selectedOption === q.answer;
-        var fb = document.createElement("div");
-        fb.className = "feedback-box " + (isRight ? "correct" : "wrong");
-
-        var isLast = state.quizIndex === questions.length - 1;
-        fb.innerHTML =
-          '<div style="flex:1;min-width:220px;">' +
-            '<p class="feedback-title">' + (isRight ? "✅ ถูกต้อง เก่งมาก!" : "💡 มาดูวิธีคิดกันนะ") + '</p>' +
-            '<p class="feedback-detail">' + q.explain + '</p>' +
-            (q.why ? '<p class="feedback-why">🗣️ ชวนลูกคุย: ' + q.why + '</p>' : '') +
-          '</div>' +
-          '<button type="button" id="nextQuestionBtn" class="btn btn-primary">' +
-            (isLast ? "ดูผลคะแนน" : "ข้อถัดไป →") +
-          '</button>';
-
-        shell.appendChild(fb);
-      }
-
-      workspaceBodyEl.appendChild(shell);
-
-      var listenBtn = document.getElementById("listenPromptBtn");
-      if (listenBtn) {
-        listenBtn.addEventListener("click", function () {
-          speakThai(q.speak || q.prompt);
-        });
-      }
-
-      var nextBtn = document.getElementById("nextQuestionBtn");
-      if (nextBtn) {
-        nextBtn.addEventListener("click", function () {
-          if (state.quizIndex < questions.length - 1) {
-            state.quizIndex += 1;
-            state.answered = false;
-            state.selectedOption = -1;
-          } else {
-            state.quizFinished = true;
-          }
-          renderQuizMode(topic);
-        });
-      }
-    }
-
-    function renderAll() {
-      var topic = TOPICS[state.topicIndex];
-      renderTopicNav();
-      renderHeader();
-      if (state.mode === "learn") {
-        renderLearnMode(topic);
-      } else {
-        renderQuizMode(topic);
-      }
-    }
-
-    renderAll();
-  </script>
+renderMenu();
+</script>
 </body>
 </html>
