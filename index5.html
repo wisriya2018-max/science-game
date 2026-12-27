@@ -3,445 +3,557 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ป๊อปอิท ตัวเลข</title>
+<title>เกมเชาวน์ปัญญา ตะลุยสอบเข้า ป.1</title>
 <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box}
-  html,body{margin:0}
-  body{font-family:'Mali',sans-serif;min-height:100vh;color:#333;overflow-x:hidden;
-       background:radial-gradient(circle at 30% 20%,#e9f9d8,#bfe6a0 75%)}
-  .bgnums{position:fixed;inset:-30%;z-index:-1;pointer-events:none;font-size:110px;font-weight:700;line-height:.95;
-          color:#93cc6c;opacity:.35;word-break:break-all;transform:rotate(-12deg);letter-spacing:6px}
-  .game{display:flex;gap:18px;max-width:1150px;margin:auto;padding:14px;align-items:center;justify-content:center;flex-wrap:wrap;min-height:100vh}
-  .panel{flex:1 1 320px;max-width:380px;display:flex;flex-direction:column;gap:12px}
-
-  .mission{background:#fff6c2;border:4px solid #3a7d1a;border-radius:22px;box-shadow:0 6px 0 #2e6612;padding:10px 12px;text-align:center}
-  .mission small{display:block;color:#8a7400;font-weight:700;font-size:1rem}
-  .mission b{display:block;font-size:1.55rem;color:#2e6612;line-height:1.3}
-
-  .tbar{height:30px;border-radius:16px;background:#5c0f1a;border:4px solid #fff;box-shadow:0 4px 0 #2e6612;overflow:hidden}
-  .tfill{height:100%;width:100%;border-radius:12px;transition:width .1s linear}
-
-  .stats{display:flex;gap:10px}
-  .stat{flex:1;text-align:center;border-radius:18px;padding:6px;font-weight:700;font-size:1.05rem;line-height:1.2;border:3px solid #fff}
-  .stat span{display:block;font-size:1.8rem}
-  .lv{background:linear-gradient(#a9bcff,#6a7cf0);color:#1d1d6b;box-shadow:0 5px 0 #4552b8}
-  .sc{background:linear-gradient(#ffd36b,#f5a300);color:#6b2a00;box-shadow:0 5px 0 #c27c00}
-
-  .btns{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  .gbtn{height:72px;border:4px solid #fff;border-radius:20px;font-size:2rem;cursor:pointer;
-        background:linear-gradient(#b4ee7a,#4caf2a);box-shadow:0 6px 0 #2e7d1a;transition:.1s}
-  .gbtn:active{transform:translateY(5px);box-shadow:0 1px 0 #2e7d1a}
-  .gbtn.off{filter:grayscale(1);opacity:.55}
-
-  .tipline{background:#fff;border-radius:16px;padding:10px 12px;min-height:60px;font-size:1.05rem;font-weight:600;
-           box-shadow:0 4px 0 rgba(0,0,0,.1);line-height:1.5}
-  .tipline.ok{background:#e9fbe7;border:3px solid #2ecc71}
-  .tipline.no{background:#fff0e6;border:3px solid #ff9800}
-
-  /* ---------- กระดานป๊อปอิท ---------- */
-  .boardwrap{flex:1 1 480px;display:flex;justify-content:center;--b:min(60px,10.5vw)}
-  .board{display:flex;flex-direction:column;align-items:center;filter:drop-shadow(6px 8px 0 #2e6612)}
-  .prow{display:flex;justify-content:center;gap:calc(var(--b)*.12);padding:calc(var(--b)*.12) calc(var(--b)*.35);border-radius:calc(var(--b)*.55)}
-  .bub{width:var(--b);height:var(--b);border-radius:50%;border:2px solid var(--d);padding:0;cursor:pointer;
-       font-family:'Mali',sans-serif;font-weight:700;font-size:calc(var(--b)*.42);color:#1b1b1b;
-       background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.85) 0 10%,transparent 11%),
-                  radial-gradient(circle at 50% 45%,var(--l),var(--c) 65%,var(--d));
-       box-shadow:0 3px 3px rgba(0,0,0,.35);transition:transform .08s;-webkit-tap-highlight-color:transparent}
-  .bub:hover{transform:scale(1.07)}
-  .bub.popped{background:radial-gradient(circle at 50% 35%,var(--d),var(--c) 80%);box-shadow:inset 0 6px 8px rgba(0,0,0,.5);
-              color:rgba(0,0,0,.25);transform:scale(.9);cursor:default}
-  .bub.bad{animation:shake .35s;box-shadow:0 0 0 4px #fff,0 0 0 8px #e53935}
-  .bub.hint{animation:glow .6s infinite alternate}
-  @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-  @keyframes glow{to{box-shadow:0 0 0 4px #fff,0 0 18px 8px #fff200;transform:scale(1.12)}}
-
-  .float{position:fixed;transform:translateX(-50%);font-weight:700;font-size:1.5rem;pointer-events:none;z-index:50;
-         text-shadow:0 2px 0 #fff;animation:up .8s forwards}
-  @keyframes up{to{transform:translate(-50%,-60px);opacity:0}}
-
-  /* ---------- หน้าต่างซ้อน ---------- */
-  .ov{position:fixed;inset:0;background:rgba(30,60,10,.55);display:none;align-items:center;justify-content:center;z-index:60;padding:14px}
-  .ov.show{display:flex}
-  .ovcard{background:#fff;border-radius:26px;padding:20px;max-width:580px;width:100%;max-height:92vh;overflow:auto;text-align:center;
-          border:5px solid #7cc04a;box-shadow:0 8px 0 #2e6612;animation:pop .3s}
-  @keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
-  .ovcard h2{margin:4px 0 6px;color:#2e6612;font-size:1.7rem}
-  .mtitle{font-size:1.5rem;font-weight:700;color:#5a4fcf;margin-bottom:6px}
-  .learn{background:#fff8e1;border-left:6px solid #ffb703;border-radius:12px;padding:10px 14px;text-align:left;font-size:1.15rem;line-height:1.7;margin:10px 0}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
-  .chip{background:#eef6e6;border-radius:12px;padding:4px 10px;font-weight:700;font-size:1.25rem;color:#999}
-  .chip.y{background:#9fe06b;color:#1d4d0a;outline:3px solid #4caf2a}
-  .note{color:#666;font-size:1rem;margin:4px 0}
-  .btn{font:inherit;font-size:1.15rem;font-weight:700;border:none;border-radius:16px;padding:11px 20px;cursor:pointer;margin:5px;
+  body{font-family:'Mali',sans-serif;margin:0;color:#333;min-height:100vh;
+       background:linear-gradient(160deg,#f1e6ff 0%,#ffe6f2 50%,#e3f6ff 100%)}
+  .screen{display:none;max-width:820px;margin:auto;padding:16px}
+  .screen.active{display:block;animation:pop .35s}
+  @keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+  h1{text-align:center;font-size:2.1rem;margin:10px 0 4px;color:#8e44ad}
+  h2{margin:6px 0 12px;color:#5a4fcf}
+  .sub{text-align:center;font-size:1.15rem;margin-bottom:12px}
+  .card{background:#fff;border-radius:24px;padding:20px;box-shadow:0 6px 0 rgba(0,0,0,.08);margin-bottom:16px}
+  .stage{display:flex;align-items:center;gap:16px;cursor:pointer;border:4px solid transparent;transition:.2s}
+  .stage:hover{transform:translateY(-3px);border-color:#ffd166}
+  .stage .ico{font-size:3.2rem;width:80px;height:80px;border-radius:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .stage h3{margin:0;font-size:1.4rem}
+  .stage p{margin:4px 0 0;color:#666}
+  .stars{font-size:1.4rem;margin-left:auto;white-space:nowrap}
+  .btn{font:inherit;font-size:1.2rem;font-weight:700;border:none;border-radius:16px;padding:12px 22px;cursor:pointer;
        color:#fff;background:#ff7a59;box-shadow:0 5px 0 #d4553a;transition:.1s}
   .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #d4553a}
   .btn.blue{background:#4d96ff;box-shadow:0 5px 0 #2d6fd1}
   .btn.green{background:#2ecc71;box-shadow:0 5px 0 #1e9d55}
   .btn.gray{background:#aaa;box-shadow:0 5px 0 #888}
-  .lvgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
-  .lvb{font:inherit;font-weight:700;font-size:1.4rem;border:3px solid #7cc04a;border-radius:16px;background:#f1fbe8;padding:8px 2px;cursor:pointer}
-  .lvb small{display:block;font-size:.75rem}
-  .lvb.lock{filter:grayscale(1);opacity:.5;cursor:not-allowed}
-  .lvb.cur{background:#fff3b0;border-color:#ffb703}
-  .bigstars{font-size:2.8rem;margin:6px 0}
-  .say{font-size:1rem;width:36px;height:36px;border:none;border-radius:50%;background:#ffe066;cursor:pointer;
-       margin-right:8px;vertical-align:middle;box-shadow:0 2px 0 #e0b800}
-  .confetti{position:fixed;top:-50px;font-size:2rem;animation:fall 2s linear forwards;pointer-events:none;z-index:99}
+  .row{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap}
+  .pill{background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+  .lesson{font-size:1.2rem;line-height:1.8}
+  .ex{background:#f1f7ff;border-radius:14px;padding:10px 14px;margin:8px 0;font-size:1.3rem}
+  .tip{background:#fff8e1;border-left:6px solid #ffb703;border-radius:10px;padding:10px 14px;margin:8px 0}
+  .big{font-size:2.2rem;letter-spacing:3px;text-align:center;margin:8px 0;white-space:pre-line;line-height:1.3}
+  .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:10px 0}
+  .wc{background:#f6efff;border-radius:16px;text-align:center;padding:10px 6px;cursor:pointer;transition:.15s}
+  .wc:hover{transform:scale(1.06);background:#ece0ff}
+  .wc .e{font-size:2.3rem;line-height:1.2}
+  .wc .en{font-size:1.4rem;font-weight:700;color:#8e44ad}
+  .wc .th{font-size:1rem;color:#666}
+  .progress{height:14px;background:#eee;border-radius:10px;overflow:hidden;margin-bottom:14px}
+  .progress div{height:100%;background:linear-gradient(90deg,#2ecc71,#7bed9f);transition:.4s}
+  .question{font-size:1.5rem;font-weight:700;display:flex;gap:10px;align-items:flex-start}
+  .speak{font-size:1.4rem;background:#ffe066;border:none;border-radius:50%;width:48px;height:48px;cursor:pointer;flex-shrink:0;box-shadow:0 3px 0 #e0b800}
+  .visual{font-size:2.6rem;text-align:center;letter-spacing:4px;margin:14px 0;word-break:break-word;border-radius:14px;white-space:pre-line;line-height:1.3}
+  .choice{display:block;width:100%;margin:10px 0;background:#fff;color:#333;border:3px solid #ddd;font:inherit;
+          font-size:1.5rem;font-weight:700;border-radius:18px;padding:14px;cursor:pointer;transition:.15s}
+  .choice:hover:not(:disabled){border-color:#4d96ff;background:#f1f7ff}
+  .choice .lb{display:inline-block;width:40px;height:40px;line-height:40px;border-radius:50%;background:#eee;margin-right:10px;font-size:1.2rem}
+  .choice.right{background:#d4f8d4;border-color:#2ecc71}
+  .choice.wrong{background:#ffd6d6;border-color:#e74c3c}
+  .choice:disabled{cursor:default}
+  .fb{margin-top:14px;border-radius:18px;padding:16px;font-size:1.2rem;line-height:1.7;display:none}
+  .fb.ok{background:#e9fbe7;border:3px dashed #2ecc71;display:block}
+  .fb.no{background:#fff3e0;border:3px dashed #ff9800;display:block}
+  .fb h3{margin:0 0 6px;font-size:1.6rem;display:flex;align-items:center;gap:8px}
+  .shake{animation:shake .4s}
+  @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  .confetti{position:fixed;top:-50px;font-size:2rem;animation:fall 1.8s linear forwards;pointer-events:none;z-index:99}
   @keyframes fall{to{transform:translateY(110vh) rotate(400deg)}}
-  a{text-decoration:none}
+  .result{text-align:center}
+  .result .trophy{font-size:5rem}
+  .result .score{font-size:2rem;font-weight:700;color:#5a4fcf}
+  .result .stars{font-size:3rem;margin:10px 0}
+  a.home{text-decoration:none}
+  .say{font-size:1rem;width:36px;height:36px;border:none;border-radius:50%;background:#ffe066;cursor:pointer;
+       margin-right:8px;vertical-align:middle;box-shadow:0 2px 0 #e0b800;flex-shrink:0;transition:.1s}
+  .say:hover{transform:scale(1.1)}
+  .say:active{transform:translateY(2px);box-shadow:none}
+  .sayall{width:auto;height:auto;padding:8px 16px;border-radius:999px;font:inherit;font-weight:700;font-size:1rem;margin:0}
+  .sayall.stop{background:#ffd6d6;box-shadow:0 2px 0 #e0a0a0}
+  .reading{background:#fff3b0 !important;box-shadow:0 0 0 4px #ffd166 !important;border-radius:14px}
 </style>
 </head>
 <body>
-<div class="bgnums" id="bgnums"></div>
 
-<div class="game">
-  <!-- ===== แผงด้านซ้าย ===== -->
-  <div class="panel">
-    <div class="mission">
-      <small>ภารกิจ <button class="say" onclick="say(LEVELS[lvl].m)">🔊</button></small>
-      <b id="mission"></b>
-    </div>
-    <div class="tbar"><div class="tfill" id="tfill"></div></div>
-    <div class="stats">
-      <div class="stat lv">ด่าน<span id="lvNum">1</span></div>
-      <div class="stat sc">คะแนน<span id="score">0</span></div>
-    </div>
-    <div class="btns">
-      <button class="gbtn" title="หยุดชั่วคราว" onclick="pauseGame()">⏸️</button>
-      <button class="gbtn" title="เลือกด่าน" onclick="showLevels()">☰</button>
-      <button class="gbtn" title="เริ่มด่านนี้ใหม่" onclick="restartLevel()">🔄</button>
-      <button class="gbtn" title="เต็มจอ" onclick="toggleFull()">⛶</button>
-      <button class="gbtn" id="musicBtn" title="เพลง" onclick="toggleMusic()">🎵</button>
-      <button class="gbtn" id="sfxBtn" title="เสียง" onclick="toggleSfx()">🔊</button>
-    </div>
-    <div class="tipline" id="tip">กดลูกที่ถูกต้องให้หมดก่อนเวลาหมด!</div>
-    <div style="text-align:center"><a href="menu.html"><button class="btn gray">🏠 กลับเมนูรวม</button></a></div>
+<!-- ===== เมนูหลัก ===== -->
+<div id="menu" class="screen active">
+  <h1>🧩 ตะลุยเชาวน์ปัญญา สอบเข้า ป.1</h1>
+  <div class="sub">มาฝึกสมองให้ไวกันเถอะ! อ่านความรู้ก่อน แล้วไปตอบคำถามกันนะ ✨</div>
+  <div style="text-align:center;margin-bottom:14px">
+    <button class="say sayall" onclick="sayMenu()">🔊 ฟังเมนู</button>
   </div>
-
-  <!-- ===== กระดาน ===== -->
-  <div class="boardwrap"><div class="board" id="board"></div></div>
+  <div id="stageList"></div>
+  <div style="text-align:center;margin-top:10px">
+    <a class="home" href="menu.html"><button class="btn gray">🏠 กลับเมนูรวม</button></a>
+    <button class="btn gray" onclick="resetStars()">🔄 ล้างดาว</button>
+  </div>
 </div>
 
-<div class="ov" id="ov"><div class="ovcard" id="ovc"></div></div>
+<!-- ===== หน้าความรู้ ===== -->
+<div id="learn" class="screen">
+  <div class="topbar">
+    <button class="btn gray" onclick="goMenu()">⬅ เมนู</button>
+    <span class="pill" id="learnPage"></span>
+  </div>
+  <div class="card lesson">
+    <div class="row" style="margin-bottom:6px">
+      <h2 id="learnTitle"></h2>
+      <div>
+        <button class="say sayall" onclick="sayLesson()">🔊 ฟังทั้งหน้า</button>
+        <button class="say sayall stop" onclick="stopSpeak()">⏹ หยุด</button>
+      </div>
+    </div>
+    <div id="learnBody"></div>
+  </div>
+  <div class="row">
+    <button class="btn blue" id="prevBtn" onclick="prevLesson()">⬅ ก่อนหน้า</button>
+    <button class="btn green" id="nextBtn" onclick="nextLesson()">ถัดไป ➡</button>
+  </div>
+</div>
+
+<!-- ===== หน้าข้อสอบ ===== -->
+<div id="quiz" class="screen">
+  <div class="topbar">
+    <button class="btn gray" onclick="goMenu()">⬅ เมนู</button>
+    <span class="pill" id="qCount"></span>
+    <span class="pill" id="qScore"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div class="card" id="qCard">
+    <div class="question">
+      <button class="speak" onclick="speakQuestion()" title="ฟังโจทย์">🔊</button>
+      <div id="qText"></div>
+    </div>
+    <div class="visual" id="qVisual"></div>
+    <div id="choices"></div>
+    <div class="fb" id="feedback"></div>
+    <div style="text-align:right;margin-top:12px">
+      <button class="btn green" id="nextQ" style="display:none" onclick="nextQuestion()">ข้อต่อไป ➡</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== หน้าผลคะแนน ===== -->
+<div id="result" class="screen">
+  <div class="card result">
+    <div class="trophy" id="rTrophy">🏆</div>
+    <h2 id="rTitle"></h2>
+    <div class="score" id="rScore"></div>
+    <div class="stars" id="rStars"></div>
+    <p id="rMsg" style="font-size:1.2rem"></p>
+    <p><button class="say sayall" onclick="sayResult()">🔊 ฟังผลคะแนน</button></p>
+    <div class="row" style="justify-content:center">
+      <button class="btn blue" onclick="startQuiz()">🔁 เล่นอีกครั้ง</button>
+      <button class="btn" onclick="startStage(curIndex)">📖 ทบทวนความรู้</button>
+      <button class="btn green" onclick="goMenu()">🏠 เลือกด่านอื่น</button>
+    </div>
+  </div>
+</div>
 
 <script>
-const $ = id => document.getElementById(id);
-const rand = n => Math.floor(Math.random()*n);
-const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){ const j=rand(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; };
-const thaiDigits = ['๐','๑','๒','๓','๔','๕','๖','๗','๘','๙'];
-const thaiWords  = ['ศูนย์','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า','สิบ'];
-const toThai = n => String(n).split('').map(d => thaiDigits[d]).join('');
-const ld = n => n % 10;
+/* บัตรภาพ: [อีโมจิ, คำหลัก, คำอธิบาย] */
+const wgrid = arr => `<div class="wgrid">${arr.map(([e,m,s]) =>
+  `<div class="wc" data-say="${m} ${s}" onclick="sayEl(this)"><div class="e">${e}</div><div class="en">${m}</div><div class="th">${s}</div></div>`).join('')}</div>`;
 
-/* ---------- ฉากหลังตัวเลข ---------- */
-$('bgnums').textContent = '1234567890'.repeat(60);
-
-/* ---------- ด่านทั้งหมด ---------- */
-const evenOk = n => `ถูกต้อง ${n} เป็นเลขคู่ ลงท้ายด้วย ${ld(n)}`;
-const evenNo = n => `${n} เป็นเลขคี่ เพราะลงท้ายด้วย ${ld(n)} เลขคู่ต้องลงท้ายด้วย 0 2 4 6 8`;
-const oddOk  = n => `ถูกต้อง ${n} เป็นเลขคี่ ลงท้ายด้วย ${ld(n)}`;
-const oddNo  = n => `${n} เป็นเลขคู่ เพราะลงท้ายด้วย ${ld(n)} เลขคี่ต้องลงท้ายด้วย 1 3 5 7 9`;
-
-const LEVELS = [
- {m:'กดเลข 3 ให้หมด', max:9, time:40, test:n => n===3,
-  learn:'มองหาเลข <b>3</b> แล้วกดให้ครบทุกลูก ระวังเลข 8 ที่หน้าตาคล้ายเลข 3 นะ',
-  ok:() => 'ใช่แล้ว นี่คือเลขสาม', no:n => `${n} ไม่ใช่เลข 3 นะ เลขสามมีโค้งสองโค้งหันไปทางขวา`},
- {m:'กดเลข 7 ทั้งเลขอารบิกและเลขไทย', max:9, time:45, thai:true, test:n => n===7,
-  learn:'เลข <b>7</b> กับเลขไทย <b>๗</b> มีค่าเท่ากัน อ่านว่า เจ็ด ต้องกดให้ครบทั้งสองแบบ',
-  ok:(n,t) => t==='๗' ? 'ถูกต้อง ๗ คือเลขเจ็ดแบบเลขไทย' : 'ถูกต้อง 7 คือเลขเจ็ด',
-  no:(n,t) => `${t} คือเลข${thaiWords[n]} ไม่ใช่เลขเจ็ด`},
- {m:'กดเลขที่น้อยกว่า 5', max:10, time:40, test:n => n<5,
-  learn:'เลขที่ <b>น้อยกว่า 5</b> คือเลขที่นับถึงก่อนเลข 5 ได้แก่ 1 2 3 4 ส่วนเลข 5 เท่ากับ 5 ไม่ต้องกด',
-  ok:n => `ถูกต้อง ${n} น้อยกว่า 5`, no:n => n===5 ? '5 เท่ากับ 5 ไม่ได้น้อยกว่า 5 นะ' : `${n} มากกว่า 5 เพราะนับเลยห้าไปแล้ว`},
- {m:'กดเลขที่มากกว่า 10', max:20, time:45, test:n => n>10,
-  learn:'เลขที่ <b>มากกว่า 10</b> คือเลขที่นับถึงหลังเลข 10 ได้แก่ 11 ถึง 20 ส่วนเลข 10 ไม่ต้องกด',
-  ok:n => `ถูกต้อง ${n} มากกว่า 10`, no:n => n===10 ? '10 เท่ากับ 10 ไม่ได้มากกว่า 10 นะ' : `${n} น้อยกว่า 10 เพราะมาก่อนเลขสิบ`},
- {m:'กดเลขคู่ให้หมด', max:20, time:50, test:n => n%2===0,
-  learn:'<b>เลขคู่</b> คือเลขที่ลงท้ายด้วย <b>0 2 4 6 8</b> แบ่งเป็น 2 กองได้เท่ากันพอดี เช่น 6 แบ่งเป็น 3 กับ 3',
-  ok:evenOk, no:evenNo},
- {m:'กดเลขคี่ให้หมด', max:20, time:50, test:n => n%2===1,
-  learn:'<b>เลขคี่</b> คือเลขที่ลงท้ายด้วย <b>1 3 5 7 9</b> แบ่ง 2 กองแล้วจะเหลือ 1 เสมอ เช่น 5 แบ่งเป็น 2 กับ 2 เหลือ 1',
-  ok:oddOk, no:oddNo},
- {m:'กดเลขที่อยู่ระหว่าง 10 กับ 20', max:30, time:50, test:n => n>10 && n<20,
-  learn:'เลขที่ <b>อยู่ระหว่าง 10 กับ 20</b> คือ 11 ถึง 19 ส่วนเลข 10 กับ 20 เป็นขอบ ไม่ต้องกด',
-  ok:n => `ถูกต้อง ${n} อยู่ระหว่าง 10 กับ 20`,
-  no:n => (n===10 || n===20) ? `${n} เป็นขอบ ไม่ได้อยู่ระหว่าง 10 กับ 20` : n<10 ? `${n} น้อยเกินไป ต้องมากกว่า 10` : `${n} มากเกินไป ต้องน้อยกว่า 20`},
- {m:'กดเลขที่นับทีละ 5', max:50, time:55, show:[1,30], test:n => n%5===0,
-  learn:'นับทีละ 5 คือ <b>5 10 15 20 25 30</b> ไปเรื่อย ๆ เลขพวกนี้ลงท้ายด้วย <b>5 หรือ 0</b> เสมอ',
-  ok:n => `ถูกต้อง ${n} ลงท้ายด้วย ${ld(n)} อยู่ในการนับทีละห้า`, no:n => `${n} ลงท้ายด้วย ${ld(n)} ต้องลงท้ายด้วย 5 หรือ 0 จึงจะใช่`},
- {m:'กดเลขคู่ให้หมด', max:60, time:60, show:[21,40], test:n => n%2===0,
-  learn:'เลขสองหลักก็ดูแค่ <b>ตัวท้าย</b> ถ้าตัวท้ายเป็น 0 2 4 6 8 คือเลขคู่ เช่น 28 ลงท้ายด้วย 8 จึงเป็นเลขคู่',
-  ok:evenOk, no:evenNo},
- {m:'กดเลขที่มากกว่า 30', max:60, time:60, show:[25,40], test:n => n>30,
-  learn:'ดู <b>หลักสิบ</b> ก่อน เลขที่ขึ้นต้นด้วย 4 5 6 มากกว่า 30 แน่นอน ส่วนเลขที่ขึ้นต้นด้วย 3 ต้องไม่ใช่ 30 พอดี',
-  ok:n => `ถูกต้อง ${n} มากกว่า 30`, no:n => n===30 ? '30 เท่ากับ 30 ไม่ได้มากกว่า 30 นะ' : `${n} น้อยกว่า 30`}
+/* ---------- ข้อมูลด่าน ----------
+   c: [คำตอบที่ถูก, ตัวเลือกผิด, ตัวเลือกผิด] (ระบบสลับตำแหน่งเอง)
+   why: เหตุผลเมื่อตอบถูก | how: วิธีคิดเมื่อตอบผิด
+   vs: (ถ้ามี) คำที่ให้อ่านแทนภาพโจทย์ เช่น อ่านแบบรูปเป็นคำ */
+const stages = [
+{
+  title:'ด่าน 1 แบบรูปและอนุกรม', icon:'🔁', color:'#ffe0b2',
+  desc:'แบบรูปซ้ำ แบบรูปเพิ่มขึ้น ตัวเลข ลูกศรหมุน',
+  lessons:[
+    {t:'แบบรูปซ้ำ', h:`<p>แบบรูปซ้ำ คือรูปที่ <b>วนกลับมาเหมือนเดิม</b> เป็นชุด ๆ ให้หาชุดที่ซ้ำก่อนเสมอ</p>
+      <div class="big">🍎🍌 | 🍎🍌 | 🍎🍌</div>
+      <div class="ex">ชุดละ 2 รูป คือ แอปเปิล กล้วย สลับกันไปเรื่อย ๆ</div>
+      <div class="big">🔺🔺⚪ | 🔺🔺⚪</div>
+      <div class="ex">ชุดละ 3 รูป คือ สามเหลี่ยม สามเหลี่ยม วงกลม</div>
+      <div class="big">🐶🐱🐰 | 🐶🐱🐰</div>
+      <div class="ex">ชุดละ 3 รูป คือ สุนัข แมว กระต่าย</div>
+      <div class="tip">💡 ใช้นิ้วชี้ทีละรูป แล้วพูดออกเสียง จะเห็นชุดที่ซ้ำได้ง่ายขึ้น</div>`},
+    {t:'แบบรูปที่เพิ่มขึ้น และอนุกรมตัวเลข', h:`<p>บางแบบรูปไม่ซ้ำ แต่ <b>เพิ่มขึ้น</b> หรือ <b>ลดลง</b> ทีละเท่า ๆ กัน</p>
+      <div class="big">⭐ | ⭐⭐ | ⭐⭐⭐</div>
+      <div class="ex">ดาวเพิ่มขึ้นทีละ 1 ดวง ชุดต่อไปจึงมี 4 ดวง</div>
+      <div class="ex">1, 3, 5, 7 เพิ่มขึ้นทีละ 2 ตัวต่อไปคือ 9</div>
+      <div class="ex">10, 9, 8, 7 ลดลงทีละ 1 ตัวต่อไปคือ 6</div>
+      <div class="ex">10, 20, 30 เพิ่มขึ้นทีละ 10 ตัวต่อไปคือ 40</div>
+      <div class="tip">💡 ดูว่าจากตัวหนึ่งไปอีกตัว เพิ่มขึ้นหรือลดลงเท่าไร แล้วทำแบบเดิมต่อไป</div>`},
+    {t:'ลูกศรหมุน', h:`<p>ลูกศรหมุนไปทีละครั้ง เหมือนเข็มนาฬิกา</p>
+      <div class="big">⬆️ ➡️ ⬇️ ⬅️</div>
+      <div class="ex">ขึ้น แล้วหมุนไปขวา แล้วหมุนลง แล้วหมุนไปซ้าย จากนั้นกลับมาขึ้นอีกครั้ง</div>
+      <div class="tip">💡 ลองให้ลูกยืนแล้วหมุนตัวตามลูกศร จะเข้าใจเร็วขึ้นมาก</div>`}
+  ],
+  questions:[
+    {q:'ช่องว่างต้องเป็นรูปอะไร', v:'🍎🍌🍎🍌🍎❓', vs:'แอปเปิล กล้วย แอปเปิล กล้วย แอปเปิล อะไร', c:['🍌 กล้วย','🍎 แอปเปิล','🍇 องุ่น'],
+     why:'แบบรูปเป็นแอปเปิลกับกล้วยสลับกัน หลังแอปเปิลจึงเป็นกล้วย', how:'ชุดที่ซ้ำคือ แอปเปิล กล้วย ตัวสุดท้ายเป็นแอปเปิล ตัวต่อไปจึงต้องเป็นกล้วย'},
+    {q:'ช่องว่างต้องเป็นรูปอะไร', v:'🔺🔺⚪🔺🔺⚪🔺❓', vs:'สามเหลี่ยม สามเหลี่ยม วงกลม สามเหลี่ยม สามเหลี่ยม วงกลม สามเหลี่ยม อะไร', c:['🔺 สามเหลี่ยม','⚪ วงกลม','🟦 สี่เหลี่ยม'],
+     why:'ชุดที่ซ้ำคือ สามเหลี่ยม สามเหลี่ยม วงกลม ตอนนี้มีสามเหลี่ยม 1 รูป จึงต้องเป็นสามเหลี่ยมอีกรูป', how:'แบ่งเป็นชุดละ 3 รูป ชุดสุดท้ายเพิ่งมีสามเหลี่ยม 1 รูป ต้องมีสามเหลี่ยมอีก 1 รูปก่อนถึงวงกลม'},
+    {q:'ช่องว่างต้องเป็นสัตว์อะไร', v:'🐶🐱🐰🐶🐱❓', vs:'สุนัข แมว กระต่าย สุนัข แมว อะไร', c:['🐰 กระต่าย','🐶 สุนัข','🐱 แมว'],
+     why:'ชุดที่ซ้ำคือ สุนัข แมว กระต่าย หลังแมวจึงเป็นกระต่าย', how:'ชุดแรกคือ สุนัข แมว กระต่าย ชุดที่สองมีสุนัขกับแมวแล้ว ตัวต่อไปจึงเป็นกระต่าย'},
+    {q:'ลูกศรต่อไปชี้ไปทางไหน', v:'⬆️➡️⬇️⬅️⬆️➡️❓', vs:'ขึ้น ขวา ลง ซ้าย ขึ้น ขวา อะไร', c:['⬇️ ลง','⬅️ ซ้าย','⬆️ ขึ้น'],
+     why:'ลูกศรหมุนเป็นวง ขึ้น ขวา ลง ซ้าย หลังขวาจึงเป็นลง', how:'ดูชุดแรก ขึ้น ขวา ลง ซ้าย ชุดที่สองเริ่มขึ้น ขวา ตัวต่อไปจึงต้องชี้ลง'},
+    {q:'ช่องว่างต้องเป็นรูปอะไร', v:'🔴🟡🔵🔴❓🔵', vs:'แดง เหลือง น้ำเงิน แดง อะไร น้ำเงิน', c:['🟡 สีเหลือง','🔴 สีแดง','🟢 สีเขียว'],
+     why:'ชุดที่ซ้ำคือ แดง เหลือง น้ำเงิน ระหว่างแดงกับน้ำเงินจึงเป็นสีเหลือง', how:'ชุดแรกคือ แดง เหลือง น้ำเงิน ชุดที่สองก็ต้องเหมือนกัน ช่องตรงกลางจึงเป็นสีเหลือง'},
+    {q:'ตัวต่อไปคืออะไร', v:'ก, ข, ค, ก, ข, ❓', vs:'กอ ขอ คอ กอ ขอ อะไร', c:['ค','ก','ง'],
+     why:'ชุดที่ซ้ำคือ ก ข ค หลัง ข จึงเป็น ค', how:'ชุดแรกคือ ก ข ค ชุดที่สองมี ก กับ ข แล้ว ตัวต่อไปจึงเป็น ค'},
+    {q:'ตัวเลขต่อไปคืออะไร', v:'1, 3, 5, 7, ❓', c:['9','8','10'],
+     why:'เพิ่มขึ้นทีละ 2 ดังนั้น 7 บวก 2 ได้ 9', how:'1 ไป 3 เพิ่ม 2 และ 3 ไป 5 เพิ่ม 2 ดังนั้น 7 เพิ่ม 2 นับต่อ 8, 9 ได้ 9'},
+    {q:'ตัวเลขต่อไปคืออะไร', v:'10, 9, 8, 7, ❓', c:['6','5','8'],
+     why:'ลดลงทีละ 1 นับถอยหลังจาก 7 ได้ 6', how:'ตัวเลขนับถอยหลัง 10, 9, 8, 7 ตัวต่อไปจึงเป็น 6'},
+    {q:'ตัวเลขต่อไปคืออะไร', v:'10, 20, 30, ❓', c:['40','31','50'],
+     why:'เพิ่มขึ้นทีละ 10 ดังนั้นหลัง 30 คือ 40', how:'สิบ ยี่สิบ สามสิบ เพิ่มทีละสิบ ตัวต่อไปคือ สี่สิบ'},
+    {q:'ชุดต่อไปต้องมีดาวกี่ดวง', v:'⭐\n⭐⭐\n⭐⭐⭐\n❓', vs:'หนึ่งดวง สองดวง สามดวง แล้วอะไร', c:['⭐⭐⭐⭐','⭐⭐','⭐⭐⭐⭐⭐'],
+     why:'ดาวเพิ่มขึ้นทีละ 1 ดวง ชุดต่อไปจึงมี 4 ดวง', how:'ชุดแรก 1 ดวง ชุดที่สอง 2 ดวง ชุดที่สาม 3 ดวง ชุดต่อไปจึงต้องมี 4 ดวง'}
+  ]
+},
+{
+  title:'ด่าน 2 ความสัมพันธ์', icon:'🔗', color:'#c8f7c5',
+  desc:'ไม่เข้าพวก ของที่ใช้คู่กัน อุปมา',
+  lessons:[
+    {t:'ไม่เข้าพวก', h:`<p>ถามตัวเองว่า <b>"ส่วนใหญ่เหมือนกันตรงไหน"</b> แล้วหาตัวที่ไม่เหมือน</p>
+      <div class="big">🚗 🚌 🚲 🍌</div><div class="ex">รถยนต์ รถบัส จักรยาน เป็นยานพาหนะ แต่กล้วยเป็นผลไม้</div>
+      <div class="big">🍎 🍓 🌹 🍌</div><div class="ex">แอปเปิล สตรอว์เบอร์รี ดอกกุหลาบ เป็นสีแดง แต่กล้วยเป็นสีเหลือง</div>
+      <div class="tip">💡 ดูได้หลายแบบ ทั้งชนิด สี รูปร่าง จำนวนขา หรือที่อยู่ ถ้าแบบแรกไม่เจอ ให้ลองแบบอื่น</div>`},
+    {t:'ของที่ใช้คู่กัน', h:`<p>ของบางอย่างต้อง <b>ใช้คู่กัน</b> จึงจะใช้งานได้ แตะที่บัตรเพื่อฟังเสียง</p>
+      ${wgrid([['🪥','แปรงสีฟัน','คู่กับ ยาสีฟัน'],['🔒','แม่กุญแจ','คู่กับ ลูกกุญแจ'],['✏️','ดินสอ','คู่กับ สมุด'],
+               ['🥄','ช้อน','คู่กับ ส้อม'],['🧦','ถุงเท้า','คู่กับ รองเท้า'],['🍵','ถ้วย','คู่กับ จานรอง']])}`},
+    {t:'อุปมา คิดแบบเทียบคู่', h:`<p>ดูคู่แรกว่า <b>เกี่ยวกันอย่างไร</b> แล้วใช้ความเกี่ยวกันแบบเดียวกันกับคู่ที่สอง</p>
+      <div class="ex">🐔 ไก่ ให้ 🥚 ไข่ เหมือนกับ 🐮 วัว ให้ 🥛 นม</div>
+      <div class="ex">✋ มือ ใส่ 🧤 ถุงมือ เหมือนกับ 🦶 เท้า ใส่ 🧦 ถุงเท้า</div>
+      <div class="ex">🐦 นก อยู่ใน รัง เหมือนกับ 🐟 ปลา อยู่ใน น้ำ</div>
+      <div class="tip">💡 พูดคู่แรกให้เป็นประโยคก่อน เช่น ไก่ให้ไข่ แล้วเปลี่ยนเป็น วัวให้อะไร</div>`}
+  ],
+  questions:[
+    {q:'อะไรไม่เข้าพวก', v:'🚗 🚌 🚲 🍌', c:['🍌 กล้วย','🚗 รถยนต์','🚲 จักรยาน'],
+     why:'รถยนต์ รถบัส และจักรยานเป็นยานพาหนะ แต่กล้วยเป็นผลไม้', how:'ส่วนใหญ่เป็นของที่ใช้เดินทาง มีกล้วยเท่านั้นที่เป็นของกิน จึงไม่เข้าพวก'},
+    {q:'สัตว์ตัวไหนไม่เข้าพวก', v:'🐔 🦆 🐦 🐶', c:['🐶 สุนัข','🐔 ไก่','🦆 เป็ด'],
+     why:'ไก่ เป็ด นก มีปีกและมี 2 ขา แต่สุนัขไม่มีปีกและมี 4 ขา', how:'ดูที่ปีกและขา ไก่ เป็ด นก มีปีกเหมือนกัน แต่สุนัขไม่มีปีก'},
+    {q:'อะไรไม่เข้าพวก', v:'🍎 🍓 🌹 🍌', c:['🍌 กล้วย','🍎 แอปเปิล','🌹 ดอกกุหลาบ'],
+     why:'แอปเปิล สตรอว์เบอร์รี และดอกกุหลาบเป็นสีแดง แต่กล้วยเป็นสีเหลือง', how:'ข้อนี้ให้ดูที่สี ของส่วนใหญ่เป็นสีแดง มีกล้วยที่เป็นสีเหลือง จึงไม่เข้าพวก'},
+    {q:'แปรงสีฟัน ใช้คู่กับอะไร', v:'🪥', c:['🧴 ยาสีฟัน','🥄 ช้อน','✏️ ดินสอ'],
+     why:'เวลาแปรงฟัน ต้องบีบยาสีฟันใส่แปรงสีฟัน', how:'ช้อนใช้กินข้าว ดินสอใช้เขียน ส่วนแปรงสีฟันต้องใช้คู่กับยาสีฟัน'},
+    {q:'แม่กุญแจ ใช้คู่กับอะไร', v:'🔒', c:['🔑 ลูกกุญแจ','🧦 ถุงเท้า','☂️ ร่ม'],
+     why:'ต้องใช้ลูกกุญแจไขแม่กุญแจจึงจะเปิดได้', how:'แม่กุญแจล็อกประตูไว้ ถ้าจะเปิดต้องใช้ลูกกุญแจไข'},
+    {q:'ดินสอ ใช้คู่กับอะไร', v:'✏️', c:['📒 สมุด','🍳 กระทะ','🧹 ไม้กวาด'],
+     why:'เราใช้ดินสอเขียนลงในสมุด', how:'กระทะใช้ทำอาหาร ไม้กวาดใช้กวาดบ้าน ส่วนดินสอใช้เขียนในสมุด'},
+    {q:'ไก่ให้ไข่ แล้ววัวให้อะไร', v:'🐔 ➡ 🥚\n🐮 ➡ ❓', c:['🥛 นม','🍯 น้ำผึ้ง','🥚 ไข่'],
+     why:'ไก่ให้ไข่ และวัวให้นม', how:'คู่แรกคือสัตว์กับสิ่งที่ได้จากสัตว์ เราได้ไข่จากไก่ และได้นมจากวัว ส่วนน้ำผึ้งได้จากผึ้ง'},
+    {q:'มือใส่ถุงมือ แล้วเท้าใส่อะไร', v:'✋ ➡ 🧤\n🦶 ➡ ❓', c:['🧦 ถุงเท้า','🎩 หมวก','👓 แว่นตา'],
+     why:'มือใส่ถุงมือ และเท้าใส่ถุงเท้า', how:'หมวกใส่ที่ศีรษะ แว่นตาใส่ที่ตา ของที่ใส่ที่เท้าคือถุงเท้า'},
+    {q:'นกอยู่ในรัง แล้วปลาอยู่ที่ไหน', v:'🐦 ➡ 🪺\n🐟 ➡ ❓', c:['💧 ในน้ำ','🌳 บนต้นไม้','🏠 ในบ้าน'],
+     why:'บ้านของนกคือรัง และบ้านของปลาคือน้ำ', how:'คู่แรกคือสัตว์กับที่อยู่ของมัน ปลาต้องอาศัยอยู่ในน้ำ'},
+    {q:'คุณหมอใช้หูฟัง แล้วพ่อครัวใช้อะไร', v:'🧑‍⚕️ ➡ 🩺\n🧑‍🍳 ➡ ❓', c:['🍳 กระทะ','✂️ กรรไกร','🔨 ค้อน'],
+     why:'คุณหมอใช้หูฟังตรวจคนไข้ และพ่อครัวใช้กระทะทำอาหาร', how:'คู่แรกคืออาชีพกับเครื่องมือที่ใช้ พ่อครัวทำอาหาร จึงใช้กระทะ'}
+  ]
+},
+{
+  title:'ด่าน 3 สังเกตและมิติสัมพันธ์', icon:'👀', color:'#cfe8ff',
+  desc:'นับของที่ปนกัน ใหญ่ เล็ก ลำดับที่ บน ล่าง',
+  lessons:[
+    {t:'นับให้ถูก แม้ของจะปนกัน', h:`<p>ถ้าของหลายอย่างปนกัน ให้มองหา <b>เฉพาะสิ่งที่โจทย์ถาม</b> แล้วแตะนับทีละอัน</p>
+      <div class="big">🐟🐢🐟🦀🐟🐢</div>
+      <div class="ex">นับเฉพาะปลา ได้ 1 2 3 จึงมีปลา 3 ตัว</div>
+      <div class="tip">💡 นับจากซ้ายไปขวาเสมอ จะได้ไม่ข้ามหรือนับซ้ำ</div>`},
+    {t:'ใหญ่ เล็ก และการเรียงลำดับ', h:`<div class="big">🐭 🐱 🐘</div>
+      <div class="ex">หนูตัวเล็กที่สุด แมวตัวกลาง ๆ และช้างตัวใหญ่ที่สุด</div>
+      <div class="ex">เรียงจากเล็กไปใหญ่ คือ หนู แมว ช้าง</div>
+      <div class="ex">เรียงจากใหญ่ไปเล็ก คือ ช้าง แมว หนู</div>
+      <div class="tip">💡 ให้นึกถึงขนาดจริง ไม่ใช่ขนาดของรูปบนจอ</div>`},
+    {t:'ตำแหน่งและลำดับที่', h:`<div class="big">🐶 🐱 🐰 🐸</div>
+      <div class="ex">นับจากซ้าย สุนัขเป็นที่ 1 แมวเป็นที่ 2 กระต่ายเป็นที่ 3 และกบเป็นที่ 4</div>
+      <div class="ex">สุนัขอยู่ซ้ายสุด และกบอยู่ขวาสุด</div>
+      <div class="big">☁️\n✈️\n🏠</div>
+      <div class="ex">เมฆอยู่บนสุด บ้านอยู่ล่างสุด และเครื่องบินอยู่ระหว่างเมฆกับบ้าน</div>
+      <div class="tip">💡 ฝึกที่บ้านด้วยการวางของ แล้วถามว่าอยู่ บน ใต้ ใน นอก ข้างหน้า หรือข้างหลัง</div>`}
+  ],
+  questions:[
+    {q:'มีปลากี่ตัว', v:'🐟🐢🐟🦀🐟🐢', c:['3 ตัว','2 ตัว','4 ตัว'],
+     why:'มองหาเฉพาะปลา แล้วนับได้ 1 2 3 จึงมีปลา 3 ตัว', how:'เต่าและปูไม่ใช่ปลา ให้แตะนับเฉพาะปลาจากซ้ายไปขวา จะได้ 3 ตัว'},
+    {q:'มีดาวกี่ดวง', v:'⭐🌙⭐⭐☀️⭐', c:['4 ดวง','3 ดวง','6 ดวง'],
+     why:'นับเฉพาะดาว ได้ 1 2 3 4 จึงมีดาว 4 ดวง', how:'ดวงจันทร์และดวงอาทิตย์ไม่ใช่ดาวในรูปนี้ ให้นับเฉพาะรูปดาว จะได้ 4 ดวง'},
+    {q:'สัตว์ใดตัวใหญ่ที่สุด', v:'🐭 🐘 🐶', c:['🐘 ช้าง','🐭 หนู','🐶 สุนัข'],
+     why:'ช้างตัวใหญ่ที่สุดในสามตัวนี้', how:'นึกถึงขนาดจริง หนูตัวเล็กมาก สุนัขตัวกลาง ๆ ช้างตัวใหญ่ที่สุด'},
+    {q:'ข้อใดเรียงจากเล็กไปใหญ่ถูกต้อง', v:'🐘 🐭 🐱', c:['หนู แมว ช้าง','ช้าง แมว หนู','แมว หนู ช้าง'],
+     why:'หนูเล็กที่สุด แมวรองลงมา และช้างใหญ่ที่สุด', how:'เริ่มจากตัวที่เล็กที่สุดคือหนู ตามด้วยแมว และจบที่ตัวใหญ่ที่สุดคือช้าง'},
+    {q:'นับจากซ้าย สัตว์ตัวที่ 3 คืออะไร', v:'🐶 🐱 🐰 🐸', c:['🐰 กระต่าย','🐱 แมว','🐸 กบ'],
+     why:'นับจากซ้าย ที่ 1 สุนัข ที่ 2 แมว ที่ 3 กระต่าย', how:'ชี้นิ้วนับจากซ้าย หนึ่ง สุนัข สอง แมว สาม กระต่าย'},
+    {q:'สัตว์ตัวไหนอยู่ขวาสุด', v:'🐶 🐱 🐰 🐸', c:['🐸 กบ','🐶 สุนัข','🐰 กระต่าย'],
+     why:'กบอยู่ท้ายสุดทางขวา', how:'ขวาสุดคือตัวสุดท้ายที่อ่านถึง ตัวสุดท้ายในแถวคือกบ'},
+    {q:'หน้ายิ้มตัวที่เท่าไรไม่เหมือนพวก', v:'🙂🙂🙃🙂', c:['ตัวที่ 3','ตัวที่ 1','ตัวที่ 4'],
+     why:'ตัวที่ 3 กลับหัว ส่วนตัวอื่นหันหัวขึ้นเหมือนกัน', how:'ดูทีละตัวจากซ้าย ตัวที่ 1 2 และ 4 เหมือนกัน แต่ตัวที่ 3 กลับหัว'},
+    {q:'กลุ่มไหนมีแอปเปิลมากที่สุด', v:'🍎', c:['🍎🍎🍎🍎','🍎🍎','🍎🍎🍎'],
+     why:'กลุ่มนี้มี 4 ผล มากกว่ากลุ่มที่มี 2 ผลและ 3 ผล', how:'นับแต่ละกลุ่ม ได้ 4 ผล 2 ผล และ 3 ผล กลุ่มที่มี 4 ผลมากที่สุด'},
+    {q:'สิ่งใดอยู่บนสุด', v:'☁️\n✈️\n🏠', c:['☁️ เมฆ','✈️ เครื่องบิน','🏠 บ้าน'],
+     why:'เมฆอยู่บนสุด เพราะอยู่สูงกว่าเครื่องบินและบ้าน', how:'มองจากบนลงล่าง ที่อยู่บนสุดคือเมฆ ตามด้วยเครื่องบิน และล่างสุดคือบ้าน'},
+    {q:'เครื่องบินอยู่ระหว่างอะไร', v:'☁️\n✈️\n🏠', c:['เมฆกับบ้าน','บ้านกับต้นไม้','เมฆกับดวงอาทิตย์'],
+     why:'ข้างบนเครื่องบินคือเมฆ และข้างล่างคือบ้าน', how:'หาเครื่องบินก่อน แล้วดูข้างบนเป็นเมฆ ข้างล่างเป็นบ้าน เครื่องบินจึงอยู่ระหว่างเมฆกับบ้าน'}
+  ]
+},
+{
+  title:'ด่าน 4 เหตุผลและลำดับเหตุการณ์', icon:'🧠', color:'#d6ccff',
+  desc:'เรียงเหตุการณ์ เหตุและผล อาชีพและสถานที่',
+  lessons:[
+    {t:'ลำดับเหตุการณ์', h:`<p>เรื่องต่าง ๆ เกิดขึ้น <b>ก่อน</b> และ <b>หลัง</b> เป็นลำดับ</p>
+      <div class="ex">🌰 เมล็ด → 🌱 ต้นอ่อน → 🌳 ต้นไม้ใหญ่</div>
+      <div class="ex">🥚 ไข่ → 🐣 ลูกเจี๊ยบ → 🐔 ไก่</div>
+      <div class="ex">⏰ ตื่นนอน → 🪥 แปรงฟัน → 🍚 กินข้าว → 🏫 ไปโรงเรียน</div>
+      <div class="tip">💡 ถามลูกว่า "อะไรต้องเกิดก่อน" เช่น ต้องใส่ถุงเท้าก่อนใส่รองเท้า</div>`},
+    {t:'เหตุและผล', h:`<p>เมื่อมี <b>เหตุ</b> เกิดขึ้น ก็จะมี <b>ผล</b> ตามมา</p>
+      <div class="ex">🌧️ ฝนตก → พื้นเปียก</div>
+      <div class="ex">🥛 ทำแก้วตก → แก้วแตก</div>
+      <div class="ex">🍭 กินขนมแล้วไม่แปรงฟัน → ฟันผุ</div>
+      <div class="ex">🥶 อากาศหนาว → ใส่เสื้อกันหนาว</div>
+      <div class="tip">💡 ฝึกถามลูกบ่อย ๆ ว่า "ถ้า... แล้วจะเกิดอะไรขึ้น"</div>`},
+    {t:'อาชีพและสถานที่', h:`<p>แตะที่บัตรเพื่อฟังเสียง</p>
+      ${wgrid([['🧑‍⚕️','หมอ','รักษาคนป่วย ที่โรงพยาบาล'],['🧑‍🏫','ครู','สอนหนังสือ ที่โรงเรียน'],['👮','ตำรวจ','ดูแลความปลอดภัย จับผู้ร้าย'],
+               ['🧑‍🌾','ชาวนา','ปลูกข้าว ในทุ่งนา'],['🧑‍🍳','พ่อครัว','ทำอาหาร ในห้องครัว'],['🧑‍🚒','นักดับเพลิง','ดับไฟ ช่วยคน']])}`}
+  ],
+  questions:[
+    {q:'ต้นไม้เริ่มต้นจากอะไร', v:'❓ ➡ 🌱 ➡ 🌳', c:['🌰 เมล็ด','🍎 ผลไม้สุก','🍃 ใบไม้แห้ง'],
+     why:'ต้นไม้เริ่มจากเมล็ด แล้วงอกเป็นต้นอ่อน และโตเป็นต้นไม้ใหญ่', how:'ลำดับคือ เมล็ด ต้นอ่อน ต้นไม้ใหญ่ สิ่งที่อยู่ก่อนต้นอ่อนจึงเป็นเมล็ด'},
+    {q:'ช่องว่างต้องเป็นอะไร', v:'🥚 ➡ 🐣 ➡ ❓', c:['🐔 ไก่','🦆 เป็ด','🥚 ไข่'],
+     why:'ไข่ฟักเป็นลูกเจี๊ยบ แล้วลูกเจี๊ยบโตเป็นไก่', how:'ลูกเจี๊ยบเป็นลูกของไก่ เมื่อโตขึ้นจึงเป็นไก่ ไม่ใช่เป็ด'},
+    {q:'ตื่นนอนตอนเช้า ควรทำอะไรก่อนไปโรงเรียน', v:'⏰', c:['🪥 แปรงฟัน','😴 นอนต่อ','📺 ดูการ์ตูนทั้งวัน'],
+     why:'ตื่นนอนแล้วต้องแปรงฟัน อาบน้ำ และแต่งตัวไปโรงเรียน', how:'ถ้านอนต่อหรือดูการ์ตูนทั้งวัน จะไปโรงเรียนไม่ทัน สิ่งที่ควรทำคือแปรงฟัน'},
+    {q:'ข้อใดเรียงลำดับถูกต้อง', v:'🏫', c:['ตื่นนอน → อาบน้ำ → ไปโรงเรียน','ไปโรงเรียน → ตื่นนอน → อาบน้ำ','อาบน้ำ → ไปโรงเรียน → ตื่นนอน'],
+     why:'ต้องตื่นนอนก่อน แล้วอาบน้ำ จากนั้นจึงไปโรงเรียน', how:'ถามว่าอะไรเกิดก่อน เราต้องตื่นนอนก่อนจึงอาบน้ำได้ และอาบน้ำแต่งตัวเสร็จจึงไปโรงเรียน'},
+    {q:'ฝนตกหนัก จะเกิดอะไรขึ้น', v:'🌧️', c:['พื้นเปียก','พื้นแห้ง','หิมะตก'],
+     why:'น้ำฝนตกลงมาบนพื้น พื้นจึงเปียก', how:'ฝนคือน้ำที่ตกจากฟ้า เมื่อน้ำตกลงพื้น พื้นจึงเปียก ไม่ใช่แห้ง'},
+    {q:'ทำแก้วตกพื้น จะเกิดอะไรขึ้น', v:'🥛⬇️', c:['แก้วแตก','แก้วลอยขึ้น','แก้วโตขึ้น'],
+     why:'แก้วตกกระแทกพื้นแรง ๆ จึงแตก', how:'ของที่ตกจะตกลงพื้น ไม่ลอยขึ้น และแก้วไม่โตเองได้ เมื่อกระแทกพื้นจึงแตก'},
+    {q:'กินขนมแล้วไม่แปรงฟัน จะเป็นอย่างไร', v:'🍭', c:['ฟันผุ','ฟันขาวขึ้น','ตัวสูงขึ้น'],
+     why:'เศษขนมติดฟันทำให้ฟันผุ', how:'ฟันจะขาวสะอาดเมื่อแปรงฟัน ถ้าไม่แปรง เศษขนมจะทำให้ฟันผุ'},
+    {q:'อากาศหนาว ควรใส่อะไร', v:'🥶', c:['🧥 เสื้อกันหนาว','🩳 กางเกงขาสั้น','🕶️ แว่นกันแดด'],
+     why:'เสื้อกันหนาวช่วยให้ร่างกายอบอุ่น', how:'กางเกงขาสั้นใส่ตอนอากาศร้อน แว่นกันแดดใช้ตอนแดดจ้า ตอนหนาวต้องใส่เสื้อกันหนาว'},
+    {q:'คุณหมอทำงานที่ไหน', v:'🧑‍⚕️', c:['🏥 โรงพยาบาล','🏫 โรงเรียน','🌾 ทุ่งนา'],
+     why:'คุณหมอรักษาคนป่วยที่โรงพยาบาล', how:'โรงเรียนเป็นที่ทำงานของครู ทุ่งนาเป็นที่ทำงานของชาวนา ส่วนคุณหมอทำงานที่โรงพยาบาล'},
+    {q:'ใครเป็นคนปลูกข้าว', v:'🌾', c:['🧑‍🌾 ชาวนา','👮 ตำรวจ','🧑‍🏫 ครู'],
+     why:'ชาวนาปลูกข้าวในทุ่งนา', how:'ตำรวจดูแลความปลอดภัย ครูสอนหนังสือ ส่วนคนที่ปลูกข้าวคือชาวนา'}
+  ]
+}
 ];
 
-/* ---------- สีของแต่ละแถว (แดง ส้ม เหลือง เขียว ฟ้า น้ำเงิน ม่วง) ---------- */
-const ROWS = [2,4,6,7,6,4,2];
-const COLORS = [
- {bg:'#e2231f', c:'#ef3b36', l:'#ff9a8f', d:'#a51d1a'},
- {bg:'#f57c00', c:'#fb8c00', l:'#ffc680', d:'#b35900'},
- {bg:'#f9b800', c:'#fbc02d', l:'#fff0a0', d:'#b38600'},
- {bg:'#6aa82e', c:'#7cb342', l:'#d3f0a4', d:'#3f7012'},
- {bg:'#1ea7e8', c:'#29b6f6', l:'#a8e6ff', d:'#0f76a8'},
- {bg:'#1858b8', c:'#1e63c4', l:'#8fb8f5', d:'#0d3a80'},
- {bg:'#8e3fc4', c:'#9c4dcc', l:'#dcb4f5', d:'#5e2489'}
-];
+const praises = ['เก่งมาก!','สุดยอดไปเลย!','ถูกต้องนะคร้าบ!','เยี่ยมมาก!','สมองไวสุด ๆ!','ปรบมือให้เลย!'];
+const praiseIcons = ['🎉','🌟','👏','🥳','🧠','🏅'];
+const cheers = ['ไม่เป็นไรนะ ลองดูวิธีคิดกัน','เกือบแล้ว! มาดูวิธีทำกัน','ไม่เป็นไร ข้อต่อไปสู้ ๆ นะ'];
+const labels = ['ก','ข','ค'];
+const labelSay = ['กอ','ขอ','คอ'];
+const STAR_KEY = 'iqp1_star_';
 
 /* ---------- สถานะ ---------- */
-let lvl = 0, score = 0, levelStartScore = 0, timeLeft = 0, timeMax = 1;
-let running = false, inPlay = false, mistakes = 0, remaining = 0, timerId = null;
-let sfxOn = localStorage.getItem('popit_sfx') !== '0';
-let musicOn = localStorage.getItem('popit_music') !== '0';
-const getStar = i => +(localStorage.getItem('popit_star_' + i) || 0);
-const unlocked = i => i === 0 || getStar(i-1) > 0;
+let curIndex = 0, cur = null, lessonIdx = 0, qIdx = 0, score = 0, order = [], answered = false, currentQ = null, lastFb = [];
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const getStars = i => +(localStorage.getItem(STAR_KEY + i) || 0);
+function show(id){ stopSpeak(); document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); $(id).classList.add('active'); window.scrollTo(0,0); }
 
-/* ---------- สร้างกระดาน ---------- */
-function genNumbers(L){
-  const all = []; for(let n=1; n<=L.max; n++) all.push(n);
-  const T = all.filter(L.test), F = all.filter(n => !L.test(n));
-  const total = ROWS.reduce((a,b) => a+b, 0);
-  const nT = 11 + rand(4);
-  const arr = [];
-  for(let i=0;i<nT;i++) arr.push(T[rand(T.length)]);
-  for(let i=nT;i<total;i++) arr.push(F[rand(F.length)]);
-  return shuffle(arr);
-}
-function buildBoard(){
-  const L = LEVELS[lvl], nums = genNumbers(L); let k = 0;
-  $('board').innerHTML = ROWS.map((cnt,r) => {
-    const C = COLORS[r];
-    let h = `<div class="prow" style="background:${C.bg};--c:${C.c};--l:${C.l};--d:${C.d}">`;
-    for(let i=0;i<cnt;i++){
-      const n = nums[k++];
-      const t = L.thai && Math.random() < .5 ? toThai(n) : String(n);
-      h += `<button class="bub" data-n="${n}" data-t="${t}" onclick="pop(this)">${t}</button>`;
-    }
-    return h + '</div>';
-  }).join('');
-  remaining = [...document.querySelectorAll('.bub')].filter(b => L.test(+b.dataset.n)).length;
-}
-
-/* ---------- กดลูกป๊อป ---------- */
-function pop(b){
-  if(!running || b.classList.contains('popped')) return;
-  const L = LEVELS[lvl], n = +b.dataset.n, t = b.dataset.t;
-  if(L.test(n)){
-    b.classList.add('popped'); score += 10; remaining--;
-    popSound(); floatText(b, '+10', '#2e7d1a');
-    tip('✅ ' + L.ok(n,t), 'ok'); say(L.ok(n,t));
-    updateHUD();
-    if(remaining === 0) winLevel();
-  } else {
-    mistakes++; score = Math.max(0, score - 5); timeLeft = Math.max(0, timeLeft - 3);
-    b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad');
-    setTimeout(() => b.classList.remove('bad'), 600);
-    buzz(); floatText(b, '-3 วิ', '#e53935');
-    tip('💪 ยังไม่ใช่นะ ' + L.no(n,t), 'no'); say('ยังไม่ใช่นะ ' + L.no(n,t));
-    updateHUD(); updateBar();
-  }
-}
-
-/* ---------- หน้าแสดงผล ---------- */
-function updateHUD(){
-  $('lvNum').textContent = lvl + 1;
-  $('score').textContent = score;
-  $('mission').textContent = LEVELS[lvl].m;
-}
-function updateBar(){
-  const p = timeLeft / timeMax, f = $('tfill');
-  f.style.width = (p*100) + '%';
-  f.style.background = p > .5 ? 'linear-gradient(#c3f78f,#43a047)' : p > .25 ? 'linear-gradient(#ffe48a,#ffb300)' : 'linear-gradient(#ff9a90,#e53935)';
-}
-function tip(text, cls){ const t = $('tip'); t.textContent = text; t.className = 'tipline ' + (cls || ''); }
-function floatText(b, txt, col){
-  const r = b.getBoundingClientRect(), s = document.createElement('div');
-  s.className = 'float'; s.textContent = txt; s.style.color = col;
-  s.style.left = (r.left + r.width/2) + 'px'; s.style.top = r.top + 'px';
-  document.body.appendChild(s); setTimeout(() => s.remove(), 800);
-}
-
-/* ---------- หน้าต่างซ้อน ---------- */
-function showOv(html){ $('ovc').innerHTML = html; $('ov').classList.add('show'); }
-function hideOv(){ $('ov').classList.remove('show'); }
-
-function chips(L){
-  const [a,b] = L.show || [1, Math.min(L.max, 20)];
-  let h = '<div class="chips">';
-  for(let n=a; n<=b; n++) h += `<span class="chip ${L.test(n) ? 'y' : ''}">${L.thai ? n + ' ' + toThai(n) : n}</span>`;
-  return h + '</div><p class="note">ช่องสีเขียว คือเลขที่ต้องกด</p>';
-}
-function showIntro(i, autoSay){
-  lvl = i; running = false; inPlay = false; clearInterval(timerId); updateHUD();
-  const L = LEVELS[i];
-  showOv(`<div style="font-size:3rem">🎯</div><h2>ด่าน ${i+1}</h2>
-    <div class="mtitle">${L.m}</div>
-    <div class="learn"><button class="say" onclick="sayIntro()">🔊</button>${L.learn}</div>
-    ${chips(L)}
-    <p class="note">⏱️ มีเวลา ${L.time} วินาที กดผิดจะเสียเวลา 3 วินาที</p>
-    <button class="btn green" onclick="startLevel()">▶ เริ่มเล่น</button>
-    <button class="btn blue" onclick="showLevels()">☰ เลือกด่าน</button>`);
-  if(autoSay) sayIntro();
-}
-function sayIntro(){ const L = LEVELS[lvl]; say(`ด่าน ${lvl+1} ${L.m} ${L.learn}`); }
-
-function startLevel(){
-  hideOv();
-  const L = LEVELS[lvl];
-  timeMax = timeLeft = L.time; mistakes = 0; levelStartScore = score;
-  buildBoard(); updateHUD(); updateBar();
-  tip('🎯 ' + L.m); say(L.m);
-  running = true; inPlay = true;
-  clearInterval(timerId);
-  timerId = setInterval(() => {
-    if(!running) return;
-    timeLeft -= .1;
-    if(timeLeft <= 0){ timeLeft = 0; updateBar(); timeUp(); return; }
-    updateBar();
-  }, 100);
-  startMusic();
-}
-function restartLevel(){ if(!inPlay && !$('ov').classList.contains('show')) return; score = levelStartScore; startLevel(); }
-
-function pauseGame(){
-  if(!inPlay || !running) return;
-  running = false;
-  showOv(`<div style="font-size:3rem">⏸️</div><h2>หยุดพักก่อน</h2>
-    <p class="note">ภารกิจ: ${LEVELS[lvl].m}</p>
-    <button class="btn green" onclick="resumeGame()">▶ เล่นต่อ</button>
-    <button class="btn" onclick="restartLevel()">🔄 เริ่มด่านใหม่</button>
-    <button class="btn blue" onclick="showLevels()">☰ เลือกด่าน</button>`);
-  say('หยุดพักก่อน');
-}
-function resumeGame(){ hideOv(); if(inPlay) running = true; }
-
-function showLevels(){
-  running = false;
-  let h = '<h2>☰ เลือกด่าน</h2><div class="lvgrid">';
-  LEVELS.forEach((L,i) => {
-    const st = getStar(i), ok = unlocked(i);
-    h += `<button class="lvb ${ok ? '' : 'lock'} ${i===lvl ? 'cur' : ''}" ${ok ? `onclick="showIntro(${i},true)"` : ''}>
-      ${ok ? i+1 : '🔒'}<small>${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</small></button>`;
-  });
-  h += '</div><p class="note">ผ่านด่านก่อนหน้าเพื่อปลดล็อกด่านถัดไป</p>';
-  h += inPlay ? '<button class="btn green" onclick="resumeGame()">▶ เล่นต่อ</button>' : '<button class="btn green" onclick="showIntro(lvl)">⬅ กลับ</button>';
-  h += '<button class="btn gray" onclick="resetStars()">🔄 ล้างดาว</button>';
-  showOv(h);
-}
-function resetStars(){
-  if(!confirm('ต้องการล้างดาวทั้งหมดใช่ไหม?')) return;
-  LEVELS.forEach((_,i) => localStorage.removeItem('popit_star_' + i));
-  score = 0; showIntro(0);
-}
-
-/* ---------- จบด่าน ---------- */
-function winLevel(){
-  running = false; inPlay = false; clearInterval(timerId);
-  const bonus = Math.round(timeLeft) * 2; score += bonus; updateHUD();
-  const st = (mistakes === 0 && timeLeft/timeMax >= .4) ? 3 : mistakes <= 2 ? 2 : 1;
-  if(st > getStar(lvl)) localStorage.setItem('popit_star_' + lvl, st);
-  confetti(); fanfare();
-  const last = lvl === LEVELS.length - 1;
-  const msg = st === 3 ? 'เก่งที่สุดเลย!' : st === 2 ? 'เก่งมาก!' : 'ผ่านแล้ว เก่งมาก!';
-  showOv(`<div style="font-size:3.5rem">${st === 3 ? '🏆' : st === 2 ? '🥈' : '🌱'}</div>
-    <h2>${msg}</h2><div class="bigstars">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</div>
-    <p style="font-size:1.2rem">กดผิด ${mistakes} ครั้ง · โบนัสเวลา +${bonus}<br><b>คะแนนรวม ${score}</b></p>
-    ${last ? '<p style="font-size:1.3rem">🎉 เล่นครบทุกด่านแล้ว สุดยอดไปเลย!</p>' : `<button class="btn green" onclick="showIntro(${lvl+1},true)">ด่านต่อไป ➡</button>`}
-    <button class="btn blue" onclick="score=levelStartScore;startLevel()">🔁 เล่นอีกครั้ง</button>
-    <button class="btn gray" onclick="showLevels()">☰ เลือกด่าน</button>`);
-  say(`${msg} ได้ ${st} ดาว คะแนนรวม ${score} คะแนน${last ? ' เล่นครบทุกด่านแล้ว' : ''}`);
-}
-function timeUp(){
-  running = false; inPlay = false; clearInterval(timerId);
-  const left = [...document.querySelectorAll('.bub')].filter(b => !b.classList.contains('popped') && LEVELS[lvl].test(+b.dataset.n));
-  left.forEach(b => b.classList.add('hint'));
-  tip(`⏰ หมดเวลา! ยังเหลืออีก ${left.length} ลูก ดูลูกที่กระพริบนะ`, 'no');
-  say(`หมดเวลาแล้ว ยังเหลืออีก ${left.length} ลูก ดูลูกที่กระพริบนะ`);
-  setTimeout(() => showOv(`<div style="font-size:3.5rem">⏰</div><h2>หมดเวลาแล้ว</h2>
-    <p style="font-size:1.2rem">ยังเหลืออีก ${left.length} ลูก ไม่เป็นไรนะ ลองใหม่ได้เลย 💪</p>
-    <button class="btn green" onclick="score=levelStartScore;startLevel()">🔁 ลองอีกครั้ง</button>
-    <button class="btn" onclick="score=levelStartScore;showIntro(lvl,true)">📖 ทบทวนความรู้</button>
-    <button class="btn gray" onclick="showLevels()">☰ เลือกด่าน</button>`), 2500);
-}
-
-/* ---------- ปุ่มเต็มจอ เพลง เสียง ---------- */
-function toggleFull(){
-  if(!document.fullscreenElement){ document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }
-  else { document.exitFullscreen && document.exitFullscreen(); }
-}
-function refreshBtns(){
-  $('musicBtn').classList.toggle('off', !musicOn);
-  $('sfxBtn').classList.toggle('off', !sfxOn);
-  $('sfxBtn').textContent = sfxOn ? '🔊' : '🔇';
-}
-function toggleMusic(){ musicOn = !musicOn; localStorage.setItem('popit_music', musicOn ? '1' : '0'); musicOn ? startMusic() : stopMusic(); refreshBtns(); }
-function toggleSfx(){ sfxOn = !sfxOn; localStorage.setItem('popit_sfx', sfxOn ? '1' : '0'); if(!sfxOn && 'speechSynthesis' in window) speechSynthesis.cancel(); refreshBtns(); }
-
-/* ---------- เสียงพูด ---------- */
+/* ================= ระบบเสียงอ่าน ================= */
+const canSpeak = 'speechSynthesis' in window;
 let thVoice = null;
-function loadVoice(){ thVoice = speechSynthesis.getVoices().find(v => (v.lang||'').toLowerCase().replace('_','-').startsWith('th')) || null; }
-if('speechSynthesis' in window){ loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
-function say(t){
-  if(!sfxOn || !('speechSynthesis' in window)) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(String(t).replace(/<[^>]+>/g,' ')
-    .replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu,'').replace(/\s+/g,' ').trim());
-  u.lang = 'th-TH'; u.rate = .95; if(thVoice) u.voice = thVoice;
-  speechSynthesis.speak(u);
+function loadVoice(){
+  const vs = speechSynthesis.getVoices();
+  thVoice = vs.find(v => (v.lang || '').toLowerCase().replace('_','-').startsWith('th')) || null;
 }
+if(canSpeak){ loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
 
-/* ---------- เสียงเอฟเฟกต์และเพลง ---------- */
+/* ตัดอีโมจิและรูปภาพทิ้ง และแปลงลูกศรเป็นคำ */
+function clean(t){
+  return String(t || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/ป\.1/g, 'ประถมหนึ่ง')
+    .replace(/→/g, ' แล้ว ')
+    .replace(/❓/g, ' อะไร ')
+    .replace(/[➡⬅⬆⬇|–\-☆:]/g, ' ')
+    .replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D\u20E3]/gu, '')
+    .replace(/\s+/g, ' ').trim();
+}
+function unmark(){ document.querySelectorAll('.reading').forEach(e => e.classList.remove('reading')); }
+function stopSpeak(){ if(canSpeak) speechSynthesis.cancel(); unmark(); }
+
+function speakList(items){
+  if(!canSpeak){ alert('อุปกรณ์นี้ไม่รองรับเสียงอ่าน ลองเปิดด้วย Chrome หรือ Safari นะครับ'); return; }
+  stopSpeak();
+  items.map(i => typeof i === 'string' ? {text:i} : i)
+       .map(i => ({...i, text: clean(i.text)}))
+       .filter(i => i.text)
+       .forEach(it => {
+         const u = new SpeechSynthesisUtterance(it.text);
+         u.lang = 'th-TH'; u.rate = .85; if(thVoice) u.voice = thVoice;
+         if(it.el){
+           u.onstart = () => { unmark(); it.el.classList.add('reading'); };
+           u.onend   = () => it.el.classList.remove('reading');
+         }
+         speechSynthesis.speak(u);
+       });
+  speechSynthesis.resume();
+}
+const sayEl = el => speakList([{text: el.dataset.say || el.textContent, el}]);
+
+/* ---------- เสียงเอฟเฟกต์ ---------- */
 let actx;
-function ac(){ actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if(actx.state === 'suspended') actx.resume(); return actx; }
-function tone(f, start, dur, vol, type){
-  try{
-    const a = ac(), o = a.createOscillator(), g = a.createGain();
-    o.type = type || 'triangle'; o.frequency.value = f;
-    g.gain.setValueAtTime(vol, a.currentTime + start);
-    g.gain.exponentialRampToValueAtTime(.001, a.currentTime + start + dur);
-    o.connect(g); g.connect(a.destination);
-    o.start(a.currentTime + start); o.stop(a.currentTime + start + dur);
-  }catch(e){}
+function tone(freq, start, dur){
+  actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.frequency.value = freq; o.type = 'triangle';
+  g.gain.setValueAtTime(.2, actx.currentTime + start);
+  g.gain.exponentialRampToValueAtTime(.001, actx.currentTime + start + dur);
+  o.connect(g); g.connect(actx.destination);
+  o.start(actx.currentTime + start); o.stop(actx.currentTime + start + dur);
 }
-function popSound(){
-  if(!sfxOn) return;
-  try{
-    const a = ac(), o = a.createOscillator(), g = a.createGain();
-    o.type = 'sine';
-    o.frequency.setValueAtTime(750, a.currentTime);
-    o.frequency.exponentialRampToValueAtTime(160, a.currentTime + .09);
-    g.gain.setValueAtTime(.35, a.currentTime);
-    g.gain.exponentialRampToValueAtTime(.001, a.currentTime + .12);
-    o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + .13);
-  }catch(e){}
-}
-const buzz = () => sfxOn && tone(140, 0, .25, .12, 'square');
-const fanfare = () => sfxOn && [523,659,784,1047].forEach((f,i) => tone(f, i*.13, .3, .2));
-
-const MEL = [523,659,784,659,587,698,880,698,523,659,784,1047,988,784,659,587];
-let musicId = null, mi = 0;
-function startMusic(){
-  if(!musicOn || musicId) return;
-  musicId = setInterval(() => { if(running) tone(MEL[mi++ % MEL.length], 0, .22, .04, 'sine'); }, 280);
-}
-function stopMusic(){ clearInterval(musicId); musicId = null; }
-
+function sound(ok){ try{ ok ? [523,659,784].forEach((f,i)=>tone(f,i*.12,.25)) : [300,220].forEach((f,i)=>tone(f,i*.18,.3)); }catch(e){} }
 function confetti(){
-  const e = ['🎉','⭐','🌟','🎈','✨','🫧'];
-  for(let i=0;i<26;i++){
+  const e = ['🎉','⭐','🌟','🎈','✨','🧠'];
+  for(let i=0;i<22;i++){
     const s = document.createElement('div'); s.className = 'confetti';
-    s.textContent = e[rand(e.length)];
-    s.style.left = Math.random()*100 + 'vw'; s.style.animationDelay = Math.random()*.6 + 's';
-    document.body.appendChild(s); setTimeout(() => s.remove(), 2800);
+    s.textContent = e[Math.floor(Math.random()*e.length)];
+    s.style.left = Math.random()*100 + 'vw'; s.style.animationDelay = Math.random()*.5 + 's';
+    document.body.appendChild(s); setTimeout(() => s.remove(), 2500);
   }
 }
 
-/* ---------- เริ่มต้น ---------- */
-refreshBtns(); buildBoard(); updateHUD(); updateBar();
-const firstOpen = LEVELS.findIndex((_,i) => getStar(i) === 0);
-showIntro(firstOpen === -1 ? 0 : firstOpen, false);
+/* ---------- เมนู ---------- */
+function renderMenu(){
+  $('stageList').innerHTML = stages.map((s,i) => {
+    const st = getStars(i);
+    return `<div class="card stage" id="stage${i}" onclick="startStage(${i})">
+      <div class="ico" style="background:${s.color}">${s.icon}</div>
+      <div><h3>${s.title}</h3><p>${s.desc}</p></div>
+      <div class="stars">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</div>
+      <button class="say" title="ฟัง" onclick="event.stopPropagation();sayStage(${i})">🔊</button></div>`;
+  }).join('');
+}
+function sayStage(i){ speakList([{text: stages[i].title + ' ' + stages[i].desc, el: $('stage'+i)}]); }
+function sayMenu(){
+  speakList([
+    {text:'ตะลุยเชาวน์ปัญญา สอบเข้า ป.1', el: document.querySelector('#menu h1')},
+    {text: document.querySelector('#menu .sub').textContent, el: document.querySelector('#menu .sub')},
+    ...stages.map((s,i) => ({text: s.title + ' ' + s.desc, el: $('stage'+i)}))
+  ]);
+}
+function goMenu(){ renderMenu(); show('menu'); }
+function resetStars(){ if(confirm('ต้องการล้างดาวทั้งหมดใช่ไหม?')){ stages.forEach((_,i)=>localStorage.removeItem(STAR_KEY+i)); renderMenu(); } }
+
+/* ---------- บทเรียน ---------- */
+function startStage(i){ curIndex = i; cur = stages[i]; lessonIdx = 0; show('learn'); renderLesson(); }
+function renderLesson(){
+  stopSpeak();
+  const L = cur.lessons[lessonIdx];
+  $('learnTitle').textContent = '📖 ' + L.t;
+  $('learnTitle').dataset.say = L.s || L.t;
+  $('learnBody').innerHTML = L.h;
+  // ใส่ปุ่ม 🔊 ให้ทุกย่อหน้า ตัวอย่าง และเคล็ดลับ (ไม่ใส่ให้แถวรูปภาพ)
+  $('learnBody').querySelectorAll('p, .ex, .tip').forEach(el => {
+    const b = document.createElement('button');
+    b.className = 'say'; b.textContent = '🔊'; b.title = 'ฟัง';
+    b.onclick = e => { e.stopPropagation(); sayEl(el); };
+    el.prepend(b);
+  });
+  $('learnPage').textContent = `ความรู้ ${lessonIdx+1} / ${cur.lessons.length}`;
+  $('prevBtn').style.visibility = lessonIdx === 0 ? 'hidden' : 'visible';
+  $('nextBtn').textContent = lessonIdx === cur.lessons.length - 1 ? 'เริ่มทำข้อสอบ ✏️' : 'ถัดไป ➡';
+}
+function sayLesson(){
+  const items = [{text: $('learnTitle').dataset.say, el: $('learnTitle')}];
+  $('learnBody').querySelectorAll('p, .ex, .tip, .wc').forEach(el =>
+    items.push({text: el.dataset.say || el.textContent, el}));
+  speakList(items);
+}
+function nextLesson(){ if(lessonIdx < cur.lessons.length - 1){ lessonIdx++; renderLesson(); window.scrollTo(0,0); } else startQuiz(); }
+function prevLesson(){ if(lessonIdx > 0){ lessonIdx--; renderLesson(); } }
+
+/* ---------- ข้อสอบ ---------- */
+function startQuiz(){ qIdx = 0; score = 0; order = shuffle(cur.questions.map((_,i)=>i)); show('quiz'); renderQ(); }
+function renderQ(){
+  stopSpeak();
+  answered = false;
+  currentQ = cur.questions[order[qIdx]];
+  const total = cur.questions.length;
+  $('qCount').textContent = `ข้อ ${qIdx+1} / ${total}`;
+  $('qScore').textContent = `⭐ ${score}`;
+  $('bar').style.width = (qIdx/total*100) + '%';
+  $('qText').textContent = currentQ.q;
+  $('qVisual').textContent = currentQ.v || '';
+  const opts = shuffle(currentQ.c.map((t,i)=>({t, ok:i===0})));
+  $('choices').innerHTML = opts.map((o,i) =>
+    `<button class="choice" data-ok="${o.ok}" onclick="answer(this)"><span class="lb">${labels[i]}</span><span class="ct">${o.t}</span></button>`).join('');
+  $('feedback').className = 'fb'; $('feedback').innerHTML = '';
+  $('nextQ').style.display = 'none';
+}
+/* อ่านโจทย์ + แบบรูปเป็นคำ + ตัวเลือก (ตัวเลือกที่เป็นภาพล้วนจะไม่อ่าน ให้เด็กนับเอง) */
+function speakQuestion(){
+  const items = [{text: currentQ.q, el: $('qText')}];
+  const v = currentQ.vs || clean(currentQ.v);
+  if(/[0-9ก-๙]/.test(v) && v !== 'อะไร') items.push({text: v, el: $('qVisual')});
+  const btns = [...document.querySelectorAll('.choice')];
+  const txt = btns.map(b => clean(b.querySelector('.ct').textContent));
+  if(txt.every(t => t)) btns.forEach((b,i) => items.push({text: `ข้อ ${labelSay[i]} ${txt[i]}`, el: b}));
+  speakList(items);
+}
+function answer(btn){
+  if(answered) return; answered = true;
+  const ok = btn.dataset.ok === 'true';
+  const btns = [...document.querySelectorAll('.choice')];
+  btns.forEach(b => { b.disabled = true; if(b.dataset.ok === 'true') b.classList.add('right'); });
+  const cIdx = btns.findIndex(b => b.dataset.ok === 'true');
+  const correctText = btns[cIdx].querySelector('.ct').textContent;
+  const fb = $('feedback');
+  const replay = `<button class="say" title="ฟังอีกครั้ง" onclick="speakList(lastFb)">🔊</button>`;
+  if(ok){
+    score++;
+    const k = Math.floor(Math.random()*praises.length);
+    fb.className = 'fb ok';
+    fb.innerHTML = `<h3>${replay}${praiseIcons[k]} ${praises[k]}</h3><b>✅ ทำไมถึงถูก:</b> ${currentQ.why}`;
+    lastFb = [{text: praises[k], el: fb}, {text: 'ทำไมถึงถูก ' + currentQ.why, el: fb}];
+    sound(true); confetti();
+    $('qScore').textContent = `⭐ ${score}`;
+  } else {
+    btn.classList.add('wrong'); $('qCard').classList.add('shake');
+    setTimeout(()=>$('qCard').classList.remove('shake'), 450);
+    const c = cheers[Math.floor(Math.random()*cheers.length)];
+    fb.className = 'fb no';
+    fb.innerHTML = `<h3>${replay}💪 ${c}</h3><b>คำตอบที่ถูกคือ:</b> ข้อ ${labels[cIdx]} ${correctText}<br><b>🧠 วิธีคิด:</b> ${currentQ.how}`;
+    lastFb = [
+      {text: c, el: fb},
+      {text: `คำตอบที่ถูกคือ ข้อ ${labelSay[cIdx]} ${correctText}`, el: fb},
+      {text: 'วิธีคิด ' + currentQ.how, el: fb}
+    ];
+    sound(false);
+  }
+  speakList(lastFb);   // อ่านเฉลยอัตโนมัติ ทั้งตอบถูกและตอบผิด
+  $('nextQ').textContent = qIdx === cur.questions.length - 1 ? 'ดูคะแนน 🏆' : 'ข้อต่อไป ➡';
+  $('nextQ').style.display = 'inline-block';
+  fb.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+function nextQuestion(){ qIdx++; qIdx < cur.questions.length ? renderQ() : showResult(); }
+
+/* ---------- ผลคะแนน ---------- */
+function showResult(){
+  const total = cur.questions.length, pct = score / total;
+  const st = pct >= .9 ? 3 : pct >= .6 ? 2 : 1;
+  if(st > getStars(curIndex)) localStorage.setItem(STAR_KEY + curIndex, st);
+  $('rTrophy').textContent = st === 3 ? '🏆' : st === 2 ? '🥈' : '🌱';
+  $('rTitle').textContent = cur.title;
+  $('rScore').textContent = `ได้ ${score} จาก ${total} คะแนน`;
+  $('rStars').textContent = '⭐'.repeat(st) + '☆'.repeat(3-st);
+  $('rMsg').textContent = st === 3 ? 'เก่งที่สุดเลย! สมองไวสุด ๆ พร้อมสอบเข้า ป.1 แล้ว 🎉'
+                        : st === 2 ? 'เก่งมาก! ฝึกอีกนิดจะได้ 3 ดาวแน่นอน 💪'
+                        : 'เริ่มต้นได้ดีแล้ว! ลองทบทวนความรู้แล้วเล่นใหม่นะ 😊';
+  show('result');
+  if(st === 3) confetti();
+  sayResult();
+}
+function sayResult(){
+  speakList([
+    {text: $('rTitle').textContent, el: $('rTitle')},
+    {text: $('rScore').textContent + ' ได้ ' + ($('rStars').textContent.match(/⭐/g) || []).length + ' ดาว', el: $('rScore')},
+    {text: $('rMsg').textContent, el: $('rMsg')}
+  ]);
+}
+
+renderMenu();
 </script>
 </body>
 </html>
