@@ -3,731 +3,516 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🔬 นักวิทย์น้อยผจญภัย 4 หมวด — เตรียมเข้า ป.1</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>เกมวิทยาศาสตร์ ตะลุยสอบเข้า ป.1</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --space:#071516; --deep:#0a2424; --panel:#123d3d; --panel2:#194d4d;
-  --ink:#f0fdfa; --muted:#a8d8d0;
-  --teal:#14b8a6; --cyan:#22d3ee; --emerald:#10b981; --lime:#a3e635;
-  --amber:#fbbf24; --coral:#ff5d73; --violet:#8b5cf6; --pink:#ec4899;
-  --line:rgba(20,184,166,.28);
-}
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:'Mali','Segoe UI',Tahoma,sans-serif;background:var(--space);color:var(--ink);min-height:100vh;overflow-x:hidden}
-::-webkit-scrollbar{width:11px}
-::-webkit-scrollbar-track{background:var(--space)}
-::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--teal),var(--cyan));border-radius:8px;border:2px solid var(--space)}
-*{scrollbar-width:thin;scrollbar-color:var(--teal) var(--space)}
-#bg{position:fixed;inset:0;z-index:0}
-.nebula{position:fixed;inset:-20%;z-index:0;pointer-events:none;filter:blur(60px);opacity:.5;
-  background:radial-gradient(38% 30% at 18% 22%,rgba(20,184,166,.45),transparent 70%),
-   radial-gradient(30% 26% at 82% 18%,rgba(34,211,238,.42),transparent 70%),
-   radial-gradient(34% 30% at 70% 82%,rgba(163,230,53,.3),transparent 70%),
-   radial-gradient(26% 24% at 26% 78%,rgba(251,191,36,.25),transparent 70%);
-  animation:nebulaDrift 26s ease-in-out infinite alternate}
-@keyframes nebulaDrift{from{transform:translate3d(-2%,-1%,0) rotate(-2deg)}to{transform:translate3d(2%,2%,0) rotate(3deg) scale(1.08)}}
-.grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.06;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-#fx{position:fixed;inset:0;z-index:60;pointer-events:none}
-.topbar{position:fixed;top:0;left:0;right:0;z-index:40;height:64px;display:flex;align-items:center;gap:12px;padding:0 16px;
-  background:rgba(7,21,22,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.02rem}
-.brand .logo{width:38px;height:38px;flex:0 0 auto;filter:drop-shadow(0 0 8px rgba(20,184,166,.5))}
-.brand small{display:block;font-weight:500;color:var(--muted);font-size:.72rem}
-.topbar .spacer{flex:1}
-.iconbtn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);background:var(--panel);color:var(--ink);
-  border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;font-size:.92rem;cursor:pointer;transition:transform .15s,box-shadow .2s,border-color .2s}
-.iconbtn:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 6px 18px rgba(20,184,166,.25)}
-.iconbtn:active{transform:translateY(1px)}
-.iconbtn.off{border-color:rgba(255,93,115,.5);color:var(--muted)}
-.iconbtn.on{border-color:var(--lime);color:var(--lime)}
-:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:12px}
-main{position:relative;z-index:3;max-width:760px;margin:0 auto;padding:84px 16px 48px}
-.screen{animation:pop .45s cubic-bezier(.2,.9,.3,1.2)}
-.hide{display:none!important}
-@keyframes pop{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
-.card{background:linear-gradient(160deg,var(--panel),var(--deep));border:1px solid var(--line);border-radius:26px;padding:26px;
-  box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}
-h1{font-size:clamp(1.7rem,5.4vw,2.6rem);line-height:1.2;font-weight:700;
-  background:linear-gradient(92deg,var(--teal),var(--cyan) 45%,var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--muted);margin-top:6px;font-size:1.02rem}
-.center{text-align:center}
-.mascot{width:clamp(120px,30vw,170px);height:auto;margin:6px auto 2px;display:block;animation:bob 3.2s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
-.mascot.happy{animation:jump .6s ease}
-@keyframes jump{0%{transform:translateY(0)}35%{transform:translateY(-26px) rotate(-6deg) scale(1.06)}70%{transform:translateY(0) scale(.96)}100%{transform:translateY(0)}}
-.mascot.sad{animation:wobble .6s ease}
-@keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}60%{transform:rotate(6deg)}}
-.catGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px auto 6px;max-width:480px}
-.catPill{background:var(--panel2);border:2px solid var(--line);border-radius:16px;padding:12px;font-weight:700;font-size:.92rem;display:flex;align-items:center;gap:10px;text-align:left}
-.catPill .cemo{font-size:1.6rem}
-.catPill small{display:block;color:var(--muted);font-weight:500;font-size:.72rem}
-.field{margin:18px auto 0;max-width:420px;text-align:left}
-.field label{display:block;font-weight:600;color:var(--muted);margin-bottom:6px;font-size:.95rem}
-.field input{width:100%;font:inherit;font-size:1.15rem;font-weight:600;color:var(--ink);background:var(--deep);
-  border:2px solid var(--line);border-radius:16px;padding:12px 16px;transition:border-color .2s,box-shadow .2s}
-.field input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(20,184,166,.18)}
-.seg{display:flex;gap:10px;margin-top:8px}
-.seg button{flex:1;font:inherit;font-weight:700;font-size:1rem;padding:12px;border-radius:16px;cursor:pointer;
-  border:2px solid var(--line);background:var(--deep);color:var(--muted);transition:all .2s}
-.seg button.active{color:#06281a;border-color:var(--teal);background:linear-gradient(135deg,var(--teal),var(--cyan));box-shadow:0 6px 18px rgba(20,184,166,.35)}
-.seg button small{display:block;font-weight:500;font-size:.78rem;opacity:.8}
-.bigbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:700;
-  font-size:clamp(1.1rem,3.6vw,1.35rem);color:#06281a;border:none;cursor:pointer;border-radius:999px;padding:16px 34px;
-  background:linear-gradient(135deg,var(--teal),var(--cyan));box-shadow:0 8px 0 #14532d,0 16px 34px rgba(20,184,166,.3);
-  transition:transform .12s,box-shadow .12s;margin-top:22px}
-.bigbtn:hover{transform:translateY(-3px);box-shadow:0 11px 0 #14532d,0 20px 40px rgba(20,184,166,.4)}
-.bigbtn:active{transform:translateY(4px);box-shadow:0 3px 0 #14532d}
-.bigbtn.alt{background:linear-gradient(135deg,var(--amber),var(--lime));color:#2b1a04;box-shadow:0 8px 0 #7c4a0d,0 16px 34px rgba(251,191,36,.3)}
-.bigbtn.alt:active{box-shadow:0 3px 0 #7c4a0d}
-.bigbtn.ghost{background:var(--panel2);color:var(--ink);box-shadow:0 6px 0 #071516;border:2px solid var(--line)}
-.bigbtn.ghost:active{box-shadow:0 2px 0 #071516}
-.modebtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-.modebtns .bigbtn{margin-top:0}
-.howto{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
-.howto div{background:var(--deep);border:1px solid var(--line);border-radius:18px;padding:14px 10px;font-size:.9rem;color:var(--muted)}
-.howto b{display:block;font-size:1.5rem;margin-bottom:6px}
-.bestchip{display:inline-flex;gap:8px;align-items:center;margin-top:16px;background:var(--deep);border:1px dashed var(--amber);
-  color:var(--amber);border-radius:999px;padding:8px 18px;font-weight:600}
-.hud{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
-.chip{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.95rem}
-.chip.world{border-color:var(--wc);box-shadow:0 0 14px color-mix(in srgb,var(--wc) 35%,transparent)}
-.chip.req{border-color:var(--amber);color:var(--amber)}
-.hud .grow{flex:1}
-.dots{display:flex;gap:6px;align-items:center}
-.dots i{width:12px;height:12px;border-radius:50%;background:var(--panel2);border:2px solid var(--line);transition:all .3s}
-.dots i.done{background:var(--emerald);border-color:var(--emerald);box-shadow:0 0 10px rgba(16,185,129,.6)}
-.dots i.now{background:var(--amber);border-color:var(--amber);animation:pulse 1s infinite}
-@keyframes pulse{50%{transform:scale(1.35)}}
-.timerrow{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.timerbar{flex:1;height:12px;border-radius:8px;background:var(--deep);border:1px solid var(--line);overflow:hidden}
-.timerbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--teal),var(--cyan));transition:width 1s linear}
-.timerbar.low i{background:linear-gradient(90deg,var(--coral),var(--amber))}
-.qcard{position:relative;overflow:hidden}
-.qvisual{margin:6px 0 14px;text-align:center}
-.bigEmoji{font-size:clamp(4.2rem,16vw,6.5rem);display:inline-block;filter:drop-shadow(0 0 22px color-mix(in srgb,var(--wc,#14b8a6) 60%,transparent));animation:bob 3s ease-in-out infinite}
-.bigWord{font-size:clamp(1.8rem,6.5vw,2.8rem);font-weight:700;display:inline-block;color:var(--ink);
-  text-shadow:0 0 20px rgba(20,184,166,.4);padding:10px 22px;background:var(--deep);border:2px solid var(--teal);border-radius:18px}
-.splitRow{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:8px 0}
-.miniChip{padding:12px 18px;border-radius:18px;background:var(--deep);border:2px solid var(--line);font-size:1.3rem;font-weight:700;display:inline-flex;align-items:center;gap:8px;min-height:60px}
-.listenBox{display:flex;flex-direction:column;align-items:center;gap:10px}
-.hint{color:var(--muted);font-size:1rem}
-.qtext{font-size:clamp(1.2rem,4.6vw,1.6rem);font-weight:700;text-align:center;line-height:1.45;margin-bottom:20px}
-.opts{display:grid;gap:12px}
-.opt{display:flex;align-items:center;gap:14px;font:inherit;font-weight:600;font-size:clamp(1.05rem,3.8vw,1.25rem);color:var(--ink);
-  text-align:left;background:var(--panel2);border:2px solid var(--line);border-radius:18px;padding:15px 18px;cursor:pointer;
-  transition:transform .15s,border-color .2s,background .2s,box-shadow .2s;min-height:62px}
-.opt .key{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:700;
-  background:linear-gradient(135deg,var(--teal),var(--cyan));color:#06281a;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
-.opt:hover:not(:disabled){transform:translateX(6px);border-color:var(--teal);box-shadow:0 6px 20px rgba(20,184,166,.2)}
-.opt:disabled{cursor:default;opacity:.85}
-.opt.ok{background:linear-gradient(135deg,#065f46,#047857);border-color:var(--emerald);opacity:1;box-shadow:0 0 22px rgba(16,185,129,.45);animation:good .45s}
-.opt.ok .key{background:var(--emerald);color:#06281a}
-.opt.no{background:linear-gradient(135deg,#7f1d2d,#9f1239);border-color:var(--coral);opacity:1;animation:shake .45s}
-.opt.no .key{background:var(--coral);color:#33060f}
-@keyframes good{50%{transform:scale(1.04)}}
-@keyframes shake{25%{transform:translateX(-8px)}60%{transform:translateX(8px)}}
-.fb{margin-top:16px;border-radius:18px;padding:16px 18px;font-size:1.05rem;line-height:1.55;display:none;border:2px solid}
-.fb.show{display:block;animation:pop .35s}
-.fb.ok{background:rgba(16,185,129,.12);border-color:var(--emerald);color:#d1fae5}
-.fb.no{background:rgba(255,93,115,.12);border-color:var(--coral);color:#ffe4e6}
-.fb b{font-size:1.15rem}
-.nextrow{display:flex;justify-content:center}
-.playmascot{position:absolute;right:14px;top:10px;width:74px;opacity:.95}
-@media(max-width:560px){.playmascot{display:none}.howto{grid-template-columns:1fr}}
-.cardsGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:18px}
-.topic{background:var(--panel2);border:2px solid var(--line);border-radius:20px;padding:16px;text-align:center;cursor:pointer;transition:transform .2s,border-color .2s}
-.topic:hover{transform:translateY(-4px);border-color:var(--teal)}
-.topic .temo{font-size:2.4rem;display:block;margin-bottom:6px}
-.topic .tname{font-weight:700;font-size:1rem;color:var(--ink)}
-.topic .tsub{font-size:.82rem;color:var(--muted);margin-top:4px}
-.learnCard{padding:20px;text-align:center}
-.learnCard .bigEmoji{font-size:clamp(4.5rem,16vw,6rem)}
-.learnCard .ltitle{font-size:1.8rem;font-weight:700;color:var(--amber);margin:8px 0}
-.learnCard .ldesc{font-size:1.1rem;line-height:1.6;color:var(--ink);max-width:540px;margin:0 auto}
-.learnCard .lex{background:var(--deep);border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin-top:16px;font-size:1rem;color:var(--muted);max-width:540px;margin-left:auto;margin-right:auto}
-.learnCard .lex b{color:var(--lime)}
-.learnBtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
-.travelwrap{text-align:center;padding:30px 10px}
-.rocket{width:120px;margin:10px auto;animation:fly 2.2s ease-in-out infinite}
-@keyframes fly{0%,100%{transform:translateY(6px) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
-.route{display:flex;align-items:center;justify-content:center;gap:18px;font-size:2.6rem;margin:14px 0}
-.route .arrow{color:var(--amber);animation:pulse 1s infinite}
-.trail{height:6px;max-width:340px;margin:0 auto;border-radius:6px;
-  background:linear-gradient(90deg,transparent,var(--teal),var(--cyan),transparent);background-size:200% 100%;animation:trail 1.2s linear infinite}
-@keyframes trail{to{background-position:-200% 0}}
-.cert{border:3px double var(--teal);border-radius:24px;padding:26px 20px;text-align:center;
-  background:radial-gradient(120% 90% at 50% 0%,rgba(34,211,238,.22),transparent 60%),linear-gradient(160deg,var(--panel),var(--deep));
-  box-shadow:0 0 40px rgba(20,184,166,.18),inset 0 0 60px rgba(20,184,166,.06)}
-.cert .ttl{color:var(--teal);font-weight:700;letter-spacing:1px;font-size:1.05rem}
-.cert .name{font-size:clamp(1.6rem,6vw,2.3rem);font-weight:700;margin:10px 0 4px}
-.cert .stars{font-size:clamp(1.2rem,4.6vw,1.7rem);letter-spacing:3px;margin:8px 0;color:var(--amber);text-shadow:0 0 16px rgba(251,191,36,.6)}
-.cert .stars .dim{opacity:.25;text-shadow:none}
-.cert .rank{font-size:1.2rem;font-weight:700;color:var(--cyan)}
-.cert .meta{color:var(--muted);font-size:.9rem;margin-top:12px}
-.endbtns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
-.endbtns .bigbtn{margin-top:0;font-size:1.05rem;padding:14px 24px}
-#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);z-index:70;background:var(--panel2);
-  border:2px solid var(--teal);color:var(--ink);border-radius:999px;padding:12px 22px;font-weight:600;
-  box-shadow:0 12px 30px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);pointer-events:none;max-width:92vw;text-align:center}
-#toast.show{transform:translateX(-50%) translateY(0)}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  *{box-sizing:border-box}
+  body{font-family:'Mali',sans-serif;margin:0;color:#333;min-height:100vh;
+       background:linear-gradient(160deg,#dcfaf3 0%,#e6f4ff 50%,#fff6d6 100%)}
+  .screen{display:none;max-width:820px;margin:auto;padding:16px}
+  .screen.active{display:block;animation:pop .35s}
+  @keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+  h1{text-align:center;font-size:2.1rem;margin:10px 0 4px;color:#119c8a}
+  h2{margin:6px 0 12px;color:#5a4fcf}
+  .sub{text-align:center;font-size:1.15rem;margin-bottom:12px}
+  .card{background:#fff;border-radius:24px;padding:20px;box-shadow:0 6px 0 rgba(0,0,0,.08);margin-bottom:16px}
+  .stage{display:flex;align-items:center;gap:16px;cursor:pointer;border:4px solid transparent;transition:.2s}
+  .stage:hover{transform:translateY(-3px);border-color:#ffd166}
+  .stage .ico{font-size:3.2rem;width:80px;height:80px;border-radius:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .stage h3{margin:0;font-size:1.4rem}
+  .stage p{margin:4px 0 0;color:#666}
+  .stars{font-size:1.4rem;margin-left:auto;white-space:nowrap}
+  .btn{font:inherit;font-size:1.2rem;font-weight:700;border:none;border-radius:16px;padding:12px 22px;cursor:pointer;
+       color:#fff;background:#ff7a59;box-shadow:0 5px 0 #d4553a;transition:.1s}
+  .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #d4553a}
+  .btn.blue{background:#4d96ff;box-shadow:0 5px 0 #2d6fd1}
+  .btn.green{background:#2ecc71;box-shadow:0 5px 0 #1e9d55}
+  .btn.gray{background:#aaa;box-shadow:0 5px 0 #888}
+  .row{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap}
+  .pill{background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+  .lesson{font-size:1.2rem;line-height:1.8}
+  .ex{background:#f1f7ff;border-radius:14px;padding:10px 14px;margin:8px 0;font-size:1.3rem}
+  .tip{background:#fff8e1;border-left:6px solid #ffb703;border-radius:10px;padding:10px 14px;margin:8px 0}
+  .big{font-size:2.2rem;letter-spacing:3px;text-align:center;margin:8px 0}
+  .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:10px 0}
+  .wc{background:#effbf8;border-radius:16px;text-align:center;padding:10px 6px;cursor:pointer;transition:.15s}
+  .wc:hover{transform:scale(1.06);background:#dcf5ef}
+  .wc .e{font-size:2.3rem;line-height:1.2}
+  .wc .en{font-size:1.4rem;font-weight:700;color:#119c8a}
+  .wc .th{font-size:1rem;color:#666}
+  .progress{height:14px;background:#eee;border-radius:10px;overflow:hidden;margin-bottom:14px}
+  .progress div{height:100%;background:linear-gradient(90deg,#2ecc71,#7bed9f);transition:.4s}
+  .question{font-size:1.5rem;font-weight:700;display:flex;gap:10px;align-items:flex-start}
+  .speak{font-size:1.4rem;background:#ffe066;border:none;border-radius:50%;width:48px;height:48px;cursor:pointer;flex-shrink:0;box-shadow:0 3px 0 #e0b800}
+  .visual{font-size:2.6rem;text-align:center;letter-spacing:4px;margin:14px 0;word-break:break-word;border-radius:14px}
+  .choice{display:block;width:100%;margin:10px 0;background:#fff;color:#333;border:3px solid #ddd;font:inherit;
+          font-size:1.5rem;font-weight:700;border-radius:18px;padding:14px;cursor:pointer;transition:.15s}
+  .choice:hover:not(:disabled){border-color:#4d96ff;background:#f1f7ff}
+  .choice .lb{display:inline-block;width:40px;height:40px;line-height:40px;border-radius:50%;background:#eee;margin-right:10px;font-size:1.2rem}
+  .choice.right{background:#d4f8d4;border-color:#2ecc71}
+  .choice.wrong{background:#ffd6d6;border-color:#e74c3c}
+  .choice:disabled{cursor:default}
+  .fb{margin-top:14px;border-radius:18px;padding:16px;font-size:1.2rem;line-height:1.7;display:none}
+  .fb.ok{background:#e9fbe7;border:3px dashed #2ecc71;display:block}
+  .fb.no{background:#fff3e0;border:3px dashed #ff9800;display:block}
+  .fb h3{margin:0 0 6px;font-size:1.6rem;display:flex;align-items:center;gap:8px}
+  .shake{animation:shake .4s}
+  @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  .confetti{position:fixed;top:-50px;font-size:2rem;animation:fall 1.8s linear forwards;pointer-events:none;z-index:99}
+  @keyframes fall{to{transform:translateY(110vh) rotate(400deg)}}
+  .result{text-align:center}
+  .result .trophy{font-size:5rem}
+  .result .score{font-size:2rem;font-weight:700;color:#5a4fcf}
+  .result .stars{font-size:3rem;margin:10px 0}
+  a.home{text-decoration:none}
+  .say{font-size:1rem;width:36px;height:36px;border:none;border-radius:50%;background:#ffe066;cursor:pointer;
+       margin-right:8px;vertical-align:middle;box-shadow:0 2px 0 #e0b800;flex-shrink:0;transition:.1s}
+  .say:hover{transform:scale(1.1)}
+  .say:active{transform:translateY(2px);box-shadow:none}
+  .sayall{width:auto;height:auto;padding:8px 16px;border-radius:999px;font:inherit;font-weight:700;font-size:1rem;margin:0}
+  .sayall.stop{background:#ffd6d6;box-shadow:0 2px 0 #e0a0a0}
+  .reading{background:#fff3b0 !important;box-shadow:0 0 0 4px #ffd166 !important;border-radius:14px}
 </style>
 </head>
 <body>
-<canvas id="bg"></canvas>
-<div class="nebula"></div>
-<div class="grain"></div>
 
-<svg width="0" height="0" style="position:absolute"><defs>
-<symbol id="bear" viewBox="0 0 120 120">
-  <circle cx="30" cy="26" r="14" fill="#b4713d"/><circle cx="90" cy="26" r="14" fill="#b4713d"/>
-  <circle cx="30" cy="26" r="7" fill="#f7c8a0"/><circle cx="90" cy="26" r="7" fill="#f7c8a0"/>
-  <circle cx="60" cy="52" r="34" fill="#c98a4b"/>
-  <ellipse cx="60" cy="64" rx="17" ry="13" fill="#f7c8a0"/>
-  <ellipse cx="60" cy="58" rx="6" ry="4.5" fill="#4a2c17"/>
-  <path d="M52 68 q8 7 16 0" stroke="#4a2c17" stroke-width="3" fill="none" stroke-linecap="round"/>
-  <rect x="24" y="38" width="72" height="8" rx="4" fill="#14b8a6"/>
-  <circle cx="45" cy="44" r="11" fill="#071516" stroke="#14b8a6" stroke-width="4"/>
-  <circle cx="75" cy="44" r="11" fill="#071516" stroke="#14b8a6" stroke-width="4"/>
-  <circle cx="48" cy="41" r="3" fill="#99f6e4"/><circle cx="78" cy="41" r="3" fill="#99f6e4"/>
-  <path d="M28 92 q32 -18 64 0 l-6 22 q-26 10 -52 0 z" fill="#f0fdfa"/>
-  <path d="M60 88 l-7 12 7 16 7 -16 z" fill="#22d3ee"/>
-  <circle cx="40" cy="102" r="4" fill="#14b8a6"/><circle cx="80" cy="102" r="4" fill="#a3e635"/>
-</symbol>
-<symbol id="rocket" viewBox="0 0 100 140">
-  <path d="M50 4 C70 26 74 52 74 78 L26 78 C26 52 30 26 50 4Z" fill="#f0fdfa"/>
-  <path d="M50 4 C62 18 68 32 71 46 L29 46 C32 32 38 18 50 4Z" fill="#ff5d73"/>
-  <circle cx="50" cy="60" r="12" fill="#071516" stroke="#14b8a6" stroke-width="5"/>
-  <circle cx="46" cy="56" r="3.5" fill="#99f6e4"/>
-  <path d="M26 78 L8 104 L26 96Z" fill="#22d3ee"/><path d="M74 78 L92 104 L74 96Z" fill="#22d3ee"/>
-  <rect x="34" y="78" width="32" height="10" rx="4" fill="#14b8a6"/>
-  <path d="M40 90 q10 26 10 40 q0 -14 10 -40z" fill="#fbbf24"/>
-  <path d="M45 90 q5 16 5 26 q0 -10 5 -26z" fill="#fff7ed"/>
-</symbol>
-</defs></svg>
-
-<header class="topbar">
-  <div class="brand"><svg class="logo"><use href="#bear"/></svg>
-    <div>นักวิทย์น้อยผจญภัย 4 หมวด<small>วิทยาศาสตร์ • เตรียมเข้า ป.1</small></div>
+<!-- ===== เมนูหลัก ===== -->
+<div id="menu" class="screen active">
+  <h1>🔬 ตะลุยวิทยาศาสตร์ สอบเข้า ป.1</h1>
+  <div class="sub">มาเป็นนักวิทยาศาสตร์ตัวน้อยกันเถอะ! อ่านความรู้ก่อน แล้วไปตอบคำถามกันนะ ✨</div>
+  <div style="text-align:center;margin-bottom:14px">
+    <button class="say sayall" onclick="sayMenu()">🔊 ฟังเมนู</button>
   </div>
-  <div class="spacer"></div>
-  <button class="iconbtn" id="soundBtn" aria-pressed="true">🔊 <span>เสียงเปิด</span></button>
-</header>
+  <div id="stageList"></div>
+  <div style="text-align:center;margin-top:10px">
+    <a class="home" href="menu.html"><button class="btn gray">🏠 กลับเมนูรวม</button></a>
+    <button class="btn gray" onclick="resetStars()">🔄 ล้างดาว</button>
+  </div>
+</div>
 
-<main>
-  <section class="screen center" id="s-title">
-    <svg class="mascot"><use href="#bear"/></svg>
-    <h1>นักวิทย์น้อยผจญภัย<br>4 หมวด 4 ดาว</h1>
-    <p class="sub">ร่างกาย • สิ่งมีชีวิต • วัสดุ • พลังงาน ครบใน 1 เกม 🏆</p>
-    <div class="catGrid">
-      <span class="catPill"><span class="cemo">🫀</span><span>ร่างกายและประสาทสัมผัส<small>อวัยวะ + ตา หู จมูก ลิ้น ผิวหนัง</small></span></span>
-      <span class="catPill"><span class="cemo">🌱</span><span>สิ่งมีชีวิต<small>พืช สัตว์ แมลง vs สิ่งไม่มีชีวิต</small></span></span>
-      <span class="catPill"><span class="cemo">🪵</span><span>วัสดุและสมบัติ<small>ลอย-จม / ธรรมชาติ vs มนุษย์สร้าง</small></span></span>
-      <span class="catPill"><span class="cemo">⚡</span><span>พลังงานและปรากฏการณ์<small>เสียง แสง กลางวัน-กลางคืน ฤดูกาล</small></span></span>
-    </div>
-    <div class="field">
-      <label for="nameInput">ชื่อนักวิทย์น้อย ✏️</label>
-      <input id="nameInput" maxlength="14" placeholder="เช่น น้องข้าวปั้น" autocomplete="off">
-    </div>
-    <div class="field">
-      <label>เลือกระดับความท้าทาย 🎚️</label>
-      <div class="seg" id="diffSeg">
-        <button data-diff="easy" class="active">🐢 ง่ายสบาย ๆ<small>ไม่จับเวลา</small></button>
-        <button data-diff="hard">⚡ ท้าทาย<small>จับเวลา 20 วิ + ตัวลวงมากขึ้น</small></button>
+<!-- ===== หน้าความรู้ ===== -->
+<div id="learn" class="screen">
+  <div class="topbar">
+    <button class="btn gray" onclick="goMenu()">⬅ เมนู</button>
+    <span class="pill" id="learnPage"></span>
+  </div>
+  <div class="card lesson">
+    <div class="row" style="margin-bottom:6px">
+      <h2 id="learnTitle"></h2>
+      <div>
+        <button class="say sayall" onclick="sayLesson()">🔊 ฟังทั้งหน้า</button>
+        <button class="say sayall stop" onclick="stopSpeak()">⏹ หยุด</button>
       </div>
     </div>
-    <div class="modebtns">
-      <button class="bigbtn" id="advBtn">🚀 เริ่มผจญภัย 4 ดาว</button>
-      <button class="bigbtn alt" id="learnBtn">📖 ห้องเรียนวิทย์</button>
-    </div>
-    <div><span class="bestchip" id="bestChip">⭐ สถิติสูงสุด: 0/12</span></div>
-    <div class="howto">
-      <div><b>🔉</b>เกมอ่านโจทย์ให้ฟังอัตโนมัติ</div>
-      <div><b>📖</b>ห้องเรียนทบทวนทั้ง 4 หมวด</div>
-      <div><b>🎓</b>ผ่านครบ 4 ดาว รับใบประกาศ</div>
-    </div>
-  </section>
+    <div id="learnBody"></div>
+  </div>
+  <div class="row">
+    <button class="btn blue" id="prevBtn" onclick="prevLesson()">⬅ ก่อนหน้า</button>
+    <button class="btn green" id="nextBtn" onclick="nextLesson()">ถัดไป ➡</button>
+  </div>
+</div>
 
-  <section class="screen hide" id="s-learn">
-    <div class="card center">
-      <h1>📖 ห้องเรียนวิทยาศาสตร์</h1>
-      <p class="sub">แตะการ์ดแต่ละหมวดเพื่อทบทวนเนื้อหาก่อนผจญภัย!</p>
-      <div class="cardsGrid" id="learnGrid"></div>
-      <button class="bigbtn ghost" id="learnBack" style="margin-top:18px">🏠 กลับหน้าแรก</button>
+<!-- ===== หน้าข้อสอบ ===== -->
+<div id="quiz" class="screen">
+  <div class="topbar">
+    <button class="btn gray" onclick="goMenu()">⬅ เมนู</button>
+    <span class="pill" id="qCount"></span>
+    <span class="pill" id="qScore"></span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div class="card" id="qCard">
+    <div class="question">
+      <button class="speak" onclick="speakQuestion()" title="ฟังโจทย์">🔊</button>
+      <div id="qText"></div>
     </div>
-  </section>
+    <div class="visual" id="qVisual"></div>
+    <div id="choices"></div>
+    <div class="fb" id="feedback"></div>
+    <div style="text-align:right;margin-top:12px">
+      <button class="btn green" id="nextQ" style="display:none" onclick="nextQuestion()">ข้อต่อไป ➡</button>
+    </div>
+  </div>
+</div>
 
-  <section class="screen hide" id="s-topic">
-    <div class="card learnCard">
-      <div class="bigEmoji" id="topicEmoji">🫀</div>
-      <div class="ltitle" id="topicTitle">ร่างกายและประสาทสัมผัส</div>
-      <div class="ldesc" id="topicDesc"></div>
-      <div class="lex" id="topicEx"></div>
-      <div class="learnBtns">
-        <button class="iconbtn" id="topicSpeak">🔊 ฟังพี่หมีอธิบาย</button>
-        <button class="bigbtn" id="topicNext">หัวข้อถัดไป ➜</button>
-        <button class="bigbtn ghost" id="topicBack">🏠 กลับ</button>
-      </div>
+<!-- ===== หน้าผลคะแนน ===== -->
+<div id="result" class="screen">
+  <div class="card result">
+    <div class="trophy" id="rTrophy">🏆</div>
+    <h2 id="rTitle"></h2>
+    <div class="score" id="rScore"></div>
+    <div class="stars" id="rStars"></div>
+    <p id="rMsg" style="font-size:1.2rem"></p>
+    <p><button class="say sayall" onclick="sayResult()">🔊 ฟังผลคะแนน</button></p>
+    <div class="row" style="justify-content:center">
+      <button class="btn blue" onclick="startQuiz()">🔁 เล่นอีกครั้ง</button>
+      <button class="btn" onclick="startStage(curIndex)">📖 ทบทวนความรู้</button>
+      <button class="btn green" onclick="goMenu()">🏠 เลือกด่านอื่น</button>
     </div>
-  </section>
-
-  <section class="screen hide" id="s-play">
-    <div class="hud">
-      <span class="chip world" id="worldChip"><span id="worldIcon">🫀</span><span id="worldName">ดาวร่างกายเรา</span></span>
-      <span class="dots" id="dots"><i></i><i></i><i></i></span>
-      <span class="chip req">🎯 ผ่าน 2/3</span>
-      <span class="grow"></span>
-      <span class="chip">💎 <span id="cryVal">0</span></span>
-      <span class="chip">⭐ <span id="starVal">0</span>/12</span>
-      <span class="chip" id="comboChip">🔥 x<span id="comboVal">0</span></span>
-      <button class="iconbtn" id="readBtn" title="อ่านโจทย์อัตโนมัติ">🗣️ <span>อ่านให้ฟัง</span></button>
-      <button class="iconbtn" id="listenBtn">🔉 ฟังโจทย์</button>
-      <button class="iconbtn" id="restartBtn" title="เริ่มภารกิจใหม่">🔄</button>
-      <button class="iconbtn" id="homeBtn" title="กลับหน้าแรก">🏠</button>
-    </div>
-    <div class="timerrow" id="timerWrap"><div class="timerbar" id="timerBar"><i></i></div></div>
-    <div class="card qcard" id="qcard">
-      <svg class="mascot playmascot" id="mPlay"><use href="#bear"/></svg>
-      <div class="qvisual" id="qVisual"></div>
-      <div class="qtext" id="qText"></div>
-      <div class="opts" id="opts"></div>
-      <div class="fb" id="fb"></div>
-      <div class="nextrow"><button class="bigbtn alt hide" id="nextBtn">ไปต่อ ➜</button></div>
-    </div>
-  </section>
-
-  <section class="screen hide" id="s-travel">
-    <div class="card travelwrap">
-      <h1 id="travelTitle">ออกเดินทาง!</h1>
-      <div class="route"><span id="fromP">🫀</span><span class="arrow">➜</span><span id="toP">🌱</span></div>
-      <svg class="rocket"><use href="#rocket"/></svg>
-      <div class="trail"></div>
-      <p class="sub" id="travelSub">จรวดพร้อมบิน!</p>
-      <button class="bigbtn ghost" id="skipBtn">ไปเลย ➜</button>
-    </div>
-  </section>
-
-  <section class="screen hide" id="s-retry">
-    <div class="card center">
-      <svg class="mascot sad"><use href="#bear"/></svg>
-      <h1>อีกนิดเดียว!</h1>
-      <p class="sub" id="retryText">ดาวนี้ต้องตอบถูกอย่างน้อย 2 ใน 3 ข้อ<br>แวะไปที่ 📖 ห้องเรียนวิทย์ ทบทวนก่อนก็ได้ นะ 💪</p>
-      <button class="bigbtn" id="retryBtn">🔄 ลองดาวนี้อีกครั้ง</button>
-      <div><button class="bigbtn ghost" id="retryHome">🏠 กลับหน้าแรก</button></div>
-    </div>
-  </section>
-
-  <section class="screen hide" id="s-end">
-    <div class="cert">
-      <div class="ttl">✦ ใบประกาศนักวิทย์น้อย ✦</div>
-      <svg class="mascot happy" style="width:110px"><use href="#bear"/></svg>
-      <div class="name" id="certName">นักวิทย์น้อย</div>
-      <div class="sub">พิชิตภารกิจวิทยาศาสตร์ 4 หมวด 4 ดาว สำเร็จ!</div>
-      <div class="stars" id="certStars"></div>
-      <div class="rank" id="certRank"></div>
-      <div class="meta" id="certMeta"></div>
-    </div>
-    <div class="endbtns">
-      <button class="bigbtn" id="dlBtn">📥 ดาวน์โหลดใบประกาศ</button>
-      <button class="bigbtn alt" id="againBtn">🔄 เล่นอีกครั้ง</button>
-      <button class="bigbtn ghost" id="endHome">🏠 หน้าแรก</button>
-    </div>
-  </section>
-</main>
-
-<canvas id="fx"></canvas>
-<div id="toast"></div>
+  </div>
+</div>
 
 <script>
-"use strict";
-const $=s=>document.querySelector(s);
-const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+/* บัตรภาพ: [อีโมจิ, คำหลัก, คำอธิบาย] แตะแล้วอ่านทั้งคำหลักและคำอธิบาย */
+const wgrid = arr => `<div class="wgrid">${arr.map(([e,m,s]) =>
+  `<div class="wc" data-say="${m} ${s}" onclick="sayEl(this)"><div class="e">${e}</div><div class="en">${m}</div><div class="th">${s}</div></div>`).join('')}</div>`;
 
-/* =========== เนื้อหา 4 หมวด =========== */
-const SENSES=[
- {e:"👁️",n:"ตา",j:"มองเห็น",x:"ตามีหน้าที่รับแสง ทำให้เราเห็นสี รูปร่าง และสิ่งต่าง ๆ รอบตัว"},
- {e:"👂",n:"หู",j:"ได้ยิน",x:"หูรับคลื่นเสียง ทำให้เราได้ยินเสียงเพลง เสียงคนพูด เสียงสัตว์"},
- {e:"👃",n:"จมูก",j:"ดมกลิ่น + หายใจ",x:"จมูกหายใจเอาอากาศเข้าปอด และยังใช้ดมกลิ่นอาหารและดอกไม้"},
- {e:"👅",n:"ลิ้น",j:"รับรส",x:"ลิ้นรับรส 4 รส: เปรี้ยว หวาน เค็ม ขม จากอาหารที่กิน"},
- {e:"🖐️",n:"ผิวหนัง (มือ)",j:"สัมผัส",x:"ผิวหนังทั่วตัว บอกเรารู้ว่า ร้อน เย็น แข็ง นุ่ม แหลม"}];
-const ORGANS=[
- {e:"❤️",n:"หัวใจ",j:"สูบฉีดโลหิตไปเลี้ยงร่างกาย",in:true},
- {e:"🫁",n:"ปอด",j:"หายใจ เอาอากาศเข้า-ออก",in:true},
- {e:"🧠",n:"สมอง",j:"สั่งงานร่างกายและใช้คิด",in:true},
- {e:"🦴",n:"กระดูก",j:"พยุงร่างกายให้ตั้งตรง",in:true},
- {e:"🦷",n:"ฟัน",j:"บดเคี้ยวอาหารให้ละเอียด",in:false}];
+/* ---------- ข้อมูลด่าน ----------
+   c: [คำตอบที่ถูก, ตัวเลือกผิด, ตัวเลือกผิด] (ระบบสลับตำแหน่งเอง)
+   why: เหตุผลเมื่อตอบถูก | how: วิธีคิดเมื่อตอบผิด */
+const stages = [
+{
+  title:'ด่าน 1 ร่างกายของเรา', icon:'🧒', color:'#ffe0b2',
+  desc:'ประสาทสัมผัส 5 อย่าง อวัยวะ การดูแลร่างกาย',
+  lessons:[
+    {t:'ประสาทสัมผัสทั้ง 5', h:`<p>ร่างกายของเรามี <b>ประสาทสัมผัส 5 อย่าง</b> ช่วยให้เรารู้จักสิ่งต่าง ๆ รอบตัว แตะที่บัตรเพื่อฟังเสียง</p>
+      ${wgrid([['👁️','ตา','ใช้มองเห็น'],['👂','หู','ใช้ฟังเสียง'],['👃','จมูก','ใช้ดมกลิ่น'],['👅','ลิ้น','ใช้รับรส'],['✋','ผิวหนัง','รู้สึกร้อน เย็น เจ็บ']])}
+      <div class="tip">💡 เล่นเกมปิดตาแล้วทายของจากกลิ่น หรือจับแล้วทายว่าเป็นอะไร ลูกจะเข้าใจประสาทสัมผัสได้เร็วมาก</div>`},
+    {t:'รสชาติของอาหาร', h:`<p>ลิ้นช่วยให้เรารู้ว่าอาหารมีรสอะไร</p>
+      ${wgrid([['🍋','เปรี้ยว','มะนาว มะขาม'],['🍬','หวาน','น้ำตาล ลูกอม'],['🧂','เค็ม','เกลือ น้ำปลา'],['🌶️','เผ็ด','พริก'],['🥒','ขม','มะระ']])}
+      <div class="tip">💡 ให้ลูกลองชิมของจริงทีละนิด แล้วบอกว่ารสอะไร</div>`},
+    {t:'อวัยวะและหน้าที่', h:`<p>อวัยวะแต่ละส่วนมีหน้าที่ต่างกัน</p>
+      ${wgrid([['🦷','ฟัน','ใช้เคี้ยวอาหาร'],['🫁','ปอด','ใช้หายใจ'],['❤️','หัวใจ','เต้นตลอดเวลา สูบฉีดเลือด'],['🦴','กระดูก','ทำให้ร่างกายตั้งตรง'],['🦵','ขา','ใช้เดิน วิ่ง กระโดด'],['🧠','สมอง','ใช้คิดและจำ']])}
+      <div class="tip">💡 ลองให้ลูกเอามือแตะหน้าอก จะรู้สึกว่าหัวใจเต้นตุบ ๆ</div>`},
+    {t:'ดูแลร่างกายให้แข็งแรง', h:`<div class="ex">🪥 แปรงฟันวันละ 2 ครั้ง ตอนเช้าและก่อนนอน</div>
+      <div class="ex">🧼 ล้างมือก่อนกินข้าว และหลังเข้าห้องน้ำ</div>
+      <div class="ex">🥦 กินผักและผลไม้ ดื่มน้ำสะอาด</div>
+      <div class="ex">😴 เข้านอนแต่หัวค่ำ นอนหลับให้เพียงพอ</div>
+      <div class="ex">⚽ ออกกำลังกายทุกวัน</div>
+      <div class="tip">💡 ห้ามมองดวงอาทิตย์ตรง ๆ ห้ามแคะหูด้วยของแหลม และอ่านหนังสือในที่ที่มีแสงสว่าง</div>`}
+  ],
+  questions:[
+    {q:'เราใช้อวัยวะใดดมกลิ่นดอกไม้', v:'🌸', c:['👃 จมูก','👂 หู','👅 ลิ้น'],
+     why:'จมูกมีหน้าที่ดมกลิ่น เราจึงรู้ว่าดอกไม้หอม', how:'หูใช้ฟังเสียง ลิ้นใช้รับรส ส่วนจมูกใช้ดมกลิ่น เวลาดมดอกไม้จึงใช้จมูก'},
+    {q:'ได้ยินเสียงนกร้อง เพราะเราใช้อวัยวะใด', v:'🐦🎵', c:['👂 หู','👁️ ตา','✋ มือ'],
+     why:'หูมีหน้าที่ฟังเสียง เราจึงได้ยินเสียงนกร้อง', how:'ตาใช้มองเห็น มือใช้จับ ส่วนเสียงต้องใช้หูฟัง'},
+    {q:'เรารู้ว่ามะนาวเปรี้ยว เพราะใช้อวัยวะใด', v:'🍋', c:['👅 ลิ้น','👃 จมูก','👁️ ตา'],
+     why:'ลิ้นมีหน้าที่รับรส เราจึงรู้ว่ามะนาวเปรี้ยว', how:'ตาบอกได้แค่ว่ามะนาวสีเขียว แต่รสเปรี้ยวต้องใช้ลิ้นชิม'},
+    {q:'จับน้ำแข็งแล้วรู้สึกเย็น เพราะใช้ส่วนใด', v:'🧊', c:['✋ ผิวหนัง','👂 หู','👃 จมูก'],
+     why:'ผิวหนังรับรู้ร้อนและเย็นได้ เราจึงรู้สึกว่าน้ำแข็งเย็น', how:'ความร้อนและความเย็นรับรู้ได้ด้วยผิวหนัง ไม่ใช่หูหรือจมูก'},
+    {q:'น้ำตาลมีรสอะไร', v:'🍬', c:['หวาน','เปรี้ยว','เค็ม'],
+     why:'น้ำตาลมีรสหวาน', how:'มะนาวเปรี้ยว เกลือเค็ม ส่วนน้ำตาลและลูกอมมีรสหวาน'},
+    {q:'อวัยวะใดใช้เคี้ยวอาหาร', v:'🍚', c:['🦷 ฟัน','👃 จมูก','👂 หู'],
+     why:'ฟันใช้กัดและเคี้ยวอาหารให้ละเอียดก่อนกลืน', how:'อาหารเข้าทางปาก และในปากมีฟันไว้เคี้ยวอาหาร'},
+    {q:'เราหายใจด้วยอวัยวะใด', v:'🌬️', c:['🫁 ปอด','🦴 กระดูก','🦷 ฟัน'],
+     why:'ปอดใช้หายใจ ลมหายใจเข้าทางจมูกแล้วไปที่ปอด', how:'กระดูกทำให้ร่างกายตั้งตรง ฟันใช้เคี้ยว ส่วนการหายใจใช้ปอด'},
+    {q:'ควรล้างมือเมื่อใด', v:'🧼', c:['ก่อนกินข้าว','ตอนนอนหลับ','ตอนดูโทรทัศน์'],
+     why:'ล้างมือก่อนกินข้าว เพื่อไม่ให้เชื้อโรคเข้าปาก', how:'มือของเราจับของมาหลายอย่างและมีเชื้อโรค ก่อนหยิบอาหารเข้าปากจึงต้องล้างมือ'},
+    {q:'ควรแปรงฟันวันละกี่ครั้ง', v:'🪥', c:['2 ครั้ง เช้าและก่อนนอน','ไม่ต้องแปรงเลย','สัปดาห์ละ 1 ครั้ง'],
+     why:'แปรงฟันวันละ 2 ครั้ง ตอนเช้าและก่อนนอน ฟันจะไม่ผุ', how:'ถ้าไม่แปรงฟันบ่อย ๆ ฟันจะผุ เราจึงต้องแปรงทุกวัน วันละ 2 ครั้ง ตอนเช้าและก่อนนอน'},
+    {q:'อาหารใดทำให้ร่างกายแข็งแรง', v:'💪', c:['🥦 ผักและผลไม้','🍭 ลูกอม','🥤 น้ำอัดลม'],
+     why:'ผักและผลไม้มีประโยชน์ ทำให้ร่างกายแข็งแรง', how:'ลูกอมและน้ำอัดลมมีน้ำตาลเยอะ ทำให้ฟันผุ ส่วนผักและผลไม้มีประโยชน์ต่อร่างกาย'}
+  ]
+},
+{
+  title:'ด่าน 2 สัตว์และพืช', icon:'🌱', color:'#c8f7c5',
+  desc:'สิ่งมีชีวิต ที่อยู่ อาหาร ลูกสัตว์ ส่วนของพืช',
+  lessons:[
+    {t:'สิ่งมีชีวิต และสิ่งไม่มีชีวิต', h:`<p><b>สิ่งมีชีวิต</b> กินอาหาร หายใจ เติบโตได้ และมีลูกได้</p>
+      ${wgrid([['🐶','มีชีวิต','สุนัข'],['🌳','มีชีวิต','ต้นไม้'],['👧','มีชีวิต','คน'],['🪨','ไม่มีชีวิต','ก้อนหิน'],['🚗','ไม่มีชีวิต','รถยนต์'],['🧸','ไม่มีชีวิต','ตุ๊กตา']])}
+      <div class="tip">💡 ต้นไม้เดินไม่ได้ แต่โตขึ้นได้ จึงเป็นสิ่งมีชีวิต ส่วนตุ๊กตาหน้าเหมือนสัตว์ แต่ไม่กินและไม่โต จึงไม่มีชีวิต</div>`},
+    {t:'สัตว์อยู่ที่ไหน กินอะไร', h:`<p>แตะที่บัตรเพื่อฟังเสียง</p>
+      ${wgrid([['🐟','ปลา','อยู่ในน้ำ ว่ายน้ำ'],['🐦','นก','ทำรังบนต้นไม้ บินได้'],['🐍','งู','เลื้อยไปบนพื้น'],['🐸','กบ','อยู่ได้ทั้งบนบกและในน้ำ กระโดดได้'],
+               ['🐮','วัว','กินหญ้า'],['🐰','กระต่าย','กินผัก เช่น แครอท'],['🐝','ผึ้ง','กินน้ำหวานจากดอกไม้'],['🐒','ลิง','ปีนต้นไม้ กินกล้วย']])}`},
+    {t:'ลูกของสัตว์', h:`<div class="ex">🐔 ไก่ ออกลูกเป็นไข่ ลูกเรียกว่า ลูกเจี๊ยบ</div>
+      <div class="ex">🐸 กบ ลูกเรียกว่า ลูกอ๊อด ว่ายน้ำได้และมีหาง</div>
+      <div class="ex">🦋 ผีเสื้อ ไข่ → หนอน → ดักแด้ → ผีเสื้อ</div>
+      <div class="ex">🐶 สุนัข แมว วัว ออกลูกเป็นตัว และลูกกินนมแม่</div>
+      <div class="tip">💡 สัตว์ที่ออกลูกเป็นไข่ เช่น ไก่ เป็ด นก เต่า ปลา ส่วนสัตว์ที่ออกลูกเป็นตัว เช่น สุนัข แมว วัว ช้าง</div>`},
+    {t:'ส่วนต่าง ๆ ของพืช', h:`${wgrid([['🟫','ราก','ดูดน้ำ และยึดต้นไว้กับดิน'],['🪵','ลำต้น','ชูใบ ส่งน้ำไปทั่วต้น'],['🍃','ใบ','สร้างอาหารให้ต้นไม้'],['🌸','ดอก','จะกลายเป็นผล'],['🍎','ผล','ข้างในมีเมล็ด']])}
+      <div class="ex">🌱 พืชต้องการ น้ำ แสงแดด อากาศ และดิน เพื่อเจริญเติบโต</div>
+      <div class="tip">💡 ลองปลูกถั่วเขียวบนสำลีกับลูก รดน้ำทุกวัน แล้วดูรากกับใบงอกออกมา</div>`}
+  ],
+  questions:[
+    {q:'ข้อใดเป็นสิ่งมีชีวิต', v:'❓', c:['🌳 ต้นไม้','🪨 ก้อนหิน','🧸 ตุ๊กตา'],
+     why:'ต้นไม้ต้องการน้ำ เติบโตได้ จึงเป็นสิ่งมีชีวิต', how:'ก้อนหินและตุ๊กตาไม่กิน ไม่โต จึงไม่มีชีวิต ส่วนต้นไม้โตขึ้นได้ จึงมีชีวิต'},
+    {q:'ข้อใดเป็นสิ่งไม่มีชีวิต', v:'❓', c:['🚗 รถยนต์','🐶 สุนัข','🌻 ดอกทานตะวัน'],
+     why:'รถยนต์ไม่กินอาหาร ไม่หายใจ และไม่โต จึงไม่มีชีวิต', how:'รถยนต์วิ่งได้เพราะมีคนขับและใช้น้ำมัน แต่ไม่โตและมีลูกไม่ได้ จึงไม่มีชีวิต'},
+    {q:'ปลาอาศัยอยู่ที่ไหน', v:'🐟', c:['ในน้ำ','บนต้นไม้','ในโพรงดิน'],
+     why:'ปลาอาศัยอยู่ในน้ำ และว่ายน้ำได้', how:'ปลามีครีบไว้ว่ายน้ำ และต้องอยู่ในน้ำ ถ้าขึ้นมาบนบกจะตาย'},
+    {q:'วัวกินอะไรเป็นอาหาร', v:'🐮', c:['🌿 หญ้า','🐟 ปลา','🍬 ลูกอม'],
+     why:'วัวกินหญ้าเป็นอาหาร', how:'วัวชอบเดินกินหญ้าในทุ่ง ไม่กินปลาและไม่กินลูกอม'},
+    {q:'ลูกของกบเรียกว่าอะไร', v:'🐸', c:['ลูกอ๊อด','ลูกเจี๊ยบ','หนอน'],
+     why:'ลูกของกบเรียกว่าลูกอ๊อด ว่ายน้ำได้และมีหาง', how:'ลูกเจี๊ยบเป็นลูกของไก่ หนอนจะโตเป็นผีเสื้อ ส่วนลูกของกบคือลูกอ๊อด'},
+    {q:'สัตว์ใดออกลูกเป็นไข่', v:'🥚', c:['🐔 ไก่','🐶 สุนัข','🐮 วัว'],
+     why:'ไก่ออกลูกเป็นไข่ แล้วไข่ฟักเป็นลูกเจี๊ยบ', how:'สุนัขและวัวออกลูกเป็นตัว ส่วนไก่ออกไข่ก่อน แล้วลูกเจี๊ยบจึงออกมาจากไข่'},
+    {q:'ผีเสื้อตอนเป็นตัวเล็ก ๆ เป็นอะไร', v:'🦋', c:['🐛 หนอน','🐟 ปลา','🐦 นก'],
+     why:'ผีเสื้อเริ่มจากไข่ เป็นหนอน เป็นดักแด้ แล้วจึงเป็นผีเสื้อ', how:'ลำดับคือ ไข่ → หนอน → ดักแด้ → ผีเสื้อ ตอนตัวเล็ก ๆ จึงเป็นหนอน'},
+    {q:'ส่วนใดของพืชใช้ดูดน้ำจากดิน', v:'🌱', c:['ราก','ดอก','ใบ'],
+     why:'รากอยู่ในดิน ทำหน้าที่ดูดน้ำ', how:'ดอกกับใบอยู่ข้างบน ส่วนรากอยู่ใต้ดิน จึงดูดน้ำจากดินได้'},
+    {q:'พืชต้องการสิ่งใดในการเจริญเติบโต', v:'🌱', c:['น้ำและแสงแดด','ขนมและนม','น้ำอัดลม'],
+     why:'พืชต้องการน้ำ แสงแดด อากาศ และดิน', how:'ขนม นม และน้ำอัดลมเป็นอาหารของคน แต่พืชต้องการน้ำและแสงแดด'},
+    {q:'สัตว์ใดบินได้', v:'☁️', c:['🐦 นก','🐢 เต่า','🐍 งู'],
+     why:'นกมีปีก จึงบินได้', how:'เต่าคลานช้า ๆ งูเลื้อย ส่วนนกมีปีกจึงบินได้'}
+  ]
+},
+{
+  title:'ด่าน 3 โลกรอบตัวเรา', icon:'🌍', color:'#d6ccff',
+  desc:'กลางวัน กลางคืน อากาศ น้ำ ลอยและจม แม่เหล็ก',
+  lessons:[
+    {t:'กลางวันและกลางคืน', h:`${wgrid([['☀️','ดวงอาทิตย์','ให้แสงสว่างและความร้อนตอนกลางวัน'],['🌙','ดวงจันทร์','เห็นบนท้องฟ้าตอนกลางคืน'],['⭐','ดาว','เห็นระยิบระยับตอนกลางคืน']])}
+      <div class="ex">🌅 ดวงอาทิตย์ขึ้นตอนเช้า และตกตอนเย็น</div>
+      <div class="ex">🌃 กลางคืนท้องฟ้ามืด เป็นเวลาพักผ่อนนอนหลับ</div>
+      <div class="tip">💡 ห้ามมองดวงอาทิตย์ตรง ๆ เพราะแสงจ้ามาก ทำให้ตาเจ็บได้</div>`},
+    {t:'สภาพอากาศ', h:`<p>แตะที่บัตรเพื่อฟังเสียง</p>
+      ${wgrid([['☀️','แดดร้อน','ใส่หมวก ดื่มน้ำเยอะ ๆ'],['🌧️','ฝนตก','กางร่ม ใส่เสื้อกันฝน'],['⛈️','ฟ้าร้อง ฟ้าผ่า','อยู่ในบ้าน ไม่ยืนใต้ต้นไม้'],
+               ['☁️','เมฆครึ้ม','ฝนอาจจะตก'],['🌈','รุ้งกินน้ำ','เกิดหลังฝนตกแล้วมีแดด'],['🌬️','ลมพัด','ใบไม้ปลิว ว่าวลอย']])}
+      <div class="ex">ประเทศไทยมี 3 ฤดู คือ ฤดูร้อน ฤดูฝน และฤดูหนาว</div>`},
+    {t:'น้ำเปลี่ยนแปลงได้', h:`<div class="big">🧊 💧 ♨️</div>
+      <div class="ex">🧊 น้ำแข็ง เจอความร้อน → ละลายเป็นน้ำ 💧</div>
+      <div class="ex">💧 น้ำ ใส่ช่องแช่แข็ง → กลายเป็นน้ำแข็ง 🧊</div>
+      <div class="ex">♨️ ต้มน้ำจนเดือด → เกิดไอน้ำลอยขึ้นไป</div>
+      <div class="tip">💡 ลองวางน้ำแข็งไว้กลางแดดกับลูก แล้วสังเกตว่าน้ำแข็งละลายเร็วแค่ไหน</div>`},
+    {t:'ลอยหรือจม และแม่เหล็ก', h:`<p>ของบางอย่าง <b>ลอยน้ำ</b> บางอย่าง <b>จมน้ำ</b></p>
+      <div class="ex">🍃 ลอยน้ำ: ใบไม้ ไม้ ลูกบอลพลาสติก เป็ดยาง</div>
+      <div class="ex">🪨 จมน้ำ: ก้อนหิน ตะปู เหรียญ</div>
+      <p>🧲 <b>แม่เหล็ก</b> ดูดของที่ทำจากเหล็กได้</p>
+      <div class="ex">ดูดได้: ตะปู คลิปเหล็ก กุญแจเหล็ก</div>
+      <div class="ex">ดูดไม่ได้: กระดาษ ไม้ ผ้า พลาสติก</div>
+      <div class="tip">💡 ลองเอาของในบ้านใส่กะละมังน้ำ ให้ลูกทายก่อนว่าจะลอยหรือจม</div>`}
+  ],
+  questions:[
+    {q:'สิ่งใดให้แสงสว่างและความร้อนตอนกลางวัน', v:'🏞️', c:['☀️ ดวงอาทิตย์','🌙 ดวงจันทร์','⭐ ดาว'],
+     why:'ดวงอาทิตย์ให้แสงสว่างและความร้อนในตอนกลางวัน', how:'ดวงจันทร์และดาวเห็นตอนกลางคืน ส่วนตอนกลางวันที่สว่างและร้อนเพราะมีดวงอาทิตย์'},
+    {q:'ตอนกลางคืน เราเห็นอะไรบนท้องฟ้า', v:'🌃', c:['🌙 ดวงจันทร์และดาว','☀️ ดวงอาทิตย์','🌈 รุ้งกินน้ำ'],
+     why:'กลางคืนเราเห็นดวงจันทร์และดาวบนท้องฟ้า', how:'ดวงอาทิตย์ตกไปตอนเย็นแล้ว รุ้งกินน้ำเกิดตอนมีแดด ตอนกลางคืนจึงเห็นดวงจันทร์และดาว'},
+    {q:'ฝนตก ควรใช้อะไร', v:'🌧️', c:['☂️ ร่ม','🕶️ แว่นกันแดด','🧤 ถุงมือ'],
+     why:'ร่มช่วยกันฝน ไม่ให้ตัวเปียก', how:'แว่นกันแดดใช้ตอนแดดจ้า ถุงมือใช้ตอนหนาว ส่วนฝนตกต้องกางร่ม'},
+    {q:'ฟ้าร้อง ฟ้าผ่า ควรทำอย่างไร', v:'⛈️', c:['อยู่ในบ้าน','ยืนใต้ต้นไม้สูง','เล่นน้ำกลางสนาม'],
+     why:'อยู่ในบ้านปลอดภัยที่สุด เมื่อมีฟ้าร้องฟ้าผ่า', how:'ฟ้ามักผ่าลงที่สูงและที่โล่ง เช่น ต้นไม้สูงและกลางสนาม จึงอันตราย ต้องเข้าไปอยู่ในบ้าน'},
+    {q:'ประเทศไทยมีกี่ฤดู', v:'🇹🇭', c:['3 ฤดู','2 ฤดู','5 ฤดู'],
+     why:'ประเทศไทยมี 3 ฤดู คือ ฤดูร้อน ฤดูฝน และฤดูหนาว', how:'นับนิ้วไปพร้อมกัน ฤดูร้อน ฤดูฝน ฤดูหนาว ได้ 3 ฤดู'},
+    {q:'วางน้ำแข็งไว้กลางแดด จะเป็นอย่างไร', v:'🧊☀️', c:['ละลายเป็นน้ำ','แข็งขึ้นกว่าเดิม','กลายเป็นก้อนหิน'],
+     why:'ความร้อนจากแดดทำให้น้ำแข็งละลายเป็นน้ำ', how:'น้ำแข็งเจอความร้อนจะละลาย เหมือนไอศกรีมที่ละลายเวลาวางไว้ข้างนอก'},
+    {q:'ต้มน้ำจนเดือด จะเกิดอะไรขึ้น', v:'♨️', c:['เกิดไอน้ำลอยขึ้น','กลายเป็นน้ำแข็ง','น้ำเปลี่ยนเป็นสีแดง'],
+     why:'น้ำร้อนจนเดือดจะกลายเป็นไอน้ำลอยขึ้นไป', how:'น้ำแข็งเกิดเมื่อน้ำเย็นจัด แต่การต้มทำให้น้ำร้อน จึงเกิดไอน้ำลอยขึ้น'},
+    {q:'สิ่งใดลอยน้ำ', v:'💧', c:['🍃 ใบไม้','🪨 ก้อนหิน','🪙 เหรียญ'],
+     why:'ใบไม้เบา จึงลอยน้ำได้', how:'ก้อนหินและเหรียญหนัก จึงจมน้ำ ส่วนใบไม้เบา จึงลอยอยู่บนน้ำ'},
+    {q:'สิ่งใดจมน้ำ', v:'💧', c:['🪨 ก้อนหิน','🦆 เป็ดยาง','🍃 ใบไม้'],
+     why:'ก้อนหินหนัก จึงจมลงก้นน้ำ', how:'เป็ดยางและใบไม้เบา จึงลอยน้ำ ส่วนก้อนหินหนัก จึงจมน้ำ'},
+    {q:'แม่เหล็กดูดสิ่งใดได้', v:'🧲', c:['📎 คลิปเหล็ก','📄 กระดาษ','🧸 ตุ๊กตาผ้า'],
+     why:'แม่เหล็กดูดของที่ทำจากเหล็ก เช่น คลิปเหล็ก', how:'แม่เหล็กดูดได้เฉพาะเหล็ก กระดาษและผ้าไม่ใช่เหล็ก จึงดูดไม่ได้'}
+  ]
+}
+];
 
-const LIVING=[
- {e:"🐱",n:"แมว",t:"สัตว์",live:true},{e:"🐶",n:"สุนัข",t:"สัตว์",live:true},
- {e:"🐘",n:"ช้าง",t:"สัตว์",live:true},{e:"🐟",n:"ปลา",t:"สัตว์",live:true},
- {e:"🐦",n:"นก",t:"สัตว์",live:true},{e:"🦋",n:"ผีเสื้อ",t:"แมลง",live:true},
- {e:"🐜",n:"มด",t:"แมลง",live:true},{e:"🐝",n:"ผึ้ง",t:"แมลง",live:true},
- {e:"🌳",n:"ต้นไม้",t:"พืช",live:true},{e:"🌸",n:"ดอกไม้",t:"พืช",live:true},
- {e:"🌵",n:"กระบองเพชร",t:"พืช",live:true},{e:"🍄",n:"เห็ด",t:"พืช",live:true}];
-const NONLIVING=[
- {e:"🪨",n:"ก้อนหิน"},{e:"⛰️",n:"ภูเขา"},{e:"💧",n:"น้ำ"},
- {e:"🪑",n:"เก้าอี้"},{e:"📚",n:"หนังสือ"},{e:"🚗",n:"รถยนต์"},
- {e:"🪁",n:"ว่าว"},{e:"⚽",n:"ลูกบอล"},{e:"🥄",n:"ช้อน"}];
+const praises = ['เก่งมาก!','สุดยอดไปเลย!','ถูกต้องนะคร้าบ!','เยี่ยมมาก!','นักวิทยาศาสตร์ตัวน้อย!','ปรบมือให้เลย!'];
+const praiseIcons = ['🎉','🌟','👏','🥳','🔬','🏅'];
+const cheers = ['ไม่เป็นไรนะ ลองดูวิธีคิดกัน','เกือบแล้ว! มาดูวิธีทำกัน','ไม่เป็นไร ข้อต่อไปสู้ ๆ นะ'];
+const labels = ['ก','ข','ค'];
+const labelSay = ['กอ','ขอ','คอ'];
+const STAR_KEY = 'scip1_star_';
 
-const NATURAL=[{e:"🪵",n:"ไม้"},{e:"🪨",n:"หิน"},{e:"🍃",n:"ใบไม้"},{e:"🐚",n:"หอย"},{e:"🌾",n:"ฟาง"},{e:"🦴",n:"กระดูก"}];
-const MANMADE=[{e:"🥤",n:"ขวดพลาสติก"},{e:"🪟",n:"กระจก"},{e:"🔩",n:"เหล็ก"},{e:"📱",n:"โทรศัพท์"},{e:"👕",n:"เสื้อ"},{e:"🧸",n:"ตุ๊กตา"}];
-const FLOATS=[{e:"🪵",n:"ท่อนไม้"},{e:"🎈",n:"ลูกโป่ง"},{e:"🛶",n:"เรือ"},{e:"🍂",n:"ใบไม้"},{e:"🧽",n:"ฟองน้ำ"}];
-const SINKS=[{e:"🪨",n:"ก้อนหิน"},{e:"🪙",n:"เหรียญ"},{e:"🔩",n:"ตะปู"},{e:"🔑",n:"กุญแจ"},{e:"⚽",n:"ลูกเหล็ก"}];
+/* ---------- สถานะ ---------- */
+let curIndex = 0, cur = null, lessonIdx = 0, qIdx = 0, score = 0, order = [], answered = false, currentQ = null, lastFb = [];
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const getStars = i => +(localStorage.getItem(STAR_KEY + i) || 0);
+function show(id){ stopSpeak(); document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); $(id).classList.add('active'); window.scrollTo(0,0); }
 
-const SOUNDS=[
- {e:"🐶",n:"สุนัข",s:"โฮ่ง โฮ่ง"},{e:"🐱",n:"แมว",s:"เหมียว เหมียว"},
- {e:"🐔",n:"ไก่",s:"เอ้ก อี้ เอ้ก เอ้ก"},{e:"🐄",n:"วัว",s:"มอ มอ"},
- {e:"🦁",n:"สิงโต",s:" roar! (คำราม)"},{e:"🐸",n:"กบ",s:"อ๊บ อ๊บ"},
- {e:"🚗",n:"รถยนต์",s:"บรึ้น บรึ้น"},{e:"🚂",n:"รถไฟ",s:"ปู้น ปู้น"},
- {e:"✈️",n:"เครื่องบิน",s:"วู้ดดด (บิน)"},{e:"🔔",n:"ระฆัง",s:"เกร๊ง เกร๊ง"}];
-const SEASONS=[
- {e:"☀️",n:"ฤดูร้อน",d:"อากาศร้อน แดดจ้า ใส่เสื้อบาง ๆ ไปเที่ยวทะเล"},
- {e:"🌧️",n:"ฤดูฝน",d:"ฝนตกบ่อย ต้องพกร่ม ใส่เสื้อกันฝน"},
- {e:"❄️",n:"ฤดูหนาว",d:"อากาศเย็น ใส่เสื้อกันหนาว ห่มผ้าอุ่น ๆ"},
- {e:"🍂",n:"ฤดูใบไม้ร่วง",d:"ใบไม้เปลี่ยนสีร่วงหล่น อากาศเริ่มเย็น"}];
-const DAYNIGHT=[
- {e:"☀️",n:"กลางวัน",d:"พระอาทิตย์ขึ้น ท้องฟ้าสว่าง มองเห็นชัด"},
- {e:"🌙",n:"กลางคืน",d:"พระจันทร์และดาว ท้องฟ้ามืด ต้องเปิดไฟ"}];
-const LIGHT=[
- {e:"☀️",n:"ดวงอาทิตย์",d:"ให้แสงสว่างและความร้อนกับโลก"},
- {e:"💡",n:"หลอดไฟ",d:"มนุษย์สร้าง ให้แสงสว่างตอนกลางคืน"},
- {e:"🔥",n:"ไฟ",d:"ให้แสงสว่างและความร้อน"},
- {e:"🕯️",n:"เทียน",d:"ให้แสงสว่างเมื่อไม่มีไฟ"}];
+/* ================= ระบบเสียงอ่าน ================= */
+const canSpeak = 'speechSynthesis' in window;
+let thVoice = null;
+function loadVoice(){
+  const vs = speechSynthesis.getVoices();
+  thVoice = vs.find(v => (v.lang || '').toLowerCase().replace('_','-').startsWith('th')) || null;
+}
+if(canSpeak){ loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
 
-/* =========== ตัวสร้างโจทย์ =========== */
-const WORLDS=[
- {name:"ดาวร่างกายเรา",icon:"🫀",color:"#ff5d73",pool:"body"},
- {name:"ดาวสิ่งมีชีวิต",icon:"🌱",color:"#10b981",pool:"life"},
- {name:"ดาววัสดุวิเศษ",icon:"🪵",color:"#fbbf24",pool:"mat"},
- {name:"ดาวพลังงานและปรากฏการณ์",icon:"⚡",color:"#22d3ee",pool:"energy"}];
+/* ตัดอีโมจิและรูปภาพทิ้ง และแปลงลูกศรเป็นคำ */
+function clean(t){
+  return String(t || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/ป\.1/g, 'ประถมหนึ่ง')
+    .replace(/→/g, ' แล้วเป็น ')
+    .replace(/❓/g, ' ')
+    .replace(/[➡⬅|–\-☆:]/g, ' ')
+    .replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D\u20E3]/gu, '')
+    .replace(/\s+/g, ' ').trim();
+}
+function unmark(){ document.querySelectorAll('.reading').forEach(e => e.classList.remove('reading')); }
+function stopSpeak(){ if(canSpeak) speechSynthesis.cancel(); unmark(); }
 
-function makeOpts(correct,wrongs){return shuffle([{t:correct,s:correct,ok:true},...wrongs.map(w=>({t:w,s:w,ok:false}))]);}
+function speakList(items){
+  if(!canSpeak){ alert('อุปกรณ์นี้ไม่รองรับเสียงอ่าน ลองเปิดด้วย Chrome หรือ Safari นะครับ'); return; }
+  stopSpeak();
+  items.map(i => typeof i === 'string' ? {text:i} : i)
+       .map(i => ({...i, text: clean(i.text)}))
+       .filter(i => i.text)
+       .forEach(it => {
+         const u = new SpeechSynthesisUtterance(it.text);
+         u.lang = 'th-TH'; u.rate = .85; if(thVoice) u.voice = thVoice;
+         if(it.el){
+           u.onstart = () => { unmark(); it.el.classList.add('reading'); };
+           u.onend   = () => it.el.classList.remove('reading');
+         }
+         speechSynthesis.speak(u);
+       });
+  speechSynthesis.resume();
+}
+const sayEl = el => speakList([{text: el.dataset.say || el.textContent, el}]);
 
-function genSense(){
-  const s=pick(SENSES);
-  const wrongs=shuffle(SENSES.filter(x=>x.n!==s.n)).slice(0,2);
-  return{vis:`<div class="bigEmoji">${s.e}</div>`,q:`อวัยวะนี้มีหน้าที่อะไร?`,
-   opts:makeOpts(s.j,wrongs.map(w=>w.j)),
-   x:`${s.e} ${s.n} → ${s.x}`};}
+/* ---------- เสียงเอฟเฟกต์ ---------- */
+let actx;
+function tone(freq, start, dur){
+  actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.frequency.value = freq; o.type = 'triangle';
+  g.gain.setValueAtTime(.2, actx.currentTime + start);
+  g.gain.exponentialRampToValueAtTime(.001, actx.currentTime + start + dur);
+  o.connect(g); g.connect(actx.destination);
+  o.start(actx.currentTime + start); o.stop(actx.currentTime + start + dur);
+}
+function sound(ok){ try{ ok ? [523,659,784].forEach((f,i)=>tone(f,i*.12,.25)) : [300,220].forEach((f,i)=>tone(f,i*.18,.3)); }catch(e){} }
+function confetti(){
+  const e = ['🎉','⭐','🌟','🎈','✨','🔬'];
+  for(let i=0;i<22;i++){
+    const s = document.createElement('div'); s.className = 'confetti';
+    s.textContent = e[Math.floor(Math.random()*e.length)];
+    s.style.left = Math.random()*100 + 'vw'; s.style.animationDelay = Math.random()*.5 + 's';
+    document.body.appendChild(s); setTimeout(() => s.remove(), 2500);
+  }
+}
 
-function genOrgan(){
-  const o=pick(ORGANS);
-  const wrongs=shuffle(ORGANS.filter(x=>x.n!==o.n)).slice(0,2);
-  return{vis:`<div class="bigEmoji">${o.e}</div>`,q:`${o.e} ${o.n} มีหน้าที่อะไร?`,
-   opts:makeOpts(o.j,wrongs.map(w=>w.j)),
-   x:`${o.n} เป็นอวัยวะ${o.in?"ภายใน":"ภายนอก"} → ${o.j}`};}
+/* ---------- เมนู ---------- */
+function renderMenu(){
+  $('stageList').innerHTML = stages.map((s,i) => {
+    const st = getStars(i);
+    return `<div class="card stage" id="stage${i}" onclick="startStage(${i})">
+      <div class="ico" style="background:${s.color}">${s.icon}</div>
+      <div><h3>${s.title}</h3><p>${s.desc}</p></div>
+      <div class="stars">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</div>
+      <button class="say" title="ฟัง" onclick="event.stopPropagation();sayStage(${i})">🔊</button></div>`;
+  }).join('');
+}
+function sayStage(i){ speakList([{text: stages[i].title + ' ' + stages[i].desc, el: $('stage'+i)}]); }
+function sayMenu(){
+  speakList([
+    {text:'ตะลุยวิทยาศาสตร์ สอบเข้า ป.1', el: document.querySelector('#menu h1')},
+    {text: document.querySelector('#menu .sub').textContent, el: document.querySelector('#menu .sub')},
+    ...stages.map((s,i) => ({text: s.title + ' ' + s.desc, el: $('stage'+i)}))
+  ]);
+}
+function goMenu(){ renderMenu(); show('menu'); }
+function resetStars(){ if(confirm('ต้องการล้างดาวทั้งหมดใช่ไหม?')){ stages.forEach((_,i)=>localStorage.removeItem(STAR_KEY+i)); renderMenu(); } }
 
-function genLiving(){
-  const useLive=Math.random()<.5;
-  const items=useLive?shuffle(LIVING).slice(0,3):shuffle(NONLIVING).slice(0,3);
-  const wrong1=useLive?pick(NONLIVING):pick(LIVING);
-  const wrong2=useLive?pick(NONLIVING.filter(x=>x.e!==wrong1.e)):pick(LIVING.filter(x=>x.e!==wrong1.e));
-  const correct=items[0];
-  const all=shuffle([correct,wrong1,wrong2]);
-  const vis=`<div class="splitRow">${items.map(x=>`<div class="miniChip">${x.e}</div>`).join("")}<div class="splitRow" style="font-size:1.5rem;color:var(--muted);margin-top:8px">+ อื่น ๆ อีก 2 สิ่ง</div></div>
-  <div class="qtext">สิ่งใด${useLive?"<b style='color:#10b981'>มีชีวิต</b>":"<b style='color:#ff5d73'>ไม่มีชีวิต</b>"}?`;
-  return{vis:`<div class="bigEmoji">${all.map(x=>x.e).join(" ")}</div>`,
-   q:vis.split("</div></div>")[1]||`สิ่งใด${useLive?"มีชีวิต":"ไม่มีชีวิต"}?`,
-   opts:makeOpts(`${correct.e} ${correct.n}`,all.filter(x=>x!==correct).map(x=>`${x.e} ${x.n}`)),
-   x:`${useLive?"สิ่งมีชีวิต":"สิ่งไม่มีชีวิต"} ไม่กิน ไม่โต ไม่หายใจ ไม่สืบพันธุ์\nตัวอย่าง: ${useLive?"แมว ต้นไม้ ผีเสื้อ":"ก้อนหิน หนังสือ น้ำ"}`};}
+/* ---------- บทเรียน ---------- */
+function startStage(i){ curIndex = i; cur = stages[i]; lessonIdx = 0; show('learn'); renderLesson(); }
+function renderLesson(){
+  stopSpeak();
+  const L = cur.lessons[lessonIdx];
+  $('learnTitle').textContent = '📖 ' + L.t;
+  $('learnTitle').dataset.say = L.s || L.t;
+  $('learnBody').innerHTML = L.h;
+  // ใส่ปุ่ม 🔊 ให้ทุกย่อหน้า ตัวอย่าง และเคล็ดลับ (ไม่ใส่ให้แถวรูปภาพ)
+  $('learnBody').querySelectorAll('p, .ex, .tip').forEach(el => {
+    const b = document.createElement('button');
+    b.className = 'say'; b.textContent = '🔊'; b.title = 'ฟัง';
+    b.onclick = e => { e.stopPropagation(); sayEl(el); };
+    el.prepend(b);
+  });
+  $('learnPage').textContent = `ความรู้ ${lessonIdx+1} / ${cur.lessons.length}`;
+  $('prevBtn').style.visibility = lessonIdx === 0 ? 'hidden' : 'visible';
+  $('nextBtn').textContent = lessonIdx === cur.lessons.length - 1 ? 'เริ่มทำข้อสอบ ✏️' : 'ถัดไป ➡';
+}
+function sayLesson(){
+  const items = [{text: $('learnTitle').dataset.say, el: $('learnTitle')}];
+  $('learnBody').querySelectorAll('p, .ex, .tip, .wc').forEach(el =>
+    items.push({text: el.dataset.say || el.textContent, el}));
+  speakList(items);
+}
+function nextLesson(){ if(lessonIdx < cur.lessons.length - 1){ lessonIdx++; renderLesson(); window.scrollTo(0,0); } else startQuiz(); }
+function prevLesson(){ if(lessonIdx > 0){ lessonIdx--; renderLesson(); } }
 
-function genLivingBetter(){
-  const useLive=Math.random()<.5;
-  const correct=useLive?pick(LIVING):pick(NONLIVING);
-  const wrongPool=useLive?NONLIVING:LIVING;
-  const wrongs=shuffle(wrongPool).slice(0,2);
-  return{vis:`<div class="splitRow">${[correct,...wrongs].map(x=>`<div class="miniChip">${x.e}<br><small style="font-size:.78rem;color:var(--muted)">${x.n}</small></div>`).join("")}</div>`,
-   q:`สิ่งใด${useLive?"เป็นสิ่งมีชีวิต":"เป็นสิ่งไม่มีชีวิต"}?`,
-   opts:makeOpts(correct.n,wrongs.map(w=>w.n)),
-   x:`${correct.e} ${correct.n} ${useLive?"มีชีวิต":"ไม่มีชีวิต"} เพราะ${useLive?"กินอาหาร โตขึ้น เคลื่อนไหว สืบพันธุ์ได้":"ไม่กิน ไม่โต ไม่หายใจ"}`};}
+/* ---------- ข้อสอบ ---------- */
+function startQuiz(){ qIdx = 0; score = 0; order = shuffle(cur.questions.map((_,i)=>i)); show('quiz'); renderQ(); }
+function renderQ(){
+  stopSpeak();
+  answered = false;
+  currentQ = cur.questions[order[qIdx]];
+  const total = cur.questions.length;
+  $('qCount').textContent = `ข้อ ${qIdx+1} / ${total}`;
+  $('qScore').textContent = `⭐ ${score}`;
+  $('bar').style.width = (qIdx/total*100) + '%';
+  $('qText').textContent = currentQ.q;
+  $('qVisual').textContent = currentQ.v || '';
+  const opts = shuffle(currentQ.c.map((t,i)=>({t, ok:i===0})));
+  $('choices').innerHTML = opts.map((o,i) =>
+    `<button class="choice" data-ok="${o.ok}" onclick="answer(this)"><span class="lb">${labels[i]}</span><span class="ct">${o.t}</span></button>`).join('');
+  $('feedback').className = 'fb'; $('feedback').innerHTML = '';
+  $('nextQ').style.display = 'none';
+}
+/* อ่านโจทย์ + ตัวเลือก (ข้ามส่วนที่เป็นรูปภาพ) */
+function speakQuestion(){
+  const items = [{text: currentQ.q, el: $('qText')}];
+  const v = clean(currentQ.v);
+  if(/[0-9ก-๙]/.test(v)) items.push({text: v, el: $('qVisual')});
+  document.querySelectorAll('.choice').forEach((b,i) =>
+    items.push({text: `ข้อ ${labelSay[i]} ${b.querySelector('.ct').textContent}`, el: b}));
+  speakList(items);
+}
+function answer(btn){
+  if(answered) return; answered = true;
+  const ok = btn.dataset.ok === 'true';
+  const btns = [...document.querySelectorAll('.choice')];
+  btns.forEach(b => { b.disabled = true; if(b.dataset.ok === 'true') b.classList.add('right'); });
+  const cIdx = btns.findIndex(b => b.dataset.ok === 'true');
+  const correctText = btns[cIdx].querySelector('.ct').textContent;
+  const fb = $('feedback');
+  const replay = `<button class="say" title="ฟังอีกครั้ง" onclick="speakList(lastFb)">🔊</button>`;
+  if(ok){
+    score++;
+    const k = Math.floor(Math.random()*praises.length);
+    fb.className = 'fb ok';
+    fb.innerHTML = `<h3>${replay}${praiseIcons[k]} ${praises[k]}</h3><b>✅ ทำไมถึงถูก:</b> ${currentQ.why}`;
+    lastFb = [{text: praises[k], el: fb}, {text: 'ทำไมถึงถูก ' + currentQ.why, el: fb}];
+    sound(true); confetti();
+    $('qScore').textContent = `⭐ ${score}`;
+  } else {
+    btn.classList.add('wrong'); $('qCard').classList.add('shake');
+    setTimeout(()=>$('qCard').classList.remove('shake'), 450);
+    const c = cheers[Math.floor(Math.random()*cheers.length)];
+    fb.className = 'fb no';
+    fb.innerHTML = `<h3>${replay}💪 ${c}</h3><b>คำตอบที่ถูกคือ:</b> ข้อ ${labels[cIdx]} ${correctText}<br><b>🧠 วิธีคิด:</b> ${currentQ.how}`;
+    lastFb = [
+      {text: c, el: fb},
+      {text: `คำตอบที่ถูกคือ ข้อ ${labelSay[cIdx]} ${correctText}`, el: fb},
+      {text: 'วิธีคิด ' + currentQ.how, el: fb}
+    ];
+    sound(false);
+  }
+  speakList(lastFb);   // อ่านเฉลยอัตโนมัติ ทั้งตอบถูกและตอบผิด
+  $('nextQ').textContent = qIdx === cur.questions.length - 1 ? 'ดูคะแนน 🏆' : 'ข้อต่อไป ➡';
+  $('nextQ').style.display = 'inline-block';
+  fb.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+function nextQuestion(){ qIdx++; qIdx < cur.questions.length ? renderQ() : showResult(); }
 
-function genFloatSink(){
-  const isFloat=Math.random()<.5;
-  const correct=pick(isFloat?FLOATS:SINKS);
-  const wrongs=shuffle(isFloat?SINKS:FLOATS).slice(0,2);
-  return{vis:`<div class="splitRow">${[correct,...wrongs].map(x=>`<div class="miniChip">${x.e}<br><small style="font-size:.78rem;color:var(--muted)">${x.n}</small></div>`).join("")}</div>`,
-   q:`สิ่งใด${isFloat?"ลอยน้ำได้":"จมน้ำ"}?`,
-   opts:makeOpts(correct.n,wrongs.map(w=>w.n)),
-   x:`${correct.e} ${correct.n} ${isFloat?"ลอยน้ำได้เพราะเบากว่าน้ำ":"จมน้ำเพราะหนักกว่าน้ำ"}`};}
+/* ---------- ผลคะแนน ---------- */
+function showResult(){
+  const total = cur.questions.length, pct = score / total;
+  const st = pct >= .9 ? 3 : pct >= .6 ? 2 : 1;
+  if(st > getStars(curIndex)) localStorage.setItem(STAR_KEY + curIndex, st);
+  $('rTrophy').textContent = st === 3 ? '🏆' : st === 2 ? '🥈' : '🌱';
+  $('rTitle').textContent = cur.title;
+  $('rScore').textContent = `ได้ ${score} จาก ${total} คะแนน`;
+  $('rStars').textContent = '⭐'.repeat(st) + '☆'.repeat(3-st);
+  $('rMsg').textContent = st === 3 ? 'เก่งที่สุดเลย! เป็นนักวิทยาศาสตร์ตัวน้อยแล้ว 🎉'
+                        : st === 2 ? 'เก่งมาก! ฝึกอีกนิดจะได้ 3 ดาวแน่นอน 💪'
+                        : 'เริ่มต้นได้ดีแล้ว! ลองทบทวนความรู้แล้วเล่นใหม่นะ 😊';
+  show('result');
+  if(st === 3) confetti();
+  sayResult();
+}
+function sayResult(){
+  speakList([
+    {text: $('rTitle').textContent, el: $('rTitle')},
+    {text: $('rScore').textContent + ' ได้ ' + ($('rStars').textContent.match(/⭐/g) || []).length + ' ดาว', el: $('rScore')},
+    {text: $('rMsg').textContent, el: $('rMsg')}
+  ]);
+}
 
-function genNaturalManmade(){
-  const isNat=Math.random()<.5;
-  const correct=pick(isNat?NATURAL:MANMADE);
-  const wrongs=shuffle(isNat?MANMADE:NATURAL).slice(0,2);
-  return{vis:`<div class="splitRow">${[correct,...wrongs].map(x=>`<div class="miniChip">${x.e}<br><small style="font-size:.78rem;color:var(--muted)">${x.n}</small></div>`).join("")}</div>`,
-   q:`สิ่งใดเป็นวัสดุ${isNat?"จากธรรมชาติ":"ที่มนุษย์สร้างขึ้น"}?`,
-   opts:makeOpts(correct.n,wrongs.map(w=>w.n)),
-   x:`${correct.e} ${correct.n} ${isNat?"เกิดจากธรรมชาติ (ดิน หิน ไม้)":"มนุษย์ผลิตขึ้นจากโรงงาน"}`};}
-
-function genSound(){
-  const correct=pick(SOUNDS);
-  const wrongs=shuffle(SOUNDS.filter(x=>x.e!==correct.e)).slice(0,2);
-  return{vis:`<div class="bigEmoji">${correct.e}</div>`,
-   q:`${correct.e} ${correct.n} ส่งเสียงว่าอย่างไร?`,
-   opts:makeOpts(correct.s,wrongs.map(w=>w.s)),
-   x:`${correct.n} ร้อง/ส่งเสียง "${correct.s}"`};}
-
-function genSoundListen(){
-  const correct=pick(SOUNDS);
-  const wrongs=shuffle(SOUNDS.filter(x=>x.e!==correct.e)).slice(0,2);
-  const all=shuffle([correct,...wrongs]);
-  return{vis:`<div class="listenBox"><span class="bigEmoji">🔊</span><div class="hint">ฟังเสียง แล้วแตะสัตว์/สิ่งที่ตรงกัน</div></div>`,
-   q:"เสียงที่ได้ยินมาจากสิ่งใด?",listenTarget:correct.s+" , "+correct.s,
-   opts:makeOpts(`${correct.e} ${correct.n}`,all.filter(x=>x!==correct).map(x=>`${x.e} ${x.n}`)),
-   x:`เสียง "${correct.s}" มาจาก ${correct.n}`};}
-
-function genSeason(){
-  const correct=pick(SEASONS);
-  const wrongs=shuffle(SEASONS.filter(x=>x.n!==correct.n)).slice(0,2);
-  return{vis:`<div class="bigWord">${correct.d}</div>`,
-   q:"ข้อความนี้บรรยายถึงฤดูอะไร?",
-   opts:makeOpts(correct.n,wrongs.map(w=>w.n)),
-   x:`${correct.e} ${correct.n}: ${correct.d}`};}
-
-function genDayNight(){
-  const isDay=Math.random()<.5;
-  const correct=isDay?DAYNIGHT[0]:DAYNIGHT[1];
-  const wrong=DAYNIGHT.find(x=>x.n!==correct.n);
-  return{vis:`<div class="bigEmoji">${correct.e}</div><div class="bigWord">${correct.d}</div>`,
-   q:"ภาพและข้อความนี้คือช่วงเวลาใด?",
-   opts:makeOpts(correct.n,[wrong.n,"ตอนเช้าตรู่"]),
-   x:`${correct.e} ${correct.n} → ${correct.d}`};}
-
-function genLight(){
-  const correct=pick(LIGHT);
-  const wrongs=shuffle(LIGHT.filter(x=>x.e!==correct.e)).slice(0,2);
-  return{vis:`<div class="bigEmoji">${correct.e}</div>`,
-   q:`สิ่งใดให้แสงสว่างแก่เรา?`,
-   opts:makeOpts(correct.n,wrongs.map(w=>w.n)),
-   x:`${correct.e} ${correct.n} → ${correct.d}`};}
-
-/* =========== สถานะเกม =========== */
-const S={name:"นักวิทย์น้อย",diff:"easy",w:0,q:0,order:[],okWorld:0,stars:0,cry:0,combo:0,
-  locked:false,sound:true,autoRead:true,timer:null,left:20,travel:null,best:0,topicI:0};
-try{S.best=+localStorage.getItem("sci2_best")||0;S.name=localStorage.getItem("kid_name")||S.name;
-  S.sound=localStorage.getItem("sci2_snd")!=="0";S.diff=localStorage.getItem("sci2_diff")||"easy";
-  S.autoRead=localStorage.getItem("sci2_read")!=="0";}catch(e){}
-
-/* =========== เสียง =========== */
-let AC=null;
-function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C();}if(AC&&AC.state==="suspended")AC.resume();return AC;}
-function tone(f,t0,d,type,g){const c=ac();if(!c||!S.sound)return;const o=c.createOscillator(),v=c.createGain();
-  o.type=type||"sine";o.frequency.value=f;o.connect(v);v.connect(c.destination);
-  const t=c.currentTime+t0;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g||.16,t+.02);
-  v.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d+.05);}
-const SFX={
- click:()=>tone(660,0,.09,"triangle",.12),
- ok:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.22,"triangle",.15));},
- no:()=>{tone(300,0,.18,"sine",.14);tone(220,.14,.26,"sine",.12);},
- star:()=>{tone(1319,0,.12,"sine",.12);tone(1760,.1,.18,"sine",.1);},
- launch:()=>{const c=ac();if(!c||!S.sound)return;const o=c.createOscillator(),v=c.createGain();o.type="sawtooth";
-   o.frequency.setValueAtTime(120,c.currentTime);o.frequency.exponentialRampToValueAtTime(900,c.currentTime+.7);
-   v.gain.setValueAtTime(.12,c.currentTime);v.gain.exponentialRampToValueAtTime(.001,c.currentTime+.8);
-   o.connect(v);v.connect(c.destination);o.start();o.stop(c.currentTime+.85);},
- win:()=>{[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,i*.11,.3,"triangle",.15));},
- tick:()=>tone(880,0,.05,"square",.05)};
-const canSpeak="speechSynthesis"in window;
-function speak(t){if(!S.sound||!canSpeak)return;speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(t);u.lang="th-TH";u.rate=.88;speechSynthesis.speak(u);}
-function stopSpeak(){if(canSpeak)speechSynthesis.cancel();}
-function readQuestion(){const q=S.order[S.q];if(!q)return;
-  if(q.listenTarget){speak(q.listenTarget);return;}
-  speak(q.q+" , ตัวเลือก "+q.opts.map((o,i)=>["ก","ข","ค","ง"][i]+" "+o.s).join(" , "));}
-
-/* =========== UI =========== */
-function show(id){["s-title","s-learn","s-topic","s-play","s-travel","s-retry","s-end"].forEach(s=>$("#"+s).classList.toggle("hide",s!==id));window.scrollTo({top:0});}
-function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2200);}
-function stopTimer(){clearInterval(S.timer);S.timer=null;}
-function stopTravel(){clearTimeout(S.travel);S.travel=null;}
-function react(el,cls){el.classList.remove("happy","sad");void el.offsetWidth;el.classList.add(cls);
-  clearTimeout(el._r);el._r=setTimeout(()=>el.classList.remove("happy","sad"),700);}
-
-/* =========== พื้นหลัง =========== */
-const bg=$("#bg"),fx=$("#fx"),bctx=bg.getContext("2d"),fctx=fx.getContext("2d");
-let W=0,H=0,stars=[],parts=[],shoot=null,raf=null;
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-function resize(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
-  [bg,fx].forEach(c=>{c.width=W*d;c.height=H*d;c.style.width=W+"px";c.style.height=H+"px";});
-  bctx.setTransform(d,0,0,d,0,0);fctx.setTransform(d,0,0,d,0,0);
-  stars=Array.from({length:Math.min(150,Math.floor(W/8))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.4,p:Math.random()*6.28,s:Math.random()*.6+.2}));}
-addEventListener("resize",resize);resize();
-const PAL=["#14b8a6","#22d3ee","#10b981","#a3e635","#fbbf24","#ec4899","#f0fdfa","#ff5d73"];
-function burst(x,y,n){if(reduce)n=Math.min(n,10);for(let i=0;i<n&&parts.length<600;i++){const a=Math.random()*6.28,v=Math.random()*5+2;
-  parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,g:.14,r:Math.random()*5+3,c:PAL[Math.floor(Math.random()*PAL.length)],rot:Math.random()*6.28,vr:(Math.random()-.5)*.3,life:1});}}
-function rain(){for(let i=0;i<(reduce?20:90)&&parts.length<600;i++)parts.push({x:Math.random()*W,y:-20-Math.random()*H*.4,vx:(Math.random()-.5)*1.5,vy:Math.random()*2+2,g:.03,r:Math.random()*6+4,c:PAL[Math.floor(Math.random()*PAL.length)],rot:Math.random()*6.28,vr:(Math.random()-.5)*.2,life:1.4});}
-let t0=performance.now();
-function loop(now){raf=requestAnimationFrame(loop);const dt=Math.min((now-t0)/33,3);t0=now;const t=now/1000;
-  bctx.clearRect(0,0,W,H);
-  for(const s of stars){bctx.globalAlpha=.45+.55*Math.abs(Math.sin(t*s.s+s.p));bctx.fillStyle="#ccfbf1";
-    bctx.beginPath();bctx.arc(s.x,s.y,s.r,0,6.28);bctx.fill();s.y+=.02*dt;if(s.y>H)s.y=0;}
-  bctx.globalAlpha=1;
-  if(!reduce){if(!shoot&&Math.random()<.004)shoot={x:Math.random()*W*.8,y:Math.random()*H*.3,l:0};
-    if(shoot){shoot.l+=14*dt;shoot.x+=9*dt;shoot.y+=5*dt;const g=bctx.createLinearGradient(shoot.x,shoot.y,shoot.x-70,shoot.y-40);
-      g.addColorStop(0,"rgba(255,255,255,.9)");g.addColorStop(1,"transparent");bctx.strokeStyle=g;bctx.lineWidth=2;
-      bctx.beginPath();bctx.moveTo(shoot.x,shoot.y);bctx.lineTo(shoot.x-70,shoot.y-40);bctx.stroke();
-      if(shoot.l>260||shoot.x>W+80)shoot=null;}}
-  fctx.clearRect(0,0,W,H);
-  parts=parts.filter(p=>p.life>0&&p.y<H+40);
-  for(const p of parts){p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;p.life-=.008*dt;
-    fctx.save();fctx.translate(p.x,p.y);fctx.rotate(p.rot);fctx.globalAlpha=Math.max(0,Math.min(1,p.life));
-    fctx.fillStyle=p.c;fctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*.62);fctx.restore();}}
-raf=requestAnimationFrame(loop);
-document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAnimationFrame(raf);raf=null;}else if(!raf){t0=performance.now();raf=requestAnimationFrame(loop);}});
-
-/* =========== ห้องเรียน =========== */
-const TOPICS=[
- {e:"🫀",n:"ร่างกายและประสาทสัมผัส",
-  d:"ร่างกายเรามีอวัยวะหลายส่วน ทั้งที่อยู่ภายนอก (ตา หู จมูก ลิ้น ผิวหนัง) และภายใน (หัวใจ ปอด สมอง) แต่ละส่วนมีหน้าที่เฉพาะตัว ต้องดูแลรักษาให้ดีด้วยการกินอาหารครบหมู่ ออกกำลังกาย และพักผ่อนให้เพียงพอ",
-  ex:"<b>👁️ ตา</b> → มองเห็น • <b>👂 หู</b> → ได้ยิน • <b>👃 จมูก</b> → ดมกลิ่นและหายใจ • <b>👅 ลิ้น</b> → รับรส (หวาน เปรี้ยว เค็ม ขม) • <b>🖐️ ผิวหนัง</b> → สัมผัส (ร้อน เย็น แข็ง นุ่ม)"},
- {e:"🌱",n:"สิ่งมีชีวิตและไม่มีชีวิต",
-  d:"สิ่งมีชีวิต (พืช สัตว์ แมลง คน) กินอาหาร หายใจ เติบโต เคลื่อนไหว และสืบพันธุ์ได้ ส่วนสิ่งไม่มีชีวิต (ก้อนหิน น้ำ ของเล่น) ไม่ทำสิ่งเหล่านี้ เราแยกได้จาก 4 สัญญาณ: กิน, โต, เคลื่อนไหว, สืบพันธุ์",
-  ex:"<b>สิ่งมีชีวิต:</b> แมว 🐱 ต้นไม้ 🌳 ผีเสื้อ 🦋 • <b>สิ่งไม่มีชีวิต:</b> ก้อนหิน 🪨 น้ำ 💧 รถของเล่น 🚗"},
- {e:"🪵",n:"วัสดุและสมบัติ",
-  d:"วัสดุมีทั้งจากธรรมชาติ (ไม้ หิน ใบไม้) และที่มนุษย์สร้างขึ้น (พลาสติก แก้ว เหล็ก) แต่ละชนิดมีสมบัติต่างกัน: บางอันลอยน้ำ (ไม้, ฟองน้ำ) บางอันจมน้ำ (หิน, เหล็ก) สังเกตก่อนเอาลงน้ำนะ!",
-  ex:"<b>ลอยน้ำ:</b> ไม้ 🪵 ลูกโป่ง 🎈 ใบไม้ 🍂 • <b>จมน้ำ:</b> หิน 🪨 เหรียญ 🪙 ตะปู 🔩 • <b>ธรรมชาติ:</b> ไม้, หิน, ใบไม้ • <b>มนุษย์สร้าง:</b> พลาสติก, แก้ว, เหล็ก"},
- {e:"⚡",n:"พลังงานและปรากฏการณ์รอบตัว",
-  d:"แสงและเสียงเป็นพลังงานรอบตัวเรา เสียงเกิดจากการสั่นของสิ่งต่าง ๆ แสงสว่างมาจากดวงอาทิตย์ หลอดไฟ ไฟ และเทียน กลางวันมีดวงอาทิตย์ กลางคืนมีดวงจันทร์และดาว ส่วนประเทศไทยมี 3 ฤดู: ร้อน ฝน หนาว",
-  ex:"<b>เสียง:</b> หมาโฮ่ง 🐶 รถบรึ้น 🚗 ระฆังเกร๊ง 🔔 • <b>แสง:</b> ดวงอาทิตย์ ☀️ หลอดไฟ 💡 เทียน 🕯️ • <b>ฤดู:</b> ร้อน ☀️ ฝน 🌧️ หนาว ❄️"}];
-
-function buildLearnGrid(){const g=$("#learnGrid");g.innerHTML="";
-  TOPICS.forEach((t,i)=>{const c=document.createElement("div");c.className="topic";
-    c.innerHTML=`<span class="temo">${t.e}</span><div class="tname">${t.n}</div>`;
-    c.addEventListener("click",()=>{S.topicI=i;showTopic();SFX.click();});
-    g.appendChild(c);});}
-function showTopic(){const t=TOPICS[S.topicI];$("#topicEmoji").textContent=t.e;
-  $("#topicTitle").textContent=t.n;$("#topicDesc").textContent=t.d;$("#topicEx").innerHTML=t.ex;show("s-topic");}
-$("#learnBtn").addEventListener("click",()=>{buildLearnGrid();show("s-learn");SFX.click();});
-$("#learnBack").addEventListener("click",()=>{stopSpeak();show("s-title");});
-$("#topicSpeak").addEventListener("click",()=>{const t=TOPICS[S.topicI];SFX.click();speak(t.n+" , "+t.d+" , ตัวอย่างเช่น "+t.ex.replace(/<[^>]+>/g," "));});
-$("#topicNext").addEventListener("click",()=>{S.topicI=(S.topicI+1)%TOPICS.length;showTopic();SFX.click();});
-$("#topicBack").addEventListener("click",()=>{stopSpeak();show("s-learn");});
-
-/* =========== เกมหลัก =========== */
-function genQuestion(pool){
-  if(pool==="body")return Math.random()<.5?genSense():genOrgan();
-  if(pool==="life")return genLivingBetter();
-  if(pool==="mat")return Math.random()<.5?genFloatSink():genNaturalManmade();
-  if(pool==="energy"){const r=Math.random();
-    if(r<.3)return genSound();if(r<.5)return genSoundListen();
-    if(r<.7)return genSeason();if(r<.85)return genDayNight();return genLight();}
-  return genSense();}
-function updateHUD(){const w=WORLDS[S.w];$("#worldIcon").textContent=w.icon;$("#worldName").textContent=w.name;
-  $("#worldChip").style.setProperty("--wc",w.color);$("#qcard").style.setProperty("--wc",w.color);
-  $("#cryVal").textContent=S.cry;$("#starVal").textContent=S.stars;$("#comboVal").textContent=S.combo;
-  $("#comboChip").style.opacity=S.combo>1?1:.45;
-  [...$("#dots").children].forEach((d,i)=>{d.className=i<S.q?"done":(i===S.q?"now":"");});
-  $("#timerWrap").style.display=S.diff==="hard"?"flex":"none";
-  $("#listenBtn").style.display=canSpeak?"inline-flex":"none";
-  $("#readBtn").style.display=canSpeak?"inline-flex":"none";
-  $("#readBtn").classList.toggle("on",S.autoRead);$("#readBtn").classList.toggle("off",!S.autoRead);}
-function startWorld(i){S.w=i;S.q=0;S.okWorld=0;
-  S.order=[genQuestion(WORLDS[i].pool),genQuestion(WORLDS[i].pool),genQuestion(WORLDS[i].pool)];
-  show("s-play");renderQ();}
-function renderQ(){const q=S.order[S.q];S.locked=false;stopTimer();stopSpeak();
-  $("#qVisual").innerHTML=q.vis;$("#qText").textContent=q.q;
-  const box=$("#opts");box.innerHTML="";
-  q.opts.forEach((o,i)=>{const b=document.createElement("button");b.className="opt";
-    b.innerHTML=`<span class="key">${["ก","ข","ค","ง"][i]}</span><span>${o.t}</span>`;
-    b.addEventListener("click",()=>answer(i,b));box.appendChild(b);});
-  $("#fb").className="fb";$("#fb").innerHTML="";$("#nextBtn").classList.add("hide");
-  updateHUD();
-  if(S.diff==="hard"){S.left=20;const bar=$("#timerBar");bar.classList.remove("low");bar.firstElementChild.style.width="100%";
-    S.timer=setInterval(()=>{S.left--;bar.firstElementChild.style.width=(S.left/20*100)+"%";
-      if(S.left<=5){bar.classList.add("low");SFX.tick();}
-      if(S.left<=0){stopTimer();answer(-1,null);}},1000);}
-  if(q.listenTarget){setTimeout(()=>{if(!S.locked&&S.sound)speak(q.listenTarget);},350);}
-  else if(S.autoRead){setTimeout(()=>{if(!S.locked&&S.sound)readQuestion();},350);}}
-function answer(i,btn){if(S.locked)return;S.locked=true;stopTimer();stopSpeak();
-  const q=S.order[S.q],ai=q.opts.findIndex(o=>o.ok),opts=[...$("#opts").children];
-  opts.forEach(b=>b.disabled=true);opts[ai].classList.add("ok");
-  const fb=$("#fb");
-  if(i===ai){S.combo++;S.stars++;S.okWorld++;const gain=10+(S.combo-1)*2;S.cry+=gain;
-    fb.className="fb ok show";fb.innerHTML=`<b>✅ ถูกต้อง! +${gain} 💎</b><br>${q.x}`;
-    SFX.ok();if(S.combo>1)setTimeout(SFX.star,260);react($("#mPlay"),"happy");
-    const r=(btn||opts[ai]).getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,26);}
-  else{S.combo=0;if(btn)btn.classList.add("no");
-    fb.className="fb no show";
-    fb.innerHTML=(i===-1?`<b>⏰ หมดเวลาแล้ว ไม่เป็นไรนะ!</b><br>`:`<b>❌ ยังไม่ใช่จ้ะ คำตอบคือ "${q.opts[ai].t}"</b><br>`)+q.x;
-    SFX.no();react($("#mPlay"),"sad");}
-  updateHUD();
-  const nb=$("#nextBtn");nb.classList.remove("hide");
-  nb.textContent=S.q===2?"🛸 สรุปผลดาวนี้":"ไปต่อ ➜";}
-$("#nextBtn").addEventListener("click",()=>{SFX.click();S.q++;if(S.q<3)renderQ();else endWorld();});
-function endWorld(){stopTimer();stopSpeak();
-  if(S.okWorld>=2){if(S.w===3){finish();return;}
-    const nxt=S.w+1;$("#fromP").textContent=WORLDS[S.w].icon;$("#toP").textContent=WORLDS[nxt].icon;
-    $("#travelTitle").textContent="บินสู่ "+WORLDS[nxt].name+"!";
-    $("#travelSub").textContent=`ผ่าน${WORLDS[S.w].name}แล้ว! เก็บคริสตัลรวม ${S.cry} 💎`;
-    show("s-travel");SFX.launch();stopTravel();S.travel=setTimeout(()=>startWorld(nxt),2600);}
-  else{$("#retryText").innerHTML=`ดาวนี้ตอบถูก ${S.okWorld} จาก 3 ข้อ ต้องได้อย่างน้อย 2 ข้อ<br>แวะไปที่ 📖 ห้องเรียนวิทย์ ทบทวนก่อนก็ได้ นะ 💪`;
-    show("s-retry");SFX.no();}}
-$("#skipBtn").addEventListener("click",()=>{stopTravel();SFX.click();startWorld(S.w+1);});
-$("#retryBtn").addEventListener("click",()=>{SFX.click();startWorld(S.w);});
-function starRow(n){let h="";for(let i=0;i<12;i++)h+=i<n?"⭐":'<span class="dim">☆</span>';return h;}
-function finish(){show("s-end");SFX.win();rain();setTimeout(rain,700);setTimeout(rain,1400);
-  const rank=S.stars>=12?"🏆 ยอดนักวิทย์ระดับจักรวาล":S.stars>=10?"🥇 นักวิทย์มือโปร":"🥈 นักวิทย์ดาวรุ่ง";
-  $("#certName").textContent=S.name;$("#certStars").innerHTML=starRow(S.stars);
-  $("#certRank").textContent=rank;
-  $("#certMeta").textContent=`คริสตัล ${S.cry} 💎 • ${new Date().toLocaleDateString("th-TH",{day:"numeric",month:"long",year:"numeric"})}`;
-  if(S.stars>S.best){S.best=S.stars;try{localStorage.setItem("sci2_best",S.best);}catch(e){}}
-  $("#bestChip").textContent=`⭐ สถิติสูงสุด: ${S.best}/12`;}
-function newRun(){S.stars=0;S.cry=0;S.combo=0;stopTimer();stopTravel();stopSpeak();startWorld(0);}
-function goHome(){stopTimer();stopTravel();stopSpeak();show("s-title");}
-
-$("#advBtn").addEventListener("click",()=>{ac();SFX.click();
-  S.name=($("#nameInput").value.trim()||"นักวิทย์น้อย");
-  try{localStorage.setItem("kid_name",S.name);localStorage.setItem("sci2_diff",S.diff);}catch(e){}
-  newRun();});
-$("#nameInput").value=(S.name==="นักวิทย์น้อย")?"":S.name;
-$("#diffSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-  S.diff=b.dataset.diff;[...$("#diffSeg").children].forEach(x=>x.classList.toggle("active",x===b));SFX.click();});
-[...$("#diffSeg").children].forEach(x=>x.classList.toggle("active",x.dataset.diff===S.diff));
-$("#soundBtn").addEventListener("click",()=>{S.sound=!S.sound;if(!S.sound)stopSpeak();else ac();
-  const b=$("#soundBtn");b.classList.toggle("off",!S.sound);b.setAttribute("aria-pressed",S.sound);
-  b.innerHTML=S.sound?"🔊 <span>เสียงเปิด</span>":"🔇 <span>ปิดเสียง</span>";
-  try{localStorage.setItem("sci2_snd",S.sound?"1":"0");}catch(e){}if(S.sound)SFX.click();});
-if(!S.sound){$("#soundBtn").classList.add("off");$("#soundBtn").innerHTML="🔇 <span>ปิดเสียง</span>";$("#soundBtn").setAttribute("aria-pressed","false");}
-$("#readBtn").addEventListener("click",()=>{S.autoRead=!S.autoRead;
-  try{localStorage.setItem("sci2_read",S.autoRead?"1":"0");}catch(e){}
-  if(!S.autoRead)stopSpeak();else readQuestion();updateHUD();SFX.click();});
-$("#listenBtn").addEventListener("click",()=>{SFX.click();readQuestion();});
-$("#restartBtn").addEventListener("click",()=>{SFX.click();newRun();toast("เริ่มภารกิจใหม่แล้ว 🚀");});
-$("#homeBtn").addEventListener("click",goHome);
-$("#retryHome").addEventListener("click",goHome);
-$("#endHome").addEventListener("click",goHome);
-$("#againBtn").addEventListener("click",()=>{SFX.click();newRun();});
-addEventListener("keydown",e=>{if($("#s-play").classList.contains("hide"))return;
-  const n=["1","2","3","4"].indexOf(e.key);
-  if(!S.locked&&n>=0){const b=[...$("#opts").children][n];if(b)b.click();}
-  else if(S.locked&&e.key==="Enter"&&!$("#nextBtn").classList.contains("hide"))$("#nextBtn").click();});
-$("#bestChip").textContent=`⭐ สถิติสูงสุด: ${S.best}/12`;
-
-$("#dlBtn").addEventListener("click",async()=>{SFX.click();
-  try{await document.fonts.ready;}catch(e){}
-  const c=document.createElement("canvas");c.width=1200;c.height=850;const x=c.getContext("2d");
-  const g=x.createLinearGradient(0,0,1200,850);g.addColorStop(0,"#071516");g.addColorStop(.55,"#123d3d");g.addColorStop(1,"#0f2d3d");
-  x.fillStyle=g;x.fillRect(0,0,1200,850);
-  for(let i=0;i<130;i++){x.globalAlpha=Math.random()*.8+.2;x.fillStyle="#ccfbf1";x.beginPath();x.arc(Math.random()*1200,Math.random()*850,Math.random()*2+.5,0,6.28);x.fill();}
-  x.globalAlpha=1;x.strokeStyle="#14b8a6";x.lineWidth=6;x.strokeRect(36,36,1128,778);
-  x.strokeStyle="#22d3ee";x.lineWidth=2;x.strokeRect(52,52,1096,746);
-  x.textAlign="center";x.fillStyle="#14b8a6";x.font="700 40px Mali, Tahoma";x.fillText("✦ ใบประกาศนักวิทย์น้อย ✦",600,140);
-  x.fillStyle="#f0fdfa";x.font="700 76px Mali, Tahoma";x.fillText(S.name,600,255);
-  x.fillStyle="#a8d8d0";x.font="500 34px Mali, Tahoma";x.fillText("พิชิตภารกิจวิทยาศาสตร์ 4 หมวด 4 ดาว สำเร็จ",600,325);
-  x.font="52px Mali, Tahoma";let sx=600-(12*40)/2+20;
-  for(let i=0;i<12;i++){x.fillStyle=i<S.stars?"#fbbf24":"rgba(240,253,250,.22)";x.fillText(i<S.stars?"★":"☆",sx,425);sx+=40;}
-  x.fillStyle="#22d3ee";x.font="700 46px Mali, Tahoma";x.fillText(`ดาว ${S.stars}/12  •  คริสตัล ${S.cry}`,600,505);
-  x.fillStyle="#ec4899";x.font="700 44px Mali, Tahoma";x.fillText($("#certRank").textContent,600,585);
-  x.fillStyle="#a8d8d0";x.font="500 30px Mali, Tahoma";
-  x.fillText(new Date().toLocaleDateString("th-TH",{day:"numeric",month:"long",year:"numeric"}),600,655);
-  x.fillText("เกมเตรียมสอบเข้า ป.1 • วิทยาศาสตร์ 4 หมวด • พี่หมีนักวิทย์",600,735);
-  const a=document.createElement("a");a.download="ใบประกาศนักวิทย์น้อย-4หมวด.png";a.href=c.toDataURL("image/png");a.click();
-  toast("บันทึกใบประกาศแล้ว 🎉");});
+renderMenu();
 </script>
 </body>
 </html>
